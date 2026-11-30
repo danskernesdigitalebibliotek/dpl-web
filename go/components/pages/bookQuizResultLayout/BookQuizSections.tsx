@@ -36,7 +36,9 @@ const BookQuizSections = ({ steps, ageRanges }: TBookQuizSectionsProps) => {
       {shownSteps.map((step, index) => (
         <BookQuizSection
           key={step.id}
-          answers={step.answers}
+          // A fallback is shown as a pill in the title, like an answer.
+          answers={step.fallback ? [{ id: step.id, ...step.fallback }] : step.answers}
+          isFallback={Boolean(step.fallback)}
           cql={step.cql}
           works={getStepWorkPool(results[index]?.data?.complexSearch.works ?? [], ageRanges)}
           isLoading={results[index]?.isLoading ?? true}

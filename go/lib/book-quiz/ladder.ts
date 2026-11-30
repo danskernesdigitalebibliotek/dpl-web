@@ -1,6 +1,6 @@
 import { filterFalsyValuesFromArray } from "@/lib/helpers/helper.arrays"
 
-import type { TBookQuizClause } from "./groups"
+import { NONFICTION, type TBookQuizClause } from "./groups"
 import {
   type TBookQuizAnswers,
   type TBookQuizGroupOption,
@@ -13,10 +13,40 @@ import { BOOKS_PER_STEP } from "./rank"
 // One search, and one section on the result page.
 export type TLadderStep = {
   id: string
-  // The answers the step searches on. A work has to match all of them.
+  // The answers the step searches on. A work has to match all of them. Empty
+  // in a fallback step.
   answers: TBookQuizGroupOption[]
+  // Only on a fallback step, which is not built on the user's answers: what
+  // its books are, see FALLBACKS.
+  fallback?: { label: string; emoji: string }
   cql: string
 }
+
+// What the result page falls back to when the answers give nothing to search
+// on: a few wide searches with a section each, so there are always books to
+// show. They are not answers, so they are not groups in groups.ts.
+const FALLBACKS: { id: string; label: string; emoji: string; match: TBookQuizClause[] }[] = [
+  {
+    id: "novels",
+    label: "Romaner",
+    emoji: "📖",
+    match: [{ cqlIndex: "phrase.genreandform", cqlValues: ["romaner"] }],
+  },
+  // The same books as the "På opdagelse i laboratoriet" answer.
+  { id: "nonfiction", label: "Fakta", emoji: "🧪", match: NONFICTION.match },
+  {
+    id: "creative",
+    label: "Krea og kultur",
+    emoji: "🎨",
+    match: [{ cqlIndex: "phrase.subject", cqlValues: ["krea og kultur"] }],
+  },
+  {
+    id: "my-life",
+    label: "Mit liv",
+    emoji: "🏠",
+    match: [{ cqlIndex: "phrase.subject", cqlValues: ["mit liv"] }],
+  },
+]
 
 // Books fetched per step, so the result page has more to show than the first
 // few.
@@ -61,6 +91,8 @@ const getCombinations = <T>(items: T[], size: number): T[][] =>
 // answers they hold. Skipped questions and answers without a group ("Det er
 // forskelligt", "Ingen af delene") are not part of the ladder.
 //
+// Without any answer to search on, the ladder is the fallbacks, one step each.
+//
 // Age or "easy to read" applies to every step. With "easy to read" the age is
 // not searched on, as the two together leave too few books. The books are
 // still sorted by the age, see rank.ts.
@@ -70,14 +102,26 @@ export const getLadderSteps = (answers: TBookQuizAnswers): TLadderStep[] => {
     ageRanges.length > 0 && !easyToRead ? agesCql(ageRanges) : null,
     easyToRead ? EASY_TO_READ_CQL : null,
   ])
-  const groupAnswers = getGroupAnswers(answers)
-  const sizes = groupAnswers.map((_, index) => groupAnswers.length - index)
+  // A work has to match every one of the given sets of clauses.
+  const getCql = (matches: TBookQuizClause[][]) =>
+    [...matches.map(clauseCql), ...always].join(" AND ")
 
+  const groupAnswers = getGroupAnswers(answers)
+  if (groupAnswers.length === 0) {
+    return FALLBACKS.map(({ id, label, emoji, match }) => ({
+      id: `fallback-${id}`,
+      answers: [],
+      fallback: { label, emoji },
+      cql: getCql([match]),
+    }))
+  }
+
+  const sizes = groupAnswers.map((_, index) => groupAnswers.length - index)
   return sizes.flatMap(size =>
     getCombinations(groupAnswers, size).map(stepAnswers => ({
       id: stepAnswers.map(option => option.id).join("+"),
       answers: stepAnswers,
-      cql: [...stepAnswers.map(option => clauseCql(option.group.match)), ...always].join(" AND "),
+      cql: getCql(stepAnswers.map(option => option.group.match)),
     }))
   )
 }

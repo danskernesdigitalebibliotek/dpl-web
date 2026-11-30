@@ -21,13 +21,14 @@ type TBookQuizResultLayoutProps = {
 
 const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) => {
   // Without genre, mood or subjects there is nothing to search for, e.g. when
-  // the page is opened from an old or broken link. The hero is still shown,
-  // and asks the user to take the quiz. With results the hero only points at
-  // the books, and the way back into the quiz comes after them.
-  const hasResults = steps.length > 0
-  const texts = getHeroTexts(hasResults)
-  // The first step holds all the answers.
+  // every question is answered with its "no answer", or the page is opened from
+  // an old or broken link. The steps are then the fallbacks, and the hero asks
+  // the user to take the quiz again. With answers the hero only points at the
+  // books, and the way back into the quiz comes after them.
+  // The first step holds all the answers. A fallback step holds none.
   const answers = steps[0]?.answers ?? []
+  const hasAnswers = answers.length > 0
+  const texts = getHeroTexts(hasAnswers)
   const color = getBookQuizColor(profile)
 
   return (
@@ -36,7 +37,7 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
           user's answers bursting out of her book. */}
       <div
         className={cn(
-          hasResults ? QUIZ_COLOR_CLASSES[color] : QUIZ_EMPTY_COLOR_CLASSES,
+          hasAnswers ? QUIZ_COLOR_CLASSES[color] : QUIZ_EMPTY_COLOR_CLASSES,
           `dark:bg-background-overlay-solid relative isolate grid items-center overflow-hidden
           rounded-xl bg-(--quiz-bg) px-6 pt-6 lg:grid-cols-2 lg:gap-6 lg:px-10 lg:pt-0`
         )}>
@@ -81,9 +82,9 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
             className="text-typo-subtitle-md lg:text-typo-subtitle-lg mx-auto mt-3 max-w-[520px]
               text-balance lg:mx-0 lg:mt-4">
             {texts.text}
-            {hasResults && <span aria-hidden="true"> 👇</span>}
+            <span aria-hidden="true"> 👇</span>
           </p>
-          {!hasResults && (
+          {!hasAnswers && (
             <OpenBookQuizButton theme="secondary" className="bg-background mt-6 lg:mt-10">
               Tag quizzen igen
             </OpenBookQuizButton>
@@ -102,10 +103,10 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
           />
         </div>
       </div>
-      {hasResults && <BookQuizSections steps={steps} ageRanges={profile.ageRanges} />}
+      <BookQuizSections steps={steps} ageRanges={profile.ageRanges} />
       {/* After the books: the offer to take the quiz again, in the colours of
           the hero. Side by side from lg. */}
-      {hasResults && (
+      {hasAnswers && (
         <div
           className={cn(
             QUIZ_COLOR_CLASSES[color],

@@ -10,11 +10,15 @@ describe("Book Quiz Tests", () => {
     })
   })
 
-  it("Should show a fallback without answers", () => {
+  it("Should show the fallback books without answers", () => {
     cy.visit("/bog-quiz")
 
     cy.get("h1").should("contain.text", "Vi mangler dine svar")
-    cy.dataCy("book-quiz-section").should("not.exist")
+    // One section per fallback group
+    cy.dataCy("book-quiz-section")
+      .should("have.length", 4)
+      .first()
+      .should("contain.text", "Måske kan du lide")
   })
 
   it("Should take the quiz and show the books", () => {

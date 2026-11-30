@@ -16,15 +16,24 @@ import { cn } from "@/lib/helpers/helper.cn"
 import { getBatches } from "./helper"
 
 type TBookQuizSectionProps = {
-  // The answers behind the step. Shown as the title.
+  // The answers behind the step, or what a fallback step shows books from.
+  // Shown as the title.
   answers: TBookQuizOption[]
+  // The step is a fallback, and not built on the user's answers.
+  isFallback?: boolean
   cql: string
   // All the books found for the step, best first.
   works: WorkTeaserSearchPageFragment[]
   isLoading: boolean
 }
 
-const BookQuizSection = ({ answers, cql, works, isLoading }: TBookQuizSectionProps) => {
+const BookQuizSection = ({
+  answers,
+  isFallback = false,
+  cql,
+  works,
+  isLoading,
+}: TBookQuizSectionProps) => {
   // The books are shown one batch at a time, in the same row. "Show more" swaps
   // in the next batch, and starts over after the last one. The batch belongs to
   // the search, so a retaken quiz on the same page starts with the first books
@@ -45,7 +54,9 @@ const BookQuizSection = ({ answers, cql, works, isLoading }: TBookQuizSectionPro
       {/* The answers look like the quiz's answer buttons, but are not clickable.
           On small screens they wrap below the title as smaller pills. */}
       <h2 className="text-typo-heading-4 flex flex-wrap items-center gap-2 lg:gap-3">
-        <span className="w-full lg:w-auto">Fordi du valgte</span>
+        <span className="w-full lg:w-auto">
+          {isFallback ? "Måske kan du lide" : "Fordi du valgte"}
+        </span>
         {answers.map((option, index) => (
           // The plus stays with the answer after it, so a line never ends with
           // a plus.

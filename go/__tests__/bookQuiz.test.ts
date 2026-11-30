@@ -145,9 +145,29 @@ describe("getLadderSteps", () => {
       subjects: ["subject-other"],
     })
     expect(steps.map(step => step.id)).toEqual(["genre-fantasy"])
-    expect(getLadderSteps({ genre: ["genre-any"], mood: ["mood-any"], age: ["age-9-10"] })).toEqual(
-      []
+  })
+
+  it("falls back to wide groups when no answer can be searched on", () => {
+    const steps = getLadderSteps({
+      genre: ["genre-any"],
+      mood: ["mood-any"],
+      subjects: ["subject-other"],
+      age: ["age-6-8"],
+    })
+    expect(steps.map(step => step.fallback?.label)).toEqual([
+      "Romaner",
+      "Fakta",
+      "Krea og kultur",
+      "Mit liv",
+    ])
+    // A fallback is not an answer.
+    expect(steps.every(step => step.answers.length === 0)).toBe(true)
+    // The age still applies.
+    expect(steps[0].cql).toBe(
+      '(phrase.genreandform="romaner") AND (ages within "6 8" NOT ages>=11 NOT ages<=3)'
     )
+    // And not when there is an answer to search on.
+    expect(getLadderSteps({ mood: ["mood-horror"] }).some(step => step.fallback)).toBe(false)
   })
 
   it("ANDs the answers and applies the age to every step", () => {
