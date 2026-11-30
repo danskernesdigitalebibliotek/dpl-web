@@ -36,8 +36,6 @@ The sections below explain each step.
 
 See the
 [open Dependabot pull requests](https://github.com/danskernesdigitalebibliotek/dpl-web/pulls?q=is%3Apr+state%3Aopen+label%3Adependencies).
-Alternatively, list them by filtering on the `dependencies` label or on the
-Dependabot author.
 
 ### Major updates
 
