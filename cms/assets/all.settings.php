@@ -62,13 +62,9 @@ if (getenv('MARIADB_DATABASE_OVERRIDE')) {
   ];
 }
 
-// Show a user-friendly Danish error page instead of the core "The website
-// encountered an unexpected error" when Drupal fails hard, e.g. when the
-// database is unavailable. The handlers are registered here rather than by
+// Show a user-friendly Danish error page instead of the core error
+// when Drupal fails hard. The handlers are registered here rather than by
 // the module, as the container may not be available when the error occurs.
-// Only for web requests: CLI tools such as drush and core scripts keep core's
-// handlers, as the module's handlers break scripts that do not fully bootstrap
-// Drupal (they call base_path(), which is not loaded there).
 // @see https://www.drupal.org/project/error_page
 if (PHP_SAPI !== 'cli') {
   set_error_handler(['Drupal\error_page\ErrorPageErrorHandler', 'handleError']);
