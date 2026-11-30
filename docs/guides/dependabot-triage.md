@@ -100,8 +100,6 @@ allow:
 
 See also [Working with upstream](#working-with-upstream).
 
-Create a Jira ticket for the real upgrade.
-
 When a security fix for production code cannot wait for the next regular
 release, release it as a hotfix too. Editor sites and webmaster sites can run
 different releases, so check `sites.yaml` in dpl-platform and make a hotfix
@@ -113,9 +111,8 @@ payloads.
 
 An alert closes by itself when the version changes. When it is fixed without a
 version change, or the vulnerable code is not used, dismiss it with a reason
-and a comment that points at the patch or the Jira ticket. Dismissed alerts are
-listed under `is:closed`, filtered by `resolution:fix-started` or
-`resolution:not-used`.
+and a comment that explains why. Dismissed alerts are listed under
+`is:closed`, filtered by `resolution:fix-started` or `resolution:not-used`.
 
 ## Working with upstream
 
