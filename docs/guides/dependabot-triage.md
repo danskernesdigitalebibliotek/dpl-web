@@ -11,8 +11,8 @@ process for DPL projects.
 
 ## Every Monday
 
-1. Log what you do in the Zulip topic **DDF > Depandabot Triage Log** as you
-   go. See [Log](#log).
+1. Post any blockers, news for the team and deviations from the usual
+   procedure in the Zulip topic **DDF > Depandabot Triage Log**.
 2. Go through the
    [open Dependabot pull requests](https://github.com/danskernesdigitalebibliotek/dpl-web/pulls?q=is%3Apr+state%3Aopen+label%3Adependencies).
 3. Minor and patch updates that are still open: re-run flaky jobs, then the
@@ -31,12 +31,6 @@ process for DPL projects.
    [Overrides and patches](#overrides-and-patches).
 
 The sections below explain each step.
-
-## Log
-
-Write what you do in the Zulip topic **DDF > Depandabot Triage Log** as you go.
-Focus on what differed from the usual procedure. Write pull requests and Jira
-keys as full links.
 
 ## Pull requests
 
