@@ -5,10 +5,6 @@ Dependabot is configured for all projects in
 are merged automatically once every check is green. Everything else goes
 through a weekly triage on Mondays.
 
-This is the dpl-web part of the general
-[vendor updates](https://danskernesdigitalebibliotek.github.io/dpl-docs/General/vendor-updates/)
-process for DPL projects.
-
 ## Every Monday
 
 1. Post any blockers, news for the team and deviations from the usual
@@ -106,14 +102,10 @@ See also [Working with upstream](#working-with-upstream).
 
 Create a Jira ticket for the real upgrade.
 
-A fix merged to `develop` only reaches the library sites with the next regular
-release. When a security fix for code that runs in production cannot wait for
-that, release it as a hotfix as well: a new release made from the release the
-sites run now, with only the fix added. Editor sites and webmaster sites can
-run different releases, so the fix may need a hotfix for each of them.
-`sites.yaml` in dpl-platform shows which release the sites run, and the
-[hotfix process](https://danskernesdigitalebibliotek.github.io/dpl-docs/General/hotfix-releases/)
-describes the steps.
+When a security fix for production code cannot wait for the next regular
+release, release it as a hotfix too. Editor sites and webmaster sites can run
+different releases, so check `sites.yaml` in dpl-platform and make a hotfix
+for each release in use.
 
 The repository is public. Commits and pull requests name the package, the
 version and the advisory, but not how our setup is reachable, measurements or
