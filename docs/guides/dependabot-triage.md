@@ -68,17 +68,15 @@ and find the cause.
 
 ### Minor and patch updates
 
-These should have been merged automatically. When one is still open, the cause
-is most likely a flaky CI run. Re-run the failed jobs, or comment
-`@dependabot rebase` to start over.
+These should have been merged automatically. When one is still open, a check
+has failed: see [Failing checks](#failing-checks).
 
-The `Auto-merge Dependabot` check runs once per push and gives up as soon as
-another check fails. After re-running the failed jobs, re-run the
-`Auto-merge Dependabot` run as well, or the pull request stays open with green
-checks.
+`Auto-merge Dependabot` is the check that merges the pull request. When
+another check fails, it stops and does not try again. So after you re-run a
+failed check, re-run `Auto-merge Dependabot` as well. Otherwise the pull
+request stays open, even when every check is green.
 
-When one Dependabot pull request is merged, Dependabot rebases the others, and
-their checks run again.
+Or comment `@dependabot rebase` to start over.
 
 ### Code generation (Orval, GraphQL Codegen)
 
