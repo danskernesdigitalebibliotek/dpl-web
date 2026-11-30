@@ -45,14 +45,6 @@ Usage of these systems require a valid client id and secret which must be
 obtained from your library partner or directly from DBC, the company responsible
 for running Adgangsplatformen and OpenPlatform.
 
-This project include a client id that matches the storybook setup which can be
-used for development purposes. You can use the `/auth` story to sign in to
-Adgangsplatformen for the storybook context.
-
-(Note: if you enter Adgangsplatformen again after signing it, you will get
-signed out, and need to log in again. This is not a bug, as you stay logged
-in otherwise.)
-
 #### Library token
 
 To test the apps that is indifferent to wether the user is authenticated or not
