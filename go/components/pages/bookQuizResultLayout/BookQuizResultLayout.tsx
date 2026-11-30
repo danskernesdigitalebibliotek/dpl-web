@@ -38,7 +38,7 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
         className={cn(
           hasResults ? QUIZ_COLOR_CLASSES[color] : QUIZ_EMPTY_COLOR_CLASSES,
           `dark:bg-background-overlay-solid relative isolate grid items-center overflow-hidden
-          rounded-xl bg-(--quiz-bg) px-6 pt-8 lg:grid-cols-2 lg:gap-6 lg:px-10 lg:pt-0`
+          rounded-xl bg-(--quiz-bg) px-6 pt-6 lg:grid-cols-2 lg:gap-6 lg:px-10 lg:pt-0`
         )}>
         {/* Behind the girl: below the text on small screens, to the right from lg. */}
         <BookQuizWatermark
@@ -48,30 +48,31 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
         {/* Grouped by distance: the lead-in sits close to the heading it
             belongs to, the text a little further away, the button furthest.
             Centred above the girl on small screens, beside her from lg. */}
-        <div className="text-center lg:py-10 lg:text-left">
+        <div className="text-center lg:py-8 lg:text-left">
           {texts.leadIn && (
             <p className="text-typo-subtitle-md lg:text-typo-subtitle-lg mb-1 lg:mb-2">
               {texts.leadIn}
             </p>
           )}
-          {/* With answers, the heading is what they stand for: the emoji of each
-              answer and the name of its group, e.g. "💣 Spænding, 😂 Sjov & 🐰
-              Dyr". An emoji sits close to its name and stays on the same line.
-              It is a little smaller than the letters, as emojis look bigger. */}
-          <h1 className="text-typo-heading-1">
+          {/* With answers, the heading is what they stand for: the name of each
+              answer's group followed by its emoji, e.g. "Spænding 💣 Sjov 😂".
+              The emoji sits close to its name and stays on the same line, and
+              is a little smaller than the letters, as emojis look bigger. The
+              names are only parted by space; a screen reader gets commas. */}
+          <h1
+            className="text-typo-heading-2 flex flex-wrap justify-center gap-x-[0.45em]
+              lg:justify-start">
             {texts.title ??
               answers.map((option, index) => (
-                <React.Fragment key={option.id}>
-                  {index > 0 && (index === answers.length - 1 ? " & " : ", ")}
-                  <span className="whitespace-nowrap">
-                    <span
-                      aria-hidden="true"
-                      className="mr-[0.25em] inline-block align-[0.06em] text-[0.8em]">
-                      {option.emoji}
-                    </span>
-                    {option.group.label}
+                <span key={option.id} className="whitespace-nowrap">
+                  {index > 0 && <span className="sr-only">, </span>}
+                  {option.group.label}
+                  <span
+                    aria-hidden="true"
+                    className="ml-[0.2em] inline-block align-[0.06em] text-[0.8em]">
+                    {option.emoji}
                   </span>
-                </React.Fragment>
+                </span>
               ))}
           </h1>
           {/* Set like the lead-in, so the two frame the heading and read as one
@@ -89,13 +90,15 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
           )}
         </div>
         {/* Room above for the burst, and below so the book does not sit on the
-            edge. */}
-        <div className="flex justify-center self-end pt-[104px] pb-8 lg:pt-[130px] lg:pb-10">
+            edge. The photo is small, so the hero stays low and the first books
+            show below it without scrolling. */}
+        <div className="flex justify-center self-end pt-16 pb-6 lg:pt-[84px]">
           {/* Keyed by the searches, so the burst plays again when the quiz is
               retaken from this page, where only the query changes. */}
           <BookQuizBurst
             key={steps.map(step => step.cql).join("|")}
             emojis={getHeroEmojis(answers)}
+            imageClassName="w-32 lg:w-44"
           />
         </div>
       </div>
@@ -115,7 +118,7 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
               lg:w-[34%]"
           />
           <div>
-            <h2 className="text-typo-heading-3">Fandt du ikke noget?</h2>
+            <h2 className="text-typo-heading-3">Fandt du ikke noget, der passer til dig?</h2>
             <p className="text-typo-body-lg mt-2">Tag quizzen igen og få nye forslag.</p>
           </div>
           <OpenBookQuizButton theme="secondary" className="bg-background shrink-0">
