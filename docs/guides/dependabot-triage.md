@@ -49,8 +49,8 @@ why it cannot be merged yet. We do not use `ignore` entries in
 [`.github/dependabot.yml`](../../.github/dependabot.yml).
 
 Do the upgrade later as a pull request of its own, with no unrelated changes.
-When the update is blocked by another package, see
-[Working with upstream](#working-with-upstream).
+See also
+[When another package blocks an update](#when-another-package-blocks-an-update).
 
 ### Failing checks
 
@@ -98,7 +98,8 @@ allow:
   `pnpm-workspace.yaml`.
 - In the CMS, backport the upstream fix as a Composer patch in `cms/patches/`.
 
-See also [Working with upstream](#working-with-upstream).
+See also
+[When another package blocks an update](#when-another-package-blocks-an-update).
 
 When a security fix for production code cannot wait for the next regular
 release, release it as a hotfix too. Editor sites and webmaster sites can run
@@ -114,26 +115,16 @@ version change, or the vulnerable code is not used, dismiss it with a reason
 and a comment that explains why. Dismissed alerts are listed under
 `is:closed`, filtered by `resolution:fix-started` or `resolution:not-used`.
 
-## Working with upstream
+## When another package blocks an update
 
-When an update is blocked by another package, for example a plugin that does
-not support a new major version, or a parent package that does not allow the
-fixed version of a dependency, the fix belongs upstream. This applies to npm
+The fix belongs with the maintainers of that package. This applies to npm
 packages and Drupal modules alike.
 
-- Look for an existing issue or pull request in the package's issue tracker,
-  on GitHub or in the drupal.org issue queue.
+- Look for an existing issue or pull request for the problem.
 - If there is none, consider opening an issue, or a pull request with the
-  update. It helps the maintainer, and the maintainer may push back with
-  information we did not have.
-- An upstream pull request or merge request can give us a patch to apply in
-  the meantime: a Composer patch in the CMS, and
-  [`pnpm patch`](https://pnpm.io/cli/patch) in the npm projects. To change
-  which version of a dependency a package gets, use an override instead: pnpm
-  advises against patching a package's `package.json` to do that.
-- Link the upstream issue in the comment on the Dependabot pull request, and
-  in the comment on the override when there is one, so the next triage can see
-  whether it is resolved.
+  fix.
+- Link it in the comment on the Dependabot pull request, so the next triage
+  can see whether it is resolved.
 
 ## Overrides and patches
 
