@@ -94,14 +94,8 @@ to find out what the new version breaks:
 
 ### Flaky checks
 
-Dependabot pull requests hit the same flaky failures as any other pull
-request. See [Flaky CI checks](./flaky-ci.md) for how to recognise them.
-
-Workflow runs on Dependabot pull requests can read Dependabot secrets, but
-not Actions secrets. A new secret registered only as an Actions secret is
-empty there, so a step that needs it fails on Dependabot pull requests only,
-and re-running does not help. Register it as a Dependabot secret as well, as
-is done for the WeDoBooks and Argos tokens.
+Do not assume that a failing check is flaky. Read the log and find the cause
+before you re-run it.
 
 ### Minor and patch updates
 
