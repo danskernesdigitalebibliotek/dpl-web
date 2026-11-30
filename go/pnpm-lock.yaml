@@ -127,8 +127,8 @@ importers:
         specifier: ^6.14.0
         version: 6.14.0(@types/node@24.19.2)(supports-color@8.1.1)
       '@argos-ci/storybook':
-        specifier: ^6.5.0
-        version: 6.5.0(@types/node@24.19.2)(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5))(playwright@1.65.1)(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.1))(supports-color@8.1.1)(vitest@5.0.5)
+        specifier: ^6.5.3
+        version: 6.5.3(@types/node@24.19.2)(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5))(playwright@1.65.1)(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.1))(supports-color@8.1.1)(vitest@5.0.5)
       '@graphql-codegen/cli':
         specifier: ^8.0.0
         version: 8.0.0(@parcel/watcher@2.6.0)(@types/node@24.19.2)(graphql@16.15.0)(typescript@5.9.3)
@@ -314,12 +314,12 @@ packages:
     peerDependencies:
       graphql: '*'
 
-  '@argos-ci/api-client@0.33.0':
-    resolution: {integrity: sha512-gy19k0kAlTw2/6fb9Z5+MWVkNcW4Xjct2JWxQLnuzL0nvu/NJxvgw5AHDDqnQq+YibcnJD/joej4O3uN4d9efg==}
-    engines: {node: '>=22.0.0'}
-
   '@argos-ci/api-client@0.34.0':
     resolution: {integrity: sha512-smJJJnopYPdqQip2lptsTm851pqz1XiKXYS1QroOmmDG3NpoUvNHkPKuKaZ9qDQDreLdUQ98L4bZAfiX2kIYCg==}
+    engines: {node: '>=22.0.0'}
+
+  '@argos-ci/api-client@0.36.0':
+    resolution: {integrity: sha512-DP2C0SVHloA1EUkiiIBDjEkYGyr/yIXWMVEm8PgxPTo49tXkeYPTvPePPvzjlcR06NHgbGBNgxuIRqKh0EJ0Xw==}
     engines: {node: '>=22.0.0'}
 
   '@argos-ci/browser@6.6.1':
@@ -331,20 +331,20 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@argos-ci/core@6.9.1':
-    resolution: {integrity: sha512-SpCpiCnlRHPmIsYMn9sHke9xrP/hLMtmbEhpZdsjk+2gOAAnMNGKaHOAlcElRNbxRfWYL9LB1czheaBNSW8Vrg==}
+  '@argos-ci/core@6.10.0':
+    resolution: {integrity: sha512-9UcRyvkJ45PanyzeEhCUgLySb2x+KqRSMAr+zX/WbAUEN7fLIO6uYHhgaARD7hVK4mAExxu5zueffPq73d3/ng==}
     engines: {node: '>=22.0.0'}
 
   '@argos-ci/core@6.9.2':
     resolution: {integrity: sha512-5BKh3kpPLW5fIyP7RI9eRwKL4dO11pDpynEIZQxwH+SnQK6ej7nSQZBnXqRtBTy6zYlQ4G7LMOHnxc5n+vSvOw==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/playwright@7.10.0':
-    resolution: {integrity: sha512-THtugkCx2u6G6nqyP0fbb4VILKMVWlGnjFQwgnMyqWxfwM76Fy7IVHRYUk0mo9M01D5YQxczCT0rO86fcZzH2w==}
+  '@argos-ci/playwright@7.10.3':
+    resolution: {integrity: sha512-OpO62wwgR9l5Qg+pjLfz8XjclF2Er6X5/iNvoNwMuud7+AemqcwO4Il6tP4/P1SKm7QDVdguUq9iWAUka23yew==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/storybook@6.5.0':
-    resolution: {integrity: sha512-/3Wwap0pWOEN/O/ksC86bqWquFUjWDmzswC2H4o4Nbp+2sxsn5algsV27Tjv+OLybQqz8BV4wQT6BkPUCTDeLQ==}
+  '@argos-ci/storybook@6.5.3':
+    resolution: {integrity: sha512-onsItrIEtVIO0nEyBRM58QdB7ovWqb5uOH5cE+hl38KQJIMpa5v1qkJLDDcKIr0buL/Dr01fvQ8mFOniMDepPg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       storybook: ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0-0
@@ -353,8 +353,8 @@ packages:
     resolution: {integrity: sha512-hRmaotRT3WOsQKzheSJXuRTxPhq+77EfXdqyNhw0mzqOU9YtWNcGqgfp55y97Gd7sMOTxHZI9my2IIMS9KLypA==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/vitest@0.11.0':
-    resolution: {integrity: sha512-/ISL4R5/DJisEldvEULE5ZZNuvYAUlVllEzW45ThL+nuxgc6TD+R1xZv4FYPgwj3JA4osp2dyKAtWJHPSOf6ig==}
+  '@argos-ci/vitest@0.11.3':
+    resolution: {integrity: sha512-UeZ+kMrS6RkF0ekX+rhaeXLHOdenON7ucQgTTR06b/zORLAtbS2oV044t0WXznERPaw+15l3AOX4O4YhZzCtIQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@vitest/browser': '>=4'
@@ -10349,7 +10349,7 @@ snapshots:
       immutable: 5.1.9
       invariant: 2.2.4
 
-  '@argos-ci/api-client@0.33.0(supports-color@8.1.1)':
+  '@argos-ci/api-client@0.34.0(supports-color@8.1.1)':
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
       openapi-fetch: 0.17.0
@@ -10357,7 +10357,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@argos-ci/api-client@0.34.0(supports-color@8.1.1)':
+  '@argos-ci/api-client@0.36.0(supports-color@8.1.1)':
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
       openapi-fetch: 0.17.0
@@ -10379,9 +10379,9 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@argos-ci/core@6.9.1(@types/node@24.19.2)(supports-color@8.1.1)':
+  '@argos-ci/core@6.10.0(@types/node@24.19.2)(supports-color@8.1.1)':
     dependencies:
-      '@argos-ci/api-client': 0.33.0(supports-color@8.1.1)
+      '@argos-ci/api-client': 0.36.0(supports-color@8.1.1)
       '@argos-ci/util': 4.4.0
       convict: 6.2.5
       debug: 4.4.3(supports-color@8.1.1)
@@ -10409,10 +10409,10 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@argos-ci/playwright@7.10.0(@types/node@24.19.2)(supports-color@8.1.1)':
+  '@argos-ci/playwright@7.10.3(@types/node@24.19.2)(supports-color@8.1.1)':
     dependencies:
       '@argos-ci/browser': 6.6.1
-      '@argos-ci/core': 6.9.1(@types/node@24.19.2)(supports-color@8.1.1)
+      '@argos-ci/core': 6.10.0(@types/node@24.19.2)(supports-color@8.1.1)
       '@argos-ci/util': 4.4.0
       chalk: 6.0.1
       debug: 4.4.3(supports-color@8.1.1)
@@ -10420,12 +10420,12 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@argos-ci/storybook@6.5.0(@types/node@24.19.2)(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5))(playwright@1.65.1)(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.1))(supports-color@8.1.1)(vitest@5.0.5)':
+  '@argos-ci/storybook@6.5.3(@types/node@24.19.2)(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5))(playwright@1.65.1)(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.1))(supports-color@8.1.1)(vitest@5.0.5)':
     dependencies:
-      '@argos-ci/core': 6.9.1(@types/node@24.19.2)(supports-color@8.1.1)
-      '@argos-ci/playwright': 7.10.0(@types/node@24.19.2)(supports-color@8.1.1)
+      '@argos-ci/core': 6.10.0(@types/node@24.19.2)(supports-color@8.1.1)
+      '@argos-ci/playwright': 7.10.3(@types/node@24.19.2)(supports-color@8.1.1)
       '@argos-ci/util': 4.4.0
-      '@argos-ci/vitest': 0.11.0(@types/node@24.19.2)(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5))(playwright@1.65.1)(supports-color@8.1.1)(vitest@5.0.5)
+      '@argos-ci/vitest': 0.11.3(@types/node@24.19.2)(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5))(playwright@1.65.1)(supports-color@8.1.1)(vitest@5.0.5)
       storybook: 10.6.9(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/node'
@@ -10437,11 +10437,11 @@ snapshots:
 
   '@argos-ci/util@4.4.0': {}
 
-  '@argos-ci/vitest@0.11.0(@types/node@24.19.2)(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5))(playwright@1.65.1)(supports-color@8.1.1)(vitest@5.0.5)':
+  '@argos-ci/vitest@0.11.3(@types/node@24.19.2)(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5))(playwright@1.65.1)(supports-color@8.1.1)(vitest@5.0.5)':
     dependencies:
       '@argos-ci/browser': 6.6.1
-      '@argos-ci/core': 6.9.1(@types/node@24.19.2)(supports-color@8.1.1)
-      '@argos-ci/playwright': 7.10.0(@types/node@24.19.2)(supports-color@8.1.1)
+      '@argos-ci/core': 6.10.0(@types/node@24.19.2)(supports-color@8.1.1)
+      '@argos-ci/playwright': 7.10.3(@types/node@24.19.2)(supports-color@8.1.1)
       '@argos-ci/util': 4.4.0
       '@vitest/browser': 5.0.5(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
       '@vitest/browser-playwright': 5.0.5(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
