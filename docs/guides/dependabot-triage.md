@@ -18,17 +18,16 @@ process for DPL projects.
 3. Minor and patch updates that are still open: re-run flaky jobs, then the
    `Auto-merge Dependabot` run. See
    [Minor and patch updates](#minor-and-patch-updates).
-4. Major updates: merge the green, low-risk ones and hold the rest back. See
-   [Major updates](#major-updates) and [Failing checks](#failing-checks).
+4. Major updates: merge the green, low-risk ones and leave the rest open with
+   a comment. See [Major updates](#major-updates) and
+   [Failing checks](#failing-checks).
 5. Code generator updates: regenerate the code and push it. See
    [Code generation](#code-generation-orval-graphql-codegen).
 6. Go through the open
    [Dependabot alerts](https://github.com/danskernesdigitalebibliotek/dpl-web/security/dependabot):
    update, work around or dismiss each one. See
    [Security alerts](#security-alerts).
-7. Remove `ignore` entries that are no longer needed. See
-   [Ignored dependencies](#ignored-dependencies).
-8. Remove overrides and patches that are no longer needed. See
+7. Remove overrides and patches that are no longer needed. See
    [Overrides and patches](#overrides-and-patches).
 
 The sections below explain each step.
@@ -62,18 +61,14 @@ the risk of the update:
   than one that ends up in production.
 - **Test coverage**: an update to code that our tests cover is less risky.
 
-Merge the update when the risk is low. Otherwise hold it back.
+Merge the update when the risk is low. Otherwise see
+[Updates we cannot merge yet](#updates-we-cannot-merge-yet).
 
-### Holding an update back
+### Updates we cannot merge yet
 
-1. Add an `ignore` entry for the new version to the project in
-   [`.github/dependabot.yml`](../../.github/dependabot.yml), with a comment that
-   says why. For a new major version `N`, use `versions: [">=N"]`, so minor
-   and patch updates within the current major version keep coming.
-2. Create a Jira ticket for the upgrade. Describe the role the library plays
-   in the project and why the update was held back, in Danish, and link the
-   Dependabot pull request and the `ignore` entry that must be removed again.
-3. Close the Dependabot pull request.
+Leave the Dependabot pull request open, and write a comment on it that says
+why it cannot be merged yet. We do not use `ignore` entries in
+[`.github/dependabot.yml`](../../.github/dependabot.yml).
 
 Do the upgrade later as a pull request of its own, with no unrelated changes.
 When the update is blocked by another package, see
@@ -186,20 +181,9 @@ packages and Drupal modules alike.
   [`pnpm patch`](https://pnpm.io/cli/patch) in the npm projects. To change
   which version of a dependency a package gets, use an override instead: pnpm
   advises against patching a package's `package.json` to do that.
-- Link the upstream issue in the Jira ticket and in the comment on the
-  `ignore` entry or override, so the next triage can see whether it is
-  resolved.
-
-## Ignored dependencies
-
-Go through the `ignore` entries for each project in
-[`.github/dependabot.yml`](../../.github/dependabot.yml) and see whether any can
-be removed. Use `git blame` to see how long an entry has been there.
-
-The rules:
-
-- Keep as few ignores as possible.
-- An ignored dependency must not stay ignored for long.
+- Link the upstream issue in the comment on the Dependabot pull request, and
+  in the comment on the override when there is one, so the next triage can see
+  whether it is resolved.
 
 ## Overrides and patches
 
