@@ -39,19 +39,9 @@ See the
 
 ### Major updates
 
-We want to take major versions. Staying on an old major version makes the
-upgrade bigger the longer we wait, and leaves us without fixes once the old
-version is no longer maintained. A major version can also break things,
-though, so take it with caution.
-
-Never merge an update with failing checks. When the checks are green, judge
-the risk of the update:
-
-- **Impact**: an update to a core framework of a project is riskier than one
-  to a library behind a single feature.
-- **Usage**: a dependency that only runs in development or CI is less risky
-  than one that ends up in production.
-- **Test coverage**: an update to code that our tests cover is less risky.
+We want to take major versions, but with caution. Never merge an update with
+failing checks. When the checks are green, judge the risk: how central the
+dependency is, whether it runs in production, and whether our tests cover it.
 
 Merge the update when the risk is low. Otherwise see
 [Updates we cannot merge yet](#updates-we-cannot-merge-yet).
