@@ -76,26 +76,13 @@ When the update is blocked by another package, see
 
 ### Failing checks
 
-First rule out a [flaky run](#flaky-checks). Then read the log of the failing job
-to find out what the new version breaks:
+Do not assume that a failing check is flaky. Read the log of the failing job
+and find the cause.
 
-- **A breaking change we can adapt to.** Read the changelog or migration
-  guide. When the change is small, check out the branch, fix our code and push
-  it to the Dependabot branch. Dependabot stops rebasing a pull request once
-  someone else has pushed to it, so get it merged before it falls behind.
-- **Not compatible with the rest of the setup**, typically a major version
-  that a plugin or another dependency does not support yet. Hold the update
-  back until the rest of the ecosystem has caught up.
-- **A bug in the new version.** Check whether a fixed release is on its way.
-  If it is, ignore only the broken version (`versions: ["x.y.z"]`), so the fix
-  arrives as a new pull request.
-- **One package fails a grouped pull request.** Hold back that package only,
-  so the rest of the group can be merged on the next run.
-
-### Flaky checks
-
-Do not assume that a failing check is flaky. Read the log and find the cause
-before you re-run it.
+- When the fix is small, fix our code and push it to the Dependabot branch.
+  Dependabot stops rebasing the pull request after that, so get it merged
+  soon.
+- Otherwise leave the pull request open with a comment.
 
 ### Minor and patch updates
 
