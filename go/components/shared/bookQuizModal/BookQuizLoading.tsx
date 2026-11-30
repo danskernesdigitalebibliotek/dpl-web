@@ -42,7 +42,8 @@ const FLIGHT_ENDS = [
   { left: "77%", top: "55%" },
 ]
 
-// Geometric shapes that fly along with the answers.
+// Geometric shapes that fly along with the answers. They are always part of
+// the stream, so there is something to look at when no answers are chosen.
 const SHAPES = [
   <span key="circle" className="bg-warning-orange-300 block h-12 w-12 rounded-full" />,
   <svg key="bow" viewBox="0 0 48 32" className="text-warning-orange-300 h-10 w-14" fill="none">
@@ -67,7 +68,8 @@ type TBookQuizLoadingProps = {
 
 // An abstract loader: the answers, their emojis and a few geometric shapes
 // fly in arcs out of the left shape and into the right one, in an endless
-// stream. With reduced motion only the two shapes and the text are shown.
+// stream. Without answers the shapes fly alone. With reduced motion only the
+// two big shapes and the text are shown.
 const BookQuizLoading = ({ options }: TBookQuizLoadingProps) => {
   const isReducedMotion = useReducedMotion()
   const [messageIndex, setMessageIndex] = useState(0)
@@ -79,24 +81,33 @@ const BookQuizLoading = ({ options }: TBookQuizLoadingProps) => {
     return () => clearInterval(timer)
   }, [])
 
-  // Emoji, answer, shape, emoji, answer, shape …
-  const items = options.flatMap((option, index) => [
-    ...(option.emoji
-      ? [
-          <span key={`emoji-${option.id}`} className="text-[44px] leading-none">
-            {option.emoji}
-          </span>,
-        ]
-      : []),
-    // Looks like the answer button in the quiz, in the same size.
-    <span
-      key={`label-${option.id}`}
-      className={cn(buttonVariants({ variant: "option" }), "whitespace-nowrap")}>
-      {option.emoji && <span className="text-[28px] leading-none">{option.emoji}</span>}
-      {option.label}
-    </span>,
-    SHAPES[index % SHAPES.length],
-  ])
+  // Emoji, answer, shape, emoji, answer, shape … Every shape takes part at
+  // least once, so with few or no answers the rest of them follow at the end.
+  const rounds = Math.max(options.length, SHAPES.length)
+  const items = Array.from({ length: rounds }, (_, index) => {
+    const option = options.at(index)
+    return [
+      ...(option?.emoji
+        ? [
+            <span key={`emoji-${option.id}`} className="text-[44px] leading-none">
+              {option.emoji}
+            </span>,
+          ]
+        : []),
+      ...(option
+        ? [
+            // Looks like the answer button in the quiz, in the same size.
+            <span
+              key={`label-${option.id}`}
+              className={cn(buttonVariants({ variant: "option" }), "whitespace-nowrap")}>
+              {option.emoji && <span className="text-[28px] leading-none">{option.emoji}</span>}
+              {option.label}
+            </span>,
+          ]
+        : []),
+      SHAPES[index % SHAPES.length],
+    ]
+  }).flat()
   // Fills the pause, so the stream is evenly spaced when it loops.
   const repeatDelay = Math.max(0, items.length * FLIGHT_STAGGER - FLIGHT_DURATION)
 
