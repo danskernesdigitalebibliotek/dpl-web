@@ -128,21 +128,13 @@ packages and Drupal modules alike.
 
 ## Overrides and patches
 
-Overrides, and patches that backport an upstream fix, are workarounds until an
-upstream release catches up. Go through them and remove those that are no
-longer needed:
+Overrides and patches are workarounds until the package itself is fixed. Go
+through them and remove those that are no longer needed:
 
-- `overrides:` in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml): remove an
-  override once the parent package pulls in the fixed version by itself. To
-  check, remove the override, run `pnpm install` in each project with a
-  lockfile, and see with `pnpm why <package>` that it still resolves to a
-  fixed version. While the override is in place, `pnpm why` only shows the
-  forced version.
-- `minimumReleaseAgeExclude:` in the same file: remove a package once the
-  release it was excluded for is older than `minimumReleaseAge`.
-- `extra.patches` in [`cms/composer.json`](../../cms/composer.json): a patch
-  whose description names an upstream issue or advisory can go, along with its
-  file in `cms/patches/`, once the fix is in a release we use. Patches without
-  one are our own changes and stay. When an update makes the Composer install
-  fail because a patch no longer applies, check whether the fix has landed
-  upstream or the patch needs a reroll.
+- `overrides:` in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml). To check
+  one, remove it, run `pnpm install` and see with `pnpm why <package>` which
+  version you get.
+- `minimumReleaseAgeExclude:` in the same file.
+- `extra.patches` in [`cms/composer.json`](../../cms/composer.json), with the
+  file in `cms/patches/`. Only patches that backport a fix from the package.
+  Our own changes stay.
