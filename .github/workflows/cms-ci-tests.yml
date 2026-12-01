@@ -163,6 +163,7 @@ jobs:
         run: task ci:lighthouse
         working-directory: cms
       - name: Archive logs
+        if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse-results
