@@ -70,10 +70,22 @@ module.exports = {
         },
         {
           // robots.txt disallows /search on purpose, which fails the
-          // is-crawlable audit and with it the SEO category. SEO is covered
-          // by the other pages.
+          // is-crawlable audit and pulls the SEO category below 0.9. Assert
+          // the remaining SEO audits one by one instead. meta-description is
+          // left out as it is missing on every page and only tolerated
+          // elsewhere because the category score absorbs it.
           matchingUrlPattern: "/search\\?",
-          assertions: { ...categoryAssertions, "categories:seo": "off" },
+          assertions: {
+            ...categoryAssertions,
+            "categories:seo": "off",
+            "document-title": "error",
+            "http-status-code": "error",
+            "link-text": "error",
+            "crawlable-anchors": "error",
+            "robots-txt": "error",
+            "image-alt": "error",
+            hreflang: "error",
+          },
         },
       ],
     },
