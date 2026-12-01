@@ -168,6 +168,7 @@ jobs:
         with:
           name: lighthouse-results
           path: cms/.lighthouseci
+          include-hidden-files: true
 
   Pa11y:
     name: CMS / Test accessibility using Pa11y
