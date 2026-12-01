@@ -16,9 +16,13 @@
     gap: 0;
     column-gap: $s-lg;
     padding: $s-lg;
+    // The availability labels only take the width they need, so the text
+    // column gets the rest. With many labels they may grow until the text
+    // column is down to 407px: the cap is the card's width minus the cover
+    // (~95px), 407px of text, the arrow (~81px) and the three column gaps.
     grid-template-columns:
-      min-content minmax(min-content, 407px)
-      1fr max-content;
+      min-content minmax(min-content, 1fr)
+      fit-content(calc(100% - 655px)) max-content;
   }
 }
 
