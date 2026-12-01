@@ -45,33 +45,11 @@ const OnlineInternalModalBody = ({
 
   if (loanStatus === "success") {
     return (
-      <ModalMessage
-        title={t("onlineInternalResponseLoanedTitleText")}
-        subTitle={t("onlineInternalResponseLoanedSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
-        })}
-      >
-        {/* Accepting an offer answers with the loan id only, so the
-            expiration date is not always known - the loan succeeded either
-            way, and the sentence about the date is simply left out. */}
-        {loanResponse?.expirationDateUtc && (
-          <p
-            data-cy="open-oprder-response-status-text"
-            className="text-body-medium-regular pt-24 mb-24"
-          >
-            {t("onlineInternalSuccessLoanedText", {
-              placeholders: {
-                "@expirationDate": formatDate(loanResponse.expirationDateUtc)
-              }
-            })}
-          </p>
-        )}
-        <MaterialButtonsOnlineInternal
-          openModal={false}
-          loanableManifestation={loanableManifestation}
-          workId={workId}
-        />
-      </ModalMessage>
+      <LoanSuccess
+        loanResponse={loanResponse}
+        workId={workId}
+        loanableManifestation={loanableManifestation}
+      />
     );
   }
 
@@ -163,6 +141,50 @@ const OnlineInternalModalBody = ({
 };
 
 export default OnlineInternalModalBody;
+
+/**
+ * Displays the success state for a digital loan
+ */
+const LoanSuccess = (props: {
+  workId: WorkId;
+  loanResponse: CreateLoanResult | null;
+  loanableManifestation: DigitalLoanableManifestation;
+}) => {
+  const { workId, loanResponse, loanableManifestation } = props;
+
+  const t = useText();
+  const title = loanableManifestation.manifestation.titles.main[0];
+
+  return (
+    <ModalMessage
+      title={t("onlineInternalResponseLoanedTitleText")}
+      subTitle={t("onlineInternalResponseLoanedSubtitleText", {
+        placeholders: { "@title": title }
+      })}
+    >
+      {/* Accepting an offer answers with the loan id only, so the
+            expiration date is not always known - the loan succeeded either
+            way, and the sentence about the date is simply left out. */}
+      {loanResponse?.expirationDateUtc && (
+        <p
+          data-cy="open-oprder-response-status-text"
+          className="text-body-medium-regular pt-24 mb-24"
+        >
+          {t("onlineInternalSuccessLoanedText", {
+            placeholders: {
+              "@expirationDate": formatDate(loanResponse.expirationDateUtc)
+            }
+          })}
+        </p>
+      )}
+      <MaterialButtonsOnlineInternal
+        openModal={false}
+        loanableManifestation={loanableManifestation}
+        workId={workId}
+      />
+    </ModalMessage>
+  );
+};
 
 /**
  * Displays the success state for a digital reservation
