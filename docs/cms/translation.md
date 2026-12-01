@@ -15,11 +15,11 @@ To make the "translation traffic" work following components are being used:
 
 * GitHub
   * [Stores the combined `.po` file in
-    git](../../cms/web/profiles/dpl_cms/translations/da.combined.po) with
+    git](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/cms/web/profiles/dpl_cms/translations/da.combined.po) with
     translatable strings and translations. It is the single source of truth.
     The `*.po` and `*.config.po` files are generated from it and are not
     committed.
-* [GitHub Actions](../../.github/workflows/cms-translate-source.yml)
+* [GitHub Actions](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/workflows/cms-translate-source.yml)
   * Scans the codebase for new translatable strings and commits them to GitHub.
     The scan is done by the `dpl_po:scan-source` Drush command, which uses the
     [potx](https://www.drupal.org/project/potx) module and writes the strings
@@ -38,7 +38,7 @@ To make the "translation traffic" work following components are being used:
   * Provides webhooks where external systems can notify of new translations
 * DPL CMS
   * Drupal installation which is [configured to use GitHub Pages as an interface
-    translation server](../../cms/web/profiles/dpl_cms/dpl_cms.info.yml) from which `.po`
+    translation server](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/cms/web/profiles/dpl_cms/dpl_cms.info.yml) from which `.po`
     files can be consumed.
   * In the development setup and in cronjobs defined in the environments there
   are two jobs in charge of importing the regular translations

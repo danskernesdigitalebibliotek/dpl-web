@@ -12,7 +12,7 @@ functionality as a part of [the public API of the system](./architecture/adr-006
 
 ## Data synchronization
 
-[The public API for DPL CMS is documented through an OpenAPI 2.0 specification](../../cms/openapi.json).
+[The public API for DPL CMS is documented through an OpenAPI 2.0 specification](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/cms/openapi.json).
 
 The following flow diagram represents a suggested approach for synchronizing
 event data between DPL CMS and an external system.

@@ -9,6 +9,12 @@
   <file>assets/all.settings.php</file>
   <!-- Exclude generated client -->
   <exclude-pattern>web/modules/custom/*/src/GraphQL/*</exclude-pattern>
+  <!--
+    Mermaid diagrams can't be wrapped. Ignore long lines in the file.
+  -->
+  <rule ref="Drupal.Files.TxtFileLineLength">
+    <exclude-pattern>web/modules/custom/dpl_login/README.md</exclude-pattern>
+  </rule>
 
   <rule ref="Drupal" />
   <rule ref="DrupalPractice"/>
