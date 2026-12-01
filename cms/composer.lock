@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ce7ef216a8c4cc6a57101decf32cf709",
+    "content-hash": "ca81f7b730e1fa5c138aaa5f04e548e5",
     "packages": [
         {
             "name": "amazeeio/drupal_integrations",

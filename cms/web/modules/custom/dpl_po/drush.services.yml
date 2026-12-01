@@ -19,5 +19,6 @@ services:
       - '@language_manager'
       - '@module_handler'
       - '@dpl_po.po_file_builder'
+      - '@?Drupal\potx\Potx'
     tags:
       - { name: drush.command }
