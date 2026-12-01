@@ -4446,8 +4446,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/error_page",
                 "issues": "https://www.drupal.org/project/issues/error_page"
-            },
-            "published-time": "2025-03-22T11:57:42+00:00"
+            }
         },
         {
             "name": "drupal/evac",
@@ -12024,11 +12023,11 @@
         },
         {
             "name": "npm-asset/select2",
-            "version": "4.1.1",
+            "version": "4.2.0",
             "dist": {
                 "type": "tar",
-                "url": "https://registry.npmjs.org/select2/-/select2-4.1.1.tgz",
-                "shasum": "bd66bbab8a057b17ea117196a073aa333acf315e"
+                "url": "https://registry.npmjs.org/select2/-/select2-4.2.0.tgz",
+                "shasum": "c98af11f99928ebb14caf9582d07a8f3c33d5e71"
             },
             "type": "npm-asset",
             "license": [
@@ -23802,5 +23801,5 @@
         "ext-dom": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
