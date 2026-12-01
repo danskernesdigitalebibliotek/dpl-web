@@ -16002,7 +16002,7 @@ msgid "Media player width"
 msgstr "Medieafspiller bredde"
 
 msgid "Media type"
-msgstr "Medie type"
+msgstr "Media type"
 
 msgctxt "views.view.media_library:display:default:display_options:filters:bundle:expose:label"
 msgid "Media type"
@@ -20765,10 +20765,6 @@ msgstr ""
 msgctxt "views.view.webform_submissions:display:default:display_options:exposed_form:options:reset_button_label"
 msgid "Reset"
 msgstr ""
-
-msgctxt "DPL admin"
-msgid "Reset password"
-msgstr "Nulstil adgangskode"
 
 msgid "Reset role mappings if no groups are passed."
 msgstr ""
