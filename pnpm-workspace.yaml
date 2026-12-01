@@ -59,3 +59,9 @@ packageConfigs:
       # webpack-dev-middleware ^6.1.2 up to its newest 10.x release. It only
       # calls the middleware, waitUntilValid() and close(), which 7.x keeps.
       "webpack-dev-middleware@>=6.0.0 <7.4.6": "7.4.6"
+  "@danskernesdigitalebibliotek/dpl-go":
+    overrides:
+      # GHSA-g84c-rxfj-3j2c: @storybook/builder-webpack5 asks for
+      # webpack-dev-middleware ^6.1.2 up to its newest 10.x release. It only
+      # calls the middleware, waitUntilValid() and close(), which 7.x keeps.
+      "webpack-dev-middleware@>=6.0.0 <7.4.6": "7.4.6"
