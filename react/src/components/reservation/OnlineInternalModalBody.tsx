@@ -76,32 +76,7 @@ const OnlineInternalModalBody = ({
   }
 
   if (reservationStatus === "success") {
-    return (
-      <ModalMessage
-        title={t("onlineInternalResponseReservedTitleText")}
-        subTitle={t("onlineInternalResponseReservedSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
-        })}
-        ctaButton={{
-          text: t("okButtonText"),
-          closeAllModals: true,
-          dataCy: "online-internal-close-button"
-        }}
-      >
-        <p
-          data-cy="open-oprder-response-status-text"
-          className="text-body-medium-regular pt-24"
-        >
-          {t("onlineInternalSuccessReservedText")}
-        </p>
-        <p
-          data-cy="open-oprder-response-status-text"
-          className="text-body-medium-regular pt-24"
-        >
-          {t("onlineInternalSuccessManualBorrowingNoticeText")}
-        </p>
-      </ModalMessage>
-    );
+    return <ReservationSuccess title={manifestation.titles.main[0]} />;
   }
 
   if (reservationStatus === "error" || loanStatus === "error") {
@@ -188,3 +163,37 @@ const OnlineInternalModalBody = ({
 };
 
 export default OnlineInternalModalBody;
+
+/**
+ * Displays the success state for a digital reservation
+ */
+const ReservationSuccess = (props: { title: string }) => {
+  const t = useText();
+
+  return (
+    <ModalMessage
+      title={t("onlineInternalResponseReservedTitleText")}
+      subTitle={t("onlineInternalResponseReservedSubtitleText", {
+        placeholders: { "@title": props.title }
+      })}
+      ctaButton={{
+        text: t("okButtonText"),
+        closeAllModals: true,
+        dataCy: "online-internal-close-button"
+      }}
+    >
+      <p
+        data-cy="open-oprder-response-status-text"
+        className="text-body-medium-regular pt-24"
+      >
+        {t("onlineInternalSuccessReservedText")}
+      </p>
+      <p
+        data-cy="open-oprder-response-status-text"
+        className="text-body-medium-regular pt-24"
+      >
+        {t("onlineInternalSuccessManualBorrowingNoticeText")}
+      </p>
+    </ModalMessage>
+  );
+};
