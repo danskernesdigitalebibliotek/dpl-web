@@ -11,15 +11,27 @@ import {
   getAgeSpill,
   getStepWorkPool,
   getWorkAgeSpans,
+  hasEbookOrAudiobook,
+  sortByAgeFit,
+  sortDigitalFirst,
 } from "@/lib/book-quiz/rank"
 
-// One edition per age span. Null is an edition without age data.
+// One physical book per age span. Null is an edition without age data.
 const work = (workId: string, ...editions: ([number, number] | null)[]): TRankableWork => ({
   workId,
   manifestations: {
     all: editions.map(ages => ({
+      materialTypes: [{ materialTypeSpecific: { code: "BOOK" } }],
       audience: ages ? { ages: [{ begin: ages[0], end: ages[1] }] } : null,
     })),
+  },
+})
+
+// The work with one more edition, of the given material type.
+const withEdition = (rankable: TRankableWork, code: string): TRankableWork => ({
+  ...rankable,
+  manifestations: {
+    all: [...rankable.manifestations.all, { materialTypes: [{ materialTypeSpecific: { code } }] }],
   },
 })
 
@@ -287,7 +299,7 @@ describe("rank", () => {
   })
 
   it("sorts by spill, keeps FBI order on ties and drops no works", () => {
-    const pool = getStepWorkPool(
+    const pool = sortByAgeFit(
       [
         work("wide", [6, 14]),
         work("unknown", null),
@@ -308,7 +320,48 @@ describe("rank", () => {
   })
 
   it("keeps FBI order when no age is chosen", () => {
-    const pool = getStepWorkPool([work("unknown", null), work("wide", [3, 18])], [])
+    const pool = sortByAgeFit([work("unknown", null), work("wide", [3, 18])], [])
     expect(pool.map(entry => entry.workId)).toEqual(["unknown", "wide"])
+  })
+
+  it("knows the works with an e-book or audiobook", () => {
+    expect(hasEbookOrAudiobook(work("a", [9, 10]))).toBe(false)
+    expect(hasEbookOrAudiobook(withEdition(work("a", [9, 10]), "EBOOK"))).toBe(true)
+    expect(hasEbookOrAudiobook(withEdition(work("a", [9, 10]), "AUDIO_BOOK_ONLINE"))).toBe(true)
+    expect(hasEbookOrAudiobook(withEdition(work("a", [9, 10]), "PODCAST"))).toBe(false)
+  })
+
+  it("puts the works with an e-book or audiobook first and keeps FBI order otherwise", () => {
+    const pool = sortDigitalFirst([
+      work("book-1", [9, 10]),
+      withEdition(work("ebook", [6, 14]), "EBOOK"),
+      work("book-2", null),
+      withEdition(work("audio", null), "AUDIO_BOOK_ONLINE"),
+    ])
+    expect(pool.map(entry => entry.workId)).toEqual(["ebook", "audio", "book-1", "book-2"])
+  })
+
+  it("puts the works with an e-book or audiobook first, then sorts by spill", () => {
+    const pool = getStepWorkPool(
+      [
+        work("book-exact", [9, 10]),
+        withEdition(work("ebook-near", [9, 11]), "EBOOK"),
+        work("book-near", [9, 11]),
+        withEdition(work("audio-exact", [9, 10]), "AUDIO_BOOK_ONLINE"),
+      ],
+      [[9, 10]]
+    )
+    expect(pool.map(entry => entry.workId)).toEqual([
+      "audio-exact",
+      "ebook-near",
+      "book-exact",
+      "book-near",
+    ])
+    // Also when no age is chosen.
+    const noAge = getStepWorkPool(
+      [work("book", null), withEdition(work("ebook", null), "EBOOK")],
+      []
+    )
+    expect(noAge.map(entry => entry.workId)).toEqual(["ebook", "book"])
   })
 })

@@ -49,8 +49,9 @@ const FALLBACKS: { id: string; label: string; emoji: string; match: TBookQuizCla
 ]
 
 // Books fetched per step, so the result page has more to show than the first
-// few.
-const FETCH_PER_STEP = 20
+// few, and enough to put the e-books and audiobooks first, see rank.ts. A whole
+// number of rows, so the last row is full too.
+const FETCH_PER_STEP = 8 * BOOKS_PER_STEP
 
 // Query variables for one step. Shared by the result page sections and the
 // quiz modal, which fills the cache before navigating, so the keys match.
