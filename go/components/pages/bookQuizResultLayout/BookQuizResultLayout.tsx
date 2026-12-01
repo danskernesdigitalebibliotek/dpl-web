@@ -22,14 +22,16 @@ type TBookQuizResultLayoutProps = {
 const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) => {
   // Without genre, mood or subjects there is nothing to search for, e.g. when
   // every question is answered with its "no answer", or the page is opened from
-  // an old or broken link. The steps are then the fallbacks, and the hero asks
-  // the user to take the quiz again. With answers the hero only points at the
-  // books, and the way back into the quiz comes after them.
+  // an old or broken link. The steps are then the fallbacks, and the hero also
+  // holds the way back into the quiz. With answers the hero only points at the
+  // books. Either way the way back into the quiz comes after them.
   // The first step holds all the answers. A fallback step holds none.
   const answers = steps[0]?.answers ?? []
   const hasAnswers = answers.length > 0
   const texts = getHeroTexts(hasAnswers)
-  const color = getBookQuizColor(profile)
+  const colorClasses = hasAnswers
+    ? QUIZ_COLOR_CLASSES[getBookQuizColor(profile)]
+    : QUIZ_EMPTY_COLOR_CLASSES
 
   return (
     <div className="content-container space-y-grid-gap-3">
@@ -37,7 +39,7 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
           user's answers bursting out of her book. */}
       <div
         className={cn(
-          hasAnswers ? QUIZ_COLOR_CLASSES[color] : QUIZ_EMPTY_COLOR_CLASSES,
+          colorClasses,
           `dark:bg-background-overlay-solid relative isolate grid items-center overflow-hidden
           rounded-xl bg-(--quiz-bg) px-6 pt-6 lg:grid-cols-2 lg:gap-6 lg:px-10 lg:pt-0`
         )}>
@@ -106,27 +108,24 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
       <BookQuizSections steps={steps} ageRanges={profile.ageRanges} />
       {/* After the books: the offer to take the quiz again, in the colours of
           the hero. Side by side from lg. */}
-      {hasAnswers && (
-        <div
-          className={cn(
-            QUIZ_COLOR_CLASSES[color],
-            `dark:bg-background-overlay-solid relative isolate flex flex-col items-center gap-6
-            overflow-hidden rounded-xl bg-(--quiz-bg) px-6 py-8 text-center lg:flex-row
-            lg:justify-between lg:px-10 lg:py-10 lg:text-left`
-          )}>
-          <BookQuizWatermark
-            className="-right-[20%] -bottom-[90%] w-[70%] lg:-right-[4%] lg:-bottom-[150%]
-              lg:w-[34%]"
-          />
-          <div>
-            <h2 className="text-typo-heading-3">Fandt du ikke noget, der passer til dig?</h2>
-            <p className="text-typo-body-lg mt-2">Tag quizzen igen og få nye forslag.</p>
-          </div>
-          <OpenBookQuizButton theme="secondary" className="bg-background shrink-0">
-            Tag quizzen igen
-          </OpenBookQuizButton>
+      <div
+        className={cn(
+          colorClasses,
+          `dark:bg-background-overlay-solid relative isolate flex flex-col items-center gap-6
+          overflow-hidden rounded-xl bg-(--quiz-bg) px-6 py-8 text-center lg:flex-row
+          lg:justify-between lg:px-10 lg:py-10 lg:text-left`
+        )}>
+        <BookQuizWatermark
+          className="-right-[20%] -bottom-[90%] w-[70%] lg:-right-[4%] lg:-bottom-[150%] lg:w-[34%]"
+        />
+        <div>
+          <h2 className="text-typo-heading-3">Fandt du ikke noget, der passer til dig?</h2>
+          <p className="text-typo-body-lg mt-2">Tag quizzen igen og få nye forslag.</p>
         </div>
-      )}
+        <OpenBookQuizButton theme="secondary" className="bg-background shrink-0">
+          Tag quizzen igen
+        </OpenBookQuizButton>
+      </div>
     </div>
   )
 }

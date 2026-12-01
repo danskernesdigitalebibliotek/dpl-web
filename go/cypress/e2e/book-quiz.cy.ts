@@ -13,7 +13,7 @@ describe("Book Quiz Tests", () => {
   it("Should show the fallback books without answers", () => {
     cy.visit("/bog-quiz")
 
-    cy.get("h1").should("contain.text", "Vi mangler dine svar")
+    cy.get("h1").should("contain.text", "Du kan vist lide lidt forskelligt")
     // One section per fallback group
     cy.dataCy("book-quiz-section")
       .should("have.length", 4)
@@ -23,7 +23,8 @@ describe("Book Quiz Tests", () => {
 
   it("Should take the quiz and show the books", () => {
     cy.visit("/bog-quiz")
-    cy.dataCy("open-book-quiz-button").click()
+    // Without answers the button is both in the hero and after the books
+    cy.dataCy("open-book-quiz-button").first().click()
 
     cy.dataCy("book-quiz-modal").within(() => {
       cy.dataCy("book-quiz-start-button").click()
