@@ -1,3 +1,14 @@
+// Our quality standard requires all categories to be green. Green
+// translates to a score between 90 and 100 - or 0.9-1.
+// TODO: Implement inline critial CSS to raise score above 0.9
+// TODO: Implement depedency splitting to raise score above 0.75
+const categoryAssertions = {
+  "categories:performance": ["warn", { minScore: 0.75 }],
+  "categories:accessibility": ["error", { minScore: 0.9 }],
+  "categories:best-practices": ["error", { minScore: 0.9 }],
+  "categories:seo": ["error", { minScore: 0.9 }],
+};
+
 module.exports = {
   ci: {
     collect: {
@@ -52,16 +63,19 @@ module.exports = {
       },
     },
     assert: {
-      assertions: {
-        // Our quality standard requires all categories to be green. Green
-        // translates to a score between 90 and 100 - or 0.9-1.
-        // TODO: Implement inline critial CSS to raise score above 0.9
-        // TODO: Implement depedency splitting to raise score above 0.75
-        "categories:performance": ["warn", { minScore: 0.75 }],
-        "categories:accessibility": ["error", { minScore: 0.9 }],
-        "categories:best-practices": ["error", { minScore: 0.9 }],
-        "categories:seo": ["error", { minScore: 0.9 }],
-      },
+      assertMatrix: [
+        {
+          matchingUrlPattern: "^(?!.*/search\\?)",
+          assertions: { ...categoryAssertions },
+        },
+        {
+          // robots.txt disallows /search on purpose, which fails the
+          // is-crawlable audit and with it the SEO category. SEO is covered
+          // by the other pages.
+          matchingUrlPattern: "/search\\?",
+          assertions: { ...categoryAssertions, "categories:seo": "off" },
+        },
+      ],
     },
     upload: {
       // Update to Googles public storage to make reports easily accessible.
