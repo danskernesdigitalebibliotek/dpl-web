@@ -89,7 +89,7 @@
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
     "eslint-import-resolver-webpack": "^0.13.11",
-    "eslint-plugin-cypress": "^4.1.0",
+    "eslint-plugin-cypress": "^6.4.4",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.0",
     "eslint-plugin-no-only-tests": "^3.4.0",
