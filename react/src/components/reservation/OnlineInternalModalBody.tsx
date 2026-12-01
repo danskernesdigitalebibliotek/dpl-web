@@ -59,28 +59,10 @@ const OnlineInternalModalBody = ({
 
   if (reservationStatus === "error" || loanStatus === "error") {
     return (
-      <ModalMessage
-        title={t("onlineInternalResponseErrorTitleText")}
-        subTitle={t("onlineInternalResponseErrorSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
-        })}
-        ctaButton={{
-          text: t("tryAginButtonText"),
-          modalId: onlineInternalModalId(loanableManifestation),
-          dataCy: "online-internal-close-button"
-        }}
-      >
-        <p
-          data-cy="open-oprder-response-status-text"
-          className="text-body-medium-regular pt-24"
-        >
-          {reservationOrLoanErrorResponse ? (
-            <>{getPublizonErrorStatusText(reservationOrLoanErrorResponse, t)}</>
-          ) : (
-            <>{t("onlineInternalErrorsText")}</>
-          )}
-        </p>
-      </ModalMessage>
+      <LoanOrReservationError
+        errorResponse={reservationOrLoanErrorResponse}
+        loanableManifestation={loanableManifestation}
+      />
     );
   }
 
@@ -215,6 +197,44 @@ const ReservationSuccess = (props: { title: string }) => {
         className="text-body-medium-regular pt-24"
       >
         {t("onlineInternalSuccessManualBorrowingNoticeText")}
+      </p>
+    </ModalMessage>
+  );
+};
+
+/**
+ * Shows the error state if a loan or reservation failed
+ */
+const LoanOrReservationError = (props: {
+  loanableManifestation: DigitalLoanableManifestation;
+  errorResponse: ApiResult | null;
+}) => {
+  const t = useText();
+
+  const { loanableManifestation, errorResponse } = props;
+  const title = loanableManifestation.manifestation.titles.main[0];
+
+  return (
+    <ModalMessage
+      title={t("onlineInternalResponseErrorTitleText")}
+      subTitle={t("onlineInternalResponseErrorSubtitleText", {
+        placeholders: { "@title": title }
+      })}
+      ctaButton={{
+        text: t("tryAginButtonText"),
+        modalId: onlineInternalModalId(loanableManifestation),
+        dataCy: "online-internal-close-button"
+      }}
+    >
+      <p
+        data-cy="open-oprder-response-status-text"
+        className="text-body-medium-regular pt-24"
+      >
+        {errorResponse ? (
+          <>{getPublizonErrorStatusText(errorResponse, t)}</>
+        ) : (
+          <>{t("onlineInternalErrorsText")}</>
+        )}
       </p>
     </ModalMessage>
   );
