@@ -20,12 +20,15 @@ import type { TBookQuizGroup } from "./groups"
 //
 // An option maps to at most one thing: a group (genre, mood or subject,
 // depending on the question), an age range or a reading level. Options without
-// a mapping add no filter. Most of them are the "no answer" of their question
-// ("Jeg aner det ikke", "Det er forskelligt", "Ingen af delene", "Alle aldre",
-// "Ved ikke"), marked with isNone. "Jeg er en kæmpe læsehest" is an answer, but
-// FBI has nothing to filter it on.
+// a mapping add no filter. They are the "no answer" of their question ("Jeg
+// aner det ikke", "Det er forskelligt", "Ingen af delene", "Alle aldre", "Ved
+// ikke"), marked with isNone.
 
 export type TBookQuizRange = [number, number]
+
+// FBI only marks the books that are easy to read, and has no marker for hard
+// books. So "easy" gives only the marked books, and "advanced" all the others.
+export type TBookQuizReadingLevel = "easy" | "advanced"
 
 export type TBookQuizOption = {
   id: string
@@ -33,8 +36,7 @@ export type TBookQuizOption = {
   emoji?: string
   group?: TBookQuizGroup
   ageRange?: TBookQuizRange
-  // Only "easy" has a filter. FBI has no marker for hard books.
-  easyToRead?: boolean
+  readingLevel?: TBookQuizReadingLevel
   // The "no answer" of the question. Where several options can be chosen it
   // stands alone: choosing it clears the other choices, and choosing another
   // option clears it.
@@ -122,12 +124,17 @@ export const QUESTIONS: TBookQuizQuestion[] = [
     id: "level",
     title: "Hvad passer bedst på dig?",
     options: [
-      { id: "level-advanced", label: "Jeg er en kæmpe læsehest", emoji: "🏇" },
+      {
+        id: "level-advanced",
+        label: "Jeg er en kæmpe læsehest",
+        emoji: "🏇",
+        readingLevel: "advanced",
+      },
       {
         id: "level-easy",
         label: "Jeg er mest til lette bøger",
         emoji: "📘",
-        easyToRead: true,
+        readingLevel: "easy",
       },
       { id: "level-any", label: "Ved ikke", emoji: "❓", isNone: true },
     ],

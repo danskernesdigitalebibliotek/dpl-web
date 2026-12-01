@@ -3,6 +3,7 @@ import {
   type TBookQuizOption,
   type TBookQuizQuestionId,
   type TBookQuizRange,
+  type TBookQuizReadingLevel,
   getQuestion,
 } from "./questions"
 
@@ -18,7 +19,8 @@ export type TBookQuizProfile = {
   groups: TBookQuizGroup[]
   // A book has to be for one of these ages. Empty when no age is asked for.
   ageRanges: TBookQuizRange[]
-  easyToRead: boolean
+  // Not set when no reading level is asked for.
+  readingLevel?: TBookQuizReadingLevel
 }
 
 // The chosen options of a question. Unknown ids are left out.
@@ -59,10 +61,17 @@ const getAlternatives = <T>(
   return filters.every((filter): filter is T => filter !== undefined) ? filters : []
 }
 
+// The two reading levels cover every book between them, so with both chosen
+// there is no reading level to search on.
+const getReadingLevel = (answers: TBookQuizAnswers) => {
+  const levels = new Set(
+    getAlternatives(getOptions(answers, "level"), option => option.readingLevel)
+  )
+  return levels.size === 1 ? [...levels][0] : undefined
+}
+
 export const getBookQuizProfile = (answers: TBookQuizAnswers): TBookQuizProfile => ({
   groups: getGroupAnswers(answers).map(option => option.group),
   ageRanges: getAlternatives(getOptions(answers, "age"), option => option.ageRange),
-  easyToRead:
-    getAlternatives(getOptions(answers, "level"), option => option.easyToRead || undefined).length >
-    0,
+  readingLevel: getReadingLevel(answers),
 })

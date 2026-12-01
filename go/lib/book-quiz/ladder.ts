@@ -93,18 +93,23 @@ const getCombinations = <T>(items: T[], size: number): T[][] =>
 //
 // Without any answer to search on, the ladder is the fallbacks, one step each.
 //
-// Age or "easy to read" applies to every step. With "easy to read" the age is
-// not searched on, as the two together leave too few books. The books are
-// still sorted by the age, see rank.ts.
+// Age and reading level apply to every step. The "easy" reading level only
+// gives books marked as easy to read, and then the age is not searched on, as
+// the two together leave too few books. The books are still sorted by the age,
+// see rank.ts. The "advanced" reading level leaves out the books marked as easy
+// to read.
 export const getLadderSteps = (answers: TBookQuizAnswers): TLadderStep[] => {
-  const { ageRanges, easyToRead } = getBookQuizProfile(answers)
+  const { ageRanges, readingLevel } = getBookQuizProfile(answers)
+  const isEasy = readingLevel === "easy"
   const always = filterFalsyValuesFromArray([
-    ageRanges.length > 0 && !easyToRead ? agesCql(ageRanges) : null,
-    easyToRead ? EASY_TO_READ_CQL : null,
+    ageRanges.length > 0 && !isEasy ? agesCql(ageRanges) : null,
+    isEasy ? EASY_TO_READ_CQL : null,
   ])
+  // CQL has no "AND NOT": what a work may not match comes last, after NOT.
+  const never = readingLevel === "advanced" ? ` NOT ${EASY_TO_READ_CQL}` : ""
   // A work has to match every one of the given sets of clauses.
   const getCql = (matches: TBookQuizClause[][]) =>
-    [...matches.map(clauseCql), ...always].join(" AND ")
+    [...matches.map(clauseCql), ...always].join(" AND ") + never
 
   const groupAnswers = getGroupAnswers(answers)
   if (groupAnswers.length === 0) {

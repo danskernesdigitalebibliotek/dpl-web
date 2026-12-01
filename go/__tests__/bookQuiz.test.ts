@@ -34,7 +34,7 @@ describe("getBookQuizProfile", () => {
     })
     expect(profile.groups).toEqual([FANTASY, FUNNY, ANIMALS, SPORT])
     expect(profile.ageRanges).toEqual([[9, 10]])
-    expect(profile.easyToRead).toBe(true)
+    expect(profile.readingLevel).toBe("easy")
   })
 
   it("takes several choices in any question, and treats filters as alternatives", () => {
@@ -48,19 +48,19 @@ describe("getBookQuizProfile", () => {
       [6, 8],
       [11, 12],
     ])
-    // "Jeg er en kæmpe læsehest" filters on nothing, so it fits every book.
-    expect(profile.easyToRead).toBe(false)
+    // The two reading levels cover every book between them.
+    expect(profile.readingLevel).toBeUndefined()
   })
 
   it("leaves out answers without a mapping", () => {
     const profile = getBookQuizProfile({
       mood: ["mood-any"],
       age: ["age-any"],
-      level: ["level-advanced"],
+      level: ["level-any"],
     })
     expect(profile.groups).toEqual([])
     expect(profile.ageRanges).toEqual([])
-    expect(profile.easyToRead).toBe(false)
+    expect(profile.readingLevel).toBeUndefined()
   })
 })
 
@@ -203,6 +203,24 @@ describe("getLadderSteps", () => {
     expect(steps.map(step => step.cql)).toEqual([
       '(phrase.genreandform="fantasy") AND phrase.generalaudience="let at læse"',
     ])
+  })
+
+  it("leaves out easy-to-read for a strong reader, and keeps the age", () => {
+    const steps = getLadderSteps({
+      genre: ["genre-fantasy"],
+      age: ["age-9-10"],
+      level: ["level-advanced"],
+    })
+    expect(steps.map(step => step.cql)).toEqual([
+      '(phrase.genreandform="fantasy") AND ' +
+        '(ages within "9 10" NOT ages>=13 NOT ages<=6) ' +
+        'NOT phrase.generalaudience="let at læse"',
+    ])
+    // Also in the fallbacks.
+    const [fallback] = getLadderSteps({ level: ["level-advanced"] })
+    expect(fallback.cql).toBe(
+      '(phrase.genreandform="romaner") NOT phrase.generalaudience="let at læse"'
+    )
   })
 })
 
