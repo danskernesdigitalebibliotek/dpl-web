@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest"
 
 import { selectOption } from "@/components/shared/bookQuizModal/helper"
 import { ANIMALS, FANTASY, FUNNY, SPORT } from "@/lib/book-quiz/groups"
-import { MAX_SECTIONS, getLadderSteps, getShownSteps } from "@/lib/book-quiz/ladder"
+import {
+  DIGITAL_CQL,
+  MAX_SECTIONS,
+  getLadderSteps,
+  getShownSteps,
+} from "@/lib/book-quiz/ladder"
 import { getBookQuizProfile } from "@/lib/book-quiz/profile"
 import { getQuestion } from "@/lib/book-quiz/questions"
 import {
@@ -145,7 +150,7 @@ describe("getLadderSteps", () => {
       "subject-gaming",
     ])
     expect(steps[3].cql).toMatch(
-      /^\(phrase\.subject="dyr" OR .*\) AND \(phrase\.subject="gaming" OR .*\)$/
+      /^\(phrase\.subject="dyr" OR .*\) AND \(phrase\.subject="gaming" OR .*\) AND \(phrase\.specificmaterialtype=.*\)$/
     )
     expect(steps[3].answers.map(option => option.label)).toEqual(["Dyr", "Gaming"])
   })
@@ -176,7 +181,7 @@ describe("getLadderSteps", () => {
     expect(steps.every(step => step.answers.length === 0)).toBe(true)
     // The age still applies.
     expect(steps[0].cql).toBe(
-      '(phrase.genreandform="romaner") AND (ages within "6 8" NOT ages>=11 NOT ages<=3)'
+      `(phrase.genreandform="romaner") AND (ages within "6 8" NOT ages>=11 NOT ages<=3) AND ${DIGITAL_CQL}`
     )
     // And not when there is an answer to search on.
     expect(getLadderSteps({ mood: ["mood-horror"] }).some(step => step.fallback)).toBe(false)
@@ -192,7 +197,8 @@ describe("getLadderSteps", () => {
     expect(steps.find(step => step.id === "genre-fantasy+mood-funny")?.cql).toBe(
       '(phrase.genreandform="fantasy") AND ' +
         '(phrase.genreandform="sjove bøger" OR phrase.subject="sjov") AND ' +
-        '(ages within "9 10" NOT ages>=13 NOT ages<=6)'
+        '(ages within "9 10" NOT ages>=13 NOT ages<=6) AND ' +
+        DIGITAL_CQL
     )
     expect(steps.find(step => step.id === "mood-funny")?.cql).toContain('ages within "9 10"')
   })
@@ -202,7 +208,8 @@ describe("getLadderSteps", () => {
     expect(step.cql).toBe(
       '(phrase.genreandform="fantasy") AND ' +
         '((ages within "6 8" NOT ages>=11 NOT ages<=3) OR ' +
-        '(ages within "11 12" NOT ages>=15 NOT ages<=8))'
+        '(ages within "11 12" NOT ages>=15 NOT ages<=8)) AND ' +
+        DIGITAL_CQL
     )
   })
 
@@ -213,7 +220,7 @@ describe("getLadderSteps", () => {
       level: ["level-easy"],
     })
     expect(steps.map(step => step.cql)).toEqual([
-      '(phrase.genreandform="fantasy") AND phrase.generalaudience="let at læse"',
+      `(phrase.genreandform="fantasy") AND phrase.generalaudience="let at læse" AND ${DIGITAL_CQL}`,
     ])
   })
 
@@ -225,14 +232,26 @@ describe("getLadderSteps", () => {
     })
     expect(steps.map(step => step.cql)).toEqual([
       '(phrase.genreandform="fantasy") AND ' +
-        '(ages within "9 10" NOT ages>=13 NOT ages<=6) ' +
-        'NOT phrase.generalaudience="let at læse"',
+        '(ages within "9 10" NOT ages>=13 NOT ages<=6) AND ' +
+        `${DIGITAL_CQL} NOT phrase.generalaudience="let at læse"`,
     ])
     // Also in the fallbacks.
     const [fallback] = getLadderSteps({ level: ["level-advanced"] })
     expect(fallback.cql).toBe(
-      '(phrase.genreandform="romaner") NOT phrase.generalaudience="let at læse"'
+      `(phrase.genreandform="romaner") AND ${DIGITAL_CQL} NOT phrase.generalaudience="let at læse"`
     )
+  })
+
+  it("only searches on the works with an e-book or audiobook", () => {
+    expect(DIGITAL_CQL).toContain('phrase.specificmaterialtype="e-bog"')
+    expect(DIGITAL_CQL).toContain('phrase.specificmaterialtype="lydbog (online)"')
+    expect(DIGITAL_CQL).not.toContain("podcast")
+    // On every step, and in the fallbacks.
+    const steps = [
+      ...getLadderSteps({ genre: ["genre-fantasy"], mood: ["mood-funny"] }),
+      ...getLadderSteps({}),
+    ]
+    expect(steps.every(step => step.cql.includes(DIGITAL_CQL))).toBe(true)
   })
 })
 

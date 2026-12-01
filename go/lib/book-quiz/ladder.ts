@@ -64,6 +64,26 @@ const clauseCql = (clauses: TBookQuizClause[]) =>
     .flatMap(clause => clause.cqlValues.map(value => `${clause.cqlIndex}="${value}"`))
     .join(" OR ")})`
 
+// Matches the works that can be read or listened to online. The same material
+// types that count as an e-book or an audiobook in the rest of GO, see
+// isEbookMaterialType and isAudioMaterialType, by the names FBI searches on.
+// Podcasts do not count.
+export const DIGITAL_CQL = clauseCql([
+  {
+    cqlIndex: "phrase.specificmaterialtype",
+    cqlValues: [
+      "e-bog",
+      "lydbog (online)",
+      "billedbog (online)",
+      "billedbog (elektronisk)",
+      "tegneserie (online)",
+      "tegneserie (elektronisk)",
+      "graphic novel (online)",
+      "graphic novel (elektronisk)",
+    ],
+  },
+])
+
 // How many years an edition's age span may reach outside the chosen ages.
 const AGE_TOLERANCE = 2
 
@@ -94,17 +114,18 @@ const getCombinations = <T>(items: T[], size: number): T[][] =>
 //
 // Without any answer to search on, the ladder is the fallbacks, one step each.
 //
-// Age and reading level apply to every step. The "easy" reading level only
-// gives books marked as easy to read, and then the age is not searched on, as
-// the two together leave too few books. The books are still sorted by the age,
-// see rank.ts. The "advanced" reading level leaves out the books marked as easy
-// to read.
+// Age, reading level and DIGITAL_CQL apply to every step, so every book can be
+// read or listened to online. The "easy" reading level only gives books marked
+// as easy to read, and then the age is not searched on, as the two together
+// leave too few books. The books are still sorted by the age, see rank.ts. The
+// "advanced" reading level leaves out the books marked as easy to read.
 export const getLadderSteps = (answers: TBookQuizAnswers): TLadderStep[] => {
   const { ageRanges, readingLevel } = getBookQuizProfile(answers)
   const isEasy = readingLevel === "easy"
   const always = filterFalsyValuesFromArray([
     ageRanges.length > 0 && !isEasy ? agesCql(ageRanges) : null,
     isEasy ? EASY_TO_READ_CQL : null,
+    DIGITAL_CQL,
   ])
   // CQL has no "AND NOT": what a work may not match comes last, after NOT.
   const never = readingLevel === "advanced" ? ` NOT ${EASY_TO_READ_CQL}` : ""
