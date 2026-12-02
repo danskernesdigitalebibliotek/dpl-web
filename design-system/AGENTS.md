@@ -16,9 +16,10 @@ Read [the root `AGENTS.md`](../AGENTS.md) first if you haven't.
 This is the single most-misunderstood thing in this project. Internalise it
 before editing:
 
-- **The product is CSS**, not React components and not markup. The other
-  projects write their own markup — Drupal Twig in the CMS theme, JSX in
-  React — and style it with the design system's classes.
+- **The product is CSS, plus a few JavaScript behaviours the CMS loads**,
+  not React components and not markup. The other projects write their own
+  markup — Drupal Twig in the CMS theme, JSX in React — and style it with
+  the design system's classes.
 - **React + Storybook is scaffolding**, used for authoring, previewing, and
   visual-regression testing. The markup in the stories is only used there.
   There is no exported React component API.
@@ -32,8 +33,8 @@ before editing:
 ## Code guidelines
 
 Read [the design system code guidelines](../docs/design-system/code-guidelines.md)
-before writing code. They cover class names, naming, SCSS — tokens, mixins and
-BEM — the `.js` companion files and icons.
+before writing code. They cover class names, naming, SCSS (tokens, mixins and
+BEM), JavaScript and icons.
 
 ## Where to learn more
 

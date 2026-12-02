@@ -28,8 +28,8 @@ The repo is a mono-repo of four projects that together form the platform:
   Aimed at young audiences. Reads content and configuration from
   the CMS over GraphQL.
 - **`design-system/`** — The shared visual language for non-GO functionality.
-  Ships **CSS, icons and fonts** (not React components or markup) to
-  consumers.
+  Ships **CSS, JavaScript, icons and fonts** (not React components or
+  markup) to consumers.
   GO does NOT use the design-system - it has its own visual identity, contained
   within its project subfolder.
 

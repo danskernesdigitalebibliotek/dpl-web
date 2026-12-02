@@ -104,9 +104,10 @@ These classes should **not be used in new components**
 
 ## JavaScript
 
-The `.js` files that accompany a component are plain JavaScript, so both the
-CMS templates and the React preview can use them. Do not rewrite them as React
-hooks.
+A few components come with a `.js` file for their behaviour, e.g.
+`header-sticky.js`. The CMS theme loads these files, and most of them are also
+used by the story of the component, so they are plain JavaScript. Do not
+rewrite them as React hooks.
 
 ## Icons
 
