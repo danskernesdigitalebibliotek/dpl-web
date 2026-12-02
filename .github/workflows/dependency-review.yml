@@ -1,0 +1,29 @@
+name: Dependency review
+
+on:
+  pull_request:
+    paths:
+      - "**/pnpm-lock.yaml"
+      - "**/composer.lock"
+      - ".github/workflows/dependency-review.yml"
+
+concurrency:
+  group: ${{ github.repository_id }}-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  DependencyReview:
+    name: Dependency review
+    runs-on: ubuntu-latest
+    steps:
+      # Fails when a PR adds a vulnerable version, e.g. a version update that
+      # re-resolves a transitive dependency back below a security fix.
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+          # Dependabot PRs get a read-only token, so commenting would fail.
+          comment-summary-in-pr: never
+          show-openssf-scorecard: false
