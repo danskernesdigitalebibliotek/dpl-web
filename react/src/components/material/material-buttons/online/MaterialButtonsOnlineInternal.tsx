@@ -15,13 +15,13 @@ import useBiblioAdapter from "../../../../core/utils/useBiblioAdapter";
 import LinkButton from "../../../Buttons/LinkButton";
 import { Button } from "../../../Buttons/Button";
 import { getMaterialType } from "../../../../core/utils/helpers/manifestation-material-type";
-import { RequestStatus } from "../../../../core/utils/types/request";
 import DeleteReservationModal, {
   deleteReservationModalId
 } from "../../../../apps/reservation-list/modal/delete-reservation/delete-reservation-modal";
 import { ReservationType } from "../../../../core/utils/types/reservation-type";
-import useOnlineInternalHandleLoanReservation from "../../../../core/utils/useOnlineInternalHandleLoanReservation";
-import { ApiResult, CreateLoanResult } from "../../../../core/publizon/model";
+import useOnlineInternalHandleLoanReservation, {
+  DigitalLoanOutcome
+} from "../../../../core/utils/useOnlineInternalHandleLoanReservation";
 import { onlineInternalModalId } from "../../../../core/utils/helpers/modal-ids";
 import { WorkId } from "../../../../core/utils/types/ids";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
@@ -31,6 +31,7 @@ import PlayerButton from "../../../reader-player/PlayerButton";
 import MaterialButtonLoading from "../generic/MaterialButtonLoading";
 import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
 import { useModalIdsToCloseForReservation } from "../../../../core/utils/useModalIdsToCloseForReservation";
+import { resolveDigitalLoanButtonState } from "../../../../core/utils/helpers/digital-loan-button";
 import useCanCancelReservation from "../../../../core/utils/useCanCancelReservation";
 import {
   DigitalLoanableManifestation,
@@ -42,10 +43,7 @@ type MaterialButtonsOnlineInternalType = {
   loanableManifestation: DigitalLoanableManifestation;
   dataCy?: string;
   openModal: boolean;
-  setReservationStatus?: (status: RequestStatus) => void;
-  setLoanResponse?: (response: CreateLoanResult | null) => void;
-  setLoanStatus?: (status: RequestStatus) => void;
-  setReservationOrLoanErrorResponse?: (error: ApiResult) => void;
+  onOutcome?: (outcome: DigitalLoanOutcome) => void;
   workId: WorkId;
   isEditionPicker?: boolean;
 };
@@ -55,10 +53,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
   loanableManifestation,
   dataCy = "material-button-online-internal",
   openModal,
-  setReservationStatus,
-  setLoanResponse,
-  setLoanStatus,
-  setReservationOrLoanErrorResponse,
+  onOutcome,
   workId,
   isEditionPicker = false
 }) => {
@@ -90,17 +85,12 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
       openModal,
       modalId: onlineInternalModalId(loanableManifestation),
       material: { identifier, canBeLoaned, canBeReserved, offerId },
-      setReservationStatus,
-      setLoanResponse,
-      setLoanStatus,
-      setReservationOrLoanErrorResponse,
+      onOutcome,
       workId,
       modalsToClose: isEditionPicker ? modalsToClose : undefined
     });
   const [reservationToDelete, setReservationToDelete] =
     useState<ReservationType | null>(null);
-
-  const isReady = !isLoading && !isSubmitting;
 
   const manifestationType = getMaterialType([
     loanableManifestation.manifestation
@@ -121,26 +111,84 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
     placeholders: { "@materialType": manifestationType }
   });
 
-  const renderReaderButton = () => {
-    if (!isReady) return <MaterialButtonLoading />;
+  const buttonState = resolveDigitalLoanButtonState({
+    isLoading,
+    isSubmitting,
+    isAlreadyLoaned,
+    isAlreadyReserved,
+    canBeLoaned,
+    canBeReserved,
+    publizonReservationsClosed,
+    orderId,
+    reservation,
+    canCancelReservation: reservation ? canCancelReservation(reservation) : true
+  });
+  const opensIn = opensInReader(loanableManifestation) ? "reader" : "player";
+  const buttonDataCy = `${dataCy}-${opensIn}`;
+  const trackOpeningLoan = () =>
+    track("click", {
+      id: statistics.publizonReadListen.id,
+      name: statistics.publizonReadListen.name,
+      trackedData: workId
+    });
 
-    // TEMPORARY: the queue this reservation lives in is frozen while Biblio
-    // migrates it, so it cannot be given up yet. Delete this guard once the
-    // freeze is lifted - see usePublizonReservationsClosed.
-    if (reservation && !canCancelReservation(reservation)) {
+  // A loan opens in the reader through a link, and in the player through a
+  // button that may play it in a modal.
+  const renderOpenLoanButton = (loanOrderId: string) => {
+    if (opensIn === "reader") {
       return (
-        <MaterialButtonDisabled
-          label={t("reservationDetailsRemoveDigitalReservationText")}
-          reason={t("digitalReservationCancelClosedInfoText")}
-          size={size}
-          dataCy="remove-digital-reservation-button"
-        />
+        <LinkButton
+          url={readerUrl(loanOrderId, holdingProvider)}
+          buttonType="none"
+          variant="filled"
+          size={size || "large"}
+          dataCy={buttonDataCy}
+          trackClick={trackOpeningLoan}
+        >
+          {t("onlineMaterialReaderText", {
+            placeholders: { "@materialType": manifestationType }
+          })}
+        </LinkButton>
       );
     }
 
-    if (isAlreadyReserved && reservation) {
-      return (
-        <>
+    return (
+      <>
+        {playsInModal(holdingProvider) && <PlayerModal orderId={loanOrderId} />}
+        <PlayerButton
+          orderId={loanOrderId}
+          provider={holdingProvider}
+          label={t("onlineMaterialPlayerText", {
+            placeholders: { "@materialType": manifestationType }
+          })}
+          size={size || "large"}
+          dataCy={buttonDataCy}
+          trackClick={trackOpeningLoan}
+          onPlayInModal={() =>
+            open(playerModalId(loanOrderId), modalCloseOptions)
+          }
+        />
+      </>
+    );
+  };
+
+  const renderMainButton = () => {
+    switch (buttonState.kind) {
+      case "loading":
+        return <MaterialButtonLoading />;
+
+      case "reservation-frozen":
+        return (
+          <MaterialButtonDisabled
+            label={t("reservationDetailsRemoveDigitalReservationText")}
+            reason={t("digitalReservationCancelClosedInfoText")}
+            size={size}
+            dataCy="remove-digital-reservation-button"
+          />
+        );
+
+      case "reserved":
+        return (
           <Button
             dataCy="remove-digital-reservation-button"
             label={t("reservationDetailsRemoveDigitalReservationText")}
@@ -150,77 +198,52 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
             collapsible={false}
             disabled={false}
             onClick={() => {
-              setReservationToDelete(reservation);
-              open(deleteReservationModalId(reservation), modalCloseOptions);
+              setReservationToDelete(buttonState.reservation);
+              open(
+                deleteReservationModalId(buttonState.reservation),
+                modalCloseOptions
+              );
             }}
           />
-        </>
-      );
-    }
+        );
 
-    if (isAlreadyLoaned && orderId) {
-      return (
-        <LinkButton
-          url={readerUrl(orderId, holdingProvider)}
-          buttonType="none"
-          variant="filled"
-          size={size || "large"}
-          dataCy={`${dataCy}-reader`}
-          trackClick={() =>
-            track("click", {
-              id: statistics.publizonReadListen.id,
-              name: statistics.publizonReadListen.name,
-              trackedData: workId
-            })
-          }
-        >
-          {t("onlineMaterialReaderText", {
-            placeholders: { "@materialType": manifestationType }
-          })}
-        </LinkButton>
-      );
-    }
+      case "loaned":
+        return renderOpenLoanButton(buttonState.orderId);
 
-    // TEMPORARY: the material would have been reservable, but the queue is
-    // closed while Biblio migrates it. Answered before the acquire branch
-    // below, which offers a not-signed-in visitor the loan so the login guard
-    // can take over - that would promise an action this material cannot
-    // honour. Delete this guard once the freeze is lifted - see
-    // usePublizonReservationsClosed.
-    if (publizonReservationsClosed) {
-      return (
-        <MaterialButtonDisabled
-          label={reseveLabel}
-          reason={t("digitalReservationsClosedInfoText")}
-          size={size}
-          dataCy={`${dataCy}-reader`}
-        />
-      );
-    }
+      case "reservations-closed":
+        return (
+          <MaterialButtonDisabled
+            label={reseveLabel}
+            reason={t("digitalReservationsClosedInfoText")}
+            size={size}
+            dataCy={buttonDataCy}
+          />
+        );
 
-    if (canBeReserved || canBeLoaned) {
-      return (
-        <Button
-          dataCy={`${dataCy}-reader`}
-          label={canBeReserved ? reseveLabel : loanLabel}
-          buttonType="none"
-          variant="filled"
-          size={size || "large"}
-          onClick={handleModalLoanReservation}
-          disabled={false}
-          collapsible={false}
-        />
-      );
-    }
+      case "acquire":
+        return (
+          <Button
+            dataCy={buttonDataCy}
+            label={buttonState.by === "reservation" ? reseveLabel : loanLabel}
+            buttonType="none"
+            variant="filled"
+            size={size || "large"}
+            onClick={handleModalLoanReservation}
+            disabled={false}
+            collapsible={false}
+          />
+        );
 
-    // Nothing applies: a disabled button, not a spinner - the answer is in.
-    return (
-      <MaterialButtonDisabled
-        dataCy={`${dataCy}-reader`}
-        label={loanLabel}
-        size={size}
-      />
-    );
+      // Nothing applies: a disabled button, not a spinner - the answer is in.
+      case "unavailable":
+        return (
+          <MaterialButtonDisabled
+            dataCy={buttonDataCy}
+            label={loanLabel}
+            size={size}
+          />
+        );
+    }
   };
 
   // Both teasers link to the sample page; only the route and the test handle
@@ -261,112 +284,6 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
     if (state !== "offer") return null;
 
     return renderSampleLink("ebook");
-  };
-
-  const renderPlayerButton = () => {
-    if (!isReady) return <MaterialButtonLoading />;
-
-    // TEMPORARY: the queue this reservation lives in is frozen while Biblio
-    // migrates it, so it cannot be given up yet. Delete this guard once the
-    // freeze is lifted - see usePublizonReservationsClosed.
-    if (reservation && !canCancelReservation(reservation)) {
-      return (
-        <MaterialButtonDisabled
-          label={t("reservationDetailsRemoveDigitalReservationText")}
-          reason={t("digitalReservationCancelClosedInfoText")}
-          size={size}
-          dataCy="remove-digital-reservation-button"
-        />
-      );
-    }
-
-    if (isAlreadyReserved && reservation) {
-      return (
-        <>
-          <Button
-            dataCy="remove-digital-reservation-button"
-            label={t("reservationDetailsRemoveDigitalReservationText")}
-            buttonType="none"
-            size={size || "large"}
-            variant="filled"
-            collapsible={false}
-            disabled={false}
-            onClick={() => {
-              setReservationToDelete(reservation);
-              open(deleteReservationModalId(reservation), modalCloseOptions);
-            }}
-          />
-        </>
-      );
-    }
-
-    if (isAlreadyLoaned && orderId) {
-      return (
-        <>
-          {playsInModal(holdingProvider) && <PlayerModal orderId={orderId} />}
-          <PlayerButton
-            orderId={orderId}
-            provider={holdingProvider}
-            label={t("onlineMaterialPlayerText", {
-              placeholders: { "@materialType": manifestationType }
-            })}
-            size={size || "large"}
-            dataCy={`${dataCy}-player`}
-            trackClick={() =>
-              track("click", {
-                id: statistics.publizonReadListen.id,
-                name: statistics.publizonReadListen.name,
-                trackedData: workId
-              })
-            }
-            onPlayInModal={() =>
-              open(playerModalId(orderId), modalCloseOptions)
-            }
-          />
-        </>
-      );
-    }
-
-    // TEMPORARY: the material would have been reservable, but the queue is
-    // closed while Biblio migrates it. Answered before the acquire branch
-    // below, which offers a not-signed-in visitor the loan so the login guard
-    // can take over - that would promise an action this material cannot
-    // honour. Delete this guard once the freeze is lifted - see
-    // usePublizonReservationsClosed.
-    if (publizonReservationsClosed) {
-      return (
-        <MaterialButtonDisabled
-          label={reseveLabel}
-          reason={t("digitalReservationsClosedInfoText")}
-          size={size}
-          dataCy={`${dataCy}-player`}
-        />
-      );
-    }
-
-    if (canBeReserved || canBeLoaned) {
-      return (
-        <Button
-          dataCy={`${dataCy}-player`}
-          label={canBeReserved ? reseveLabel : loanLabel}
-          buttonType="none"
-          variant="filled"
-          size={size || "large"}
-          onClick={handleModalLoanReservation}
-          disabled={false}
-          collapsible={false}
-        />
-      );
-    }
-
-    // Nothing applies: a disabled button, not a spinner - the answer is in.
-    return (
-      <MaterialButtonDisabled
-        dataCy={`${dataCy}-player`}
-        label={loanLabel}
-        size={size}
-      />
-    );
   };
 
   const renderPlayerTeaserButton = () => {
@@ -413,20 +330,12 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
     );
   };
 
-  if (opensInReader(loanableManifestation)) {
-    return (
-      <>
-        {renderReaderButton()}
-        {renderReaderTeaserButton()}
-        {renderDeleteReservationModal()}
-      </>
-    );
-  }
-
   return (
     <>
-      {renderPlayerButton()}
-      {renderPlayerTeaserButton()}
+      {renderMainButton()}
+      {opensIn === "reader"
+        ? renderReaderTeaserButton()
+        : renderPlayerTeaserButton()}
       {renderDeleteReservationModal()}
     </>
   );

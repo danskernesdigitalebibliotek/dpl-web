@@ -11,6 +11,13 @@ import {
   getDigitalLoanableManifestation
 } from "./digital-loanable-manifestation";
 import { getAllFaustIds } from "./general";
+import {
+  digitalArticleModalId,
+  findOnShelfModalId,
+  onlineInternalModalId,
+  reservationModalId,
+  retrieverModalId
+} from "./modal-ids";
 import { isUrlValid } from "./url";
 import {
   getAccessesOfType,
@@ -193,5 +200,25 @@ export const getMaterialActionKey = (action: MaterialAction) => {
       return `${action.kind}:${action.manifestation.pid}`;
     case "unavailable":
       return action.kind;
+  }
+};
+
+/** The ids of the modals the buttons of an action can open. */
+export const getModalIdsOfAction = (action: MaterialAction): string[] => {
+  switch (action.kind) {
+    case "reserve-physical":
+      return [
+        reservationModalId(action.faustIds),
+        findOnShelfModalId(action.faustIds)
+      ];
+    case "loan-digital":
+      return [onlineInternalModalId(action.loanableManifestation)];
+    case "order-digital-article":
+      return [digitalArticleModalId(action.manifestation.pid)];
+    case "read-retriever-article":
+      return [retrieverModalId(action.manifestation.pid)];
+    case "open-external-link":
+    case "unavailable":
+      return [];
   }
 };

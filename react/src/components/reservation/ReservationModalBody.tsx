@@ -19,7 +19,9 @@ import ReservationFormListItem from "./ReservationFormListItem";
 import {
   AgencyBranch,
   AvailabilityV3,
-  ReservationResponseV2
+  ReservationDetailsV2,
+  ReservationResponseV2,
+  ReservationResultV2
 } from "../../core/fbs/model";
 import UserListItems from "./UserListItems";
 import ReservationSucces from "./ReservationSucces";
@@ -60,7 +62,7 @@ import InstantLoan from "../instant-loan/InstantLoan";
 import { excludeBlacklistedBranches } from "../../core/utils/branches";
 import { InstantLoanConfigType } from "../../core/utils/types/instant-loan";
 import {
-  OpenOrderMutation,
+  SubmitOrderStatusEnum,
   useOpenOrderMutation,
   useWorkRecommendationsQuery
 } from "../../core/dbc-gateway/generated/graphql";
@@ -75,6 +77,47 @@ import {
 import MaterialGrid from "../material-grid/MaterialGrid";
 import { WORK_RECOMMENDATIONS_LIMIT } from "../material-grid-related/helper";
 import { WorkId } from "../../core/utils/types/ids";
+
+/**
+ * How far the reservation has come.
+ *
+ * - `reserved`: FBS made the reservation.
+ * - `rejected`: FBS answered, but did not make it - e.g. already reserved.
+ * - `ordered`: the material was ordered from another library.
+ * - `failed`: the request itself failed. The form is shown again.
+ */
+type ReservationSubmission =
+  | { kind: "not-submitted" }
+  | { kind: "pending" }
+  | { kind: "reserved"; details: ReservationDetailsV2 }
+  | { kind: "rejected"; results: ReservationResultV2[] }
+  | { kind: "ordered"; status: SubmitOrderStatusEnum }
+  | { kind: "failed" };
+
+const toReservationSubmission = ({
+  success,
+  reservationResults
+}: ReservationResponseV2): ReservationSubmission => {
+  const details = reservationResults[0]?.reservationDetails;
+
+  return success && details
+    ? { kind: "reserved", details }
+    : { kind: "rejected", results: reservationResults };
+};
+
+// The forms inside the modal follow the reservation by its request status.
+const toRequestStatus = (submission: ReservationSubmission): RequestStatus => {
+  switch (submission.kind) {
+    case "not-submitted":
+      return "idle";
+    case "pending":
+      return "pending";
+    case "failed":
+      return "error";
+    default:
+      return "success";
+  }
+};
 
 type ReservationModalProps = {
   selectedManifestations: Manifestation[];
@@ -126,10 +169,9 @@ export const ReservationModalBody = ({
   );
   const materialType = getMaterialType(selectedManifestations);
   const queryClient = useQueryClient();
-  const [reservationResponse, setReservationResponse] =
-    useState<ReservationResponseV2 | null>(null);
-  const [openOrderResponse, setOpenOrderResponse] =
-    useState<OpenOrderMutation | null>(null);
+  const [submission, setSubmission] = useState<ReservationSubmission>({
+    kind: "not-submitted"
+  });
   const [selectedBranch, setSelectedBranch] = useState<string | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<number | null>(null);
   const allPids = getAllPids(selectedManifestations);
@@ -142,8 +184,7 @@ export const ReservationModalBody = ({
     blacklist: "availability"
   });
   const { track } = useEventStatistics();
-  const [reservationStatus, setReservationStatus] =
-    useState<RequestStatus>("idle");
+  const reservationStatus = toRequestStatus(submission);
 
   // If we don't have all data for displaying the view render nothing.
   if (!patron || !holdings.data) {
@@ -191,7 +232,7 @@ export const ReservationModalBody = ({
 
   const saveReservation = () => {
     if (canSubmitFbs) {
-      setReservationStatus("pending");
+      setSubmission({ kind: "pending" });
       // Save reservation to FBS.
       mutateAddReservations(
         {
@@ -203,16 +244,14 @@ export const ReservationModalBody = ({
           })
         },
         {
-          onSuccess: (res) => {
-            setReservationStatus("success");
+          onSuccess: (response) => {
             // Track only if the reservation has been successfully saved.
             track("click", {
               id: statistics.reservation.id,
               name: statistics.reservation.name,
               trackedData: `${work.workId} ${materialType}`
             });
-            // This state is used to show the success or error modal.
-            setReservationResponse(res);
+            setSubmission(toReservationSubmission(response));
             // Because after a successful reservation the holdings (reservations) are updated.
             queryClient.invalidateQueries({
               queryKey: getGetHoldingsLogisticsV1QueryKey({
@@ -221,12 +260,12 @@ export const ReservationModalBody = ({
             });
           },
           onError: () => {
-            setReservationStatus("error");
+            setSubmission({ kind: "failed" });
           }
         }
       );
     } else if (canSubmitOpenOrder && patron) {
-      setReservationStatus("pending");
+      setSubmission({ kind: "pending" });
       const { patronId, name, emailAddress, preferredPickupBranch } = patron;
       // Save reservation to open order.
       mutateOpenOrder(
@@ -247,22 +286,20 @@ export const ReservationModalBody = ({
           }
         },
         {
-          onSuccess: (res) => {
-            setReservationStatus("success");
-            setOpenOrderResponse(res);
+          onSuccess: (response) => {
+            const status = response.submitOrder?.status;
+            setSubmission(
+              status ? { kind: "ordered", status } : { kind: "failed" }
+            );
           },
           onError: () => {
-            setReservationStatus("error");
+            setSubmission({ kind: "failed" });
           }
         }
       );
     }
   };
 
-  const reservationSuccess = reservationResponse?.success || false;
-  const reservationResults = reservationResponse?.reservationResults;
-  const reservationDetails =
-    reservationResponse?.reservationResults[0]?.reservationDetails;
   const manifestation =
     manifestationsToReserve?.[0] || selectedManifestations[0];
   const editionText =
@@ -283,12 +320,16 @@ export const ReservationModalBody = ({
     );
 
   // Disable submit based on the exact conditions used in saveReservation
+  const showsForm =
+    submission.kind === "not-submitted" ||
+    submission.kind === "pending" ||
+    submission.kind === "failed";
   const isSubmitDisabled =
-    reservationStatus === "pending" || !(canSubmitFbs || canSubmitOpenOrder);
+    submission.kind === "pending" || !(canSubmitFbs || canSubmitOpenOrder);
 
   return (
     <>
-      {!reservationResults && !openOrderResponse && (
+      {showsForm && (
         <section className="reservation-modal">
           <header className="reservation-modal-header">
             <Cover ids={[manifestation.pid]} size="medium" animate />
@@ -386,7 +427,7 @@ export const ReservationModalBody = ({
           </div>
         </section>
       )}
-      {openOrderResponse?.submitOrder?.status && (
+      {submission.kind === "ordered" && (
         <ModalMessage
           title={t("openOrderResponseTitleText")}
           subTitle={manifestation.titles.main[0]}
@@ -396,35 +437,30 @@ export const ReservationModalBody = ({
             dataCy: "reservation-success-close-button"
           }}
         >
-          {openOrderResponse.submitOrder.status && (
-            <p
-              data-cy="open-oprder-response-status-text"
-              className="text-body-medium-regular pt-24"
-            >
-              {translateOpenOrderStatus(
-                openOrderResponse.submitOrder?.status,
-                t
-              )}
-            </p>
-          )}
+          <p
+            data-cy="open-oprder-response-status-text"
+            className="text-body-medium-regular pt-24"
+          >
+            {translateOpenOrderStatus(submission.status, t)}
+          </p>
         </ModalMessage>
       )}
-      {reservationSuccess && reservationDetails && (
+      {submission.kind === "reserved" && (
         <ReservationSucces
           title={getManifestationTitle(manifestation)}
           preferredPickupBranch={getPreferredBranch(
-            reservationDetails.pickupBranch,
+            submission.details.pickupBranch,
             branches
           )}
           holdings={stockCount}
-          numberInQueue={reservationDetails.numberInQueue}
+          numberInQueue={submission.details.numberInQueue}
           recommendations={<Recommendations work={work} />}
         />
       )}
-      {!reservationSuccess && reservationResults && (
+      {submission.kind === "rejected" && (
         <ReservationError
-          reservationResults={reservationResults}
-          setReservationResponse={setReservationResponse}
+          reservationResults={submission.results}
+          onDismiss={() => setSubmission({ kind: "not-submitted" })}
         />
       )}
     </>

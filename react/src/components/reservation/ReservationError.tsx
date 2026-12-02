@@ -1,22 +1,17 @@
 import FocusTrap from "focus-trap-react";
 import React from "react";
-import {
-  ReservationResponseV2,
-  ReservationResultV2
-} from "../../core/fbs/model";
+import { ReservationResultV2 } from "../../core/fbs/model";
 import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
 
 type ReservationErrorProps = {
   reservationResults: ReservationResultV2[];
-  setReservationResponse: (
-    reservationResponse: ReservationResponseV2 | null
-  ) => void;
+  onDismiss: () => void;
 };
 
 const ReservationError: React.FC<ReservationErrorProps> = ({
   reservationResults,
-  setReservationResponse
+  onDismiss
 }) => {
   const t = useText();
 
@@ -62,7 +57,7 @@ const ReservationError: React.FC<ReservationErrorProps> = ({
           collapsible={false}
           size="small"
           variant="filled"
-          onClick={() => setReservationResponse(null)}
+          onClick={onDismiss}
         />
       </section>
     </FocusTrap>

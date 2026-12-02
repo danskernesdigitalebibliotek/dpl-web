@@ -5,13 +5,12 @@ import { Cover } from "../cover/cover";
 import { getAuthorLine } from "./helper";
 import ModalMessage from "../message/modal-message/ModalMessage";
 import { usePatronData } from "../../core/utils/helpers/usePatronData";
-import { RequestStatus } from "../../core/utils/types/request";
 import MaterialAvailabilityTextOnline from "../material/MaterialAvailabilityText/online/MaterialAvailabilityTextOnline";
 import useReaderPlayer from "../../core/utils/useReaderPlayer";
 import NotificationListItems from "./NotificationListItems";
 import MaterialButtonsOnlineInternal from "../material/material-buttons/online/MaterialButtonsOnlineInternal";
 import { onlineInternalModalId } from "../../core/utils/helpers/modal-ids";
-import { ApiResult, CreateLoanResult } from "../../core/publizon/model";
+import { DigitalLoanOutcome } from "../../core/utils/useOnlineInternalHandleLoanReservation";
 import { formatDate } from "../../core/utils/helpers/date";
 import { getPublizonErrorStatusText } from "../../core/utils/helpers/publizon";
 import { WorkId } from "../../core/utils/types/ids";
@@ -27,14 +26,8 @@ const OnlineInternalModalBody = ({
   workId
 }: OnlineInternalModalBodyProps) => {
   const t = useText();
-  const [loanStatus, setloanStatus] = useState<RequestStatus>("idle");
-  const [reservationStatus, setReservationStatus] =
-    useState<RequestStatus>("idle");
-  const [loanResponse, setLoanResponse] = useState<CreateLoanResult | null>(
-    null
-  );
-  const [reservationOrLoanErrorResponse, setReservationOrLoanErrorResponse] =
-    useState<ApiResult | null>(null);
+  // Null while the patron has yet to confirm, or the request is running.
+  const [outcome, setOutcome] = useState<DigitalLoanOutcome | null>(null);
 
   const { manifestation } = loanableManifestation;
   const manifestationType = getMaterialType([manifestation]);
@@ -43,7 +36,7 @@ const OnlineInternalModalBody = ({
   const { data: userData } = usePatronData();
   const { canBeReserved } = useReaderPlayer(loanableManifestation.identifier);
 
-  if (loanStatus === "success") {
+  if (outcome?.kind === "loaned") {
     return (
       <ModalMessage
         title={t("onlineInternalResponseLoanedTitleText")}
@@ -54,14 +47,14 @@ const OnlineInternalModalBody = ({
         {/* Accepting an offer answers with the loan id only, so the
             expiration date is not always known - the loan succeeded either
             way, and the sentence about the date is simply left out. */}
-        {loanResponse?.expirationDateUtc && (
+        {outcome.expirationDateUtc && (
           <p
             data-cy="open-oprder-response-status-text"
             className="text-body-medium-regular pt-24 mb-24"
           >
             {t("onlineInternalSuccessLoanedText", {
               placeholders: {
-                "@expirationDate": formatDate(loanResponse.expirationDateUtc)
+                "@expirationDate": formatDate(outcome.expirationDateUtc)
               }
             })}
           </p>
@@ -75,7 +68,7 @@ const OnlineInternalModalBody = ({
     );
   }
 
-  if (reservationStatus === "success") {
+  if (outcome?.kind === "reserved") {
     return (
       <ModalMessage
         title={t("onlineInternalResponseReservedTitleText")}
@@ -104,7 +97,7 @@ const OnlineInternalModalBody = ({
     );
   }
 
-  if (reservationStatus === "error" || loanStatus === "error") {
+  if (outcome?.kind === "failed") {
     return (
       <ModalMessage
         title={t("onlineInternalResponseErrorTitleText")}
@@ -121,8 +114,8 @@ const OnlineInternalModalBody = ({
           data-cy="open-oprder-response-status-text"
           className="text-body-medium-regular pt-24"
         >
-          {reservationOrLoanErrorResponse ? (
-            <>{getPublizonErrorStatusText(reservationOrLoanErrorResponse, t)}</>
+          {outcome.error ? (
+            <>{getPublizonErrorStatusText(outcome.error, t)}</>
           ) : (
             <>{t("onlineInternalErrorsText")}</>
           )}
@@ -131,57 +124,48 @@ const OnlineInternalModalBody = ({
     );
   }
 
-  if (reservationStatus === "idle" || loanStatus === "idle") {
-    return (
-      <section className="reservation-modal">
-        <header className="reservation-modal-header">
-          <Cover ids={[manifestation.pid]} size="medium" animate />
-          <div className="reservation-modal-description">
-            <div className="reservation-modal-tag">{manifestationType}</div>
-            <h2 className="text-header-h2 mt-22 mb-8">
-              {manifestation.titles.main}
-            </h2>
-            {authorLine && (
-              <p className="text-body-medium-regular">{authorLine}</p>
-            )}
-          </div>
-        </header>
-
-        <div>
-          <div className="reservation-modal-submit">
-            <MaterialAvailabilityTextOnline
-              loanableManifestation={loanableManifestation}
-            />
-            <MaterialButtonsOnlineInternal
-              workId={workId}
-              openModal={false}
-              loanableManifestation={loanableManifestation}
-              setReservationStatus={setReservationStatus}
-              setLoanStatus={setloanStatus}
-              setLoanResponse={setLoanResponse}
-              setReservationOrLoanErrorResponse={
-                setReservationOrLoanErrorResponse
-              }
-            />
-          </div>
-          {canBeReserved && (
-            <>
-              <div className="reservation-modal-list">
-                {userData?.patron && (
-                  <NotificationListItems patron={userData.patron} />
-                )}
-              </div>
-              <p className="mt-16 text-small-caption">
-                {t("onlineInternalModalEnsureNotificationText")}
-              </p>
-            </>
+  return (
+    <section className="reservation-modal">
+      <header className="reservation-modal-header">
+        <Cover ids={[manifestation.pid]} size="medium" animate />
+        <div className="reservation-modal-description">
+          <div className="reservation-modal-tag">{manifestationType}</div>
+          <h2 className="text-header-h2 mt-22 mb-8">
+            {manifestation.titles.main}
+          </h2>
+          {authorLine && (
+            <p className="text-body-medium-regular">{authorLine}</p>
           )}
         </div>
-      </section>
-    );
-  }
+      </header>
 
-  return null;
+      <div>
+        <div className="reservation-modal-submit">
+          <MaterialAvailabilityTextOnline
+            loanableManifestation={loanableManifestation}
+          />
+          <MaterialButtonsOnlineInternal
+            workId={workId}
+            openModal={false}
+            loanableManifestation={loanableManifestation}
+            onOutcome={setOutcome}
+          />
+        </div>
+        {canBeReserved && (
+          <>
+            <div className="reservation-modal-list">
+              {userData?.patron && (
+                <NotificationListItems patron={userData.patron} />
+              )}
+            </div>
+            <p className="mt-16 text-small-caption">
+              {t("onlineInternalModalEnsureNotificationText")}
+            </p>
+          </>
+        )}
+      </div>
+    </section>
+  );
 };
 
 export default OnlineInternalModalBody;

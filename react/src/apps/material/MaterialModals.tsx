@@ -1,5 +1,6 @@
 import React, { FC } from "react";
 import { uniqBy } from "lodash";
+import { useSelector } from "react-redux";
 import DigitalModal from "../../components/material/digital-modal/DigitalModal";
 import { Edition } from "../../components/material/EditionList";
 import { PeriodicalEdition } from "../../components/material/periodical/helper";
@@ -9,8 +10,10 @@ import OnlineInternalModal from "../../components/reservation/OnlineInternalModa
 import { AvailabilityV3 } from "../../core/fbs/model";
 import {
   getMaterialActionKey,
+  getModalIdsOfAction,
   MaterialAction
 } from "../../core/utils/helpers/material-action";
+import { ModalIdsProps } from "../../core/utils/modal";
 import { Loadable } from "../../core/utils/helpers/physical-reservation";
 import { Work } from "../../core/utils/types/entities";
 import {
@@ -56,7 +59,16 @@ const MaterialModals: FC<MaterialModalsProps> = ({
   onReserveFirstAvailable
 }) => {
   const { workId } = work;
+  const { modalIds: openModalIds } = useSelector(
+    (state: ModalIdsProps) => state.modal
+  );
+  // A closed modal shows nothing, so only the open ones are rendered.
   const distinctActions = uniqBy(actions, getMaterialActionKey);
+  const actionsWithOpenModal = distinctActions.filter((action) =>
+    getModalIdsOfAction(action).some((modalId) =>
+      openModalIds.includes(modalId)
+    )
+  );
 
   const renderModals = (action: MaterialAction) => {
     switch (action.kind) {
@@ -111,7 +123,7 @@ const MaterialModals: FC<MaterialModalsProps> = ({
 
   return (
     <>
-      {distinctActions.map((action) => (
+      {actionsWithOpenModal.map((action) => (
         <React.Fragment key={getMaterialActionKey(action)}>
           {renderModals(action)}
         </React.Fragment>
