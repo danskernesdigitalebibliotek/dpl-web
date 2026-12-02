@@ -20,7 +20,7 @@ import {
   ReservationResponseV2
 } from "../../core/fbs/model";
 import UserListItems from "./UserListItems";
-import ReservationSucces from "./ReservationSucces";
+import ReservationSuccess from "./ReservationSuccess";
 import ReservationError from "./ReservationError";
 import {
   getManifestationTitle,
@@ -414,7 +414,7 @@ export const ReservationModalBody = ({
         </ModalMessage>
       )}
       {reservationSuccess && reservationDetails && (
-        <ReservationSucces
+        <ReservationSuccess
           title={getManifestationTitle(manifestation)}
           preferredPickupBranch={getPreferredBranch(
             reservationDetails.pickupBranch,

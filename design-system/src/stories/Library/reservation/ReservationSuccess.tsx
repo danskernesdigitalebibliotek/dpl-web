@@ -2,13 +2,13 @@ import { Button } from "../Buttons/button/Button";
 import { MaterialGrid } from "../material-grid/MaterialGrid";
 import MaterialGridData from "../material-grid/MaterialGridData";
 
-interface ReservationSuccesProps {
+interface ReservationSuccessProps {
   showRecommendations?: boolean;
 }
 
-const ReservationSucces = ({
+const ReservationSuccess = ({
   showRecommendations = true,
-}: ReservationSuccesProps) => {
+}: ReservationSuccessProps) => {
   return (
     <section className="reservation-modal reservation-success">
       <div className="reservation-success__text-section">
@@ -48,4 +48,4 @@ const ReservationSucces = ({
   );
 };
 
-export default ReservationSucces;
+export default ReservationSuccess;

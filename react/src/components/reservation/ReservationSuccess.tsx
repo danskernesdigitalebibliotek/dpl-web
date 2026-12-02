@@ -6,7 +6,7 @@ import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
 import StockAndReservationInfo from "../material/StockAndReservationInfo";
 
-type ReservationSuccesProps = {
+type ReservationSuccessProps = {
   title: string;
   preferredPickupBranch: string;
   numberInQueue?: number;
@@ -14,7 +14,7 @@ type ReservationSuccesProps = {
   recommendations?: React.ReactNode;
 };
 
-const ReservationSucces: React.FC<ReservationSuccesProps> = ({
+const ReservationSuccess: React.FC<ReservationSuccessProps> = ({
   title,
   preferredPickupBranch,
   numberInQueue,
@@ -76,4 +76,4 @@ const ReservationSucces: React.FC<ReservationSuccesProps> = ({
   );
 };
 
-export default ReservationSucces;
+export default ReservationSuccess;
