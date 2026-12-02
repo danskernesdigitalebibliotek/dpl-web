@@ -15,16 +15,15 @@ import { stringifyValue } from "../../core/utils/helpers/general";
 import { useConfig } from "../../core/utils/config";
 import { isConfigValueOne } from "./helper";
 
-import { RequestStatus } from "../../core/utils/types/request";
-
-export interface OnlineInternalModalUserListItemsProps {
+export type NotificationListItemsProps = {
   patron: PatronV5;
-  reservationStatus: RequestStatus;
-}
+};
 
-const OnlineInternalModalUserListItems: FC<
-  OnlineInternalModalUserListItemsProps
-> = ({ patron, patron: { phoneNumber, emailAddress } }) => {
+/** How the patron is told that a reservation is ready, with ways to change it. */
+const NotificationListItems: FC<NotificationListItemsProps> = ({
+  patron,
+  patron: { phoneNumber, emailAddress }
+}) => {
   const t = useText();
   const config = useConfig();
 
@@ -61,4 +60,4 @@ const OnlineInternalModalUserListItems: FC<
   );
 };
 
-export default OnlineInternalModalUserListItems;
+export default NotificationListItems;

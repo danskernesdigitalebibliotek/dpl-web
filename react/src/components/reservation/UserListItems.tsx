@@ -1,25 +1,17 @@
 import React, { FC } from "react";
 import LocationIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Location.svg";
-import SubtitlesIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Subtitles.svg";
-import MessageIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Message.svg";
 import LoanHistoryIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/LoanHistory.svg";
 import { useText } from "../../core/utils/text";
 import ReservationFormListItem from "./ReservationFormListItem";
 import { AgencyBranch, PatronV5 } from "../../core/fbs/model";
 import { useModalButtonHandler } from "../../core/utils/modal";
-import EmailModal from "./forms/EmailModal";
 import {
   modalReservationFormId,
   ModalReservationFormTextType
 } from "./forms/helper";
-import SmsModal from "./forms/SmsModal";
-import { stringifyValue } from "../../core/utils/helpers/general";
+import NotificationListItems from "./NotificationListItems";
 import { useConfig } from "../../core/utils/config";
-import {
-  isConfigValueOne,
-  getPreferredBranch,
-  getNoInterestAfter
-} from "./helper";
+import { getPreferredBranch, getNoInterestAfter } from "./helper";
 import PickupModal from "./forms/PickupModal";
 import NoInterestAfterModal from "./forms/NoInterestAfterModal";
 import { Periods } from "./types";
@@ -38,7 +30,7 @@ export interface UserListItemsProps {
 
 const UserListItems: FC<UserListItemsProps> = ({
   patron,
-  patron: { preferredPickupBranch, phoneNumber, emailAddress },
+  patron: { preferredPickupBranch },
   branches,
   selectedBranch,
   selectBranchHandler,
@@ -107,30 +99,7 @@ const UserListItems: FC<UserListItemsProps> = ({
           />
         </>
       )}
-      <>
-        {isConfigValueOne(
-          config("smsNotificationsForReservationsEnabledConfig")
-        ) && (
-          <>
-            <ReservationFormListItem
-              icon={SubtitlesIcon}
-              title={t("receiveSmsWhenMaterialReadyText")}
-              text={stringifyValue(phoneNumber)}
-              changeHandler={openModal("sms")}
-              buttonAriaLabel={t("changeSmsNumberText")}
-            />
-            <SmsModal patron={patron} />
-          </>
-        )}
-        <ReservationFormListItem
-          icon={MessageIcon}
-          title={t("receiveEmailWhenMaterialReadyText")}
-          text={stringifyValue(emailAddress)}
-          changeHandler={openModal("email")}
-          buttonAriaLabel={t("changeEmailText")}
-        />
-        <EmailModal patron={patron} />
-      </>
+      <NotificationListItems patron={patron} />
     </>
   );
 };

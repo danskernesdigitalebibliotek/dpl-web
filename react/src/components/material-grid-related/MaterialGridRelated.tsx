@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { cqlString } from "../../core/utils/helpers/cql";
 import {
   useComplexSearchWithPaginationQuery,
   useWorkRecommendationsQuery
@@ -71,7 +72,7 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
   const { data: seriesData, isLoading: seriesLoading } =
     useComplexSearchWithPaginationQuery(
       {
-        cql: `term.series='${seriesObject?.title}'`,
+        cql: `term.series="${cqlString(seriesObject?.title ?? "")}"`,
         limit: 8,
         offset: 0,
         filters: {}

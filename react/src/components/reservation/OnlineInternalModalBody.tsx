@@ -8,7 +8,7 @@ import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { RequestStatus } from "../../core/utils/types/request";
 import MaterialAvailabilityTextOnline from "../material/MaterialAvailabilityText/online/MaterialAvailabilityTextOnline";
 import useReaderPlayer from "../../core/utils/useReaderPlayer";
-import OnlineInternalModalUserListItems from "./OnlineInternalModalUserListItems";
+import NotificationListItems from "./NotificationListItems";
 import MaterialButtonsOnlineInternal from "../material/material-buttons/online/MaterialButtonsOnlineInternal";
 import { onlineInternalModalId } from "../../core/utils/helpers/modal-ids";
 import { ApiResult, CreateLoanResult } from "../../core/publizon/model";
@@ -168,10 +168,7 @@ const OnlineInternalModalBody = ({
             <>
               <div className="reservation-modal-list">
                 {userData?.patron && (
-                  <OnlineInternalModalUserListItems
-                    patron={userData.patron}
-                    reservationStatus={reservationStatus}
-                  />
+                  <NotificationListItems patron={userData.patron} />
                 )}
               </div>
               <p className="mt-16 text-small-caption">

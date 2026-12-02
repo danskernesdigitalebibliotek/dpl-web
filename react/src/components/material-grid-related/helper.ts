@@ -2,6 +2,7 @@ import {
   WorkRecommendationsQuery,
   ComplexSearchWithPaginationQuery
 } from "../../core/dbc-gateway/generated/graphql";
+import { cqlString } from "../../core/utils/helpers/cql";
 import { WorkId } from "../../core/utils/types/ids";
 import { MaterialGridItemProps } from "../material-grid/MaterialGrid";
 import {
@@ -11,7 +12,9 @@ import {
 
 export function prepareCreatorCql(creators: string[]): string {
   if (creators.length === 0) return "";
-  return creators.map((name) => `term.creator='${name}'`).join(" OR ");
+  return creators
+    .map((name) => `term.creator="${cqlString(name)}"`)
+    .join(" OR ");
 }
 
 export function extractMaterialsFromRecommendations(

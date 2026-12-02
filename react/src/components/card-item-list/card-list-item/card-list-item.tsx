@@ -11,7 +11,7 @@ import {
   flattenCreators,
   getReleaseYearSearchResult,
   materialIsFiction,
-  getManifestationsPids
+  getAllPids
 } from "../../../core/utils/helpers/general";
 import CardListItemCover from "./card-list-item-cover";
 import { useUrls } from "../../../core/utils/url";
@@ -70,7 +70,7 @@ const CardListItem: React.FC<CardListItemProps> = ({
 
   const title = getWorkTitle(item);
   const author = creatorsToString(flattenCreators(creators), t);
-  const manifestationPids = getManifestationsPids(manifestations);
+  const manifestationPids = getAllPids(manifestations);
   const materialFullUrl = constructMaterialUrl(
     materialUrl,
     workId as WorkId,
