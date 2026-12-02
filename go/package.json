@@ -75,7 +75,7 @@
     "react-error-boundary": "^6.1.6",
     "react-parallax-tilt": "^1.7.361",
     "replace-in-file": "^9.0.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "soap": "^1.14.1",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.1",
