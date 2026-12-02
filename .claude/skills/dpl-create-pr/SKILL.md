@@ -17,9 +17,10 @@ produce are always **English**.
 
 ## Rules
 
-**Title**
-- Start with the Jira ticket key, then a concise English summary of the change:
-  `DDF-410: Sort same-year editions by edition number`.
+**Title** — the convention is in
+[Pull requests](../../../docs/README.md#pull-requests) in the docs README. Read
+it before writing the title. The rule below is about *how* to find the ticket
+key:
 - Derive the ticket key primarily from the **branch name**: the leading
   `<PROJECT>-<NUMBER>` token, optionally after a `prefix/`, matched
   case-insensitively and upper-cased —
@@ -29,8 +30,6 @@ produce are always **English**.
   "Link to issue" body if the branch has no such token. **Never invent one.** If no
   key can be found anywhere, write the title without a key and tell the user so
   they can add it.
-- Describe the change, not the file. Imperative, first letter upper-case after
-  the colon, no trailing period. Keep it short.
 
 **Body** — the repo's PR template, `.github/PULL_REQUEST_TEMPLATE.md`, is the
 source of truth for *which* sections the body has and what goes in each. Read
@@ -151,6 +150,3 @@ them are content to fill in, not guidance to drop. The rules below are about
   if the diff itself needs work, that is a separate task.
 - To change which sections a PR has, change `.github/PULL_REQUEST_TEMPLATE.md`,
   not this skill — the template serves both people and agents.
-- Keeping ticket keys in code or commit messages is wrong (the repo is open
-  source); the ticket number belongs in the PR title and the Jira link. This
-  skill only edits PR metadata, so it never introduces keys into the codebase.

@@ -97,7 +97,34 @@ Dependabot configuration is unified at `.github/dependabot.yml` and manages all 
 
 ## Contributing
 
-Refer to individual project documentation for guidelines and conventions.
+See [the code guidelines](./code-guidelines.md). They link to the guidelines of
+each project.
+
+### Commit messages
+
+Commit messages help all developers understand the current state of the code
+base, how it has evolved and the context of each change.
+
+1. Each line must not be more than 72 characters long.
+2. The first line (the subject) must contain a short summary of the change,
+   around 50 characters long.
+3. The subject must be followed by a blank line.
+4. Subsequent lines (the body) should explain what you have changed and why
+   the change is necessary. The larger the change, the more description is
+   expected.
+
+### Pull requests
+
+The title of a pull request starts with the Jira ticket key, followed by a
+short summary of the change in English:
+`DDF-410: Sort same-year editions by edition number`.
+
+- Describe the change, not the file.
+- Write the summary in the imperative, with an upper-case first letter after
+  the colon and no trailing period.
+
+The description follows
+[the pull request template](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
