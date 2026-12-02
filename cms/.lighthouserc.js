@@ -42,7 +42,10 @@ module.exports = {
       // error to warning.
       numberOfRuns: 1,
       settings: {
-        chromeFlags: "--no-sandbox",
+        // Docker gives /dev/shm only 64 MB. On the GitHub runners Chrome ran
+        // out of it and failed many requests with ERR_INSUFFICIENT_RESOURCES,
+        // so let it use /tmp instead.
+        chromeFlags: "--no-sandbox --disable-dev-shm-usage",
         // Lighthouse best practices require HTTPS but we do not this available
         // on our CI environments so disable that check. It should not keep our
         // score down.
