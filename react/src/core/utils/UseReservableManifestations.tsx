@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  getAvailability,
-  filterManifestationsByType
-} from "../../apps/material/helper";
+import { getAvailability } from "./helpers/holdings";
+import { filterManifestationsByType } from "./helpers/manifestation-material-type";
 import { convertPostIdToFaustId, getAllFaustIds } from "./helpers/general";
 import { Manifestation } from "./types/entities";
 import { useConfig } from "./config";

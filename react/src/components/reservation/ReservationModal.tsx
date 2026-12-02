@@ -1,5 +1,5 @@
 import React from "react";
-import { reservationModalId } from "../../apps/material/helper";
+import { reservationModalId } from "../../core/utils/helpers/modal-ids";
 import { getAllFaustIds } from "../../core/utils/helpers/general";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getAvailablePriorityMaterialType,
   getManifestationBasedOnType
-} from "../../apps/material/helper";
+} from "../../core/utils/helpers/manifestation-material-type";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { Pid } from "../../core/utils/types/ids";

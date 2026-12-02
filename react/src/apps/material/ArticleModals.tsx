@@ -1,12 +1,12 @@
 import React from "react";
 import DigitalModal from "../../components/material/digital-modal/DigitalModal";
 import RetrieverModal from "../../components/material/retriever/RetrieverModal";
-import { hasCorrectAccess } from "../../components/material/material-buttons/helper";
+import { hasCorrectAccess } from "../../core/utils/helpers/manifestation-access";
 import { PatronV5 } from "../../core/fbs/model";
 import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
 import { Manifestation } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
-import { getRetrieverIds } from "./helper";
+import { getRetrieverIds } from "../../core/utils/helpers/manifestation-fields";
 
 export interface ArticleModalsProps {
   patron: PatronV5 | undefined;

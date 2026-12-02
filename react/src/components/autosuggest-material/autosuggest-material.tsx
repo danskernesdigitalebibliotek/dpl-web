@@ -10,7 +10,7 @@ import {
   getManifestationsPids
 } from "../../core/utils/helpers/general";
 import { WorkMediumFragment } from "../../core/dbc-gateway/generated/graphql";
-import { getManifestationLanguageCode } from "../../apps/material/helper";
+import { getManifestationLanguageCode } from "../../core/utils/helpers/manifestation-fields";
 import { Manifestation } from "../../core/utils/types/entities";
 
 export interface AutosuggestMaterialProps {

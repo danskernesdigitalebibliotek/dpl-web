@@ -1,6 +1,6 @@
 import React, { FC } from "react";
 import { useModalButtonHandler } from "../../../../core/utils/modal";
-import { reservationModalId } from "../../../../apps/material/helper";
+import { reservationModalId } from "../../../../core/utils/helpers/modal-ids";
 import { useText } from "../../../../core/utils/text";
 import { ButtonSize } from "../../../../core/utils/types/button";
 import { FaustId, WorkId } from "../../../../core/utils/types/ids";

@@ -5,7 +5,7 @@ import {
   getMaterialType
 } from "../../../core/utils/helpers/general";
 import { Manifestation } from "../../../core/utils/types/entities";
-import { hasCorrectAccessType } from "../material-buttons/helper";
+import { hasCorrectAccessType } from "../../../core/utils/helpers/manifestation-access";
 import MaterialAvailabilityTextOnline from "./online/MaterialAvailabilityTextOnline";
 import MaterialAvailabilityTextPhysical from "./physical/MaterialAvailabilityTextPhysical";
 import useReservableFromAnotherLibrary from "../../../core/utils/useReservableFromAnotherLibrary";

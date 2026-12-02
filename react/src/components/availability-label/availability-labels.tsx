@@ -12,7 +12,7 @@ import { WorkId } from "../../core/utils/types/ids";
 import { useUrls } from "../../core/utils/url";
 import { AvailabilityLabel } from "./availability-label";
 import { Manifestation } from "../../core/utils/types/entities";
-import { divideManifestationsByMaterialType } from "../../apps/material/helper";
+import { divideManifestationsByMaterialType } from "../../core/utils/helpers/manifestation-material-type";
 import { getPublizonManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
 export interface AvailabilityLabelsProps {

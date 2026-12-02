@@ -1,12 +1,9 @@
 import { useModalButtonHandler } from "./modal";
 import { useModalIdsToCloseForReservation } from "./useModalIdsToCloseForReservation";
 import { useUrls } from "./url";
-import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
+import { hasCorrectAccessType } from "./helpers/manifestation-access";
 import { AccessTypeCodeEnum } from "../dbc-gateway/generated/graphql";
-import {
-  reservationModalId,
-  onlineInternalModalId
-} from "../../apps/material/helper";
+import { reservationModalId, onlineInternalModalId } from "./helpers/modal-ids";
 import { getAllFaustIds } from "./helpers/general";
 import { Manifestation } from "./types/entities";
 import { getDigitalLoanableManifestation } from "./helpers/digital-loanable-manifestation";

@@ -5,7 +5,8 @@ import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
 import { PatronV5 } from "../../core/fbs/model";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../../components/material/periodical/helper";
-import { getManifestationTitle, getWorkTitle } from "./helper";
+import { getWorkTitle } from "../../core/utils/helpers/work";
+import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
 import { first } from "lodash";
 
 export interface ReservationFindOnShelfModalsProps {

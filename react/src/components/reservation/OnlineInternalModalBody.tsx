@@ -10,7 +10,7 @@ import MaterialAvailabilityTextOnline from "../material/MaterialAvailabilityText
 import useReaderPlayer from "../../core/utils/useReaderPlayer";
 import OnlineInternalModalUserListItems from "./OnlineInternalModalUserListItems";
 import MaterialButtonsOnlineInternal from "../material/material-buttons/online/MaterialButtonsOnlineInternal";
-import { onlineInternalModalId } from "../../apps/material/helper";
+import { onlineInternalModalId } from "../../core/utils/helpers/modal-ids";
 import { ApiResult, CreateLoanResult } from "../../core/publizon/model";
 import { formatDate } from "../../core/utils/helpers/date";
 import { getPublizonErrorStatusText } from "../../core/utils/helpers/publizon";

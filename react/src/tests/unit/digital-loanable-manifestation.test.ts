@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onlineInternalModalId } from "../../apps/material/helper";
+import { onlineInternalModalId } from "../../core/utils/helpers/modal-ids";
 import { IdentifierTypeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { Manifestation } from "../../core/utils/types/entities";
 import { Pid } from "../../core/utils/types/ids";

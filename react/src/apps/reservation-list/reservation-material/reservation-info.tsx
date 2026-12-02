@@ -9,7 +9,8 @@ import { getPreferredBranch } from "../../../components/reservation/helper";
 import ReservationStatus from "./reservation-status";
 import { AgencyBranch } from "../../../core/fbs/model";
 import { getReservationStatusInfoLabel } from "../utils/helpers";
-import { getTotalHoldings, useGetHoldings } from "../../material/helper";
+import { useGetHoldings } from "../../../core/utils/useGetHoldings";
+import { getTotalHoldings } from "../../../core/utils/helpers/holdings";
 import { useConfig } from "../../../core/utils/config";
 
 interface ReservationInfoProps {

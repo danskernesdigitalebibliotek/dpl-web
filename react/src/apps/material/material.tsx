@@ -3,7 +3,7 @@ import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/
 import VariousIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import React, { useEffect, useState } from "react";
 import { useDeepCompareEffect, useUpdateEffect } from "react-use";
-import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
+import { hasCorrectAccessType } from "../../core/utils/helpers/manifestation-access";
 import MaterialDescription from "../../components/material/MaterialDescription";
 import MaterialDetailsList from "../../components/material/MaterialDetailsList";
 import MaterialHeader from "../../components/material/MaterialHeader";
@@ -28,14 +28,16 @@ import { WorkId } from "../../core/utils/types/ids";
 import { useGetWork } from "../../core/utils/useGetWork";
 import { useEditionSwitch } from "../../core/utils/useEditionSwitch";
 import {
-  divideManifestationsByMaterialType,
-  getBestMaterialTypeForWork,
   getDetailsListData,
-  getManifestationChildrenOrAdults,
-  getManifestationsOrderByTypeAndYear,
   isParallelReservation,
   getDisclosureOpenStatesFromUrl
 } from "./helper";
+import {
+  divideManifestationsByMaterialType,
+  getBestMaterialTypeForWork,
+  getManifestationsOrderByTypeAndYear
+} from "../../core/utils/helpers/manifestation-material-type";
+import { getManifestationChildrenOrAdults } from "../../core/utils/helpers/manifestation-fields";
 import MaterialDisclosure from "./MaterialDisclosure";
 import ArticleModals from "./ArticleModals";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";

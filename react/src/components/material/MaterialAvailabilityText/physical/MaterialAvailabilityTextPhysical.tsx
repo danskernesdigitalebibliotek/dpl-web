@@ -1,9 +1,9 @@
 import * as React from "react";
+import { useGetHoldings } from "../../../../core/utils/useGetHoldings";
 import {
   getTotalHoldings,
-  getTotalReservations,
-  useGetHoldings
-} from "../../../../apps/material/helper";
+  getTotalReservations
+} from "../../../../core/utils/helpers/holdings";
 import { convertPostIdsToFaustIds } from "../../../../core/utils/helpers/general";
 import { Pid } from "../../../../core/utils/types/ids";
 import StockAndReservationInfo from "../../StockAndReservationInfo";

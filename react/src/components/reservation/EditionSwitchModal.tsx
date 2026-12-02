@@ -3,10 +3,8 @@ import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 import MaterialMainfestationItem from "../material/MaterialMainfestationItem";
-import {
-  getManifestationsOrderByTypeAndYear,
-  editionSwitchModalId
-} from "../../apps/material/helper";
+import { editionSwitchModalId } from "../../core/utils/helpers/modal-ids";
+import { getManifestationsOrderByTypeAndYear } from "../../core/utils/helpers/manifestation-material-type";
 import { WorkId } from "../../core/utils/types/ids";
 import { Button } from "../Buttons/Button";
 import { materialIsFiction } from "../../core/utils/helpers/general";

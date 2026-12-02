@@ -23,13 +23,15 @@ import UserListItems from "./UserListItems";
 import ReservationSucces from "./ReservationSucces";
 import ReservationError from "./ReservationError";
 import {
-  getManifestationTitle,
-  getTotalHoldings,
-  getTotalReservations,
   reservationModalId,
-  editionSwitchModalId,
-  useGetHoldings
-} from "../../apps/material/helper";
+  editionSwitchModalId
+} from "../../core/utils/helpers/modal-ids";
+import { useGetHoldings } from "../../core/utils/useGetHoldings";
+import {
+  getTotalHoldings,
+  getTotalReservations
+} from "../../core/utils/helpers/holdings";
+import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
 import {
   getGetHoldingsLogisticsV1QueryKey,
   useAddReservationsV2

@@ -1,6 +1,9 @@
 import { AccessTypeCodeEnum } from "../../../core/dbc-gateway/generated/graphql";
 import { Manifestation } from "../../../core/utils/types/entities";
-import { hasCorrectAccessType, isArticle } from "./helper";
+import {
+  hasCorrectAccessType,
+  isArticle
+} from "../../../core/utils/helpers/manifestation-access";
 import {
   OnlineButtonType,
   resolveOnlineButtonType

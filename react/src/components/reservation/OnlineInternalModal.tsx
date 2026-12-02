@@ -1,5 +1,5 @@
 import React from "react";
-import { onlineInternalModalId } from "../../apps/material/helper";
+import { onlineInternalModalId } from "../../core/utils/helpers/modal-ids";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
 import { Manifestation } from "../../core/utils/types/entities";

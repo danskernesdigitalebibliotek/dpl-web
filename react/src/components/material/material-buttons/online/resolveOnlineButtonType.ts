@@ -11,7 +11,7 @@ import {
   hasCorrectAccessType,
   hasCorrectMaterialType,
   isArticle
-} from "../helper";
+} from "../../../../core/utils/helpers/manifestation-access";
 import {
   DigitalLoanableManifestation,
   getDigitalLoanableManifestation

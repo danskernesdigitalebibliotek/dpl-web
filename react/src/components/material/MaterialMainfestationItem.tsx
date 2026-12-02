@@ -34,7 +34,7 @@ import {
   getManifestationPublisher,
   getManifestationSource,
   getManifestationTitle
-} from "../../apps/material/helper";
+} from "../../core/utils/helpers/manifestation-fields";
 import {
   getCurrentUrlWithHash,
   createUrlHash,

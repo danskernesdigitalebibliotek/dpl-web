@@ -1,4 +1,4 @@
-import { Manifestation } from "../../../core/utils/types/entities";
+import { Manifestation } from "../../types/entities";
 
 export default {
   divideManifestationsByMaterialType: {

@@ -1,6 +1,6 @@
 import { useConfig } from "./config";
 import { getAllFaustIds } from "./helpers/general";
-import { useGetHoldings } from "../../apps/material/helper";
+import { useGetHoldings } from "./useGetHoldings";
 import { Manifestation } from "./types/entities";
 import { Pid } from "./types/ids";
 

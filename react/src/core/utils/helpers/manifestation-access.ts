@@ -1,6 +1,7 @@
-import { Manifestation } from "../../../core/utils/types/entities";
-import articleTypes from "../../../core/utils/types/article-types";
-import { AccessTypeCodeEnum } from "../../../core/dbc-gateway/generated/graphql";
+import { Manifestation } from "../types/entities";
+import articleTypes from "../types/article-types";
+import { AccessTypeCodeEnum } from "../../dbc-gateway/generated/graphql";
+import { ManifestationMaterialType } from "../types/material-type";
 
 export const hasCorrectAccess = (
   // TODO: This should be an enum or something more precise.
@@ -42,5 +43,31 @@ export const hasCorrectMaterialType = (
 export const isArticle = (manifestations: Manifestation[]) => {
   return articleTypes.some((type) =>
     hasCorrectMaterialType(type, manifestations)
+  );
+};
+
+export const isPhysical = (manifestations: Manifestation[]) => {
+  return manifestations.some((manifestation) => {
+    return manifestation.accessTypes.some((acc) => {
+      return acc.code === AccessTypeCodeEnum.Physical;
+    });
+  });
+};
+
+export const isPeriodical = (manifestations: Manifestation[]) => {
+  return (
+    hasCorrectMaterialType(
+      ManifestationMaterialType.magazine,
+      manifestations
+    ) ||
+    hasCorrectMaterialType(
+      ManifestationMaterialType.yearBook,
+      manifestations
+    ) ||
+    hasCorrectMaterialType(
+      ManifestationMaterialType.yearBookOnline,
+      manifestations
+    ) ||
+    hasCorrectMaterialType(ManifestationMaterialType.newspaper, manifestations)
   );
 };

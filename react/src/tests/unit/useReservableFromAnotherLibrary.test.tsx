@@ -7,7 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import useReservableFromAnotherLibrary from "../../core/utils/useReservableFromAnotherLibrary";
 import { Manifestation } from "../../core/utils/types/entities";
 import configReducer from "../../core/config.slice";
-import { useGetHoldings } from "../../apps/material/helper";
+import { useGetHoldings } from "../../core/utils/useGetHoldings";
 
 const queryClient = new QueryClient();
 
@@ -39,7 +39,7 @@ const Wrapper = ({ children }: { children: ReactNode }) => (
   </QueryClientProvider>
 );
 
-vi.mock("../../apps/material/helper", () => ({
+vi.mock("../../core/utils/useGetHoldings", () => ({
   useGetHoldings: vi.fn()
 }));
 

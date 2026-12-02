@@ -4,7 +4,7 @@ import {
   getDbcVerifiedSubjectsFirst,
   getLocalAgencySubjects,
   materialContainsDanish
-} from "../../apps/material/helper";
+} from "../../core/utils/helpers/work";
 import {
   constructDK5SearchUrl,
   constructGenreAndFormSearchUrl,

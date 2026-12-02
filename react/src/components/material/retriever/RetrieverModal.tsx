@@ -12,7 +12,7 @@ import useUserInfo from "../../../core/adgangsplatformen/useUserInfo";
 import {
   getManifestationAuthors,
   getManifestationTitle
-} from "../../../apps/material/helper";
+} from "../../../core/utils/helpers/manifestation-fields";
 import { isAnonymous } from "../../../core/utils/helpers/user";
 
 export const retrieverModalId = (pid: Pid) => `retriever-modal-${pid}`;

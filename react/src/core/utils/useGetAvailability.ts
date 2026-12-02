@@ -2,7 +2,7 @@ import { UseQueryOptions } from "@tanstack/react-query";
 import { getAvailabilityV3, useGetAvailabilityV3 } from "../fbs/fbs";
 import { UseConfigFunction } from "./config";
 import { FaustId } from "./types/ids";
-import { getBlacklistedQueryArgs } from "../../apps/material/helper";
+import { getBlacklistedQueryArgs } from "./helpers/holdings";
 
 const useGetAvailability = ({
   faustIds,

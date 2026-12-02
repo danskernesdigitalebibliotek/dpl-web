@@ -5,7 +5,7 @@ import { groupObjectArrayByProperty } from "../../../core/utils/helpers/general"
 import { FaustId } from "../../../core/utils/types/ids";
 import { GroupList, PeriodicalEdition } from "./helper";
 import MaterialPeriodicalSelect from "./MaterialPeriodicalSelect";
-import { useGetHoldings } from "../../../apps/material/helper";
+import { useGetHoldings } from "../../../core/utils/useGetHoldings";
 
 export interface MaterialPeriodicalProps {
   faustId: FaustId;

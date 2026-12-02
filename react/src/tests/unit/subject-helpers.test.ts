@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getDbcVerifiedSubjectsFirst,
   getLocalAgencySubjects
-} from "../../apps/material/helper";
+} from "../../core/utils/helpers/work";
 import { Work } from "../../core/utils/types/entities";
 import { Pid } from "../../core/utils/types/ids";
 

@@ -1,12 +1,12 @@
 import * as React from "react";
 import { FC } from "react";
 import { partition } from "lodash";
+import { useGetHoldings } from "../../core/utils/useGetHoldings";
 import {
   isAnyManifestationAvailableOnBranch,
-  totalAvailableMaterials,
-  totalBranchesHaveMaterial,
-  useGetHoldings
-} from "../../apps/material/helper";
+  totalBranchesHaveMaterial
+} from "./helper";
+import { totalAvailableMaterials } from "../../core/utils/helpers/holdings";
 import {
   convertPostIdToFaustId,
   creatorsToString,

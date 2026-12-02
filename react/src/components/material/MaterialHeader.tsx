@@ -20,13 +20,14 @@ import { Manifestation, Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "./periodical/helper";
 import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
+import { getWorkTitle } from "../../core/utils/helpers/work";
+import { getManifestationLanguageCode } from "../../core/utils/helpers/manifestation-fields";
+import { shouldShowMaterialAvailabilityText } from "./helper";
 import {
-  getManifestationLanguageCode,
-  getWorkTitle
-} from "../../apps/material/helper";
-import { isPeriodical, shouldShowMaterialAvailabilityText } from "./helper";
+  isPeriodical,
+  hasCorrectMaterialType
+} from "../../core/utils/helpers/manifestation-access";
 import { first } from "lodash";
-import { hasCorrectMaterialType } from "./material-buttons/helper";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useAddFavorite } from "../button-favourite/useAddFavorite";
 
