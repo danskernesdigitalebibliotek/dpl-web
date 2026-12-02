@@ -28,7 +28,7 @@ const getAppCategories = (type: string, id?: string) =>
 type Linkbox = {
   title: string;
   description: string;
-  linkPath: string;
+  linkUrl: string;
   linkTitle: string;
 };
 
@@ -36,7 +36,7 @@ const addGoLinkbox = (categoryAdd: GoCategoryAddPage, link: Linkbox) => {
   const linkbox = categoryAdd.addParagraph(GoLinkboxParagraph);
   linkbox.fillTitle(link.title);
   linkbox.fillDescription(link.description);
-  linkbox.fillLink(link.linkPath, link.linkTitle);
+  linkbox.fillLink(link.linkUrl, link.linkTitle);
 };
 
 // Both the categories and the articles they link to.
@@ -72,7 +72,7 @@ describe('Mobile app API: getAppCategories', () => {
 
     getNode(articleTitle).then((article) => {
       const categoryAdd = GoCategoryAddPage.add(categoryTitle);
-      addGoLinkbox(categoryAdd, { ...link, linkPath: article.path });
+      addGoLinkbox(categoryAdd, { ...link, linkUrl: article.path });
 
       categoryAdd.save();
       cy.contains(`GO category ${categoryTitle} has been created.`);
@@ -110,12 +110,61 @@ describe('Mobile app API: getAppCategories', () => {
                     description: link.description,
                     image: null,
                     contentId: article.id,
+                    url: null,
                     linkTitle: link.linkTitle,
                   },
                 ],
               },
             ],
           });
+        });
+      });
+    });
+  });
+
+  it('returns a GO category with a linkbox to an external URL', () => {
+    const runId = Date.now();
+    const categoryTitle = `${titlePrefix} category ${runId}`;
+    const link = {
+      title: `Linkbox ${runId}`,
+      description: `Beskrivelse ${runId}`,
+      linkUrl: `https://example.com/${runId}`,
+      linkTitle: `Link ${runId}`,
+    };
+
+    const categoryAdd = GoCategoryAddPage.add(categoryTitle);
+    addGoLinkbox(categoryAdd, link);
+
+    categoryAdd.save();
+    cy.contains(`GO category ${categoryTitle} has been created.`);
+
+    getNode(categoryTitle).then((category) => {
+      getAppCategories('BIBLOGO', category.id).then(({ data }) => {
+        const icon = data.getAppCategories[0]?.icon;
+
+        // The app opens url instead, as there is no content to pass to
+        // getAppPage.
+        expect(data).to.deep.equal({
+          getAppCategories: [
+            {
+              id: category.id,
+              title: categoryTitle,
+              icon,
+              elements: [
+                {
+                  __typename: 'AppContentElementGoLinkbox',
+                  id: category.paragraphs[0].id,
+                  title: link.title,
+                  color: null,
+                  description: link.description,
+                  image: null,
+                  contentId: null,
+                  url: link.linkUrl,
+                  linkTitle: link.linkTitle,
+                },
+              ],
+            },
+          ],
         });
       });
     });
@@ -198,7 +247,7 @@ describe('Mobile app API: getAppCategories', () => {
       addGoLinkbox(categoryAdd, {
         title: `Linkbox ${runId}`,
         description: `Beskrivelse ${runId}`,
-        linkPath: article.path,
+        linkUrl: article.path,
         linkTitle: `Link ${runId}`,
       });
 
