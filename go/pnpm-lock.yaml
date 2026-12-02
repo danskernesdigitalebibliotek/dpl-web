@@ -93,8 +93,8 @@ importers:
         specifier: ^6.1.6
         version: 6.1.6(@types/react@19.3.3)(react@19.3.1)
       react-parallax-tilt:
-        specifier: ^1.7.361
-        version: 1.7.361(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^1.7.363
+        version: 1.7.363(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       replace-in-file:
         specifier: ^9.0.0
         version: 9.0.0
@@ -8699,8 +8699,8 @@ packages:
   react-is@19.3.0:
     resolution: {integrity: sha512-UpMYezM4v5/18F28aC66AEsjXIgE02kyEMH6yLdgLXu/UTfa1Ntwck/nNLrbqJsEXW7gPb0coNO9FQse9WTovA==}
 
-  react-parallax-tilt@1.7.361:
-    resolution: {integrity: sha512-fq3W0duU0lVE6Ks8vYjP756f6YcJ04Em03y4UYAEx1XMQKQX5DNeylitOO0ObSZUYrLciFjBalsM/7cNpgydnA==}
+  react-parallax-tilt@1.7.363:
+    resolution: {integrity: sha512-/RI2pt5bp+tDffjTxyPZi/w8FP1g09Dd1a1gf6CZ//FQZhNK3OTohs8dD7H6y3+TLSI9yBDZAEutx8ntOsL6sw==}
     peerDependencies:
       react: ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -19768,7 +19768,7 @@ snapshots:
 
   react-is@19.3.0: {}
 
-  react-parallax-tilt@1.7.361(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-parallax-tilt@1.7.363(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
