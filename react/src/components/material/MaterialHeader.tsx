@@ -1,107 +1,40 @@
-import React, { useId } from "react";
-import { useDeepCompareEffect } from "react-use";
-import {
-  convertPostIdToFaustId,
-  getManifestationsPids,
-  getWorkPid
-} from "../../core/utils/helpers/general";
-import {
-  getMaterialType,
-  getMaterialTypes
-} from "../../core/utils/helpers/manifestation-material-type";
-import { AvailabilityLabels } from "../availability-label/availability-labels";
-import ButtonFavourite from "../button-favourite/button-favourite";
-import { Cover } from "../cover/cover";
-import MaterialAvailabilityText from "./MaterialAvailabilityText/MaterialAvailabilityText";
-import MaterialHeaderText from "./MaterialHeaderText";
-import MaterialButtons from "./material-buttons/MaterialButtons";
-import { resolveMaterialButtonsType } from "./material-buttons/resolveMaterialButtonsType";
-import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
-import MaterialPeriodical from "./periodical/MaterialPeriodical";
-import { Manifestation, Work } from "../../core/utils/types/entities";
-import { PeriodicalEdition } from "./periodical/helper";
-import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
-import { statistics } from "../../core/statistics/statistics";
-import { getWorkTitle } from "../../core/utils/helpers/work";
+import React, { FC, ReactNode } from "react";
 import { getManifestationLanguageCode } from "../../core/utils/helpers/manifestation-fields";
-import { shouldShowMaterialAvailabilityText } from "./helper";
-import {
-  isPeriodical,
-  hasCorrectMaterialType
-} from "../../core/utils/helpers/manifestation-access";
-import { first } from "lodash";
-import { ManifestationMaterialType } from "../../core/utils/types/material-type";
+import { getWorkTitle } from "../../core/utils/helpers/work";
+import { Manifestation, Work } from "../../core/utils/types/entities";
+import ButtonFavourite from "../button-favourite/button-favourite";
 import { useAddFavorite } from "../button-favourite/useAddFavorite";
+import { Cover } from "../cover/cover";
+import MaterialHeaderText from "./MaterialHeaderText";
 
-interface MaterialHeaderProps {
+type MaterialHeaderProps = {
   work: Work;
   selectedManifestations: Manifestation[];
-  onSelectMaterialType: (materialType: string) => void;
-  selectedPeriodical: PeriodicalEdition | null;
-  selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void;
-  isGlobalMaterial: boolean;
-}
+  materialTitleId: string;
+  availabilityLabels: ReactNode;
+  children: ReactNode;
+};
 
-const MaterialHeader: React.FC<MaterialHeaderProps> = ({
-  work: {
-    creators,
-    manifestations: { all: manifestations, bestRepresentation },
-    workId: wid
-  },
+/**
+ * The top of the material page: cover, title and creators, with room for the
+ * material type labels and for whatever can be done with the material.
+ */
+const MaterialHeader: FC<MaterialHeaderProps> = ({
   work,
   selectedManifestations,
-  onSelectMaterialType,
-  selectedPeriodical,
-  selectPeriodicalHandler,
-  isGlobalMaterial
+  materialTitleId,
+  availabilityLabels,
+  children
 }) => {
-  const materialTitleId = useId();
+  const {
+    creators,
+    manifestations: { bestRepresentation },
+    workId
+  } = work;
   const addToListRequest = useAddFavorite({ app: "material" });
   const title = getWorkTitle(work);
-  const pid = getWorkPid(work);
-  const coverPids = getManifestationsPids(selectedManifestations);
-  const { collectPageStatistics } = useCollectPageStatistics();
-  // This is used to track whether the user is changing between material types or just clicking the same button over
-  const manifestationMaterialTypes = getMaterialTypes(selectedManifestations);
-
+  const coverPids = selectedManifestations.map(({ pid }) => pid);
   const languageCode = getManifestationLanguageCode(selectedManifestations);
-
-  const isYearbook =
-    hasCorrectMaterialType(
-      ManifestationMaterialType.yearBook,
-      manifestations
-    ) ||
-    hasCorrectMaterialType(
-      ManifestationMaterialType.yearBookOnline,
-      manifestations
-    );
-
-  useDeepCompareEffect(() => {
-    collectPageStatistics({
-      ...statistics.materialType,
-      trackedData: manifestationMaterialTypes.join(", ")
-    });
-    collectPageStatistics({
-      ...statistics.materialSource,
-      trackedData: first(first(selectedManifestations)?.source) ?? "No source"
-    });
-    // We just want to track if the currently selected manifestation changes (which should be once - on initial render)
-    // and when the currently selected manifestation's material type changes - on availability button click.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [manifestationMaterialTypes]);
-
-  const buttonsType = resolveMaterialButtonsType(selectedManifestations);
-  // The manifestation the buttons lend, so the availability text asks about it too.
-  const loanableManifestation =
-    buttonsType?.type === "online" && buttonsType.online.type === "internal"
-      ? buttonsType.online.loanableManifestation
-      : null;
-
-  const materialUnavailableNotice = (
-    <div className="material-header__button">
-      <MaterialUnavailableNotice />
-    </div>
-  );
 
   return (
     <header className="border-bottom">
@@ -121,69 +54,20 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
           className="material-header__content"
         >
           <ButtonFavourite
-            title={String(title)}
-            id={wid}
+            title={title}
+            id={workId}
             addToListRequest={addToListRequest}
           />
           <MaterialHeaderText
-            title={String(title)}
+            title={title}
             creators={creators}
             languageCode={languageCode}
             materialTitleId={materialTitleId}
           />
           <div className="material-header__availability-label">
-            {!isGlobalMaterial && (
-              <AvailabilityLabels
-                cursorPointer
-                workId={wid}
-                manifestations={manifestations}
-                selectedMaterialType={getMaterialType(selectedManifestations)}
-                onSelectMaterialType={onSelectMaterialType}
-              />
-            )}
+            {availabilityLabels}
           </div>
-          {/* Global works are not in the library's own catalogue, so they can
-              neither be reserved nor loaned here. They only get the notice. */}
-          {isGlobalMaterial && materialUnavailableNotice}
-          {!isGlobalMaterial && (
-            <>
-              {isPeriodical(selectedManifestations) && (
-                <MaterialPeriodical
-                  faustId={convertPostIdToFaustId(pid)}
-                  selectedPeriodical={selectedPeriodical}
-                  selectPeriodicalHandler={selectPeriodicalHandler}
-                  isYearbook={isYearbook}
-                />
-              )}
-              {buttonsType ? (
-                <div className="material-header__button">
-                  <MaterialButtons
-                    type={buttonsType}
-                    manifestations={selectedManifestations}
-                    workId={wid}
-                    dataCy="material-header-buttons"
-                    materialTitleId={materialTitleId}
-                  />
-                </div>
-              ) : (
-                materialUnavailableNotice
-              )}
-              {/* MaterialAvailabilityText is only shown for:
-                - online manifestations the buttons lend
-                - physical manifestations
-                - that are not periodical or articles
-              */}
-              {shouldShowMaterialAvailabilityText(
-                selectedManifestations,
-                loanableManifestation
-              ) && (
-                <MaterialAvailabilityText
-                  manifestations={selectedManifestations}
-                  loanableManifestation={loanableManifestation}
-                />
-              )}
-            </>
-          )}
+          {children}
         </div>
       </div>
     </header>

@@ -30,6 +30,21 @@ describe("Material buttons", () => {
   });
 
   it("Renders a reservation button for physical materials with material type", () => {
+    // Both physical editions can be reserved: the book and the audiobook on CD.
+    cy.intercept("GET", "**/availability/v3?recordid=**", [
+      {
+        available: true,
+        recordId: "52557240",
+        reservable: true,
+        reservations: 2
+      },
+      {
+        available: true,
+        recordId: "52643414",
+        reservable: true,
+        reservations: 0
+      }
+    ]);
     cy.visit("/iframe.html?id=apps-material--default&viewMode=story&type=bog")
       .getBySel("material-description")
       .scrollIntoView({ duration: 300 });
@@ -93,7 +108,7 @@ describe("Material buttons", () => {
       .scrollIntoView({ duration: 300 });
 
     cy.getBySel("availability-label").contains("film (online)").first().click();
-    cy.getBySel("material-buttons-online-external").contains(
+    cy.getBySel("material-header-buttons-online-external").contains(
       "Go to filmstriben"
     );
   });
@@ -111,7 +126,9 @@ describe("Material buttons", () => {
       .scrollIntoView({ duration: 300 });
 
     cy.getBySel("availability-label").contains("artikel (online)");
-    cy.getBySel("material-buttons-online-external").contains("See online");
+    cy.getBySel("material-header-buttons-online-external").contains(
+      "See online"
+    );
   });
 
   it.skip("Renders the correct action button for online audio books", () => {

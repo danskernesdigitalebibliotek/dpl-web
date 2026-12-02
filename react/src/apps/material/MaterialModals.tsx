@@ -1,75 +1,128 @@
 import React, { FC } from "react";
-import OnlineInternalModal from "../../components/reservation/OnlineInternalModal";
-import EditionSwitchModal from "../../components/reservation/EditionSwitchModal";
+import { uniqBy } from "lodash";
+import DigitalModal from "../../components/material/digital-modal/DigitalModal";
+import { Edition } from "../../components/material/EditionList";
 import { PeriodicalEdition } from "../../components/material/periodical/helper";
-import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
-import { PatronV5 } from "../../core/fbs/model";
-import { hasCorrectAccessType } from "../../core/utils/helpers/manifestation-access";
-import { Manifestation, Work } from "../../core/utils/types/entities";
-import ArticleModals from "./ArticleModals";
-import { isParallelReservation } from "./helper";
+import RetrieverModal from "../../components/material/retriever/RetrieverModal";
+import EditionSwitchModal from "../../components/reservation/EditionSwitchModal";
+import OnlineInternalModal from "../../components/reservation/OnlineInternalModal";
+import { AvailabilityV3 } from "../../core/fbs/model";
+import {
+  getMaterialActionKey,
+  MaterialAction
+} from "../../core/utils/helpers/material-action";
+import { Loadable } from "../../core/utils/helpers/physical-reservation";
+import { Work } from "../../core/utils/types/entities";
+import {
+  canActAsPatron,
+  PatronSession,
+  Residency
+} from "../../core/utils/usePatronSession";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
+
+type ReservePhysicalAction = Extract<
+  MaterialAction,
+  { kind: "reserve-physical" }
+>;
 
 type MaterialModalsProps = {
   work: Work;
-  selectedManifestations: Manifestation[];
-  patron: PatronV5 | undefined;
+  /** Every action a button on the page can carry out. */
+  actions: MaterialAction[];
+  editions: Edition[];
+  session: PatronSession;
+  residency: Residency;
+  physicalAvailability: Loadable<AvailabilityV3[]>;
   selectedPeriodical: PeriodicalEdition | null;
   setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
-  handleReserveFirstAvailable: () => void;
+  onSwitchEdition: (reservation: ReservePhysicalAction) => void;
+  onReserveFirstAvailable: () => void;
 };
 
-/** Every modal the buttons on the material page can open. */
+/**
+ * The modals behind the buttons of the material page. They are derived from
+ * the same actions as the buttons, so a button always has a modal to open.
+ */
 const MaterialModals: FC<MaterialModalsProps> = ({
   work,
-  selectedManifestations,
-  patron,
+  actions,
+  editions,
+  session,
+  residency,
+  physicalAvailability,
   selectedPeriodical,
   setSelectedPeriodical,
-  handleReserveFirstAvailable
+  onSwitchEdition,
+  onReserveFirstAvailable
 }) => {
   const { workId } = work;
+  const distinctActions = uniqBy(actions, getMaterialActionKey);
+
+  const renderModals = (action: MaterialAction) => {
+    switch (action.kind) {
+      case "reserve-physical":
+        return (
+          <ReservationFindOnShelfModals
+            session={session}
+            manifestations={action.manifestations}
+            physicalAvailability={physicalAvailability}
+            selectedPeriodical={selectedPeriodical}
+            setSelectedPeriodical={setSelectedPeriodical}
+            onSwitchEdition={() => onSwitchEdition(action)}
+            work={work}
+          />
+        );
+
+      case "loan-digital":
+        return (
+          <OnlineInternalModal
+            workId={workId}
+            loanableManifestation={action.loanableManifestation}
+          />
+        );
+
+      case "order-digital-article":
+        return (
+          canActAsPatron(session) && (
+            <DigitalModal
+              pid={action.manifestation.pid}
+              workId={workId}
+              patronEmail={session.patron?.emailAddress ?? ""}
+            />
+          )
+        );
+
+      case "read-retriever-article":
+        return (
+          canActAsPatron(session) && (
+            <RetrieverModal
+              manifestation={action.manifestation}
+              retrieverId={action.retrieverId}
+              residency={residency}
+            />
+          )
+        );
+
+      case "open-external-link":
+      case "unavailable":
+        return null;
+    }
+  };
 
   return (
     <>
-      {work.manifestations.all.map((manifestation) => (
-        <React.Fragment key={manifestation.pid}>
-          {hasCorrectAccessType(AccessTypeCodeEnum.Online, [manifestation]) ? (
-            <OnlineInternalModal
-              workId={workId}
-              manifestation={manifestation}
-            />
-          ) : (
-            <ReservationFindOnShelfModals
-              patron={patron}
-              manifestations={[manifestation]}
-              selectedPeriodical={selectedPeriodical}
-              work={work}
-              setSelectedPeriodical={setSelectedPeriodical}
-            />
-          )}
-          <ArticleModals
-            patron={patron}
-            manifestation={manifestation}
-            workId={workId}
-          />
+      {distinctActions.map((action) => (
+        <React.Fragment key={getMaterialActionKey(action)}>
+          {renderModals(action)}
         </React.Fragment>
       ))}
-      {/* A reservation across all editions of the selected material type
-          needs modals of its own, next to the ones for each edition. */}
-      {isParallelReservation(selectedManifestations) && (
-        <ReservationFindOnShelfModals
-          patron={patron}
-          manifestations={selectedManifestations}
-          selectedPeriodical={selectedPeriodical}
-          work={work}
-          setSelectedPeriodical={setSelectedPeriodical}
-        />
-      )}
       <EditionSwitchModal
         work={work}
-        workId={workId}
-        handleReserveFirstAvailable={handleReserveFirstAvailable}
+        editions={editions}
+        session={session}
+        residency={residency}
+        physicalAvailability={physicalAvailability}
+        onReserveFirstAvailable={onReserveFirstAvailable}
       />
     </>
   );

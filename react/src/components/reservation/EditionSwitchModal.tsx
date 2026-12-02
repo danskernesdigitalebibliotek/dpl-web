@@ -1,32 +1,36 @@
 import React from "react";
+import { AvailabilityV3 } from "../../core/fbs/model";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
-import MaterialMainfestationItem from "../material/MaterialMainfestationItem";
+import { Work } from "../../core/utils/types/entities";
 import { editionSwitchModalId } from "../../core/utils/helpers/modal-ids";
-import { getManifestationsOrderByTypeAndYear } from "../../core/utils/helpers/manifestation-material-type";
-import { WorkId } from "../../core/utils/types/ids";
+import { Loadable } from "../../core/utils/helpers/physical-reservation";
+import { PatronSession, Residency } from "../../core/utils/usePatronSession";
 import { Button } from "../Buttons/Button";
 import { materialIsFiction } from "../../core/utils/helpers/general";
+import EditionList, { Edition } from "../material/EditionList";
 
 export type EditionSwitchModalProps = {
   work: Work;
-  workId: WorkId;
-  handleReserveFirstAvailable: () => void;
+  editions: Edition[];
+  session: PatronSession;
+  residency: Residency;
+  physicalAvailability: Loadable<AvailabilityV3[]>;
+  onReserveFirstAvailable: () => void;
   dataCy?: string;
 };
 
+/** Lets a patron who is making a reservation pick another edition. */
 const EditionSwitchModal = ({
   work,
-  workId,
-  handleReserveFirstAvailable,
+  editions,
+  session,
+  residency,
+  physicalAvailability,
+  onReserveFirstAvailable,
   dataCy
 }: EditionSwitchModalProps) => {
   const t = useText();
-
-  const allManifestations = getManifestationsOrderByTypeAndYear(
-    work.manifestations.all
-  );
 
   const editionButtonText = materialIsFiction(work)
     ? t("editionSwitchButtonFictionText")
@@ -62,19 +66,17 @@ const EditionSwitchModal = ({
                 variant="filled"
                 collapsible={false}
                 size="small"
-                onClick={handleReserveFirstAvailable}
+                onClick={onReserveFirstAvailable}
               />
             </div>
-            {allManifestations.map((manifestation: Manifestation) => {
-              return (
-                <MaterialMainfestationItem
-                  key={manifestation.pid}
-                  manifestation={manifestation}
-                  workId={workId}
-                  isEditionPicker
-                />
-              );
-            })}
+            <EditionList
+              editions={editions}
+              placement="edition-picker"
+              physicalAvailability={physicalAvailability}
+              session={session}
+              residency={residency}
+              workId={work.workId}
+            />
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import React, { useState, FC, useEffect } from "react";
+import React, { FC } from "react";
 import {
   AccessUrl,
   MaterialType
@@ -22,7 +22,7 @@ export interface MaterialButtonOnlineExternalProps {
   ariaLabelledBy: string;
 }
 
-export const getOnlineMaterialType = (
+const getOnlineMaterialType = (
   sourceName: AccessUrl["origin"],
   materialTypes: MaterialType["materialTypeSpecific"]["display"][]
 ) => {
@@ -40,7 +40,7 @@ export const getOnlineMaterialType = (
 };
 
 const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
-  externalUrl = "",
+  externalUrl,
   origin,
   size,
   trackOnlineView,
@@ -48,29 +48,11 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
   dataCy = "material-button-online-external",
   ariaLabelledBy
 }) => {
-  const [translatedUrl, setTranslatedUrl] = useState<URL>(new URL(externalUrl));
-  const [urlWasTranslated, setUrlWasTranslated] = useState<boolean | null>(
-    null
-  );
   const t = useText();
-  const { data, error } = useProxyUrlGET(
-    { url: externalUrl },
-    { query: { enabled: urlWasTranslated === null && externalUrl.length > 0 } }
-  );
-
-  // Update translatedUrl and reset urlWasTranslated when externalUrl changes
-  useEffect(() => {
-    setTranslatedUrl(new URL(externalUrl));
-    setUrlWasTranslated(null);
-  }, [externalUrl]);
-
-  // Handle URL translation when data or error changes
-  useEffect(() => {
-    if (!urlWasTranslated && !error && data?.data?.url) {
-      setTranslatedUrl(new URL(data.data.url));
-      setUrlWasTranslated(true);
-    }
-  }, [data, error, urlWasTranslated]);
+  // Some links have to go through the library's proxy. When the proxy has no
+  // answer the link is used as it is.
+  const { data, isLoading } = useProxyUrlGET({ url: externalUrl });
+  const proxiedUrl = data?.data?.url;
 
   const label = (
     sourceName: AccessUrl["origin"],
@@ -87,13 +69,13 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
     }
   };
 
-  if (urlWasTranslated === null && !error) {
+  if (isLoading) {
     return <MaterialButtonLoading size={size || "large"} />;
   }
 
   return (
     <LinkButton
-      url={translatedUrl}
+      url={new URL(proxiedUrl ?? externalUrl)}
       buttonType="external-link"
       variant="filled"
       size={size || "large"}

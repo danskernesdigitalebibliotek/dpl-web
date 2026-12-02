@@ -1,8 +1,10 @@
+import { first } from "lodash";
 import { useDeepCompareEffect } from "react-use";
 import { statistics } from "../../core/statistics/statistics";
 import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
 import { getManifestationChildrenOrAdults } from "../../core/utils/helpers/manifestation-fields";
-import { Work } from "../../core/utils/types/entities";
+import { getMaterialTypes } from "../../core/utils/helpers/manifestation-material-type";
+import { Manifestation, Work } from "../../core/utils/types/entities";
 
 /** Collects the page statistics that describe the work itself. */
 export const useMaterialPageStatistics = (work: Work) => {
@@ -47,4 +49,25 @@ export const useMaterialPageStatistics = (work: Work) => {
     // In this case we only want to track once - on work data load
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [work]);
+};
+
+/** Collects the page statistics that describe the selected material type. */
+export const useSelectionStatistics = (
+  selectedManifestations: Manifestation[]
+) => {
+  const { collectPageStatistics } = useCollectPageStatistics();
+  const materialTypes = getMaterialTypes(selectedManifestations);
+
+  useDeepCompareEffect(() => {
+    collectPageStatistics({
+      ...statistics.materialType,
+      trackedData: materialTypes.join(", ")
+    });
+    collectPageStatistics({
+      ...statistics.materialSource,
+      trackedData: first(first(selectedManifestations)?.source) ?? "No source"
+    });
+    // Tracked once per selected material type, not per render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [materialTypes]);
 };

@@ -1,48 +1,63 @@
 import React from "react";
-import ReservationModal from "../../components/reservation/ReservationModal";
-import FindOnShelfModal from "../../components/find-on-shelf/FindOnShelfModal";
-import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
-import { PatronV5 } from "../../core/fbs/model";
-import { Manifestation, Work } from "../../core/utils/types/entities";
-import { PeriodicalEdition } from "../../components/material/periodical/helper";
-import { getWorkTitle } from "../../core/utils/helpers/work";
-import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
 import { first } from "lodash";
+import FindOnShelfModal from "../../components/find-on-shelf/FindOnShelfModal";
+import { PeriodicalEdition } from "../../components/material/periodical/helper";
+import ReservationModal from "../../components/reservation/ReservationModal";
+import { AvailabilityV3 } from "../../core/fbs/model";
+import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
+import { Loadable } from "../../core/utils/helpers/physical-reservation";
+import { getWorkTitle } from "../../core/utils/helpers/work";
+import { Manifestation, Work } from "../../core/utils/types/entities";
+import {
+  canActAsPatron,
+  PatronSession
+} from "../../core/utils/usePatronSession";
 
-export interface ReservationFindOnShelfModalsProps {
-  patron: PatronV5 | undefined;
+export type ReservationFindOnShelfModalsProps = {
+  session: PatronSession;
   manifestations: Manifestation[];
+  physicalAvailability: Loadable<AvailabilityV3[]>;
   selectedPeriodical: PeriodicalEdition | null;
   setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
+  onSwitchEdition: () => void;
   work: Work;
-}
+};
 
+/** The two modals behind the buttons of a physical material. */
 const ReservationFindOnShelfModals: React.FC<
   ReservationFindOnShelfModalsProps
 > = ({
-  patron,
+  session,
   manifestations,
+  physicalAvailability,
   selectedPeriodical,
   setSelectedPeriodical,
+  onSwitchEdition,
   work
 }) => {
-  const isUserBlocked = !!(patron && isBlocked(patron));
+  const coversSeveralEditions = manifestations.length > 1;
+  const firstManifestation = first(manifestations);
   const title =
-    manifestations.length > 1
+    coversSeveralEditions || !firstManifestation
       ? getWorkTitle(work)
-      : getManifestationTitle(first(manifestations)!);
+      : getManifestationTitle(firstManifestation);
   const authors =
-    manifestations.length > 1 ? work.creators : manifestations[0].creators;
+    coversSeveralEditions || !firstManifestation
+      ? work.creators
+      : firstManifestation.creators;
 
   return (
     <>
-      {!isAnonymous() && !isUserBlocked && (
+      {canActAsPatron(session) && (
         <ReservationModal
           selectedManifestations={manifestations}
           selectedPeriodical={selectedPeriodical}
+          physicalAvailability={physicalAvailability}
+          patron={session.patron}
+          onSwitchEdition={onSwitchEdition}
           work={work}
           dataCy={
-            manifestations.length > 1 ? "reservation-modal-parallel" : undefined
+            coversSeveralEditions ? "reservation-modal-parallel" : undefined
           }
         />
       )}

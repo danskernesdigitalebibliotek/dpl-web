@@ -4,7 +4,7 @@ import {
   LinkStatusEnum
 } from "../../core/dbc-gateway/generated/graphql";
 import { Manifestation } from "../../core/utils/types/entities";
-import { resolveMaterialButtonsType } from "../../components/material/material-buttons/resolveMaterialButtonsType";
+import { resolveMaterialAction } from "../../core/utils/helpers/material-action";
 
 const manifestationWith = ({
   accessTypes,
@@ -16,6 +16,7 @@ const manifestationWith = ({
   materialType?: string;
 }) =>
   ({
+    pid: "870970-basis:12345678",
     access,
     accessTypes: accessTypes.map((code) => ({ code })),
     identifiers: [],
@@ -30,42 +31,45 @@ const activeAccessUrl = {
   loginRequired: false
 } as const;
 
-describe("resolveMaterialButtonsType", () => {
-  it("resolves physical for a physical book", () => {
-    const result = resolveMaterialButtonsType([
+describe("resolveMaterialAction", () => {
+  it("resolves a physical reservation for a physical book", () => {
+    const result = resolveMaterialAction([
       manifestationWith({ accessTypes: [AccessTypeCodeEnum.Physical] })
     ]);
 
-    expect(result).toEqual({ type: "physical" });
+    expect(result).toMatchObject({
+      kind: "reserve-physical",
+      faustIds: ["12345678"]
+    });
   });
 
-  it("resolves online with the concrete online button for an online material", () => {
-    const result = resolveMaterialButtonsType([
+  it("resolves the concrete online action for an online material", () => {
+    const result = resolveMaterialAction([
       manifestationWith({
         accessTypes: [AccessTypeCodeEnum.Online],
         access: [activeAccessUrl]
       })
     ]);
 
-    expect(result).toMatchObject({
-      type: "online",
-      online: { type: "external" }
-    });
+    expect(result).toMatchObject({ kind: "open-external-link" });
   });
 
   it("prefers physical when a non-article carries both access types", () => {
-    const result = resolveMaterialButtonsType([
+    const result = resolveMaterialAction([
       manifestationWith({
         accessTypes: [AccessTypeCodeEnum.Physical, AccessTypeCodeEnum.Online],
         access: [activeAccessUrl]
       })
     ]);
 
-    expect(result).toEqual({ type: "physical" });
+    expect(result).toMatchObject({
+      kind: "reserve-physical",
+      faustIds: ["12345678"]
+    });
   });
 
-  it("resolves online for a paper article with a digital article service", () => {
-    const result = resolveMaterialButtonsType([
+  it("resolves a digital article order for a paper article with a digital article service", () => {
+    const result = resolveMaterialAction([
       manifestationWith({
         accessTypes: [AccessTypeCodeEnum.Physical, AccessTypeCodeEnum.Online],
         access: [{ __typename: "DigitalArticleService", issn: "1234-5678" }],
@@ -73,28 +77,25 @@ describe("resolveMaterialButtonsType", () => {
       })
     ]);
 
-    expect(result).toEqual({
-      type: "online",
-      online: { type: "digital-article" }
-    });
+    expect(result).toMatchObject({ kind: "order-digital-article" });
   });
 
   it("resolves to nothing for a physical material whose only access url is broken and has no physical access", () => {
-    const result = resolveMaterialButtonsType([
+    const result = resolveMaterialAction([
       manifestationWith({
         accessTypes: [AccessTypeCodeEnum.Online],
         access: [{ ...activeAccessUrl, status: LinkStatusEnum.Broken }]
       })
     ]);
 
-    expect(result).toBeNull();
+    expect(result).toEqual({ kind: "unavailable" });
   });
 
   it("resolves to nothing when there is no access at all", () => {
-    const result = resolveMaterialButtonsType([
+    const result = resolveMaterialAction([
       manifestationWith({ accessTypes: [] })
     ]);
 
-    expect(result).toBeNull();
+    expect(result).toEqual({ kind: "unavailable" });
   });
 });

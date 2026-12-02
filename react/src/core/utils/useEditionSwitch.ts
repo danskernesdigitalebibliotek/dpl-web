@@ -1,54 +1,36 @@
 import { useModalButtonHandler } from "./modal";
 import { useModalIdsToCloseForReservation } from "./useModalIdsToCloseForReservation";
 import { useUrls } from "./url";
-import { hasCorrectAccessType } from "./helpers/manifestation-access";
-import { AccessTypeCodeEnum } from "../dbc-gateway/generated/graphql";
-import { reservationModalId, onlineInternalModalId } from "./helpers/modal-ids";
-import { getAllFaustIds } from "./helpers/general";
-import { Manifestation } from "./types/entities";
-import { getDigitalLoanableManifestation } from "./helpers/digital-loanable-manifestation";
+import { MaterialAction } from "./helpers/material-action";
+import { onlineInternalModalId, reservationModalId } from "./helpers/modal-ids";
 
 /**
- * Custom hook that creates a handler for edition switch modal reservation logic.
- * Determines the appropriate reservation modal to open based on the
- * manifestation's access type (physical vs digital).
+ * Creates the handler behind "reserve the first available edition": it opens
+ * the modal that carries out the given action, in place of the reservation
+ * modals that are open.
  */
-export const useEditionSwitch = (selectedManifestations: Manifestation[]) => {
+export const useEditionSwitch = (action: MaterialAction) => {
   const { openGuarded } = useModalButtonHandler();
   const modalsToClose = useModalIdsToCloseForReservation();
   const u = useUrls();
   const authUrl = u("authUrl");
 
-  const handleReserveFirstAvailable = () => {
-    if (!selectedManifestations.length) return;
-
-    const faustIds = getAllFaustIds(selectedManifestations);
-
-    const isPhysical = hasCorrectAccessType(
-      AccessTypeCodeEnum.Physical,
-      selectedManifestations
-    );
-
-    if (isPhysical) {
-      openGuarded({
-        authUrl,
-        modalId: reservationModalId(faustIds),
-        options: { modalsToClose }
-      });
-      return;
+  const getModalId = () => {
+    switch (action.kind) {
+      case "reserve-physical":
+        return reservationModalId(action.faustIds);
+      case "loan-digital":
+        return onlineInternalModalId(action.loanableManifestation);
+      default:
+        return null;
     }
+  };
 
-    // Only a manifestation we can lend has a loan modal to open.
-    const loanableManifestation = getDigitalLoanableManifestation(
-      selectedManifestations
-    );
-    if (!loanableManifestation) return;
+  const handleReserveFirstAvailable = () => {
+    const modalId = getModalId();
+    if (!modalId) return;
 
-    openGuarded({
-      authUrl,
-      modalId: onlineInternalModalId(loanableManifestation),
-      options: { modalsToClose }
-    });
+    openGuarded({ authUrl, modalId, options: { modalsToClose } });
   };
 
   return { handleReserveFirstAvailable };

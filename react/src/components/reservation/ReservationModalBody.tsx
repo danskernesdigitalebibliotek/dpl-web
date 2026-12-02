@@ -2,45 +2,42 @@ import React, { useState } from "react";
 import { first } from "lodash";
 import Various from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import { useQueryClient } from "@tanstack/react-query";
-import { useModalButtonHandler } from "../../core/utils/modal";
 import {
   convertPostIdsToFaustIds,
   getAllPids,
   getWorkPid,
   materialIsFiction
 } from "../../core/utils/helpers/general";
-import { getMaterialType } from "../../core/utils/helpers/manifestation-material-type";
+import {
+  filterManifestationsByType,
+  getMaterialType
+} from "../../core/utils/helpers/manifestation-material-type";
 import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
 import { Cover } from "../cover/cover";
 import ReservationFormListItem from "./ReservationFormListItem";
 import {
   AgencyBranch,
-  HoldingsForBibliographicalRecordLogisticsV1,
+  AvailabilityV3,
   ReservationResponseV2
 } from "../../core/fbs/model";
 import UserListItems from "./UserListItems";
 import ReservationSucces from "./ReservationSucces";
 import ReservationError from "./ReservationError";
-import {
-  reservationModalId,
-  editionSwitchModalId
-} from "../../core/utils/helpers/modal-ids";
+import { reservationModalId } from "../../core/utils/helpers/modal-ids";
 import { useGetHoldings } from "../../core/utils/useGetHoldings";
 import {
-  getTotalHoldings,
-  getTotalReservations
-} from "../../core/utils/helpers/holdings";
+  getLeastReservedOtherManifestation,
+  getStockAndReservationCounts,
+  Loadable,
+  resolvePhysicalReservation
+} from "../../core/utils/helpers/physical-reservation";
 import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
 import {
   getGetHoldingsLogisticsV1QueryKey,
   useAddReservationsV2
 } from "../../core/fbs/fbs";
-import {
-  AuthenticatedPatron,
-  Manifestation,
-  Work
-} from "../../core/utils/types/entities";
+import { Manifestation, Patron, Work } from "../../core/utils/types/entities";
 import {
   canSubmitOpenOrderReservation,
   getPreferredBranch,
@@ -52,14 +49,12 @@ import {
   removePrefixFromBranchId,
   translateOpenOrderStatus
 } from "./helper";
-import UseReservableManifestations from "../../core/utils/UseReservableManifestations";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import { useConfig } from "../../core/utils/config";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import StockAndReservationInfo from "../material/StockAndReservationInfo";
 import MaterialAvailabilityTextParagraph from "../material/MaterialAvailabilityText/generic/MaterialAvailabilityTextParagraph";
 import { statistics } from "../../core/statistics/statistics";
-import useAlternativeAvailableManifestation from "./useAlternativeAvailableManifestation";
 import PromoBar from "../promo-bar/PromoBar";
 import InstantLoan from "../instant-loan/InstantLoan";
 import { excludeBlacklistedBranches } from "../../core/utils/branches";
@@ -71,8 +66,6 @@ import {
 } from "../../core/dbc-gateway/generated/graphql";
 import ModalMessage from "../message/modal-message/ModalMessage";
 import configuration, { getConf } from "../../core/configuration";
-import useReservableFromAnotherLibrary from "../../core/utils/useReservableFromAnotherLibrary";
-import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { Periods } from "./types";
 import { RequestStatus } from "../../core/utils/types/request";
 import {
@@ -85,17 +78,23 @@ import { WorkId } from "../../core/utils/types/ids";
 type ReservationModalProps = {
   selectedManifestations: Manifestation[];
   selectedPeriodical: PeriodicalEdition | null;
+  /** The FBS availability of every edition of the work. */
+  physicalAvailability: Loadable<AvailabilityV3[]>;
+  patron: Patron | null;
+  onSwitchEdition: () => void;
   work: Work;
 };
 
 export const ReservationModalBody = ({
   selectedManifestations,
   selectedPeriodical,
+  physicalAvailability,
+  patron,
+  onSwitchEdition,
   work
 }: ReservationModalProps) => {
   const t = useText();
   const config = useConfig();
-  const { open } = useModalButtonHandler();
   const { defaultInterestDaysForOpenOrder } = getConf(
     "reservation",
     configuration
@@ -124,11 +123,7 @@ export const ReservationModalBody = ({
     branches,
     blacklistBranchesInstantLoan.concat(blacklistPickupBranches)
   );
-  const mainManifestationType = getMaterialType(selectedManifestations);
-  const { reservableManifestations } = UseReservableManifestations({
-    manifestations: selectedManifestations,
-    type: mainManifestationType
-  });
+  const materialType = getMaterialType(selectedManifestations);
   const queryClient = useQueryClient();
   const [reservationResponse, setReservationResponse] =
     useState<ReservationResponseV2 | null>(null);
@@ -140,39 +135,43 @@ export const ReservationModalBody = ({
   const faustIds = convertPostIdsToFaustIds(allPids);
   const { mutate: mutateAddReservations } = useAddReservationsV2();
   const { mutate: mutateOpenOrder } = useOpenOrderMutation();
-  const userResponse = usePatronData();
-  const holdingsResponse = useGetHoldings({
+  const holdings = useGetHoldings({
     faustIds,
     config,
     blacklist: "availability"
   });
   const { track } = useEventStatistics();
-  const { otherManifestationPreferred } = useAlternativeAvailableManifestation(
-    work,
-    allPids
-  );
-  const manifestationsToReserve = getManifestationsToReserve(
-    reservableManifestations ?? [],
-    !!selectedPeriodical
-  );
   const [reservationStatus, setReservationStatus] =
     useState<RequestStatus>("idle");
-  const {
-    reservablePidsFromAnotherLibrary,
-    materialIsReservableFromAnotherLibrary
-  } = useReservableFromAnotherLibrary(selectedManifestations);
 
   // If we don't have all data for displaying the view render nothing.
-  if (!userResponse.data || !holdingsResponse.data) {
+  if (!patron || !holdings.data) {
     return null;
   }
-  const { data: userData } = userResponse as { data: AuthenticatedPatron };
-  const { data: holdingsData } = holdingsResponse as {
-    data: HoldingsForBibliographicalRecordLogisticsV1[];
-  };
-  const holdings = getTotalHoldings(holdingsData);
-  const reservations = getTotalReservations(holdingsData);
-  const { patron } = userData;
+  const holdingsData = holdings.data;
+  const { stockCount, reservationCount } =
+    getStockAndReservationCounts(holdingsData);
+  const reservation = resolvePhysicalReservation({
+    manifestations: filterManifestationsByType(
+      materialType,
+      selectedManifestations
+    ),
+    availability: physicalAvailability,
+    holdings
+  });
+  const materialIsReservableFromAnotherLibrary =
+    reservation.kind === "interlibrary";
+  const reservablePidsFromAnotherLibrary =
+    reservation.kind === "interlibrary" ? reservation.pids : [];
+  const manifestationsToReserve = getManifestationsToReserve(
+    reservation.kind === "local" ? reservation.reservableManifestations : [],
+    !!selectedPeriodical
+  );
+  const otherManifestationPreferred = getLeastReservedOtherManifestation({
+    manifestations: work.manifestations.all,
+    availabilityRecords: physicalAvailability.data ?? [],
+    currentPids: allPids
+  });
   const authorLine = getAuthorLine(first(selectedManifestations), t);
   const interestPeriods = config<Periods>("interestPeriodsConfig", {
     transformer: "jsonParse"
@@ -180,7 +179,6 @@ export const ReservationModalBody = ({
   const interestPeriod =
     selectedInterest || interestPeriods.defaultInterestPeriod.value;
   const expiryDate = getFutureDateString(interestPeriod);
-  const materialType = getMaterialType(selectedManifestations);
 
   const userHasEmail = Boolean(patron?.emailAddress);
 
@@ -288,10 +286,6 @@ export const ReservationModalBody = ({
   const isSubmitDisabled =
     reservationStatus === "pending" || !(canSubmitFbs || canSubmitOpenOrder);
 
-  const handleEditionSwitchClick = () => {
-    open(editionSwitchModalId());
-  };
-
   return (
     <>
       {!reservationResults && !openOrderResponse && (
@@ -320,8 +314,8 @@ export const ReservationModalBody = ({
                   )
                 ) : (
                   <StockAndReservationInfo
-                    stockCount={holdings}
-                    reservationCount={reservations}
+                    stockCount={stockCount}
+                    reservationCount={reservationCount}
                   />
                 )}
               </MaterialAvailabilityTextParagraph>
@@ -351,7 +345,7 @@ export const ReservationModalBody = ({
                 title={t("editionText")}
                 text={selectedPeriodical?.displayText || editionText || ""}
                 isPossibleToChangeReservationDetails
-                changeHandler={handleEditionSwitchClick}
+                changeHandler={onSwitchEdition}
                 buttonAriaLabel={t("editionSwitchButtonChangeText")}
               />
               {!materialIsFiction(work) && otherManifestationPreferred && (
@@ -422,7 +416,7 @@ export const ReservationModalBody = ({
             reservationDetails.pickupBranch,
             branches
           )}
-          holdings={holdings}
+          holdings={stockCount}
           numberInQueue={reservationDetails.numberInQueue}
           recommendations={<Recommendations work={work} />}
         />

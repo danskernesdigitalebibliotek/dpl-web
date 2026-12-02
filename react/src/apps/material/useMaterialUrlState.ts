@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
 import { getIdFromUrlHash, HashPrefix } from "../../core/utils/helpers/url";
+import { Pid } from "../../core/utils/types/ids";
 
 const disclosureNames = ["reviews", "editions", "details"] as const;
 
@@ -8,6 +9,8 @@ export type MaterialUrlState = {
   materialType: string | null;
   setMaterialType: (materialType: string) => void;
   openDisclosures: { reviews: boolean; editions: boolean; details: boolean };
+  /** The edition a link pointed at, if any. */
+  linkedManifestationPid: Pid | null;
 };
 
 /**
@@ -25,7 +28,7 @@ export const useMaterialUrlState = (): MaterialUrlState => {
   );
   // A hash that points at an edition or a review opens the disclosure it is in.
   const [linkedIds] = useState(() => ({
-    manifestation: getIdFromUrlHash(HashPrefix.MANIFESTATION),
+    manifestation: getIdFromUrlHash(HashPrefix.MANIFESTATION) as Pid | null,
     review: getIdFromUrlHash(HashPrefix.REVIEW)
   }));
 
@@ -36,6 +39,7 @@ export const useMaterialUrlState = (): MaterialUrlState => {
       reviews: disclosure === "reviews" || linkedIds.review !== null,
       editions: disclosure === "editions" || linkedIds.manifestation !== null,
       details: disclosure === "details"
-    }
+    },
+    linkedManifestationPid: linkedIds.manifestation
   };
 };

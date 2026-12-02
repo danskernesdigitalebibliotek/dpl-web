@@ -30,22 +30,6 @@ vi.mock("../../core/dbc-gateway/generated/graphql", () => ({
   useGetRetrieverQuery: vi.fn()
 }));
 
-vi.mock("../../core/adgangsplatformen/useUserInfo", () => ({
-  default: () => ({ data: { attributes: {} }, isLoading: false })
-}));
-
-vi.mock("../../core/utils/helpers/userInfo", () => ({
-  isResident: () => true
-}));
-
-vi.mock("../../core/utils/helpers/user", () => ({
-  isAnonymous: () => false
-}));
-
-vi.mock("../../core/utils/config", () => ({
-  useConfig: () => () => "710100"
-}));
-
 vi.mock("../../core/utils/text", () => ({
   useText: () => (key: string) => key
 }));
@@ -61,6 +45,7 @@ const renderModal = () =>
     <RetrieverModal
       manifestation={manifestation}
       retrieverId="03500720200125gUJ80JzxQGmYeVHrNsfmA"
+      residency="resident"
     />
   );
 

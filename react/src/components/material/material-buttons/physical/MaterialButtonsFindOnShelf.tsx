@@ -4,7 +4,7 @@ import { useText } from "../../../../core/utils/text";
 import { ButtonSize } from "../../../../core/utils/types/button";
 import { FaustId, WorkId } from "../../../../core/utils/types/ids";
 import MaterialSecondaryButton from "../generic/MaterialSecondaryButton";
-import { findOnShelfModalId } from "../../../find-on-shelf/FindOnShelfModal";
+import { findOnShelfModalId } from "../../../../core/utils/helpers/modal-ids";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
 import { statistics } from "../../../../core/statistics/statistics";
 

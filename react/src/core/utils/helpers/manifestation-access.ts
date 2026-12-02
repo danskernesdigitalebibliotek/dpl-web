@@ -3,18 +3,32 @@ import articleTypes from "../types/article-types";
 import { AccessTypeCodeEnum } from "../../dbc-gateway/generated/graphql";
 import { ManifestationMaterialType } from "../types/material-type";
 
+export type ManifestationAccess = Manifestation["access"][number];
+
+export type ManifestationAccessTypename = ManifestationAccess["__typename"];
+
+export type ManifestationAccessOf<
+  Typename extends ManifestationAccessTypename
+> = Extract<ManifestationAccess, { __typename: Typename }>;
+
+/** The access entries of one kind that a manifestation offers. */
+export const getAccessesOfType = <Typename extends ManifestationAccessTypename>(
+  manifestation: Manifestation,
+  typename: Typename
+) =>
+  manifestation.access.filter(
+    (access): access is ManifestationAccessOf<Typename> =>
+      access.__typename === typename
+  );
+
 export const hasCorrectAccess = (
-  // TODO: This should be an enum or something more precise.
-  desiredAccess: string,
+  desiredAccess: ManifestationAccessTypename,
   manifestations: Manifestation[]
-) => {
-  return manifestations.some((manifestation) => {
-    return manifestation.access.some(
-      ({ __typename }) =>
-        __typename.toLowerCase() === desiredAccess.toLowerCase()
-    );
-  });
-};
+) =>
+  manifestations.some(
+    (manifestation) =>
+      getAccessesOfType(manifestation, desiredAccess).length > 0
+  );
 
 export const hasCorrectAccessType = (
   desiredAccessType: AccessTypeCodeEnum,
@@ -44,14 +58,6 @@ export const isArticle = (manifestations: Manifestation[]) => {
   return articleTypes.some((type) =>
     hasCorrectMaterialType(type, manifestations)
   );
-};
-
-export const isPhysical = (manifestations: Manifestation[]) => {
-  return manifestations.some((manifestation) => {
-    return manifestation.accessTypes.some((acc) => {
-      return acc.code === AccessTypeCodeEnum.Physical;
-    });
-  });
 };
 
 export const isPeriodical = (manifestations: Manifestation[]) => {

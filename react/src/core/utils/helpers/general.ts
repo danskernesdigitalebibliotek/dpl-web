@@ -52,7 +52,7 @@ export const orderManifestationsByYear = (
   manifestations: Manifestation[],
   order: "asc" | "desc" = "desc"
 ) => {
-  return manifestations.sort((a, b) => {
+  return [...manifestations].sort((a, b) => {
     const currentDate = Number(getManifestationPublicationYear(a));
     const prevDate = Number(getManifestationPublicationYear(b));
     const yearComparison =
