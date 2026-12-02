@@ -8186,6 +8186,38 @@ export type PlaceCopyMutation = {
   };
 };
 
+export type GetDigitalReservationRecommendationsQueryVariables = Exact<{
+  id: Scalars["String"]["input"];
+  limit: Scalars["Int"]["input"];
+}>;
+
+export type GetDigitalReservationRecommendationsQuery = {
+  __typename?: "Query";
+  recommend: {
+    __typename?: "RecommendationResponse";
+    result: Array<{
+      __typename?: "Recommendation";
+      work: {
+        __typename?: "Work";
+        workId: string;
+        manifestations: {
+          __typename?: "Manifestations";
+          all: Array<{
+            __typename?: "Manifestation";
+            materialTypes: Array<{
+              __typename?: "MaterialType";
+              materialTypeSpecific: {
+                __typename?: "SpecificMaterialType";
+                display: string;
+              };
+            }>;
+          }>;
+        };
+      };
+    }>;
+  };
+};
+
 export type ManifestationsSimpleFragment = {
   __typename?: "Manifestations";
   all: Array<{
@@ -14000,6 +14032,54 @@ export const usePlaceCopyMutation = <TError = unknown, TContext = unknown>(
   });
 };
 
+export const GetDigitalReservationRecommendationsDocument =
+  new TypedDocumentString(`
+    query getDigitalReservationRecommendations($id: String!, $limit: Int!) {
+  recommend(id: $id, limit: $limit) {
+    result {
+      work {
+        workId
+        manifestations {
+          all {
+            materialTypes {
+              materialTypeSpecific {
+                display
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+    `);
+
+export const useGetDigitalReservationRecommendationsQuery = <
+  TData = GetDigitalReservationRecommendationsQuery,
+  TError = unknown
+>(
+  variables: GetDigitalReservationRecommendationsQueryVariables,
+  options?: Omit<
+    UseQueryOptions<GetDigitalReservationRecommendationsQuery, TError, TData>,
+    "queryKey"
+  > & {
+    queryKey?: UseQueryOptions<
+      GetDigitalReservationRecommendationsQuery,
+      TError,
+      TData
+    >["queryKey"];
+  }
+) => {
+  return useQuery<GetDigitalReservationRecommendationsQuery, TError, TData>({
+    queryKey: ["getDigitalReservationRecommendations", variables],
+    queryFn: fetcher<
+      GetDigitalReservationRecommendationsQuery,
+      GetDigitalReservationRecommendationsQueryVariables
+    >(GetDigitalReservationRecommendationsDocument, variables),
+    ...options
+  });
+};
+
 export const operationNames = {
   Query: {
     complexFacetSearch: "complexFacetSearch" as const,
@@ -14029,7 +14109,9 @@ export const operationNames = {
     suggestionsFromQueryString: "suggestionsFromQueryString" as const,
     GetCoversByPids: "GetCoversByPids" as const,
     GetBestRepresentationPidByIsbn: "GetBestRepresentationPidByIsbn" as const,
-    WorkRecommendations: "WorkRecommendations" as const
+    WorkRecommendations: "WorkRecommendations" as const,
+    getDigitalReservationRecommendations:
+      "getDigitalReservationRecommendations" as const
   },
   Mutation: {
     openOrder: "openOrder" as const,

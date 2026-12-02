@@ -1,0 +1,21 @@
+# Recommendations for the work a patron has just reserved digitally, with the
+# material types needed to keep only the ones in the reserved type. `recommend`
+# cannot filter by material type, so that happens in the client.
+query getDigitalReservationRecommendations($id: String!, $limit: Int!) {
+  recommend(id: $id, limit: $limit) {
+    result {
+      work {
+        workId
+        manifestations {
+          all {
+            materialTypes {
+              materialTypeSpecific {
+                display
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

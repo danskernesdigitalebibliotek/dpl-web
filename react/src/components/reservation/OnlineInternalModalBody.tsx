@@ -6,7 +6,8 @@ import { getAuthorLine } from "./helper";
 import ModalMessage from "../message/modal-message/ModalMessage";
 import {
   ReservationSuccess,
-  ReservationSuccessParagraph
+  ReservationSuccessParagraph,
+  ReservationSuccessRecommendations
 } from "./ReservationSuccess";
 import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { RequestStatus } from "../../core/utils/types/request";
@@ -20,6 +21,8 @@ import { formatDate } from "../../core/utils/helpers/date";
 import { getPublizonErrorStatusText } from "../../core/utils/helpers/publizon";
 import { WorkId } from "../../core/utils/types/ids";
 import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
+import { ManifestationMaterialType } from "../../core/utils/types/material-type";
+import { useDigitalReservationRecommendations } from "./useDigitalReservationRecommendations";
 
 type OnlineInternalModalBodyProps = {
   loanableManifestation: DigitalLoanableManifestation;
@@ -52,7 +55,13 @@ const OnlineInternalModalBody = ({
   }
 
   if (reservationStatus === "success") {
-    return <DigitalReservationSuccess title={manifestation.titles.main[0]} />;
+    return (
+      <DigitalReservationSuccess
+        title={manifestation.titles.main[0]}
+        workId={workId}
+        materialType={getMaterialType([manifestation])}
+      />
+    );
   }
 
   if (reservationStatus === "error" || loanStatus === "error") {
@@ -211,8 +220,12 @@ const LoanSuccess = (props: {
 /**
  * Displays the success state for a digital reservation
  */
-const DigitalReservationSuccess = (props: { title: string }) => {
-  const { title } = props;
+const DigitalReservationSuccess = (props: {
+  title: string;
+  workId: WorkId;
+  materialType: ManifestationMaterialType;
+}) => {
+  const { title, workId, materialType } = props;
 
   const t = useText();
 
@@ -220,6 +233,12 @@ const DigitalReservationSuccess = (props: { title: string }) => {
     <ReservationSuccess
       title={title}
       closeButtonProps={{ dataCy: "online-internal-close-button" }}
+      recommendations={
+        <DigitalReservationRecommendations
+          workId={workId}
+          materialType={materialType}
+        />
+      }
     >
       <ReservationSuccessParagraph dataCy="open-oprder-response-status-text">
         {t("onlineInternalSuccessReservedText")}
@@ -229,6 +248,24 @@ const DigitalReservationSuccess = (props: { title: string }) => {
       </ReservationSuccessParagraph>
     </ReservationSuccess>
   );
+};
+
+/**
+ * Recommendations in the material type that was just reserved. Renders
+ * nothing until there is at least one.
+ */
+const DigitalReservationRecommendations = (props: {
+  workId: WorkId;
+  materialType: ManifestationMaterialType;
+}) => {
+  const { workId, materialType } = props;
+
+  const recommendations = useDigitalReservationRecommendations(
+    workId,
+    materialType
+  );
+
+  return <ReservationSuccessRecommendations materials={recommendations} />;
 };
 
 /**
