@@ -6,10 +6,10 @@ import { useModalButtonHandler } from "../../core/utils/modal";
 import {
   convertPostIdsToFaustIds,
   getAllPids,
-  getMaterialType,
   getWorkPid,
   materialIsFiction
 } from "../../core/utils/helpers/general";
+import { getMaterialType } from "../../core/utils/helpers/manifestation-material-type";
 import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
 import { Cover } from "../cover/cover";

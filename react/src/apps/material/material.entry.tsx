@@ -19,6 +19,7 @@ import withPageStatistics from "../../core/statistics/withPageStatistics";
 import useSetSmoothScroll from "../../core/utils/useSetSmoothScroll";
 import { MaterialUnavailableNoticeArgs } from "../../components/material/MaterialUnavailableNotice/MaterialUnavailableNoticeArgs";
 import { MaterialContentsArgs } from "../../components/material/MaterialContents/MaterialContentsArgs";
+import { NuqsAdapter } from "nuqs/adapters/react";
 
 interface MaterialEntryTextProps {
   alreadyReservedText: string;
@@ -233,7 +234,9 @@ const WrappedMaterialEntry: React.FC<MaterialEntryProps> = ({ wid }) => {
   useSetSmoothScroll();
   return (
     <GuardedApp app="material">
-      <Material wid={wid} />
+      <NuqsAdapter>
+        <Material wid={wid} />
+      </NuqsAdapter>
     </GuardedApp>
   );
 };

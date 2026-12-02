@@ -3,7 +3,8 @@ import { IdentifierTypeEnum } from "../../dbc-gateway/generated/graphql";
 import { Manifestation } from "../types/entities";
 import { PublizonIdentifier } from "../types/ids";
 import { ManifestationMaterialType } from "../types/material-type";
-import { getMaterialTypes, orderManifestationsByYear } from "./general";
+import { orderManifestationsByYear } from "./general";
+import { getMaterialTypes } from "./manifestation-material-type";
 
 // No ISBN stands in when the PUBLIZON identifier is missing: a manifestation
 // can carry several ISBNs, and the leading one is not always the one a

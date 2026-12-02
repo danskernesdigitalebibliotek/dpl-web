@@ -4,13 +4,6 @@ import { flattenCreators } from "./general";
 import { UseTextFunction } from "../text";
 import { Manifestation } from "../types/entities";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const getManifestationPlayingTime = (manifestation: Manifestation) => {
-  return "";
-  // TODO: solve missing playingTime.
-  // return manifestation.physicalDescription?.[0]?.playingTime ?? "";
-};
-
 export const getManifestationEdition = (manifestation: Manifestation) => {
   return manifestation.edition?.summary ?? "";
 };
@@ -21,10 +14,6 @@ export const getManifestationGenreAndForm = (manifestation: Manifestation) => {
 
 export const getManifestationPublisher = (manifestation: Manifestation) => {
   return manifestation.publisher.join(" / ") ?? "";
-};
-
-export const getManifestationMaterialTypes = (manifestation: Manifestation) => {
-  return manifestation.materialTypes?.[0].materialTypeSpecific?.display ?? "";
 };
 
 export const getManifestationNumberOfPages = (manifestation: Manifestation) => {
@@ -68,7 +57,7 @@ export const getManifestationIsbn = (manifestation: Manifestation) => {
 };
 
 export const getManifestationSource = (manifestation: Manifestation) => {
-  return manifestation.source ?? "";
+  return manifestation.source?.join(", ") ?? "";
 };
 
 export const getManifestationLanguages = (manifestation: Manifestation) => {

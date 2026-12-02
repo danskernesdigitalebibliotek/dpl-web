@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { getMaterialType } from "../../core/utils/helpers/general";
+import { getMaterialType } from "../../core/utils/helpers/manifestation-material-type";
 import { useText } from "../../core/utils/text";
 import { Cover } from "../cover/cover";
 import { getAuthorLine } from "./helper";

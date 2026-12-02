@@ -14,7 +14,7 @@ import {
 import useBiblioAdapter from "../../../../core/utils/useBiblioAdapter";
 import LinkButton from "../../../Buttons/LinkButton";
 import { Button } from "../../../Buttons/Button";
-import { getMaterialType } from "../../../../core/utils/helpers/general";
+import { getMaterialType } from "../../../../core/utils/helpers/manifestation-material-type";
 import { RequestStatus } from "../../../../core/utils/types/request";
 import DeleteReservationModal, {
   deleteReservationModalId

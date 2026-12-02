@@ -1,4 +1,4 @@
-import { first, orderBy, uniq } from "lodash";
+import { first, orderBy } from "lodash";
 import { vi } from "vitest";
 import { CoverProps } from "../../../components/cover/cover";
 import { UseTextFunction } from "../text";
@@ -18,7 +18,6 @@ import {
 } from "../../dbc-gateway/generated/graphql";
 import { FeeV2 } from "../../fbs/model/feeV2";
 import { ReservationType } from "../types/reservation-type";
-import { ManifestationMaterialType } from "../types/material-type";
 import { store } from "../../store";
 import { constructModalId } from "./modal-helpers";
 import { formatCurrency } from "./currency";
@@ -305,46 +304,6 @@ export const tallyUpFees = (fees: FeeV2[]) => {
   return formatCurrency(fees.reduce((total, { amount }) => total + amount, 0));
 };
 
-export const getMaterialTypes = (
-  manifestations: Manifestation[],
-  onlyFirstType = true
-) => {
-  // If the manifestation has several types we only are interested in the first one.
-  if (onlyFirstType) {
-    return uniq(
-      manifestations
-        .map((manifest) =>
-          manifest.materialTypes.map((type, i) =>
-            i === 0 ? type.materialTypeSpecific.display : null
-          )
-        )
-        .flat()
-        .filter((type) => type !== null)
-    ) as ManifestationMaterialType[];
-  }
-
-  // In this case we aggreate all types even if a manifestation has multiple types.
-  return uniq(
-    manifestations
-      .map((manifest) =>
-        manifest.materialTypes.map((type) => {
-          return type.materialTypeSpecific?.display;
-        })
-      )
-      .flat()
-  ) as ManifestationMaterialType[];
-};
-
-export const getMaterialType = (manifestations: Manifestation[]) => {
-  const uniqueTypes = getMaterialTypes(manifestations);
-  const firstUniqueType = first(uniqueTypes);
-  if (firstUniqueType) {
-    return firstUniqueType;
-  }
-  // This should never happen.
-  return "Unknown" as ManifestationMaterialType;
-};
-
 export const getAllPids = (manifestations: Manifestation[]) => {
   return manifestations.map((manifestation) => manifestation.pid);
 };
@@ -409,6 +368,7 @@ export const getAuthorNames = (
   }
   return returnContentString;
 };
+
 export const getPublicationName = (
   hostPublication: { title: string } | null | undefined
 ) => {
@@ -461,6 +421,7 @@ export const createEtAlAuthors = (
   const firstTwo = creators.slice(0, 2);
   return `${byText} ${firstTwo.join(", ")} ${etAlText}`;
 };
+
 export const createAndAuthors = (
   creators: string[],
   byText: string,
@@ -517,38 +478,9 @@ export const isEnterOrSpacePressed = (key: string): boolean => {
 };
 
 /* ********************************* Vitest Section  ********************************* */
+
 if (import.meta.vitest) {
   const { describe, expect, it } = import.meta.vitest;
-
-  describe("getMaterialTypes", () => {
-    const manifestations = [
-      {
-        materialTypes: [
-          {
-            materialTypeSpecific: {
-              display: "artikel"
-            }
-          },
-          {
-            materialTypeSpecific: {
-              display: "artikel (online)"
-            }
-          }
-        ]
-      }
-    ] as Manifestation[];
-
-    it("should be able to return only first entry material types from manifestations (default)", () => {
-      const types = getMaterialTypes(manifestations);
-      expect(types).toEqual(["artikel"]);
-    });
-
-    it("should be able to return all available material types from manifestations", () => {
-      const types = getMaterialTypes(manifestations, false);
-      expect(types).toEqual(["artikel", "artikel (online)"]);
-    });
-  });
-
   describe("constructModalId", () => {
     it("should create a modal id with hypens", () => {
       expect(constructModalId("some-modal-id", ["one", "two"])).toBe(

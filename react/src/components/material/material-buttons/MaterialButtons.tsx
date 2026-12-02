@@ -1,9 +1,7 @@
 import * as React from "react";
 import { FC } from "react";
-import {
-  getAllFaustIds,
-  getMaterialType
-} from "../../../core/utils/helpers/general";
+import { getAllFaustIds } from "../../../core/utils/helpers/general";
+import { getMaterialType } from "../../../core/utils/helpers/manifestation-material-type";
 import { ButtonSize } from "../../../core/utils/types/button";
 import { Manifestation } from "../../../core/utils/types/entities";
 import { WorkId } from "../../../core/utils/types/ids";

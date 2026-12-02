@@ -13,16 +13,14 @@ import { getDigitalLoanableManifestation } from "./helpers/digital-loanable-mani
  * Determines the appropriate reservation modal to open based on the
  * manifestation's access type (physical vs digital).
  */
-export const useEditionSwitch = (
-  selectedManifestations: Manifestation[] | null
-) => {
+export const useEditionSwitch = (selectedManifestations: Manifestation[]) => {
   const { openGuarded } = useModalButtonHandler();
   const modalsToClose = useModalIdsToCloseForReservation();
   const u = useUrls();
   const authUrl = u("authUrl");
 
   const handleReserveFirstAvailable = () => {
-    if (!selectedManifestations?.length) return;
+    if (!selectedManifestations.length) return;
 
     const faustIds = getAllFaustIds(selectedManifestations);
 

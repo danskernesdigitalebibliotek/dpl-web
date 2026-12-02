@@ -1,9 +1,9 @@
 import React from "react";
 import {
   getAllFaustIds,
-  getAllPids,
-  getMaterialType
+  getAllPids
 } from "../../../../core/utils/helpers/general";
+import { getMaterialType } from "../../../../core/utils/helpers/manifestation-material-type";
 import { isBlocked } from "../../../../core/utils/helpers/user";
 import { ButtonSize } from "../../../../core/utils/types/button";
 import { Manifestation } from "../../../../core/utils/types/entities";

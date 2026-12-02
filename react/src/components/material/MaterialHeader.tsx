@@ -3,10 +3,12 @@ import { useDeepCompareEffect } from "react-use";
 import {
   convertPostIdToFaustId,
   getManifestationsPids,
-  getMaterialTypes,
   getWorkPid
 } from "../../core/utils/helpers/general";
-import { WorkId } from "../../core/utils/types/ids";
+import {
+  getMaterialType,
+  getMaterialTypes
+} from "../../core/utils/helpers/manifestation-material-type";
 import { AvailabilityLabels } from "../availability-label/availability-labels";
 import ButtonFavourite from "../button-favourite/button-favourite";
 import { Cover } from "../cover/cover";
@@ -32,13 +34,11 @@ import { ManifestationMaterialType } from "../../core/utils/types/material-type"
 import { useAddFavorite } from "../button-favourite/useAddFavorite";
 
 interface MaterialHeaderProps {
-  wid: WorkId;
   work: Work;
   selectedManifestations: Manifestation[];
-  setSelectedManifestations: (manifestations: Manifestation[]) => void;
+  onSelectMaterialType: (materialType: string) => void;
   selectedPeriodical: PeriodicalEdition | null;
   selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void;
-  children: React.ReactNode;
   isGlobalMaterial: boolean;
 }
 
@@ -50,11 +50,10 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   },
   work,
   selectedManifestations,
-  setSelectedManifestations,
+  onSelectMaterialType,
   selectedPeriodical,
   selectPeriodicalHandler,
-  children,
-  isGlobalMaterial = false
+  isGlobalMaterial
 }) => {
   const materialTitleId = useId();
   const addToListRequest = useAddFavorite({ app: "material" });
@@ -138,8 +137,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
                 cursorPointer
                 workId={wid}
                 manifestations={manifestations}
-                selectedManifestations={selectedManifestations}
-                setSelectedManifestations={setSelectedManifestations}
+                selectedMaterialType={getMaterialType(selectedManifestations)}
+                onSelectMaterialType={onSelectMaterialType}
               />
             )}
           </div>
@@ -183,7 +182,6 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
                   loanableManifestation={loanableManifestation}
                 />
               )}
-              {children}
             </>
           )}
         </div>

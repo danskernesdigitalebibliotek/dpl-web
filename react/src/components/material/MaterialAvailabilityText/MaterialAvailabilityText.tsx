@@ -1,9 +1,7 @@
 import * as React from "react";
 import { AccessTypeCodeEnum } from "../../../core/dbc-gateway/generated/graphql";
-import {
-  getAllPids,
-  getMaterialType
-} from "../../../core/utils/helpers/general";
+import { getAllPids } from "../../../core/utils/helpers/general";
+import { getMaterialType } from "../../../core/utils/helpers/manifestation-material-type";
 import { Manifestation } from "../../../core/utils/types/entities";
 import { hasCorrectAccessType } from "../../../core/utils/helpers/manifestation-access";
 import MaterialAvailabilityTextOnline from "./online/MaterialAvailabilityTextOnline";

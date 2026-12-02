@@ -1,59 +1,47 @@
-import { UseQueryResult } from "@tanstack/react-query";
 import {
-  GetMaterialGloballyQuery,
-  GetMaterialQuery,
   useGetMaterialGloballyQuery,
   useGetMaterialQuery
 } from "../dbc-gateway/generated/graphql";
+import { Work } from "./types/entities";
 import { WorkId } from "./types/ids";
 
-export type WorkType = "local" | "global" | "unknown";
+export type LoadedWork =
+  | { status: "loading" }
+  | { status: "not-found" }
+  | { status: "found"; work: Work; workType: "local" | "global" };
 
-type DataResponse = (
-  | UseQueryResult<GetMaterialQuery, unknown>
-  | UseQueryResult<GetMaterialGloballyQuery, unknown>
-) & { workType: WorkType };
-
-const getData = (
-  response:
-    | UseQueryResult<GetMaterialQuery, unknown>
-    | UseQueryResult<GetMaterialGloballyQuery, unknown>,
-  type: WorkType
-): DataResponse | null => {
-  if (!response.isLoading && response.data?.work) {
-    return { ...response, workType: type };
-  }
-
-  return null;
-};
-
-export const useGetWork = (
-  wid: WorkId
-):
-  | ((
-      | UseQueryResult<GetMaterialQuery, unknown>
-      | UseQueryResult<GetMaterialGloballyQuery, unknown>
-    ) & { workType: WorkType })
-  | { data: null; isLoading: true; error: null; workType: WorkType } => {
-  const localWork = useGetMaterialQuery({
-    wid
-  });
+/**
+ * Loads a work from the library's own catalogue, falling back to the global
+ * catalogue when the library does not have it.
+ */
+export const useGetWork = (wid: WorkId): LoadedWork => {
+  const localWork = useGetMaterialQuery({ wid });
+  const localWorkIsMissing = localWork.isSuccess && !localWork.data.work;
   const globalWork = useGetMaterialGloballyQuery(
-    {
-      wid
-    },
-    { enabled: localWork.isSuccess && !localWork.data.work }
+    { wid },
+    { enabled: localWorkIsMissing }
   );
 
-  const localWorkData = getData(localWork, "local");
-  if (localWorkData) {
-    return localWorkData;
+  if (localWork.data?.work) {
+    // The generated type has plain strings where Work has pid and work id types.
+    return {
+      status: "found",
+      work: localWork.data.work as Work,
+      workType: "local"
+    };
   }
 
-  const globalWorkData = getData(globalWork, "global");
-  if (globalWorkData) {
-    return globalWorkData;
+  if (globalWork.data?.work) {
+    return {
+      status: "found",
+      work: globalWork.data.work as Work,
+      workType: "global"
+    };
   }
 
-  return { data: null, isLoading: true, error: null, workType: "unknown" };
+  if (localWorkIsMissing && globalWork.isSuccess) {
+    return { status: "not-found" };
+  }
+
+  return { status: "loading" };
 };

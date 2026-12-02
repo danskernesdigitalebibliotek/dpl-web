@@ -9,7 +9,8 @@ import {
   flattenCreators
 } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
-import MaterialDetailsList, { ListData } from "./MaterialDetailsList";
+import MaterialDetailsList from "./MaterialDetailsList";
+import { editionDetailsRows, getDetailsListData } from "./details-list-rows";
 import MaterialButtons from "./material-buttons/MaterialButtons";
 import { resolveMaterialButtonsType } from "./material-buttons/resolveMaterialButtonsType";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
@@ -18,21 +19,7 @@ import MaterialContents from "./MaterialContents/MaterialContents";
 import { Manifestation } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import {
-  getManifestationAudience,
-  getManifestationAuthors,
-  getManifestationContributors,
-  getManifestationEdition,
-  getManifestationGenreAndForm,
-  getManifestationIsbn,
   getManifestationLanguageCode,
-  getManifestationLanguages,
-  getManifestationMaterialTypes,
-  getManifestationNotes,
-  getManifestationNumberOfPages,
-  getManifestationOriginalTitle,
-  getManifestationPhysicalDescription,
-  getManifestationPublisher,
-  getManifestationSource,
   getManifestationTitle
 } from "../../core/utils/helpers/manifestation-fields";
 import {
@@ -41,6 +28,7 @@ import {
   getIdFromUrlHash,
   HashPrefix
 } from "../../core/utils/helpers/url";
+import { getPrimaryMaterialType } from "../../core/utils/helpers/manifestation-material-type";
 import { getPublizonIdentifier } from "../../core/utils/helpers/digital-loanable-manifestation";
 
 export interface MaterialMainfestationItemProps {
@@ -50,7 +38,7 @@ export interface MaterialMainfestationItemProps {
 }
 
 const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
-  manifestation: { materialTypes, pid, creators, edition },
+  manifestation: { pid, creators, edition },
   manifestation,
   workId,
   isEditionPicker = false
@@ -65,64 +53,10 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
 
   const languageCode = getManifestationLanguageCode([manifestation]);
 
-  const detailsListData: ListData = [
-    {
-      label: t("detailsListTypeText"),
-      value: getManifestationMaterialTypes(manifestation)
-    },
-    {
-      label: t("detailsListLanguageText"),
-      value: getManifestationLanguages(manifestation)
-    },
-    {
-      label: t("detailsListGenreAndFormText"),
-      value: getManifestationGenreAndForm(manifestation)
-    },
-    {
-      label: t("detailsListContributorsText"),
-      value: getManifestationContributors(manifestation)
-    },
-    {
-      label: t("detailsListOriginalTitleText"),
-      value: getManifestationOriginalTitle(manifestation)
-    },
-    {
-      label: t("detailsListIsbnText"),
-      value: getManifestationIsbn(manifestation)
-    },
-    {
-      label: t("detailsListEditionText"),
-      value: getManifestationEdition(manifestation)
-    },
-    {
-      label: t("detailsListScopeText"),
-      value: getManifestationNumberOfPages(manifestation)
-    },
-    {
-      label: t("detailsListPublisherText"),
-      value: getManifestationPublisher(manifestation)
-    },
-    {
-      label: t("detailsListAudienceText"),
-      value: getManifestationAudience(manifestation, t)
-    },
-    {
-      label: t("detailsListAuthorsText"),
-      value: getManifestationAuthors(manifestation)
-    },
-    {
-      label: t("detailsListPhysicalDescriptionText"),
-      value: getManifestationPhysicalDescription(manifestation)
-    },
-    {
-      label: t("detailsListNotesText"),
-      value: getManifestationNotes(manifestation)
-    },
-    {
-      label: t("detailsListSourceText"),
-      value: getManifestationSource(manifestation)
-    }
-  ];
+  const detailsListData = getDetailsListData(editionDetailsRows, {
+    manifestation,
+    t
+  });
 
   const accessTypesCodes = manifestation.accessTypes.map((item) => item.code);
   const detailsId = `material-details-${pid}`;
@@ -139,7 +73,7 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
       <div className="material-manifestation-item__availability">
         <AvailabilityLabel
           key={`${faustId}-material-manifestation-item`}
-          manifestText={materialTypes[0]?.materialTypeSpecific.display}
+          manifestText={getPrimaryMaterialType(manifestation) ?? ""}
           faustIds={[faustId]}
           identifier={getPublizonIdentifier(manifestation)}
           accessTypes={accessTypesCodes}

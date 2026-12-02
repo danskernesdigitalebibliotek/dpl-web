@@ -4,7 +4,7 @@ import {
   MaterialType
 } from "../../../../core/dbc-gateway/generated/graphql";
 import { useProxyUrlGET } from "../../../../core/dpl-cms/dpl-cms";
-import { getMaterialTypes } from "../../../../core/utils/helpers/general";
+import { getMaterialTypes } from "../../../../core/utils/helpers/manifestation-material-type";
 import { useText } from "../../../../core/utils/text";
 import { ButtonSize } from "../../../../core/utils/types/button";
 import { Manifestation } from "../../../../core/utils/types/entities";

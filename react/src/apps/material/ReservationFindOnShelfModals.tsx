@@ -13,9 +13,7 @@ export interface ReservationFindOnShelfModalsProps {
   patron: PatronV5 | undefined;
   manifestations: Manifestation[];
   selectedPeriodical: PeriodicalEdition | null;
-  setSelectedPeriodical: React.Dispatch<
-    React.SetStateAction<PeriodicalEdition | null>
-  >;
+  setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
   work: Work;
 }
 
