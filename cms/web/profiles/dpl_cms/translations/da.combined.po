@@ -4604,6 +4604,10 @@ msgctxt "Patron page"
 msgid "Audiobooks"
 msgstr "Lydbøger"
 
+msgctxt "Dashboard"
+msgid "Audiobooks you can always borrow"
+msgstr ""
+
 msgid "August"
 msgstr "August"
 
@@ -5053,6 +5057,14 @@ msgstr "Fordi du har lånt @title kan du måske også lide"
 msgctxt "Recommender"
 msgid "Because you have reserved @title you may also like"
 msgstr "Fordi du har lånt @title kan du måske også lide"
+
+msgctxt "Dashboard"
+msgid "Because you have used up your audiobook quota"
+msgstr ""
+
+msgctxt "Dashboard"
+msgid "Because you have used up your e-book quota"
+msgstr ""
 
 msgctxt "Dashboard"
 msgid "Because you reserved"
@@ -9621,6 +9633,10 @@ msgstr "E-bøger"
 msgctxt "Patron page"
 msgid "E-books"
 msgstr "E-bøger"
+
+msgctxt "Dashboard"
+msgid "E-books you can always borrow"
+msgstr ""
 
 msgid "E-mail"
 msgstr "E-mail"
@@ -16002,7 +16018,7 @@ msgid "Media player width"
 msgstr "Medieafspiller bredde"
 
 msgid "Media type"
-msgstr "Media type"
+msgstr "Medie type"
 
 msgctxt "views.view.media_library:display:default:display_options:filters:bundle:expose:label"
 msgid "Media type"

@@ -70,12 +70,16 @@ updates:
       - "drupal"
 
   # CMS - npm dependencies
+  #
+  # npm cooldowns match minimumReleaseAge in pnpm-workspace.yaml (2 days).
+  # Dependabot passes the cooldown to pnpm for transitive dependencies too, so
+  # a longer one makes version updates downgrade fresh security fixes.
   - package-ecosystem: npm
     directory: "/cms"
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     groups:
       typescript-eslint:
@@ -97,7 +101,7 @@ updates:
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     versioning-strategy: increase
     schedule:
@@ -126,7 +130,7 @@ updates:
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     versioning-strategy: increase
     schedule:
@@ -201,7 +205,7 @@ updates:
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     versioning-strategy: increase
     schedule:
@@ -263,7 +267,7 @@ updates:
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     versioning-strategy: increase
     schedule:

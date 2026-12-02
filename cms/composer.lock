@@ -4446,8 +4446,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/error_page",
                 "issues": "https://www.drupal.org/project/issues/error_page"
-            },
-            "published-time": "2025-03-22T11:57:42+00:00"
+            }
         },
         {
             "name": "drupal/evac",
@@ -12026,11 +12025,11 @@
         },
         {
             "name": "npm-asset/select2",
-            "version": "4.1.1",
+            "version": "4.2.0",
             "dist": {
                 "type": "tar",
-                "url": "https://registry.npmjs.org/select2/-/select2-4.1.1.tgz",
-                "shasum": "bd66bbab8a057b17ea117196a073aa333acf315e"
+                "url": "https://registry.npmjs.org/select2/-/select2-4.2.0.tgz",
+                "shasum": "c98af11f99928ebb14caf9582d07a8f3c33d5e71"
             },
             "type": "npm-asset",
             "license": [
@@ -14422,16 +14421,16 @@
         },
         {
             "name": "symfony/config",
-            "version": "v8.1.2",
+            "version": "v8.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/config.git",
-                "reference": "e8ee277684fa228d37795ff160b901eeda1ade5d"
+                "reference": "f1a8e636c695d52f5dd39ce989375eca3f9024eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/config/zipball/e8ee277684fa228d37795ff160b901eeda1ade5d",
-                "reference": "e8ee277684fa228d37795ff160b901eeda1ade5d",
+                "url": "https://api.github.com/repos/symfony/config/zipball/f1a8e636c695d52f5dd39ce989375eca3f9024eb",
+                "reference": "f1a8e636c695d52f5dd39ce989375eca3f9024eb",
                 "shasum": ""
             },
             "require": {
@@ -14476,7 +14475,7 @@
             "description": "Helps you find, load, combine, autofill and validate configuration values of any kind",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/config/tree/v8.1.2"
+                "source": "https://github.com/symfony/config/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -14496,7 +14495,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-07-22T15:42:13+00:00"
+            "time": "2026-11-23T10:37:23+00:00"
         },
         {
             "name": "symfony/console",
@@ -23804,5 +23803,5 @@
         "ext-dom": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }

@@ -42,11 +42,11 @@ Both types of errors comes in two variants: "normal" and "critical". The idea is
 that only critical errors will trigger an Error Boundary.
 
 For instance if you look at the
-[DBC Gateway fetcher](../src/core/dbc-gateway/graphql-fetcher.ts)
+[DBC Gateway fetcher](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/react/src/core/dbc-gateway/graphql-fetcher.ts)
 it throws a `DbcGateWayHttpError` in case of a http error occurs.
-[`DbcGateWayHttpError`](../src/core/dbc-dateway/DbcGatewayHttpError.ts)
+[`DbcGateWayHttpError`](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/react/src/core/dbc-gateway/DbcGateWayHttpError.ts)
 extends the
-[`FetcherCriticalHttpError`](../src/core/fetchers/FetcherCriticalHttpError)
+[`FetcherCriticalHttpError`](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/react/src/core/fetchers/FetcherCriticalHttpError.ts)
 which makes sure to trigger the Error Boundary system.
 
 ##### Using Error.name
