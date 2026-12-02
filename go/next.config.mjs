@@ -45,6 +45,11 @@ function dynamicAllowedHostnames() {
 const nextConfig = {
   transpilePackages: ["@danskernesdigitalebibliotek/dpl-service-layer"],
   cacheComponents: true,
+  experimental: {
+    // Read by --enable-source-maps in lagoon/start.sh, so logged stack traces
+    // point at the original source. Server maps are never served over HTTP.
+    serverSourceMaps: true,
+  },
   typescript: {
     // @todo This is a temporary solution!!
     // We are trying to bring down the build time.
