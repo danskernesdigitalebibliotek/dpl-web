@@ -39,6 +39,25 @@ export interface ModalIdsProps {
 
 const MODAL_Z_INDEX = 400;
 
+/**
+ * Opens the modals named in the URL, so a link - or the return from a login -
+ * can land on an open modal. Rendered once per app, inside the store.
+ */
+export const ModalsFromUrl = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const modalIdsInUrl = searchParams.getAll("modal");
+
+    modalIdsInUrl.forEach((modalId) => {
+      dispatch(openModal({ modalId }));
+    });
+  }, [dispatch]);
+
+  return null;
+};
+
 function Modal({
   modalId,
   closeModalAriaLabelText,
@@ -51,16 +70,6 @@ function Modal({
 }: ModalProps) {
   const dispatch = useDispatch();
   const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
-
-  useEffect(() => {
-    const searchParams = new URLSearchParams(window.location.search);
-
-    const modalIdsInUrl = searchParams.getAll("modal");
-
-    modalIdsInUrl.forEach((id) => {
-      dispatch(openModal({ modalId: id }));
-    });
-  }, [modalId, dispatch]);
 
   // Check if the modal should be open
   if (modalIds && !modalIds.includes(modalId)) {

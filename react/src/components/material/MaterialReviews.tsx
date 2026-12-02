@@ -6,6 +6,7 @@ import ReviewExternal from "./ReviewExternal";
 import ReviewRetriever from "./ReviewRetriever";
 import ReviewLibrarian from "./ReviewLibrarian";
 import ReviewSkeleton from "./ReviewSkeleton";
+import { resolveReviewSource } from "./review-source";
 
 export interface MaterialReviewsProps {
   pids: Pid[];
@@ -30,60 +31,47 @@ export const MaterialReviews: React.FC<MaterialReviewsProps> = ({
 
   const { manifestations: reviews } = data;
 
-  const getReviewType = (review: ReviewManifestation) => {
-    if (
-      review?.access.some((access) => access.__typename === "RetrieverService")
-    ) {
-      return "retriever";
-    }
-    if (review?.access.some((access) => access.__typename === "AccessUrl")) {
-      return "external";
-    }
-    // Only classify as librarian if there's actual review content in reviewByLibrarians array.
-    if (review?.review?.reviewByLibrarians?.length) {
-      return "librarian";
-    }
-    // Reviews with InterLibraryLoan access but no librarian content are external reviews
-    if (
-      review?.access.some((access) => access.__typename === "InterLibraryLoan")
-    ) {
-      return "external";
-    }
-    return null;
-  };
-
-  const chooseReview = (
-    reviewType: "retriever" | "external" | "librarian" | null,
-    review: ReviewManifestation
-  ) => {
-    switch (reviewType) {
-      case null:
-        return null;
-      case "retriever":
-        return (
-          <ReviewRetriever review={review} dataCy={`${dataCy}-retriever`} />
-        );
-      case "external":
-        return <ReviewExternal review={review} dataCy={`${dataCy}-external`} />;
-      case "librarian":
-        return (
-          <ReviewLibrarian review={review} dataCy={`${dataCy}-librarian`} />
-        );
-      default:
-        return null;
-    }
-  };
-
   return (
     <ul className="reviews" data-cy={dataCy}>
-      {reviews.map((review) => {
-        if (!review) {
+      {reviews.map((fetchedReview) => {
+        if (!fetchedReview) {
           return null;
         }
-        return chooseReview(
-          getReviewType(review as ReviewManifestation),
-          review as ReviewManifestation
-        );
+        // The generated type has a plain string where a review has a pid.
+        const review = fetchedReview as ReviewManifestation;
+        const source = resolveReviewSource(review);
+
+        switch (source.kind) {
+          case "retriever":
+            return (
+              <ReviewRetriever
+                key={review.pid}
+                review={review}
+                retrieverId={source.retrieverId}
+                accessUrls={source.accessUrls}
+                dataCy={`${dataCy}-retriever`}
+              />
+            );
+          case "external":
+            return (
+              <ReviewExternal
+                key={review.pid}
+                review={review}
+                accessUrls={source.accessUrls}
+                dataCy={`${dataCy}-external`}
+              />
+            );
+          case "librarian":
+            return (
+              <ReviewLibrarian
+                key={review.pid}
+                review={review}
+                dataCy={`${dataCy}-librarian`}
+              />
+            );
+          case "unknown":
+            return null;
+        }
       })}
     </ul>
   );

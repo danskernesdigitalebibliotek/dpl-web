@@ -10,6 +10,8 @@ import {
   MaterialGridFilterType
 } from "./MaterialGridRelated.types";
 
+export const WORK_RECOMMENDATIONS_LIMIT = 8;
+
 export function prepareCreatorCql(creators: string[]): string {
   if (creators.length === 0) return "";
   return creators

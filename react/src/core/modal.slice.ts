@@ -1,10 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-import {
-  getCurrentLocation,
-  prettifyQueryColons,
-  removeQueryParametersFromUrl,
-  setQueryParametersInUrl
-} from "./utils/helpers/url";
 
 export type ModalId = string;
 
@@ -19,106 +13,38 @@ interface PayloadProps {
   } & ModalOptions;
 }
 
-interface StateProps {
+export interface ModalState {
   modalIds: string[];
 }
-const focusContainerArray: Element[] = [];
-const storeFocusElement = (elementToStore?: Element) => {
-  if (elementToStore) {
-    return focusContainerArray.push(elementToStore);
-  }
-  return false;
-};
 
-const returnFocusElement = () => {
-  const element = focusContainerArray.pop() as HTMLElement;
-  if (element) {
-    element.focus();
-  }
-  return element;
-};
-
-// Removes the 'modal' parameter from the browser's address bar.
-// If state.modalIds is not empty, adds the last modal ID as the 'modal' parameter.
-const removeModalIdFromUrl = (state: StateProps) => {
-  if (state.modalIds && state.modalIds.length > 0) {
-    const lastModalId = state.modalIds[state.modalIds.length - 1];
-    setQueryParametersInUrl({
-      modal: lastModalId
-    });
-  } else {
-    removeQueryParametersFromUrl("modal");
-  }
-};
-
+/**
+ * Which modals are open, the newest last. What opening and closing does to
+ * the page - the address bar, scrolling and focus - happens in the
+ * modalSideEffects middleware.
+ */
 const modalSlice = createSlice({
   name: "modal",
-  initialState: { modalIds: [] },
+  initialState: { modalIds: [] } as ModalState,
   reducers: {
-    openModal(state: StateProps, action: PayloadProps) {
-      // Disables background scrolling whilst the Modal is open
-      if (typeof window !== "undefined" && window.document) {
-        document.body.style.overflow = "hidden";
-      }
+    openModal(state: ModalState, action: PayloadProps) {
+      const { modalId } = action.payload;
 
-      // If there is a modalid in the payload, and if this modalid is not saved
-      // then save the modalid
-      if (
-        action.payload.modalId &&
-        !state.modalIds.includes(action.payload.modalId)
-      ) {
-        state.modalIds.push(action.payload.modalId);
-
-        const currentURL = new URL(getCurrentLocation());
-        const searchParamsModalIds = currentURL.searchParams.getAll("modal");
-
-        state.modalIds.forEach((modalId) => {
-          if (searchParamsModalIds && !searchParamsModalIds.includes(modalId)) {
-            currentURL.searchParams.append("modal", modalId);
-          }
-        });
-
-        window.history.pushState("", "", prettifyQueryColons(currentURL));
-      }
-      const { activeElement } = document;
-      // Prevent body from double triggering focus store when url contains modalId
-      if (activeElement && activeElement.tagName !== "BODY") {
-        storeFocusElement(activeElement);
+      if (modalId && !state.modalIds.includes(modalId)) {
+        state.modalIds.push(modalId);
       }
     },
-    closeModal(state: StateProps, action: PayloadProps) {
-      const modalId = state.modalIds.pop();
-      // Check if the modalId from action payload exists in state.modalIds; if so, remove it:
-      if (state.modalIds.indexOf(action.payload.modalId) > -1) {
-        state.modalIds.splice(
-          state.modalIds.indexOf(action.payload.modalId),
-          1
-        );
-      }
-      if (modalId) {
-        removeModalIdFromUrl(state);
-        returnFocusElement();
-      }
-      // Enables background scrolling to use when last modal is closed
-      if (state.modalIds.length === 0) {
-        document.body.style.overflow = "";
-      }
+    closeModal(state: ModalState, action: PayloadProps) {
+      // The newest modal is closed, and the requested one if it is another.
+      state.modalIds.pop();
+      state.modalIds = state.modalIds.filter(
+        (modalId) => modalId !== action.payload.modalId
+      );
     },
-    closeLastModal(state: StateProps) {
-      // Enables background scrolling to use when Modal is closed
-      document.body.style.overflow = "";
-      const modalId = state.modalIds.pop();
-      if (modalId) {
-        removeModalIdFromUrl(state);
-        returnFocusElement();
-      }
+    closeLastModal(state: ModalState) {
+      state.modalIds.pop();
     },
-    closeAllModals(state: StateProps) {
-      // Enables background scrolling to use when Modal is closed
-      document.body.style.overflow = "";
+    closeAllModals(state: ModalState) {
       state.modalIds = [];
-      removeModalIdFromUrl(state);
-      returnFocusElement();
     }
   }
 });

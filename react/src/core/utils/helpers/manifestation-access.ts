@@ -2,6 +2,7 @@ import { Manifestation } from "../types/entities";
 import articleTypes from "../types/article-types";
 import { AccessTypeCodeEnum } from "../../dbc-gateway/generated/graphql";
 import { ManifestationMaterialType } from "../types/material-type";
+import { filterByTypename } from "./typename";
 
 export type ManifestationAccess = Manifestation["access"][number];
 
@@ -15,11 +16,8 @@ export type ManifestationAccessOf<
 export const getAccessesOfType = <Typename extends ManifestationAccessTypename>(
   manifestation: Manifestation,
   typename: Typename
-) =>
-  manifestation.access.filter(
-    (access): access is ManifestationAccessOf<Typename> =>
-      access.__typename === typename
-  );
+): ManifestationAccessOf<Typename>[] =>
+  filterByTypename(manifestation.access, typename);
 
 export const hasCorrectAccess = (
   desiredAccess: ManifestationAccessTypename,

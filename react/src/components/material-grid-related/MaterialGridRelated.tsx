@@ -19,7 +19,8 @@ import {
   extractMaterialsFromComplexSearch,
   extractMaterialsFromRecommendations,
   getPreferredFallback,
-  prepareCreatorCql
+  prepareCreatorCql,
+  WORK_RECOMMENDATIONS_LIMIT
 } from "./helper";
 import { MaterialGridFilterType } from "./MaterialGridRelated.types";
 import { MaterialGridRelatedInlineFilters } from "./MaterialGridRelatedInlineFilters";
@@ -49,10 +50,7 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
 
   const { data: recommendationData, isLoading: recommendationLoading } =
     useWorkRecommendationsQuery(
-      {
-        pid,
-        limit: 8
-      },
+      { pid, limit: WORK_RECOMMENDATIONS_LIMIT },
       { enabled: !!pid }
     );
 

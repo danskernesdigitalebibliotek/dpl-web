@@ -73,6 +73,7 @@ import {
   getFutureDateStringISO
 } from "../../core/utils/helpers/date";
 import MaterialGrid from "../material-grid/MaterialGrid";
+import { WORK_RECOMMENDATIONS_LIMIT } from "../material-grid-related/helper";
 import { WorkId } from "../../core/utils/types/ids";
 
 type ReservationModalProps = {
@@ -178,7 +179,6 @@ export const ReservationModalBody = ({
   });
   const interestPeriod =
     selectedInterest || interestPeriods.defaultInterestPeriod.value;
-  const expiryDate = getFutureDateString(interestPeriod);
 
   const userHasEmail = Boolean(patron?.emailAddress);
 
@@ -198,7 +198,7 @@ export const ReservationModalBody = ({
           data: constructReservationData({
             manifestations: manifestationsToReserve,
             selectedBranch,
-            expiryDate,
+            expiryDate: getFutureDateString(interestPeriod),
             periodical: selectedPeriodical
           })
         },
@@ -435,19 +435,18 @@ const Recommendations = (props: { work: Work }) => {
   const t = useText();
   const pid = getWorkPid(props.work);
 
+  // Asked for like the related materials on the page, so the two share an
+  // answer. Only the first few are shown here.
   const { data: recommendationData } = useWorkRecommendationsQuery(
-    {
-      pid,
-      limit: 4
-    },
+    { pid, limit: WORK_RECOMMENDATIONS_LIMIT },
     { enabled: !!pid }
   );
 
   const recommendations = recommendationData?.recommend.result ?? [];
-
-  const workIds = recommendations.map((recommendation) => {
-    return recommendation.work.workId;
-  });
+  const shownRecommendations = recommendations.slice(0, 4);
+  const workIds = shownRecommendations.map(
+    (recommendation) => recommendation.work.workId
+  );
 
   const materialProps = workIds.map((workId) => ({
     wid: workId as WorkId

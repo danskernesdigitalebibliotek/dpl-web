@@ -1,9 +1,5 @@
 import React from "react";
-import {
-  AccessUrl,
-  RetrieverService,
-  useGetRetrieverQuery
-} from "../../core/dbc-gateway/generated/graphql";
+import { useGetRetrieverQuery } from "../../core/dbc-gateway/generated/graphql";
 import {
   getAuthorNames,
   getPublicationName,
@@ -23,9 +19,12 @@ import { useScrollToLocation } from "../../core/utils/UseScrollToLocation";
 import { Button } from "../Buttons/Button";
 import ReviewHearts from "./ReviewHearts";
 import ReviewMetadata from "./ReviewMetadata";
+import { ReviewAccessUrl } from "./review-source";
 
 export interface ReviewRetrieverProps {
   review: ReviewManifestation;
+  retrieverId: string;
+  accessUrls: ReviewAccessUrl[];
   dataCy?: string;
 }
 
@@ -34,12 +33,13 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
     recordCreationDate,
     workYear,
     dateFirstEdition,
-    access,
     creators,
     review,
     edition,
     hostPublication
   },
+  retrieverId,
+  accessUrls,
   dataCy = "review-retriever"
 }) => {
   const t = useText();
@@ -54,10 +54,6 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
   );
   const authors = getAuthorNames(creators);
   const publication = getPublicationName(hostPublication);
-  const retrieverAccess = access.filter(
-    (accessItem) => accessItem.__typename === "RetrieverService"
-  ) as Pick<RetrieverService, "id">[];
-  const retrieverId = retrieverAccess[0].id;
   const { data, error, isLoading } = useGetRetrieverQuery({
     id: retrieverId
   });
@@ -117,9 +113,7 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
     );
   }
 
-  const accessUrls = access.filter(
-    (accessItem) => accessItem.__typename === "AccessUrl"
-  ) as Pick<AccessUrl, "origin" | "url">[];
+  const [sourceUrl] = accessUrls;
 
   return (
     <li className="review text-small-caption" id={id} data-scroll-target={id}>
@@ -143,14 +137,13 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
           dangerouslySetInnerHTML={{ __html: retriever.article?.fullTextHtml }}
         />
       )}
-      {access.some((a) => a.__typename === "AccessUrl") &&
-        isUrlValid(accessUrls[0].url) && (
-          <ReviewMetadata
-            author={authors}
-            date={date}
-            url={new URL(accessUrls[0].url)}
-          />
-        )}
+      {sourceUrl && isUrlValid(sourceUrl.url) && (
+        <ReviewMetadata
+          author={authors}
+          date={date}
+          url={new URL(sourceUrl.url)}
+        />
+      )}
     </li>
   );
 };
