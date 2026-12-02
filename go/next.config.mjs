@@ -45,6 +45,9 @@ function dynamicAllowedHostnames() {
 const nextConfig = {
   transpilePackages: ["@danskernesdigitalebibliotek/dpl-service-layer"],
   cacheComponents: true,
+  // Public, as the code is open source. build:stage1 removes the WeDoBooks
+  // maps, which may not be redistributed (see the script it runs).
+  productionBrowserSourceMaps: true,
   experimental: {
     // Read by --enable-source-maps in lagoon/start.sh, so logged stack traces
     // point at the original source. Server maps are never served over HTTP.
