@@ -2,6 +2,7 @@
 
 - Go
   - [Overview](/go/README.md)
+  - [Code guidelines](/go/code-guidelines.md)
   - [Authentication](/go/authentication.md)
   - [Environment variables](/go/environment-variables.md)
   - [Expected session behaviour](/go/expected-session-behaviour.md)
