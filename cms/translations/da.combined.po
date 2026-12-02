@@ -15073,10 +15073,6 @@ msgid "During login and user registration user attributes can optionally be sync
 msgstr "Under login og brugerregistrering kan brugerattributter valgfrit synkroniseres med OpenID Connect-kravskortlægning."
 
 #: 
-msgid "The user's time zone."
-msgstr "Brugerens tidszone."
-
-#: 
 msgid "%name is connected to an external authentication system."
 msgstr "%name er forbundet til et eksternt autentifikationssystem"
 
@@ -24313,11 +24309,6 @@ msgid "Screens to display content on"
 msgstr "Screens to display content on"
 
 #: 
-msgctxt "DPL admin"
-msgid "Reset password"
-msgstr "Gendan adgangskode"
-
-#: 
 msgctxt "DPL event"
 msgid "Unpublish eventinstances when they have occured (recommended)"
 msgstr "Afpublicer arrangemenstinstanser når de har været afholdt (anbefalet)"
@@ -25508,10 +25499,6 @@ msgstr "Deaktiver en OpenID Connect client"
 #: 
 msgid "OpenID Connect Settings"
 msgstr "OpenID Connect opsætning"
-
-#: 
-msgid "End session"
-msgstr "Afslut session"
 
 #: 
 msgid "Log in via OpenID Connect"
@@ -35809,6 +35796,283 @@ msgid "[user:url]"
 msgstr ""
 
 #: 
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr "Indstilling af \"Vis alle\""
+
+#: 
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr "Indstilling af \"Vis alle\""
+
+#: 
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr "Indstilling af \"Vis alle\""
+
+#: 
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr "Vis materialerne udfoldet fra start"
+
+#: 
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr "Vis materialerne udfoldet fra start"
+
+#: 
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr "Vis materialerne udfoldet fra start"
+
+#: 
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr "Brug \"Vis alle\"-knappen"
+
+#: 
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr "Brug \"Vis alle\"-knappen"
+
+#: 
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr "Brug \"Vis alle\"-knappen"
+
+#: 
+msgctxt "Header"
+msgid "Close menu"
+msgstr ""
+
+#: 
+msgctxt "Header"
+msgid "Menu"
+msgstr "Menu"
+
+#: 
+msgctxt "Header"
+msgid "Primary site navigation"
+msgstr "Primær navigation"
+
+#: 
+msgctxt "Header"
+msgid "Sidebar site navigation"
+msgstr ""
+
+#: 
+msgid "<strong>Note:</strong> \"Warn\" and \"Disabled\" do not protect against forged id_tokens."
+msgstr ""
+
+#: 
+msgid "@description @note"
+msgstr ""
+
+#: 
+msgid "Allowed id_token signing algorithms"
+msgstr ""
+
+#: 
+msgid "Allowed signing algorithms"
+msgstr ""
+
+#: 
+msgid "Could not connect user @uid to @client: @message"
+msgstr ""
+
+#: 
+msgid "Could not register an account for @email with @client: @message"
+msgstr ""
+
+#: 
+msgid "Disabled: do not verify (insecure)"
+msgstr ""
+
+#: 
+msgid "Discarding malformed JWKS fetched from %uri: %error"
+msgstr ""
+
+#: 
+msgid "Expected issuer (iss claim)"
+msgstr ""
+
+#: 
+msgid "Failed to fetch JWKS from %uri: %error"
+msgstr ""
+
+#: 
+msgid "ID token issuer differs from the issuer URL"
+msgstr ""
+
+#: 
+msgid "ID token validation"
+msgstr ""
+
+#: 
+msgid "ID token verification is enabled for at least one client, but the firebase/php-jwt library is not installed, so tokens cannot be verified: logins are denied for clients with the \"strict\" policy and proceed unverified otherwise. Install the library with Composer."
+msgstr ""
+
+#: 
+msgid "ID token verification is not enforced"
+msgstr ""
+
+#: 
+msgid "ID token verification is not fully configured"
+msgstr ""
+
+#: 
+msgid "ID token verification policy"
+msgstr ""
+
+#: 
+msgid "Issuer"
+msgstr ""
+
+#: 
+msgid "JWKS URI"
+msgstr ""
+
+#: 
+msgid "JWKS endpoint %uri returned no keys."
+msgstr ""
+
+#: 
+msgid "JWKS endpoint URL"
+msgstr ""
+
+#: 
+msgid "Login denied for @client: id_token validation failed: @message"
+msgstr ""
+
+#: 
+msgid "Login denied for @client: strict id_token verification is enabled but issuer, jwks_uri or client_id is not configured."
+msgstr ""
+
+#: 
+msgid "Login denied for @client: strict id_token verification is enabled but the token response carried no raw id_token."
+msgstr ""
+
+#: 
+msgid "Login denied for @provider: the userinfo \"sub\" does not match the id_token \"sub\"."
+msgstr ""
+
+#: 
+msgid "Potential open relay detected. External destination @destination is not local to this site."
+msgstr ""
+
+#: 
+msgid "Serving stale JWKS for %uri after a failed refresh."
+msgstr ""
+
+#: 
+msgid "Signing algorithm"
+msgstr ""
+
+#: 
+msgid "Signing algorithms accepted from this provider. \"none\" and HMAC (HS*) are intentionally not offered."
+msgstr ""
+
+#: 
+msgid "Strict id_token verification requires a JWKS URI."
+msgstr ""
+
+#: 
+msgid "Strict id_token verification requires an issuer."
+msgstr ""
+
+#: 
+msgid "Strict: deny login if the id_token cannot be verified (recommended)"
+msgstr ""
+
+#: 
+msgid "The %field must be an https:// URL."
+msgstr ""
+
+#: 
+msgid "The URL of the provider's JSON Web Key Set. Required for strict verification."
+msgstr ""
+
+#: 
+msgid "The cached JWKS for %uri was fetched %age seconds ago, which exceeds its stale limit. It is no longer used."
+msgstr ""
+
+#: 
+msgid "The client used for the login is unknown. Drupal session was expired, but the session at the identity provider remains."
+msgstr ""
+
+#: 
+msgid "The exact \"iss\" value the id_token must declare, e.g. https://accounts.example.com. Required for strict verification."
+msgstr ""
+
+#: 
+msgid "The firebase/php-jwt library is not installed"
+msgstr ""
+
+#: 
+msgid "The firebase/php-jwt library is required to verify id_tokens but is not installed; @action for @client."
+msgstr ""
+
+#: 
+msgid "The following clients have ID token verification enabled, but no issuer, JWKS URI or client ID configured, so their id_tokens cannot be verified: @clients. Logins are denied for clients with the \"strict\" policy and proceed unverified with the \"warn\" policy."
+msgstr ""
+
+#: 
+msgid "The following clients use the \"warn\" or \"disabled\" ID token verification policy: @clients. They accept logins with an id_token that was not verified. If the token response can be tampered with, for example over plain HTTP, a forged id_token can log in as any user of the client. It is <strong>highly recommended</strong> to set the policy to \"strict\" once the issuer and JWKS URI are configured. Use \"warn\" or \"disabled\" only with trusted providers."
+msgstr ""
+
+#: 
+msgid "The issuer of the following clients differs from their issuer URL: @clients. OpenID Connect Discovery requires the two to be identical. Check the issuer of each client."
+msgstr ""
+
+#: 
+msgid "The provider metadata declares the issuer %issuer, which differs from the issuer URL %url, so it is not used. Enter the issuer."
+msgstr ""
+
+#: 
+msgid "Unknown id_token verification policy \"@policy\" for @plugin; falling back to \"warn\"."
+msgstr ""
+
+#: 
+msgid "Verification policy"
+msgstr ""
+
+#: 
+msgid "Verify the id_token signature and standard claims before its identity is trusted."
+msgstr ""
+
+#: 
+msgid "Warn: log a warning but allow login (for staged rollout)"
+msgstr ""
+
+#: 
+msgid "With \"Auto discover endpoints\" enabled, leave empty to fill it automatically from the provider metadata (clear it and save again to re-discover)."
+msgstr ""
+
+#: 
+msgid "id_token validation failed for @client (login allowed, policy is \"warn\"): @message"
+msgstr ""
+
+#: 
+msgctxt "Dashboard"
+msgid "Audiobooks you can always borrow"
+msgstr "Lydbøger udenfor kvoten"
+
+#: 
+msgctxt "Dashboard"
+msgid "Because you have used up your audiobook quota"
+msgstr "Fordi du har brugt denne måneds lånekvote for lydbøger"
+
+#: 
+msgctxt "Dashboard"
+msgid "Because you have used up your e-book quota"
+msgstr "Fordi du har brugt denne måneds lånekvote for e-bøger"
+
+#: 
+msgctxt "Dashboard"
+msgid "E-books you can always borrow"
+msgstr "E-bøger udenfor kvoten"
+
+#: 
 msgctxt "views.view.watchdog:display:default:display_options:pager:options:expose:items_per_page_options_all_label"
 msgid "- All -"
 msgstr ""
@@ -35941,70 +36205,5 @@ msgstr ""
 #: 
 msgctxt "views.view.watchdog:display:default:display_options:fields:message:alter:alt"
 msgid "{{ message }}"
-msgstr ""
-
-#: 
-msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:label"
-msgid "Expansion"
-msgstr "Indstilling af \"Vis alle\""
-
-#: 
-msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:label"
-msgid "Expansion"
-msgstr "Indstilling af \"Vis alle\""
-
-#: 
-msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:label"
-msgid "Expansion"
-msgstr "Indstilling af \"Vis alle\""
-
-#: 
-msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:off_label"
-msgid "Show all at once"
-msgstr "Vis materialerne udfoldet fra start"
-
-#: 
-msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:off_label"
-msgid "Show all at once"
-msgstr "Vis materialerne udfoldet fra start"
-
-#: 
-msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:off_label"
-msgid "Show all at once"
-msgstr "Vis materialerne udfoldet fra start"
-
-#: 
-msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:on_label"
-msgid "Use show all button"
-msgstr "Brug \"Vis alle\"-knappen"
-
-#: 
-msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:on_label"
-msgid "Use show all button"
-msgstr "Brug \"Vis alle\"-knappen"
-
-#: 
-msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:on_label"
-msgid "Use show all button"
-msgstr "Brug \"Vis alle\"-knappen"
-
-#: 
-msgctxt "Header"
-msgid "Close menu"
-msgstr ""
-
-#: 
-msgctxt "Header"
-msgid "Menu"
-msgstr "Menu"
-
-#: 
-msgctxt "Header"
-msgid "Primary site navigation"
-msgstr "Primær navigation"
-
-#: 
-msgctxt "Header"
-msgid "Sidebar site navigation"
 msgstr ""
 

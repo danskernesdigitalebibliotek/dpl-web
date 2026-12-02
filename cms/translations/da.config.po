@@ -3,8 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-11-24 10:15+0100\n"
-"PO-Revision-Date: 2026-11-24 10:15+0100\n"
+"POT-Creation-Date: 2026-12-02 09:49+0100\n"
+"PO-Revision-Date: 2026-12-02 09:49+0100\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
@@ -8279,6 +8279,42 @@ msgctxt "user.role.unilogin_patron:label"
 msgid "Unilogin patron"
 msgstr "Unilogin låner"
 
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr "Indstilling af \"Vis alle\""
+
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr "Indstilling af \"Vis alle\""
+
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr "Indstilling af \"Vis alle\""
+
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr "Vis materialerne udfoldet fra start"
+
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr "Vis materialerne udfoldet fra start"
+
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr "Vis materialerne udfoldet fra start"
+
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr "Brug \"Vis alle\"-knappen"
+
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr "Brug \"Vis alle\"-knappen"
+
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr "Brug \"Vis alle\"-knappen"
+
 msgctxt "views.view.watchdog:display:default:display_options:pager:options:expose:items_per_page_options_all_label"
 msgid "- All -"
 msgstr ""
@@ -8386,40 +8422,4 @@ msgstr ""
 msgctxt "views.view.watchdog:display:default:display_options:fields:message:alter:alt"
 msgid "{{ message }}"
 msgstr ""
-
-msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:label"
-msgid "Expansion"
-msgstr "Indstilling af \"Vis alle\""
-
-msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:label"
-msgid "Expansion"
-msgstr "Indstilling af \"Vis alle\""
-
-msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:label"
-msgid "Expansion"
-msgstr "Indstilling af \"Vis alle\""
-
-msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:off_label"
-msgid "Show all at once"
-msgstr "Vis materialerne udfoldet fra start"
-
-msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:off_label"
-msgid "Show all at once"
-msgstr "Vis materialerne udfoldet fra start"
-
-msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:off_label"
-msgid "Show all at once"
-msgstr "Vis materialerne udfoldet fra start"
-
-msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:on_label"
-msgid "Use show all button"
-msgstr "Brug \"Vis alle\"-knappen"
-
-msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:on_label"
-msgid "Use show all button"
-msgstr "Brug \"Vis alle\"-knappen"
-
-msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:on_label"
-msgid "Use show all button"
-msgstr "Brug \"Vis alle\"-knappen"
 
