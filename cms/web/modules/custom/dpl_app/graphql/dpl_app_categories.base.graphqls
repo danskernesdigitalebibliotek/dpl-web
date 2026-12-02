@@ -153,6 +153,6 @@ type AppContentElementGoLinkbox implements AppContentElement {
   "UUID of the linked content. Null when the linkbox links to an external URL."
   contentId: String
   "The external URL the linkbox links to. Null when it links to content."
-  url: String
+  linkUrl: String
   linkTitle: String
 }

@@ -470,7 +470,7 @@ class ElementsProducer extends AutowiredDataProducerPluginBase {
       'description' => $paragraph->getDescription(),
       'image' => $imageUrl,
       'contentId' => $node?->uuid(),
-      'url' => $externalUrl,
+      'linkUrl' => $externalUrl,
       'linkTitle' => $paragraph->getLinkTitle(),
     ];
   }

@@ -110,7 +110,7 @@ describe('Mobile app API: getAppCategories', () => {
                     description: link.description,
                     image: null,
                     contentId: article.id,
-                    url: null,
+                    linkUrl: null,
                     linkTitle: link.linkTitle,
                   },
                 ],
@@ -142,7 +142,7 @@ describe('Mobile app API: getAppCategories', () => {
       getAppCategories('BIBLOGO', category.id).then(({ data }) => {
         const icon = data.getAppCategories[0]?.icon;
 
-        // The app opens url instead, as there is no content to pass to
+        // The app opens linkUrl instead, as there is no content to pass to
         // getAppPage.
         expect(data).to.deep.equal({
           getAppCategories: [
@@ -159,7 +159,7 @@ describe('Mobile app API: getAppCategories', () => {
                   description: link.description,
                   image: null,
                   contentId: null,
-                  url: link.linkUrl,
+                  linkUrl: link.linkUrl,
                   linkTitle: link.linkTitle,
                 },
               ],

@@ -53,8 +53,8 @@ type AppContentElementGoLinkbox implements AppContentElement {
   id: String!
   image: String
   linkTitle: String
+  linkUrl: String
   title: String!
-  url: String
 }
 
 type AppContentElementGoMaterialSliderAutomatic implements AppContentElement {

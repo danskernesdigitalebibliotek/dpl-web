@@ -87,8 +87,8 @@ export type AppContentElementGoLinkbox = AppContentElement & {
   id: Scalars['String']['output'];
   image?: Maybe<Scalars['String']['output']>;
   linkTitle?: Maybe<Scalars['String']['output']>;
+  linkUrl?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
-  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type AppContentElementGoMaterialSliderAutomatic = AppContentElement & {
