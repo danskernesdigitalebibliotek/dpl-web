@@ -4,6 +4,10 @@ import { useText } from "../../core/utils/text";
 import { Cover } from "../cover/cover";
 import { getAuthorLine } from "./helper";
 import ModalMessage from "../message/modal-message/ModalMessage";
+import {
+  ReservationSuccess,
+  ReservationSuccessParagraph
+} from "./ReservationSuccess";
 import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { RequestStatus } from "../../core/utils/types/request";
 import MaterialAvailabilityTextOnline from "../material/MaterialAvailabilityText/online/MaterialAvailabilityTextOnline";
@@ -48,7 +52,7 @@ const OnlineInternalModalBody = ({
   }
 
   if (reservationStatus === "success") {
-    return <ReservationSuccess title={manifestation.titles.main[0]} />;
+    return <DigitalReservationSuccess title={manifestation.titles.main[0]} />;
   }
 
   if (reservationStatus === "error" || loanStatus === "error") {
@@ -207,34 +211,23 @@ const LoanSuccess = (props: {
 /**
  * Displays the success state for a digital reservation
  */
-const ReservationSuccess = (props: { title: string }) => {
+const DigitalReservationSuccess = (props: { title: string }) => {
+  const { title } = props;
+
   const t = useText();
 
   return (
-    <ModalMessage
-      title={t("onlineInternalResponseReservedTitleText")}
-      subTitle={t("onlineInternalResponseReservedSubtitleText", {
-        placeholders: { "@title": props.title }
-      })}
-      ctaButton={{
-        text: t("okButtonText"),
-        closeAllModals: true,
-        dataCy: "online-internal-close-button"
-      }}
+    <ReservationSuccess
+      title={title}
+      closeButtonProps={{ dataCy: "online-internal-close-button" }}
     >
-      <p
-        data-cy="open-oprder-response-status-text"
-        className="text-body-medium-regular pt-24"
-      >
+      <ReservationSuccessParagraph dataCy="open-oprder-response-status-text">
         {t("onlineInternalSuccessReservedText")}
-      </p>
-      <p
-        data-cy="open-oprder-response-status-text"
-        className="text-body-medium-regular pt-24"
-      >
+      </ReservationSuccessParagraph>
+      <ReservationSuccessParagraph dataCy="open-oprder-response-status-text">
         {t("onlineInternalSuccessManualBorrowingNoticeText")}
-      </p>
-    </ModalMessage>
+      </ReservationSuccessParagraph>
+    </ReservationSuccess>
   );
 };
 
