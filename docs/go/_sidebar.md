@@ -36,3 +36,4 @@
   - [ADR 013: Unilogin via Adgangsplatformen](/go/architecture/adr-013-unilogin-via-adgangsplatformen.md)
   - [ADR 014: Unilogin digital loans](/go/architecture/adr-014-unilogin-digital-loans.md)
   - [ADR 015: Server logging](/go/architecture/adr-015-server-logging.md)
+  - [ADR 016: Browser source maps](/go/architecture/adr-016-browser-source-maps.md)
