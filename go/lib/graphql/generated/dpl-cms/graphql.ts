@@ -82,12 +82,13 @@ export type AppContentElement = {
 export type AppContentElementGoLinkbox = AppContentElement & {
   __typename?: 'AppContentElementGoLinkbox';
   color?: Maybe<Scalars['String']['output']>;
-  contentId: Scalars['String']['output'];
+  contentId?: Maybe<Scalars['String']['output']>;
   description: Scalars['String']['output'];
   id: Scalars['String']['output'];
   image?: Maybe<Scalars['String']['output']>;
   linkTitle?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
+  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type AppContentElementGoMaterialSliderAutomatic = AppContentElement & {

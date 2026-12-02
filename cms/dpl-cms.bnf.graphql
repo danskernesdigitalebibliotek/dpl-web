@@ -48,12 +48,13 @@ interface AppContentElement {
 
 type AppContentElementGoLinkbox implements AppContentElement {
   color: String
-  contentId: String!
+  contentId: String
   description: String!
   id: String!
   image: String
   linkTitle: String
   title: String!
+  url: String
 }
 
 type AppContentElementGoMaterialSliderAutomatic implements AppContentElement {
