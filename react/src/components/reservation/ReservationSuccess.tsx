@@ -4,23 +4,28 @@ import { useDispatch } from "react-redux";
 import { closeAllModals } from "../../core/modal.slice";
 import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
-import StockAndReservationInfo from "../material/StockAndReservationInfo";
+import MaterialGrid, {
+  MaterialGridItemProps
+} from "../material-grid/MaterialGrid";
 
 type ReservationSuccessProps = {
   title: string;
-  preferredPickupBranch: string;
-  numberInQueue?: number;
-  holdings: number;
+  children: React.ReactNode;
+  closeButtonProps: { dataCy: string };
   recommendations?: React.ReactNode;
 };
 
-const ReservationSuccess: React.FC<ReservationSuccessProps> = ({
+/**
+ * What every reservation success looks like, physical or digital: a centred
+ * message about the reserved material with an OK button, and recommendations
+ * below it.
+ */
+export const ReservationSuccess = ({
   title,
-  preferredPickupBranch,
-  numberInQueue,
-  holdings,
+  children,
+  closeButtonProps,
   recommendations
-}) => {
+}: ReservationSuccessProps) => {
   const dispatch = useDispatch();
   const t = useText();
 
@@ -34,30 +39,13 @@ const ReservationSuccess: React.FC<ReservationSuccessProps> = ({
         <div className="reservation-success__text-section">
           <h2
             data-cy="reservation-success-title-text"
-            className="text-header-h3 pb-32 text-section__title"
+            className="text-header-h3 text-section__title"
           >
-            &quot;{title}&quot; {t("reservationSuccesIsReservedForYouText")}
+            {`"${title}" ${t("reservationSuccesIsReservedForYouText")}`}
           </h2>
-          <p
-            data-cy="number-in-queue-text"
-            className="reservation-success__text pb-16"
-          >
-            <StockAndReservationInfo
-              stockCount={holdings}
-              numberInQueue={numberInQueue}
-            />
-          </p>
-          <p
-            data-cy="reservation-success-preferred-pickup-branch-text"
-            className="reservation-success__text pb-48"
-          >
-            {t("reservationSuccessPreferredPickupBranchText", {
-              placeholders: { "@branch": preferredPickupBranch }
-            })}
-            .
-          </p>
+          {children}
           <Button
-            dataCy="reservation-success-close-button"
+            dataCy={closeButtonProps.dataCy}
             classNames="reservation-modal__confirm-button"
             label={t("okButtonText")}
             buttonType="none"
@@ -76,4 +64,44 @@ const ReservationSuccess: React.FC<ReservationSuccessProps> = ({
   );
 };
 
-export default ReservationSuccess;
+type ReservationSuccessParagraphProps = {
+  children: React.ReactNode;
+  dataCy?: string;
+};
+
+/** A paragraph of the message in a reservation success. */
+export const ReservationSuccessParagraph = ({
+  children,
+  dataCy
+}: ReservationSuccessParagraphProps) => (
+  <p data-cy={dataCy} className="reservation-success__text">
+    {children}
+  </p>
+);
+
+type ReservationSuccessRecommendationsProps = {
+  materials: MaterialGridItemProps[];
+};
+
+/**
+ * The recommendations below a reservation success. Renders nothing until
+ * there is at least one.
+ */
+export const ReservationSuccessRecommendations = ({
+  materials
+}: ReservationSuccessRecommendationsProps) => {
+  const t = useText();
+
+  if (materials.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="reservation-success__recommendations">
+      <h3 className="reservation-success__recommendations-title">
+        {t("reservationRecommendationsTitleText")}
+      </h3>
+      <MaterialGrid initialMaximumDisplay={4} materials={materials} />
+    </div>
+  );
+};

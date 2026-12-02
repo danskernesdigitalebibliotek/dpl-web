@@ -20,7 +20,11 @@ import {
   ReservationResponseV2
 } from "../../core/fbs/model";
 import UserListItems from "./UserListItems";
-import ReservationSuccess from "./ReservationSuccess";
+import {
+  ReservationSuccess,
+  ReservationSuccessParagraph,
+  ReservationSuccessRecommendations
+} from "./ReservationSuccess";
 import ReservationError from "./ReservationError";
 import {
   getManifestationTitle,
@@ -77,7 +81,6 @@ import {
   getFutureDateString,
   getFutureDateStringISO
 } from "../../core/utils/helpers/date";
-import MaterialGrid from "../material-grid/MaterialGrid";
 import { WorkId } from "../../core/utils/types/ids";
 
 type ReservationModalProps = {
@@ -416,14 +419,27 @@ export const ReservationModalBody = ({
       {reservationSuccess && reservationDetails && (
         <ReservationSuccess
           title={getManifestationTitle(manifestation)}
-          preferredPickupBranch={getPreferredBranch(
-            reservationDetails.pickupBranch,
-            branches
-          )}
-          holdings={holdings}
-          numberInQueue={reservationDetails.numberInQueue}
+          closeButtonProps={{ dataCy: "reservation-success-close-button" }}
           recommendations={<Recommendations work={work} />}
-        />
+        >
+          <ReservationSuccessParagraph dataCy="number-in-queue-text">
+            <StockAndReservationInfo
+              stockCount={holdings}
+              numberInQueue={reservationDetails.numberInQueue}
+            />
+          </ReservationSuccessParagraph>
+          <ReservationSuccessParagraph dataCy="reservation-success-preferred-pickup-branch-text">
+            {t("reservationSuccessPreferredPickupBranchText", {
+              placeholders: {
+                "@branch": getPreferredBranch(
+                  reservationDetails.pickupBranch,
+                  branches
+                )
+              }
+            })}
+            .
+          </ReservationSuccessParagraph>
+        </ReservationSuccess>
       )}
       {!reservationSuccess && reservationResults && (
         <ReservationError
@@ -436,7 +452,6 @@ export const ReservationModalBody = ({
 };
 
 const Recommendations = (props: { work: Work }) => {
-  const t = useText();
   const pid = getWorkPid(props.work);
 
   const { data: recommendationData } = useWorkRecommendationsQuery(
@@ -457,12 +472,5 @@ const Recommendations = (props: { work: Work }) => {
     wid: workId as WorkId
   }));
 
-  return (
-    <div className="reservation-success__recommendations">
-      <h3 className="reservation-success__recommendations-title">
-        {t("reservationRecommendationsTitleText")}
-      </h3>
-      <MaterialGrid initialMaximumDisplay={4} materials={materialProps} />
-    </div>
-  );
+  return <ReservationSuccessRecommendations materials={materialProps} />;
 };

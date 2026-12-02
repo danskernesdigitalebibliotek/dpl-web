@@ -31,6 +31,11 @@
     text-align: center;
     text-wrap: balance;
     max-width: 50ch;
+    margin-bottom: $s-xl;
+  }
+
+  .reservation-modal__confirm-button {
+    margin-top: $s-2xl;
   }
 }
 
@@ -116,6 +121,12 @@
   @include typography($typo__body-small);
   text-align: center;
   line-height: 24px;
+  text-wrap: balance;
+  max-width: 80ch;
+
+  & + & {
+    margin-top: $s-md;
+  }
 }
 
 // The modal reserves a lot of horizontal padding at medium+ to keep prose at a
