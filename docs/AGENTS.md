@@ -39,6 +39,15 @@ docs first.
   doc to the `_sidebar.md` of its project folder (or the root one for
   cross-project docs). Sidebar links are absolute from `docs/`
   (`/cms/caching.md`); links inside docs stay relative.
+- Code style goes in `code-guidelines.md` — one in each subproject folder,
+  and [a shared one](./code-guidelines.md) at the docs root for what applies
+  across the projects. Do not document what a lint rule enforces.
+
+## Docs are the source of truth
+
+`AGENTS.md` files and skills link to these docs instead of repeating them.
+When an agent needs context that a developer also needs, write it in the docs
+and link to it. The same information must not live in two places.
 
 ## Document the present, not the journey
 
