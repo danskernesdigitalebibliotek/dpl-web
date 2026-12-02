@@ -16,7 +16,7 @@ import {
   useCollectPageStatistics,
   usePageStatistics
 } from "../../core/statistics/useStatistics";
-import { getAllFaustIds, getWorkPid } from "../../core/utils/helpers/general";
+import { getWorkPid } from "../../core/utils/helpers/general";
 import {
   getUrlQueryParam,
   setQueryParametersInUrl
@@ -41,7 +41,6 @@ import ArticleModals from "./ArticleModals";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
 import OnlineInternalModal from "../../components/reservation/OnlineInternalModal";
 import MaterialGridRelated from "../../components/material-grid-related/MaterialGridRelated";
-import useAvailabilityData from "../../components/availability-label/useAvailabilityData";
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { useScrollToLocation } from "../../core/utils/UseScrollToLocation";
 import EditionSwitchModal from "../../components/reservation/EditionSwitchModal";
@@ -132,22 +131,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
     }
   }, [data]);
 
-  // We need availability in order to show availability text under action buttons
-  const { isAvailable, isLoading: isAvailabilityLoading } = useAvailabilityData(
-    {
-      accessTypes: [AccessTypeCodeEnum.Physical, AccessTypeCodeEnum.Online],
-      faustIds: selectedManifestations
-        ? getAllFaustIds(selectedManifestations)
-        : [],
-      identifier: null, // Not needed.
-      // "manifestText" is used inside the availability hook to check whether the material is an article
-      // which we check inside shouldShowMaterialAvailabilityText() helper here.
-      manifestText: "NOT AN ARTICLE",
-      enabled: !!selectedManifestations
-    }
-  );
-
-  useScrollToLocation([data?.work, isAvailabilityLoading]);
+  useScrollToLocation([data?.work]);
 
   if (isLoading || !data?.work || !selectedManifestations) {
     return <MaterialSkeleton />;
@@ -179,7 +163,6 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
           selectedPeriodical={selectedPeriodical}
           selectPeriodicalHandler={setSelectedPeriodical}
           isGlobalMaterial={workType === "global"}
-          isAvailable={isAvailable}
         >
           {manifestations.map((manifestation) => (
             <React.Fragment key={manifestation.pid}>

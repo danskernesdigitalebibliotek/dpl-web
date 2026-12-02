@@ -7,13 +7,13 @@ import usePhysicalAvailabilityData from "./usePhysicalAvailabilityData";
 const useAvailabilityData = ({
   accessTypes,
   faustIds,
-  manifestText,
+  isArticle,
   identifier,
   enabled = true
 }: {
   accessTypes: AccessTypeCodeEnum[];
   faustIds: FaustId[];
-  manifestText: string;
+  isArticle: boolean;
   identifier: PublizonIdentifier | null;
   enabled?: boolean;
 }) => {
@@ -25,7 +25,7 @@ const useAvailabilityData = ({
   const availabilityPhysical = usePhysicalAvailabilityData({
     enabled: !isOnline(accessTypes) && enabled,
     faustIds,
-    manifestText
+    isArticle
   });
 
   if (isOnline(accessTypes)) {

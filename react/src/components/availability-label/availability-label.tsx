@@ -4,7 +4,10 @@ import { useText } from "../../core/utils/text";
 import LinkNoStyle from "../atoms/links/LinkNoStyle";
 import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
-import { getParentAvailabilityLabelClass } from "./helper";
+import {
+  getParentAvailabilityLabelClass,
+  isArticleByLabelText
+} from "./helper";
 import AvailabilityLabelInside from "./availability-label-inside";
 import { FaustId, PublizonIdentifier } from "../../core/utils/types/ids";
 import useAvailabilityData from "./useAvailabilityData";
@@ -44,7 +47,7 @@ export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
     accessTypes,
     faustIds,
     identifier,
-    manifestText
+    isArticle: isArticleByLabelText(manifestText)
   });
 
   const availabilityText = isAvailable

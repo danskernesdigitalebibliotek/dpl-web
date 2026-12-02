@@ -39,7 +39,6 @@ interface MaterialHeaderProps {
   selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void;
   children: React.ReactNode;
   isGlobalMaterial: boolean;
-  isAvailable: boolean | null;
 }
 
 const MaterialHeader: React.FC<MaterialHeaderProps> = ({
@@ -54,8 +53,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   selectedPeriodical,
   selectPeriodicalHandler,
   children,
-  isGlobalMaterial = false,
-  isAvailable
+  isGlobalMaterial = false
 }) => {
   const materialTitleId = useId();
   const addToListRequest = useAddFavorite({ app: "material" });
@@ -174,18 +172,16 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
                 - online manifestations the buttons lend
                 - physical manifestations
                 - that are not periodical or articles
-                - that are available in at least one local library branch
               */}
               {shouldShowMaterialAvailabilityText(
                 selectedManifestations,
                 loanableManifestation
-              ) &&
-                isAvailable && (
-                  <MaterialAvailabilityText
-                    manifestations={selectedManifestations}
-                    loanableManifestation={loanableManifestation}
-                  />
-                )}
+              ) && (
+                <MaterialAvailabilityText
+                  manifestations={selectedManifestations}
+                  loanableManifestation={loanableManifestation}
+                />
+              )}
               {children}
             </>
           )}

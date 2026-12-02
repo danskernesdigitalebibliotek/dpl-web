@@ -13,7 +13,6 @@ import { PublizonIdentifier } from "../../core/utils/types/ids";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
 import usePhysicalAvailabilityData from "../../components/availability-label/usePhysicalAvailabilityData";
 import { useGetAvailabilityV3 } from "../../core/fbs/fbs";
-import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useConfig } from "../../core/utils/config";
 import {
   useGetV1LoanstatusIdentifier,
@@ -110,7 +109,7 @@ describe("usePhysicalAvailability tests", () => {
       usePhysicalAvailabilityData({
         enabled: true,
         faustIds: ["24859452"],
-        manifestText: "bog"
+        isArticle: false
       })
     );
 
@@ -150,7 +149,7 @@ describe("usePhysicalAvailability tests", () => {
       usePhysicalAvailabilityData({
         enabled: true,
         faustIds: ["24859452"],
-        manifestText: "bog"
+        isArticle: false
       })
     );
 
@@ -190,7 +189,7 @@ describe("usePhysicalAvailability tests", () => {
       usePhysicalAvailabilityData({
         enabled: true,
         faustIds: ["24859452"],
-        manifestText: ManifestationMaterialType.article
+        isArticle: true
       })
     );
 
@@ -230,7 +229,7 @@ describe("usePhysicalAvailability tests", () => {
       usePhysicalAvailabilityData({
         enabled: true,
         faustIds: ["24859452"],
-        manifestText: ManifestationMaterialType.article
+        isArticle: true
       })
     );
 
@@ -257,7 +256,7 @@ describe("usePhysicalAvailability tests", () => {
       usePhysicalAvailabilityData({
         enabled: false,
         faustIds: ["24859452"],
-        manifestText: ManifestationMaterialType.article
+        isArticle: true
       })
     );
 
