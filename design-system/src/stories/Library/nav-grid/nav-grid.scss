@@ -15,7 +15,7 @@
 }
 
 .nav-grid__header {
-  @include layout-container();
+  @include layout-container($block-max-width__x-large);
 
   display: flex;
   align-items: center;
@@ -30,24 +30,28 @@
 }
 
 .nav-grid__items {
-  display: grid;
-  gap: 1px;
+  @include layout-container($block-max-width__x-large);
 
+  display: grid;
   grid-template-columns: 1fr;
+  gap: 0 $s-xl;
 
   @include media-query__medium {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 .nav-grid__item {
-  // We use outline, to collapse the border to avoid double 2px borders.
-  outline: 1px solid $color__global-tertiary-1;
+  border-bottom: 1px solid $color__global-tertiary-1;
+}
 
-  // We want the borders to collapse, so we'll remove the borders on the
-  // individual teasers.
-  .nav-teaser {
-    border: 0;
+.nav-grid__item:first-child {
+  border-top: 1px solid $color__global-tertiary-1;
+}
+
+.nav-grid__item:nth-child(2) {
+  @include media-query__medium {
+    border-top: 1px solid $color__global-tertiary-1;
   }
 }
 
@@ -59,4 +63,49 @@
   .nav-grid__controller {
     display: block;
   }
+}
+
+// With three items or fewer there is room for a single column with larger
+// titles and thumbnails. The teaser does not know how many items there are,
+// so the grid adjusts it. The empty first and last rows center the text.
+$_thumbnail-width--large: 240px;
+$_arrow-width: 33px;
+
+.nav-grid--has-few .nav-grid__items {
+  @include media-query__medium {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nav-grid--has-few .nav-grid__item:nth-child(2) {
+  @include media-query__medium {
+    border-top: 0;
+  }
+}
+
+.nav-grid--has-few .nav-teaser__link {
+  @include media-query__medium {
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      ". arrow"
+      "title arrow"
+      "subtitle arrow"
+      ". arrow";
+    column-gap: $s-2xl;
+  }
+}
+
+.nav-grid--has-few .nav-teaser--with-media .nav-teaser__link {
+  @include media-query__medium {
+    grid-template-columns: $_thumbnail-width--large minmax(0, 1fr) $_arrow-width;
+    grid-template-areas:
+      "media . arrow"
+      "media title arrow"
+      "media subtitle arrow"
+      "media . arrow";
+  }
+}
+
+.nav-grid--has-few .nav-teaser__title {
+  @include typography($typo__h3);
 }

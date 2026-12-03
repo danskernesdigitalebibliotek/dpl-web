@@ -1,8 +1,11 @@
 {{ include('@novel/components/nav-teaser.html.twig'
   , {
   attributes: attributes,
-  title: content.title,
+  title: eventseries.label,
   subtitle: content.field_teaser_text.0,
   url: eventseries|entity_url.toString(),
+  media: content.field_teaser_image,
+  has_media: (content.field_teaser_image.0),
+  show_media: show_media|default(false),
   baseIconPath: baseIconPath,
 }, false) }}
