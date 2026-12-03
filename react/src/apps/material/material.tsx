@@ -2,7 +2,7 @@ import CreateIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/ico
 import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Receipt.svg";
 import VariousIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import React, { useEffect, useMemo, useState } from "react";
-import { parseAsString, useQueryStates } from "nuqs";
+import { parseAsString, useQueryState } from "nuqs";
 import { useDeepCompareEffect, useUpdateEffect } from "react-use";
 import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
 import MaterialDescription from "../../components/material/MaterialDescription";
@@ -46,25 +46,28 @@ export interface MaterialProps {
   wid: WorkId;
 }
 
-const materialSelectionSearchParams = {
-  type: parseAsString
-};
-
 const Material: React.FC<MaterialProps> = ({ wid }) => {
   const t = useText();
-  const [requestedSelection, setRequestedSelection] = useQueryStates(
-    materialSelectionSearchParams
+
+  // For reading and writing the `?type` query parameter in the URL
+  const [requestedMaterialType, setRequestedMaterialType] = useQueryState(
+    "type",
+    parseAsString
   );
+
   const [selectedPeriodical, setSelectedPeriodical] =
     useState<PeriodicalEdition | null>(null);
+
   const { data, isLoading, workType } = useGetWork(wid);
-  const materialSelection = useMemo(
-    () =>
-      data?.work
-        ? resolveMaterialSelection(data.work as Work, requestedSelection)
-        : null,
-    [data, requestedSelection]
-  );
+
+  const materialSelection = useMemo(() => {
+    if (!data?.work) {
+      return null;
+    }
+
+    return resolveMaterialSelection(data.work as Work, requestedMaterialType);
+  }, [data, requestedMaterialType]);
+
   const selectedMaterialType = materialSelection?.materialType ?? null;
   const selectedManifestations = materialSelection?.manifestations ?? null;
   const { data: userData } = usePatronData();
@@ -122,11 +125,11 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
   useEffect(() => {
     if (
       selectedMaterialType &&
-      selectedMaterialType !== requestedSelection.type
+      selectedMaterialType !== requestedMaterialType
     ) {
-      setRequestedSelection({ type: selectedMaterialType });
+      setRequestedMaterialType(selectedMaterialType);
     }
-  }, [selectedMaterialType, requestedSelection.type, setRequestedSelection]);
+  }, [selectedMaterialType, requestedMaterialType, setRequestedMaterialType]);
 
   // We need availability in order to show availability text under action buttons
   const { isAvailable, isLoading: isAvailabilityLoading } = useAvailabilityData(
@@ -177,9 +180,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
           work={work}
           selectedManifestations={selectedManifestations}
           selectedMaterialType={selectedMaterialType}
-          onSelectMaterialType={(materialType) =>
-            setRequestedSelection({ type: materialType })
-          }
+          onSelectMaterialType={setRequestedMaterialType}
           selectedPeriodical={selectedPeriodical}
           selectPeriodicalHandler={setSelectedPeriodical}
           isGlobalMaterial={workType === "global"}

@@ -468,7 +468,7 @@ export type MaterialSelection = {
  */
 export const resolveMaterialSelection = (
   work: Work,
-  { type: requestedMaterialType }: { type: string | null }
+  requestedMaterialType: string | null
 ): MaterialSelection => {
   const manifestationsByMaterialType = divideManifestationsByMaterialType(
     work.manifestations.all
@@ -741,21 +741,21 @@ if (import.meta.vitest) {
     } as unknown as Work;
 
     it("selects every manifestation of the requested material type", () => {
-      expect(resolveMaterialSelection(work, { type: "e-bog" })).toEqual({
+      expect(resolveMaterialSelection(work, "e-bog")).toEqual({
         materialType: "e-bog",
         manifestations: [ebook, secondEbook]
       });
     });
 
     it("falls back to the best material type when no type is requested", () => {
-      expect(resolveMaterialSelection(work, { type: null })).toEqual({
+      expect(resolveMaterialSelection(work, null)).toEqual({
         materialType: "bog",
         manifestations: [book]
       });
     });
 
     it("falls back to the best material type when the requested type is not in the work", () => {
-      expect(resolveMaterialSelection(work, { type: "lydbog (cd)" })).toEqual({
+      expect(resolveMaterialSelection(work, "lydbog (cd)")).toEqual({
         materialType: "bog",
         manifestations: [book]
       });
