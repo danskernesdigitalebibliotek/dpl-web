@@ -31,7 +31,7 @@ export const useSelectedIssue = (headerAction: MaterialAction) => {
   const isReleasedYearly =
     headerAction.kind === "reserve-physical" &&
     headerAction.issues === "yearly";
-  // Memoised so the selected issue is the same object from render to render.
+  // Memoised so the holdings are not regrouped on every render.
   const { issuesByYear, defaultIssue } = useMemo(() => {
     const groupedIssues = issueHoldings
       ? groupIssuesByYear(issueHoldings)

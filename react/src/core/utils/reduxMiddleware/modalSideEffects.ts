@@ -27,17 +27,31 @@ const rememberFocusedElement = () => {
   focusedBeforeModals.push(hadFocus ? activeElement : null);
 };
 
-// Focus goes back to where it was before the oldest of the closed modals.
-const returnFocus = (closedModalCount: number) => {
-  const focusedBeforeClosedModals = focusedBeforeModals.splice(
-    -closedModalCount,
-    closedModalCount
+// Forgets what had focus before the modals that closed. When the newest
+// modal was among them, focus goes back to where it was before the oldest.
+const returnFocus = (modalIdsBefore: string[], modalIdsAfter: string[]) => {
+  const isStillOpen = (modalId: string) => modalIdsAfter.includes(modalId);
+  const focusedBeforeClosedModals = focusedBeforeModals.filter(
+    (element, index) => !isStillOpen(modalIdsBefore[index])
   );
-  const elementToFocus = focusedBeforeClosedModals.find(
-    (element) => element !== null
+  const focusedBeforeOpenModals = focusedBeforeModals.filter((element, index) =>
+    isStillOpen(modalIdsBefore[index])
+  );
+  const newestModalId = modalIdsBefore[modalIdsBefore.length - 1];
+
+  focusedBeforeModals.splice(
+    0,
+    focusedBeforeModals.length,
+    ...focusedBeforeOpenModals
   );
 
-  elementToFocus?.focus();
+  if (!isStillOpen(newestModalId)) {
+    const elementToFocus = focusedBeforeClosedModals.find(
+      (element) => element !== null
+    );
+
+    elementToFocus?.focus();
+  }
 };
 
 const addModalsToUrl = (modalIds: string[]) => {
@@ -66,7 +80,6 @@ const showNewestModalInUrl = (modalIds: string[]) => {
 
 const isClosingAction = isAnyOf(
   closeModal,
-  closeModals,
   closeModals,
   closeLastModal,
   closeAllModals
@@ -100,7 +113,7 @@ const modalSideEffects: Middleware<object, { modal: ModalState }> =
         showNewestModalInUrl(modalIdsAfter);
       }
       if (closedModalCount > 0) {
-        returnFocus(closedModalCount);
+        returnFocus(modalIdsBefore, modalIdsAfter);
       }
       if (modalIdsAfter.length === 0 || closeLastModal.match(action)) {
         document.body.style.overflow = "";

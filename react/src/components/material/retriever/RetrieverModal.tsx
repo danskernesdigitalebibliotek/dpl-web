@@ -26,20 +26,34 @@ const RetrieverModal: React.FC<RetrieverModalProps> = ({
   residency
 }) => {
   const t = useText();
-  const {
-    data,
-    error,
-    isLoading: isLoadingRetriever
-  } = useGetRetrieverQuery(
+  const { data, isLoading: isLoadingRetriever } = useGetRetrieverQuery(
     { id: retrieverId },
     { enabled: residency === "resident" }
   );
-
-  if (error) {
-    return null;
-  }
-
   const article = data?.retriever?.article;
+
+  // An article that cannot be shown leaves the modal empty, but there to
+  // close: without the modal the page would stay locked behind nothing.
+  const renderArticle = () => {
+    if (isLoadingRetriever) {
+      return <RetrieverSkeleton />;
+    }
+
+    if (!article?.fullTextHtml) {
+      return null;
+    }
+
+    return (
+      <RetrieverModalBody
+        headline={getManifestationTitle(manifestation)}
+        subHeadline={article.subHeadline ?? ""}
+        sourceName={article.sourceName ?? ""}
+        byLine={getManifestationAuthors(manifestation)}
+        publishingDate={article.publishingDate ?? ""}
+        textHtml={article.fullTextHtml}
+      />
+    );
+  };
 
   return (
     <Modal
@@ -50,17 +64,7 @@ const RetrieverModal: React.FC<RetrieverModalProps> = ({
       closeModalAriaLabelText={t("retrieverModalCloseModalAriaLabelText")}
       dataCy="retriever-modal"
     >
-      {isLoadingRetriever && <RetrieverSkeleton />}
-      {article?.fullTextHtml && (
-        <RetrieverModalBody
-          headline={getManifestationTitle(manifestation)}
-          subHeadline={article.subHeadline ?? ""}
-          sourceName={article.sourceName ?? ""}
-          byLine={getManifestationAuthors(manifestation)}
-          publishingDate={article.publishingDate ?? ""}
-          textHtml={article.fullTextHtml}
-        />
-      )}
+      {renderArticle()}
     </Modal>
   );
 };
