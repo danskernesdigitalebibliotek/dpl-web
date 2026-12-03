@@ -9,7 +9,7 @@ import {
   vi
 } from "vitest";
 import { act } from "react";
-import { PublizonIdentifier } from "../../core/utils/types/ids";
+import { PublizonIdentifier, FaustId } from "../../core/utils/types/ids";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
 import usePhysicalAvailabilityData from "../../components/availability-label/usePhysicalAvailabilityData";
 import { useGetAvailabilityV3 } from "../../core/fbs/fbs";
@@ -108,7 +108,7 @@ describe("usePhysicalAvailability tests", () => {
     const { result } = renderHook(() =>
       usePhysicalAvailabilityData({
         enabled: true,
-        faustIds: ["24859452"],
+        faustIds: ["24859452" as FaustId],
         isArticle: false
       })
     );
@@ -148,7 +148,7 @@ describe("usePhysicalAvailability tests", () => {
     const { result } = renderHook(() =>
       usePhysicalAvailabilityData({
         enabled: true,
-        faustIds: ["24859452"],
+        faustIds: ["24859452" as FaustId],
         isArticle: false
       })
     );
@@ -188,7 +188,7 @@ describe("usePhysicalAvailability tests", () => {
     const { result } = renderHook(() =>
       usePhysicalAvailabilityData({
         enabled: true,
-        faustIds: ["24859452"],
+        faustIds: ["24859452" as FaustId],
         isArticle: true
       })
     );
@@ -228,7 +228,7 @@ describe("usePhysicalAvailability tests", () => {
     const { result } = renderHook(() =>
       usePhysicalAvailabilityData({
         enabled: true,
-        faustIds: ["24859452"],
+        faustIds: ["24859452" as FaustId],
         isArticle: true
       })
     );
@@ -255,7 +255,7 @@ describe("usePhysicalAvailability tests", () => {
     const { result } = renderHook(() =>
       usePhysicalAvailabilityData({
         enabled: false,
-        faustIds: ["24859452"],
+        faustIds: ["24859452" as FaustId],
         isArticle: true
       })
     );

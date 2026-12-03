@@ -1,4 +1,3 @@
-import { getAvailabilityV3 } from "../../fbs/fbs";
 import {
   HoldingsForBibliographicalRecordLogisticsV1,
   HoldingsLogisticsV1
@@ -88,12 +87,3 @@ export const getBlacklistedQueryArgs = (
     ])
   };
 };
-
-export const getAvailability = async ({
-  faustIds,
-  config
-}: {
-  faustIds: FaustId[];
-  config: UseConfigFunction;
-}) =>
-  getAvailabilityV3(getBlacklistedQueryArgs(faustIds, config, "availability"));

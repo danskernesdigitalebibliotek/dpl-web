@@ -47,12 +47,14 @@ import {
   useMaterialPageStatistics,
   useSelectionStatistics
 } from "./useMaterialPageStatistics";
-import { useMaterialUrlState } from "./useMaterialUrlState";
-import { useSelectedManifestations } from "./useSelectedManifestations";
+import { MaterialUrlState } from "./useMaterialUrlState";
+import { ManifestationSelection } from "./useSelectedManifestations";
 
 type MaterialPageProps = {
   work: Work;
   workType: "local" | "global";
+  selection: ManifestationSelection;
+  urlState: MaterialUrlState;
 };
 
 const isArticleAction = (action: MaterialAction) =>
@@ -64,7 +66,15 @@ const isArticleAction = (action: MaterialAction) =>
  * selected material type and with each edition, fetches what those actions
  * need, and hands both to the components that show them.
  */
-const MaterialPage: FC<MaterialPageProps> = ({ work, workType }) => {
+const MaterialPage: FC<MaterialPageProps> = ({
+  work,
+  workType,
+  selection: {
+    materialType: selectedMaterialType,
+    manifestations: selectedManifestations
+  },
+  urlState: { setMaterialType, openDisclosures, linkedManifestationPid }
+}) => {
   const t = useText();
   const config = useConfig();
   const materialTitleId = useId();
@@ -79,22 +89,6 @@ const MaterialPage: FC<MaterialPageProps> = ({ work, workType }) => {
   // be reserved nor loaned here, and their editions cannot be trusted.
   const isLocalWork = workType === "local";
 
-  const {
-    materialType,
-    setMaterialType,
-    openDisclosures,
-    linkedManifestationPid
-  } = useMaterialUrlState();
-  const selection = useSelectedManifestations({
-    work,
-    materialType,
-    setMaterialType
-  });
-  const selectedManifestations = useMemo(
-    () => selection?.manifestations ?? [],
-    [selection]
-  );
-  const selectedMaterialType = selection?.materialType;
   const [selectedPeriodical, setSelectedPeriodical] =
     useState<PeriodicalEdition | null>(null);
   // The material type of the reservation whose edition is being switched.
@@ -160,10 +154,6 @@ const MaterialPage: FC<MaterialPageProps> = ({ work, workType }) => {
     // The page view is tracked again whenever the selection changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedMaterialType, selectedPeriodical]);
-
-  if (!selection) {
-    return null;
-  }
 
   const pid = getWorkPid(work);
   const detailsListData = getDetailsListData(materialPageDetailsRows, {

@@ -5,11 +5,6 @@ import {
 } from "../../dbc-gateway/generated/graphql";
 import { Manifestation, Work } from "../types/entities";
 
-export const getWorkManifestation = (
-  work: Work,
-  type: keyof Work["manifestations"]
-) => work.manifestations[type];
-
 export const getWorkFirstEditionYear = (work: Work) => {
   return work.workYear?.year ? String(work.workYear.year) : "";
 };

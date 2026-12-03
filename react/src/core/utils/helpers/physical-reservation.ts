@@ -14,8 +14,11 @@ export type Loadable<Data> = { data: Data | undefined; isLoading: boolean };
 
 export type AvailabilityStatus = "loading" | "available" | "unavailable";
 
-const isRecordOf = (faustIds: FaustId[]) => (record: { recordId: string }) =>
-  faustIds.includes(record.recordId);
+// FBS names its records by faust id.
+const isRecordOf =
+  (faustIds: FaustId[]) =>
+  ({ recordId }: { recordId: string }) =>
+    faustIds.some((faustId) => faustId === recordId);
 
 /** Whether any of the given records is on the shelf somewhere. */
 export const resolvePhysicalAvailabilityStatus = ({

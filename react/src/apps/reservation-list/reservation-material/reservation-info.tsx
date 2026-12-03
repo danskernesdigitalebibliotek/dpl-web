@@ -43,7 +43,7 @@ const ReservationInfo: FC<ReservationInfoProps> = ({
   } = reservationInfo;
 
   const { data: holdingsData } = useGetHoldings({
-    faustIds: [String(faust)],
+    faustIds: faust ? [faust] : [],
     config,
     blacklist: "availability",
     options: { query: { enabled: !!faust } }

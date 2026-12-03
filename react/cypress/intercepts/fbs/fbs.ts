@@ -13,7 +13,7 @@ import { eBookManifestation } from "../../factories/manifestation/variants/eBook
 import { periodicalManifestation } from "../../factories/material/variants/periodicalMaterial";
 import { ReservationResponseV2 } from "../../../src/core/fbs/model";
 import { convertPostIdToFaustId } from "../../../src/core/utils/helpers/general";
-import { Pid } from "../../../src/core/utils/types/ids";
+import { Pid, FaustId } from "../../../src/core/utils/types/ids";
 /**
  * Extract record IDs from FBS URL query parameters
  */
@@ -26,7 +26,7 @@ const extractRecordIdsFromUrl = (url: string): string[] => {
  * Get scenario for a record ID, with default fallback
  */
 const getScenarioForRecord = (recordId: string) => {
-  return manifestationScenarios.get(recordId) || scenarios.default;
+  return manifestationScenarios.get(recordId as FaustId) || scenarios.default;
 };
 
 /**

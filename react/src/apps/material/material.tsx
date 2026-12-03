@@ -1,14 +1,47 @@
-import React from "react";
+import React, { FC } from "react";
 import MaterialSkeleton from "../../components/material/MaterialSkeleton";
+import { Work } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { useGetWork } from "../../core/utils/useGetWork";
 import MaterialPage from "./MaterialPage";
+import { useMaterialUrlState } from "./useMaterialUrlState";
+import { useSelectedManifestations } from "./useSelectedManifestations";
 
-export interface MaterialProps {
+type LoadedMaterialProps = {
+  work: Work;
+  workType: "local" | "global";
+};
+
+/** Reads from the URL which material type of a loaded work to show. */
+const LoadedMaterial: FC<LoadedMaterialProps> = ({ work, workType }) => {
+  const urlState = useMaterialUrlState();
+  const selection = useSelectedManifestations({
+    work,
+    materialType: urlState.materialType,
+    setMaterialType: urlState.setMaterialType
+  });
+
+  // A work none of whose manifestations has a material type cannot be shown.
+  if (!selection) {
+    return null;
+  }
+
+  return (
+    <MaterialPage
+      work={work}
+      workType={workType}
+      selection={selection}
+      urlState={urlState}
+    />
+  );
+};
+
+export type MaterialProps = {
   wid: WorkId;
-}
+};
 
-const Material: React.FC<MaterialProps> = ({ wid }) => {
+/** The material page app: loads the work and shows its page. */
+const Material: FC<MaterialProps> = ({ wid }) => {
   const loadedWork = useGetWork(wid);
 
   if (loadedWork.status === "loading") {
@@ -19,7 +52,9 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
     return null;
   }
 
-  return <MaterialPage work={loadedWork.work} workType={loadedWork.workType} />;
+  return (
+    <LoadedMaterial work={loadedWork.work} workType={loadedWork.workType} />
+  );
 };
 
 export default Material;

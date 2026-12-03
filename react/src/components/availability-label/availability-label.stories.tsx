@@ -8,7 +8,7 @@ import { AvailabilityLabel } from "./availability-label";
 import globalTextArgs from "../../core/storybook/globalTextArgs";
 import globalConfigArgs from "../../core/storybook/globalConfigArgs";
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
-import { PublizonIdentifier } from "../../core/utils/types/ids";
+import { PublizonIdentifier, FaustId } from "../../core/utils/types/ids";
 
 // The configuration below addresses the different variables,
 // their default values, and how they translate into storybook
@@ -58,7 +58,7 @@ const meta: Meta<typeof AvailabilityLabel> = {
     ...serviceUrlArgs,
     ...globalTextArgs,
     ...globalConfigArgs,
-    faustIds: ["62523611"],
+    faustIds: ["62523611" as FaustId],
     cursorPointer: false,
     dataCy: "",
     identifier: null,
@@ -81,19 +81,23 @@ type Story = StoryObj<typeof AvailabilityLabel>;
 
 export const Available: Story = {
   args: {
-    faustIds: ["61435867"]
+    faustIds: ["61435867" as FaustId]
   }
 };
 
 export const MoreThanOneID: Story = {
   args: {
-    faustIds: ["62523611", "62150041", "61435867"]
+    faustIds: [
+      "62523611" as FaustId,
+      "62150041" as FaustId,
+      "61435867" as FaustId
+    ]
   }
 };
 
 export const Selected: Story = {
   args: {
-    faustIds: ["62523611"],
+    faustIds: ["62523611" as FaustId],
     manifestText: "lydbog (cd-mp3)",
     selected: true
   }
@@ -101,7 +105,7 @@ export const Selected: Story = {
 
 export const Unavailable: Story = {
   args: {
-    faustIds: ["62523611"],
+    faustIds: ["62523611" as FaustId],
     manifestText: "ebog"
   }
 };

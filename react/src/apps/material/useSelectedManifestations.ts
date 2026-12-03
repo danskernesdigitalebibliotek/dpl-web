@@ -3,11 +3,16 @@ import {
   divideManifestationsByMaterialType,
   getBestMaterialTypeForWork
 } from "../../core/utils/helpers/manifestation-material-type";
+import {
+  isNonEmpty,
+  NonEmptyArray
+} from "../../core/utils/helpers/non-empty-array";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 
+/** The manifestations of the selected material type. There is always one. */
 export type ManifestationSelection = {
   materialType: string;
-  manifestations: Manifestation[];
+  manifestations: NonEmptyArray<Manifestation>;
 };
 
 /**
@@ -24,17 +29,17 @@ export const selectManifestations = (
   const bestMaterialType = getBestMaterialTypeForWork(work);
   const candidateTypes = [requestedMaterialType, bestMaterialType];
   const materialType = candidateTypes.find(
-    (type) => type && manifestationsByMaterialType[type]?.length > 0
+    (type) => type && manifestationsByMaterialType[type]
   );
+  const manifestations = materialType
+    ? manifestationsByMaterialType[materialType]
+    : [];
 
-  if (!materialType) {
+  if (!materialType || !isNonEmpty(manifestations)) {
     return null;
   }
 
-  return {
-    materialType,
-    manifestations: manifestationsByMaterialType[materialType]
-  };
+  return { materialType, manifestations };
 };
 
 /**

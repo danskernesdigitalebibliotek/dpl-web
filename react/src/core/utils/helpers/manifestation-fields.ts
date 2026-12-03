@@ -1,4 +1,4 @@
-import { compact, first, head, uniqBy } from "lodash";
+import { first, head, uniqBy } from "lodash";
 import { IdentifierTypeEnum } from "../../dbc-gateway/generated/graphql";
 import { flattenCreators } from "./general";
 import { UseTextFunction } from "../text";
@@ -153,19 +153,6 @@ export const getManifestationHostPublication = (
   manifestation: Manifestation
 ) => {
   return manifestation.hostPublication?.summary ?? "";
-};
-
-export const getRetrieverIds = (manifestations: Manifestation[]) => {
-  const retrieverIds = manifestations
-    .map((manifestation) =>
-      manifestation.access.map((currentAccess) => {
-        return currentAccess.__typename === "RetrieverService"
-          ? currentAccess.id
-          : null;
-      })
-    )
-    .flat();
-  return compact(retrieverIds);
 };
 
 // ************** VITEST ***************

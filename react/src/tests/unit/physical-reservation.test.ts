@@ -9,6 +9,7 @@ import {
   resolvePhysicalReservation
 } from "../../core/utils/helpers/physical-reservation";
 import { Manifestation } from "../../core/utils/types/entities";
+import { FaustId } from "../../core/utils/types/ids";
 
 const manifestationWith = (faustId: string, otherCatalogues: string[] = []) =>
   ({
@@ -102,7 +103,7 @@ describe("resolvePhysicalAvailabilityStatus", () => {
     expect(
       resolvePhysicalAvailabilityStatus({
         availability,
-        faustIds: ["1"],
+        faustIds: ["1" as FaustId],
         isArticle: false
       })
     ).toBe("unavailable");
@@ -112,7 +113,7 @@ describe("resolvePhysicalAvailabilityStatus", () => {
     expect(
       resolvePhysicalAvailabilityStatus({
         availability: loading,
-        faustIds: ["1"],
+        faustIds: ["1" as FaustId],
         isArticle: true
       })
     ).toBe("available");
