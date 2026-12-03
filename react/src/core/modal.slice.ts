@@ -35,6 +35,15 @@ const modalSlice = createSlice({
         (modalId) => modalId !== action.payload.modalId
       );
     },
+    /** Closes exactly the given modals, wherever they are in the stack. */
+    closeModals(
+      state: ModalState,
+      action: { payload: { modalIds: ModalId[] } }
+    ) {
+      state.modalIds = state.modalIds.filter(
+        (modalId) => !action.payload.modalIds.includes(modalId)
+      );
+    },
     closeLastModal(state: ModalState) {
       state.modalIds.pop();
     },
@@ -48,7 +57,12 @@ const modalSlice = createSlice({
 export const selectOpenModalIds = (state: { modal: ModalState }) =>
   state.modal.modalIds;
 
-export const { openModal, closeModal, closeLastModal, closeAllModals } =
-  modalSlice.actions;
+export const {
+  openModal,
+  closeModal,
+  closeModals,
+  closeLastModal,
+  closeAllModals
+} = modalSlice.actions;
 
 export default modalSlice.reducer;

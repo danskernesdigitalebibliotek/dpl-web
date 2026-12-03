@@ -11,6 +11,7 @@ export interface FindOnShelfModalProps {
   modalId: string;
   manifestations: Manifestation[];
   faustIds: FaustId[];
+  issueRecordId: FaustId | null;
   workTitle: string;
   authors: Work["creators"];
   selectedPeriodical: PeriodicalEdition | null;
@@ -21,6 +22,7 @@ const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
   modalId,
   manifestations,
   faustIds,
+  issueRecordId,
   workTitle,
   authors,
   selectedPeriodical,
@@ -40,6 +42,7 @@ const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
       <FindOnShelfModalBody
         manifestations={manifestations}
         faustIds={faustIds}
+        issueRecordId={issueRecordId}
         workTitle={workTitle}
         authors={authors}
         selectedPeriodical={selectedPeriodical}

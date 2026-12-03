@@ -22,7 +22,8 @@ export interface UserListItemsProps {
   branches: AgencyBranch[];
   selectedBranch: string | null;
   selectBranchHandler: (value: string) => void;
-  selectedInterest: number | null;
+  /** The interest period that applies: the picked one, or the default. */
+  interestDays: number;
   setSelectedInterest: (value: number) => void;
   whitelistBranches: AgencyBranch[];
   reservationStatus: RequestStatus;
@@ -34,7 +35,7 @@ const UserListItems: FC<UserListItemsProps> = ({
   branches,
   selectedBranch,
   selectBranchHandler,
-  selectedInterest,
+  interestDays,
   setSelectedInterest,
   whitelistBranches,
   reservationStatus
@@ -50,13 +51,7 @@ const UserListItems: FC<UserListItemsProps> = ({
     open(modalReservationFormId(type));
   };
 
-  const interestPeriod = selectedInterest
-    ? getNoInterestAfter(selectedInterest, interestPeriods, t)
-    : getNoInterestAfter(
-        Number(interestPeriods.defaultInterestPeriod.value),
-        interestPeriods,
-        t
-      );
+  const interestPeriod = getNoInterestAfter(interestDays, interestPeriods, t);
 
   const pickupBranch = selectedBranch
     ? getPreferredBranch(selectedBranch, branches)
@@ -74,9 +69,7 @@ const UserListItems: FC<UserListItemsProps> = ({
             buttonAriaLabel={t("changeInterestPeriodText")}
           />
           <NoInterestAfterModal
-            selectedInterest={
-              selectedInterest ?? interestPeriods.defaultInterestPeriod.value
-            }
+            selectedInterest={interestDays}
             setSelectedInterest={setSelectedInterest}
             reservationStatus={reservationStatus}
           />

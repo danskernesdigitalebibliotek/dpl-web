@@ -2,7 +2,7 @@ import React from "react";
 import { useText } from "../../../core/utils/text";
 import { getIssuePicker, GroupList, PeriodicalEdition } from "./helper";
 
-type MaterialPeriodicalSelectProps = {
+export type MaterialPeriodicalSelectProps = {
   issuesByYear: GroupList;
   selectedIssue: PeriodicalEdition;
   onSelectIssue: (issue: PeriodicalEdition) => void;

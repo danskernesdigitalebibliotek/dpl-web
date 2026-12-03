@@ -50,7 +50,7 @@ const RetrieverModal: React.FC<RetrieverModalProps> = ({
       closeModalAriaLabelText={t("retrieverModalCloseModalAriaLabelText")}
       dataCy="retriever-modal"
     >
-      {(residency === "loading" || isLoadingRetriever) && <RetrieverSkeleton />}
+      {isLoadingRetriever && <RetrieverSkeleton />}
       {article?.fullTextHtml && (
         <RetrieverModalBody
           headline={getManifestationTitle(manifestation)}

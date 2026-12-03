@@ -3,6 +3,7 @@ import {
   closeAllModals,
   closeLastModal,
   closeModal,
+  closeModals,
   ModalState,
   openModal,
   selectOpenModalIds
@@ -63,7 +64,13 @@ const showNewestModalInUrl = (modalIds: string[]) => {
   }
 };
 
-const isClosingAction = isAnyOf(closeModal, closeLastModal, closeAllModals);
+const isClosingAction = isAnyOf(
+  closeModal,
+  closeModals,
+  closeModals,
+  closeLastModal,
+  closeAllModals
+);
 
 /**
  * Keeps the page in step with the open modals: the address bar names them,

@@ -134,5 +134,9 @@ export const useMaterialPageStatistics = ({
     updatePageStatistics({ waitTime: 2500 });
     // The page view is tracked again whenever the selection changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selection.materialType, selectedIssue]);
+  }, [
+    selection.materialType,
+    selectedIssue?.volumeYear,
+    selectedIssue?.volumeNumber
+  ]);
 };

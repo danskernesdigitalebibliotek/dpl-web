@@ -8,21 +8,14 @@ import { WorkId } from "../../core/utils/types/ids";
 import MaterialAvailabilityText from "./MaterialAvailabilityText/MaterialAvailabilityText";
 import MaterialButtons from "./material-buttons/MaterialButtons";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
-import { GroupList, PeriodicalEdition } from "./periodical/helper";
-import MaterialPeriodicalSelect from "./periodical/MaterialPeriodicalSelect";
-
-/** What picking an issue of a periodical needs. */
-export type IssuePicker = {
-  issuesByYear: GroupList;
-  selectedIssue: PeriodicalEdition;
-  isReleasedYearly: boolean;
-  onSelectIssue: (issue: PeriodicalEdition) => void;
-};
+import MaterialPeriodicalSelect, {
+  MaterialPeriodicalSelectProps
+} from "./periodical/MaterialPeriodicalSelect";
 
 type MaterialHeaderActionsProps = {
   action: PreparedMaterialAction;
   /** Null for a material that is not reserved by issue. */
-  issuePicker: IssuePicker | null;
+  issuePicker: MaterialPeriodicalSelectProps | null;
   session: PatronSession;
   residency: Residency;
   workId: WorkId;

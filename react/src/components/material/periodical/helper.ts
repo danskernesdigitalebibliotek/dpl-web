@@ -12,36 +12,20 @@ export type PeriodicalEdition = {
 
 export type GroupList = { [key: string]: PeriodicalEdition[] };
 
-// This type is necessary to mimic structure of the return type for
-// groupObjectArrayByProperty() where the keys are optionally undefined
-// as opposed to PeriodicalEdition type defined above.
-export interface PartialPeriodicalEdition extends Omit<
-  Periodical,
-  "displayText"
-> {
+// What a material in the holdings says about its issue. Unlike a
+// PeriodicalEdition, any of it can be missing.
+interface PartialPeriodicalEdition extends Omit<Periodical, "displayText"> {
   itemNumber: string;
   displayText?: string;
 }
 
-const getLatestEditionFromYear = <T extends string>(
-  year: T,
-  groupList: { [key in T]: string[] }
-) => {
-  return groupList[year][groupList[year].length - 1];
-};
-
-// This makes a array of all periodical editions
-function makePeriodicalEditionsFromHoldings(holdings: HoldingsLogisticsV1[]) {
-  return holdings
-    .map((holding: HoldingsLogisticsV1) => {
-      // Make all editions from holdings into one array
-      return holding.materials.flat().map((material) => {
-        // Return a object that contains editions + itemNumber
-        return { ...material.periodical, itemNumber: material.itemNumber };
-      });
-    })
-    .flat();
-}
+const makePeriodicalEditionsFromHoldings = (holdings: HoldingsLogisticsV1[]) =>
+  holdings.flatMap((holding) =>
+    holding.materials.map((material) => ({
+      ...material.periodical,
+      itemNumber: material.itemNumber
+    }))
+  );
 
 function filterAndSortPeriodicalEditions(baseData: {
   [key: string]: PartialPeriodicalEdition[];
@@ -74,14 +58,18 @@ const findIssue = (
   volumeNumber: string
 ) => issuesByYear[year]?.find((issue) => issue.volumeNumber === volumeNumber);
 
-const getLatestIssueOfYear = (issuesByYear: GroupList, year: string) => {
-  const volumesByYear = filterAndSortPeriodicalEditions(issuesByYear);
+type VolumesByYear = ReturnType<typeof filterAndSortPeriodicalEditions>;
 
-  return findIssue(
-    issuesByYear,
-    year,
-    getLatestEditionFromYear(year, volumesByYear)
-  );
+const getLatestIssueOfYear = (
+  issuesByYear: GroupList,
+  volumesByYear: VolumesByYear,
+  year: string
+) => {
+  const latestVolume = volumesByYear[year]?.at(-1);
+
+  return latestVolume === undefined
+    ? undefined
+    : findIssue(issuesByYear, year, latestVolume);
 };
 
 /**
@@ -100,7 +88,11 @@ export const getDefaultIssue = (
 
   const issue = isReleasedYearly
     ? issuesByYear[latestYear][0]
-    : getLatestIssueOfYear(issuesByYear, latestYear);
+    : getLatestIssueOfYear(
+        issuesByYear,
+        filterAndSortPeriodicalEditions(issuesByYear),
+        latestYear
+      );
 
   return issue ?? null;
 };
@@ -132,7 +124,7 @@ export const getIssuePicker = ({
     volumesOfSelectedYear: volumesByYear[selectedYear] ?? [],
     // Picking a year selects its latest issue.
     selectYear: (year: string) =>
-      select(getLatestIssueOfYear(issuesByYear, year)),
+      select(getLatestIssueOfYear(issuesByYear, volumesByYear, year)),
     selectVolume: (volumeNumber: string) =>
       select(findIssue(issuesByYear, selectedYear, volumeNumber))
   };

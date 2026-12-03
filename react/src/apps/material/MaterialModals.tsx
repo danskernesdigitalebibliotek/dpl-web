@@ -1,6 +1,6 @@
 import React, { FC, useEffect, useState } from "react";
 import { uniqBy } from "lodash";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import DigitalModal from "../../components/material/digital-modal/DigitalModal";
 import RetrieverModal from "../../components/material/retriever/RetrieverModal";
 import EditionSwitchModal from "../../components/reservation/EditionSwitchModal";
@@ -30,12 +30,15 @@ import {
   Residency,
   resolveArticleAccess
 } from "../../core/utils/helpers/patron-session";
-import { selectOpenModalIds } from "../../core/modal.slice";
+import { closeModals, selectOpenModalIds } from "../../core/modal.slice";
 import { useModalButtonHandler } from "../../core/utils/modal";
-import { Work } from "../../core/utils/types/entities";
+import { Patron, Work } from "../../core/utils/types/entities";
 import { useUrls } from "../../core/utils/url";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
 import { IssueSelection } from "./useSelectedIssue";
+
+type ModalAccess =
+  { kind: "allowed"; patron: Patron | null } | { kind: "denied" };
 
 type MaterialModalsProps = {
   work: Work;
@@ -64,7 +67,8 @@ const MaterialModals: FC<MaterialModalsProps> = ({
   const { workId } = work;
   const u = useUrls();
   const authUrl = u("authUrl");
-  const { open, openGuarded, close } = useModalButtonHandler();
+  const dispatch = useDispatch();
+  const { open, openGuarded } = useModalButtonHandler();
   const openModalIds = useSelector(selectOpenModalIds);
   // The reservation whose edition the patron is about to switch.
   const [reservationBeingSwitched, setReservationBeingSwitched] =
@@ -102,37 +106,44 @@ const MaterialModals: FC<MaterialModalsProps> = ({
   );
 
   const articleAccess = resolveArticleAccess({ session, residency });
-  const isKnownWhoTheVisitorIs =
-    session.status !== "loading" && articleAccess.kind !== "loading";
 
-  // Whether the modal that carries the action out can be shown to the visitor.
-  const canShowModalOf = (action: MaterialAction) => {
+  // Whether the modal that carries the action out can be shown to the
+  // visitor, and the patron it then acts for.
+  const resolveModalAccess = (action: MaterialAction): ModalAccess => {
     switch (action.kind) {
       case "reserve-physical":
-        return canActAsPatron(session);
+        return canActAsPatron(session)
+          ? { kind: "allowed", patron: session.patron }
+          : { kind: "denied" };
       case "order-digital-article":
       case "read-retriever-article":
-        return articleAccess.kind === "granted";
+        return articleAccess.kind === "granted"
+          ? { kind: "allowed", patron: articleAccess.patron }
+          : { kind: "denied" };
       case "loan-digital":
       case "open-external-link":
       case "unavailable":
-        return true;
+        return { kind: "allowed", patron: getPatronOfSession(session) };
     }
   };
 
   // A modal the visitor may not see can still be open, when a link names it.
   // It is closed again, so the page is not left locked behind nothing.
+  const isKnownWhoTheVisitorIs = articleAccess.kind !== "loading";
   const openModalIdsThatCannotBeShown = isKnownWhoTheVisitorIs
     ? actionsWithOpenModal.flatMap((action) => {
         const modalId = getModalIdOfAction(action);
         const isOpen = modalId !== null && openModalIds.includes(modalId);
+        const isDenied = resolveModalAccess(action).kind === "denied";
 
-        return isOpen && !canShowModalOf(action) ? [modalId] : [];
+        return isOpen && isDenied ? [modalId] : [];
       })
     : [];
 
   useEffect(() => {
-    openModalIdsThatCannotBeShown.forEach((modalId) => close(modalId));
+    if (openModalIdsThatCannotBeShown.length > 0) {
+      dispatch(closeModals({ modalIds: openModalIdsThatCannotBeShown }));
+    }
     // Keyed on the ids, which is all that decides what is closed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openModalIdsThatCannotBeShown.join()]);
@@ -146,12 +157,16 @@ const MaterialModals: FC<MaterialModalsProps> = ({
   };
 
   const renderModals = (action: MaterialAction) => {
+    const access = resolveModalAccess(action);
+    const patron = access.kind === "allowed" ? access.patron : null;
+
     switch (action.kind) {
+      // Finding the material on the shelf is open to everyone.
       case "reserve-physical":
         return (
           <ReservationFindOnShelfModals
             action={action}
-            session={session}
+            patron={patron}
             physicalAvailability={physicalAvailability}
             selectedIssue={issueSelection.getIssueOf(action)}
             onSelectIssue={(issue) =>
@@ -171,25 +186,25 @@ const MaterialModals: FC<MaterialModalsProps> = ({
             modalId={getModalIdOfAction(action)}
             workId={workId}
             loanableManifestation={action.loanableManifestation}
-            patron={getPatronOfSession(session)}
+            patron={patron}
           />
         );
 
       case "order-digital-article":
         return (
-          articleAccess.kind === "granted" && (
+          access.kind === "allowed" && (
             <DigitalModal
               modalId={getModalIdOfAction(action)}
               pid={action.manifestation.pid}
               workId={workId}
-              patronEmail={articleAccess.patron.emailAddress ?? ""}
+              patronEmail={patron?.emailAddress ?? ""}
             />
           )
         );
 
       case "read-retriever-article":
         return (
-          articleAccess.kind === "granted" && (
+          access.kind === "allowed" && (
             <RetrieverModal
               modalId={getModalIdOfAction(action)}
               manifestation={action.manifestation}

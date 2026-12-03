@@ -11,6 +11,7 @@ import {
   creatorsToString,
   flattenCreators
 } from "../../core/utils/helpers/general";
+import { isRecordOf } from "../../core/utils/helpers/physical-reservation";
 import { useText } from "../../core/utils/text";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 import { FaustId } from "../../core/utils/types/ids";
@@ -25,6 +26,8 @@ import { isConfigValueOne } from "../reservation/helper";
 export interface FindOnShelfModalBodyProps {
   manifestations: Manifestation[];
   faustIds: FaustId[];
+  /** The record whose issues are picked between. Null without issues. */
+  issueRecordId: FaustId | null;
   workTitle: string;
   authors: Work["creators"];
   selectedPeriodical: PeriodicalEdition | null;
@@ -34,6 +37,7 @@ export interface FindOnShelfModalBodyProps {
 const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
   manifestations,
   faustIds,
+  issueRecordId,
   workTitle,
   authors,
   selectedPeriodical,
@@ -60,6 +64,9 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
   }
 
   const author = creatorsToString(flattenCreators(authors), t);
+  const issueRecord = issueRecordId
+    ? data.find(isRecordOf([issueRecordId]))
+    : undefined;
   const allBranches = groupHoldingsByBranch({
     holdingsRecords: data,
     manifestations,
@@ -76,9 +83,9 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
         {workTitle}
         {author && ` / ${author}`}
       </h2>
-      {selectedPeriodical && (
+      {selectedPeriodical && issueRecord && (
         <FindOnShelfPeriodicalDropdowns
-          manifestationsHoldings={data}
+          issueHoldings={issueRecord.holdings}
           setSelectedPeriodical={setSelectedPeriodical}
           selectedPeriodical={selectedPeriodical}
         />

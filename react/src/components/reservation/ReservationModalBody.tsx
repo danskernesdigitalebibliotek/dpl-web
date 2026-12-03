@@ -212,8 +212,11 @@ export const ReservationModalBody = ({
   const interestPeriods = config<Periods>("interestPeriodsConfig", {
     transformer: "jsonParse"
   });
-  const interestPeriod =
-    selectedInterest || interestPeriods.defaultInterestPeriod.value;
+  // An order from another library has its own default interest period.
+  const defaultInterestDays = isFromAnotherLibrary
+    ? Number(defaultInterestDaysForOpenOrder)
+    : Number(interestPeriods.defaultInterestPeriod.value);
+  const interestDays = selectedInterest ?? defaultInterestDays;
 
   const saveToFbs = (manifestations: NonEmptyArray<Manifestation>) => {
     setSubmission({ kind: "pending" });
@@ -222,7 +225,7 @@ export const ReservationModalBody = ({
         data: constructReservationData({
           manifestations,
           selectedBranch,
-          expiryDate: getFutureDateString(interestPeriod),
+          expiryDate: getFutureDateString(interestDays),
           periodical: selectedPeriodical
         })
       },
@@ -258,9 +261,7 @@ export const ReservationModalBody = ({
           pickUpBranch: selectedBranch
             ? removePrefixFromBranchId(selectedBranch)
             : removePrefixFromBranchId(preferredPickupBranch),
-          expires: getFutureDateStringISO(
-            Number(selectedInterest ?? defaultInterestDaysForOpenOrder)
-          ),
+          expires: getFutureDateStringISO(interestDays),
           userParameters: {
             userId: patronId.toString(),
             userName: name,
@@ -410,11 +411,7 @@ export const ReservationModalBody = ({
                 branches={branches}
                 selectedBranch={selectedBranch}
                 selectBranchHandler={setSelectedBranch}
-                selectedInterest={
-                  isFromAnotherLibrary && selectedInterest === null
-                    ? Number(defaultInterestDaysForOpenOrder)
-                    : selectedInterest
-                }
+                interestDays={interestDays}
                 setSelectedInterest={setSelectedInterest}
                 reservationStatus={reservationStatus}
               />

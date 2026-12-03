@@ -1,7 +1,7 @@
 import * as React from "react";
 import { FC } from "react";
 import Dropdown from "../Dropdown/Dropdown";
-import { HoldingsForBibliographicalRecordLogisticsV1 } from "../../core/fbs/model";
+import { HoldingsLogisticsV1 } from "../../core/fbs/model";
 import {
   getIssuePicker,
   groupIssuesByYear,
@@ -10,13 +10,14 @@ import {
 import { useText } from "../../core/utils/text";
 
 export interface FindOnShelfPeriodicalDropdownProps {
-  manifestationsHoldings: HoldingsForBibliographicalRecordLogisticsV1[];
+  /** The holdings of the record the issues belong to. */
+  issueHoldings: HoldingsLogisticsV1[];
   setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
   selectedPeriodical: PeriodicalEdition;
 }
 
 const FindOnShelfPeriodicalDropdown: FC<FindOnShelfPeriodicalDropdownProps> = ({
-  manifestationsHoldings,
+  issueHoldings,
   setSelectedPeriodical,
   selectedPeriodical
 }) => {
@@ -28,33 +29,29 @@ const FindOnShelfPeriodicalDropdown: FC<FindOnShelfPeriodicalDropdownProps> = ({
     selectYear,
     selectVolume
   } = getIssuePicker({
-    issuesByYear: groupIssuesByYear(manifestationsHoldings[0].holdings),
+    issuesByYear: groupIssuesByYear(issueHoldings),
     selectedIssue: selectedPeriodical,
     onSelectIssue: setSelectedPeriodical
   });
 
-  // The dropdowns keep their own value, so they are keyed on the selected
-  // issue to follow it when it is picked somewhere else.
   return (
     <div className="modal-find-on-shelf__periodical-dropdowns">
       <Dropdown
-        key={selectedYear}
         classNames="dropdown--grey-borders"
         options={years.map((year) => ({ label: year, value: year }))}
         arrowIcon="chevron"
-        defaultValue={selectedYear}
+        value={selectedYear}
         handleOnChange={(event) => selectYear(event.target.value)}
         ariaLabel={t("findOnShelfModalPeriodicalYearDropdownText")}
       />
       <Dropdown
-        key={`${selectedYear}-${selectedPeriodical.volumeNumber}`}
         classNames="dropdown--grey-borders"
         options={volumesOfSelectedYear.map((volumeNumber) => ({
           label: volumeNumber,
           value: volumeNumber
         }))}
         arrowIcon="chevron"
-        defaultValue={selectedPeriodical.volumeNumber}
+        value={selectedPeriodical.volumeNumber}
         handleOnChange={(event) => selectVolume(event.target.value)}
         ariaLabel={t("findOnShelfModalPeriodicalEditionDropdownText")}
       />

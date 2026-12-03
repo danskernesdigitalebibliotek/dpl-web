@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   getDefaultIssue,
   groupIssuesByYear,
@@ -59,16 +59,13 @@ export const useSelectedIssue = (headerAction: MaterialAction) => {
     return recordId === headerRecordId ? defaultIssue : null;
   };
 
-  const selectIssueOf = useCallback(
-    (action: MaterialAction, issue: PeriodicalEdition) => {
-      const recordId = getIssueRecordId(action);
+  const selectIssueOf = (action: MaterialAction, issue: PeriodicalEdition) => {
+    const recordId = getIssueRecordId(action);
 
-      if (recordId) {
-        setPickedIssue({ recordId, issue });
-      }
-    },
-    []
-  );
+    if (recordId) {
+      setPickedIssue({ recordId, issue });
+    }
+  };
 
   return { issuesByYear, isReleasedYearly, getIssueOf, selectIssueOf };
 };
