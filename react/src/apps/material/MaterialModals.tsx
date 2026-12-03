@@ -97,13 +97,16 @@ const MaterialModals: FC<MaterialModalsProps> = ({
 
   const editionActions = editions.map(({ action }) => action);
   const actions = [headerAction, firstAvailableAction, ...editionActions];
-  // A closed modal shows nothing, so only the open ones are rendered.
-  const distinctActions = uniqBy(actions, getMaterialActionKey);
-  const actionsWithOpenModal = distinctActions.filter((action) =>
-    getModalIdsOfAction(action).some((modalId) =>
-      openModalIds.includes(modalId)
-    )
-  );
+  // A closed modal shows nothing, so only the open ones are rendered - and
+  // most of the time none is open.
+  const actionsWithOpenModal =
+    openModalIds.length === 0
+      ? []
+      : uniqBy(actions, getMaterialActionKey).filter((action) =>
+          getModalIdsOfAction(action).some((modalId) =>
+            openModalIds.includes(modalId)
+          )
+        );
 
   const articleAccess = resolveArticleAccess({ session, residency });
 

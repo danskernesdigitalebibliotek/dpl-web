@@ -57,6 +57,11 @@ const modalSlice = createSlice({
 export const selectOpenModalIds = (state: { modal: ModalState }) =>
   state.modal.modalIds;
 
+/** Where a modal is among the open ones, the newest last. -1 when closed. */
+export const selectModalStackIndex =
+  (modalId: ModalId) => (state: { modal: ModalState }) =>
+    selectOpenModalIds(state).indexOf(modalId);
+
 export const {
   openModal,
   closeModal,

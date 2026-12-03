@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import {
   useGetMaterialGloballyQuery,
   useGetMaterialQuery,
@@ -42,19 +43,21 @@ export const useGetWork = (wid: WorkId): LoadedWork => {
     { enabled: localWorkIsMissing }
   );
 
-  if (localWork.data?.work) {
-    return {
-      status: "found",
-      work: toWork(localWork.data.work),
-      workType: "local"
-    };
-  }
+  const fetchedLocalWork = localWork.data?.work;
+  const fetchedGlobalWork = globalWork.data?.work;
+  const fetchedWork = fetchedLocalWork ?? fetchedGlobalWork;
+  // Memoised so the page gets the same work for as long as the answer is the
+  // same, which the components that only depend on the work rely on.
+  const work = useMemo(
+    () => (fetchedWork ? toWork(fetchedWork) : null),
+    [fetchedWork]
+  );
 
-  if (globalWork.data?.work) {
+  if (work) {
     return {
       status: "found",
-      work: toWork(globalWork.data.work),
-      workType: "global"
+      work,
+      workType: fetchedLocalWork ? "local" : "global"
     };
   }
 

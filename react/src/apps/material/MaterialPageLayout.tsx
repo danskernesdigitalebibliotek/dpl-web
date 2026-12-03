@@ -3,10 +3,7 @@ import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/
 import React, { FC, ReactNode } from "react";
 import MaterialDescription from "../../components/material/MaterialDescription";
 import MaterialDetailsList from "../../components/material/MaterialDetailsList";
-import {
-  getDetailsListData,
-  materialPageDetailsRows
-} from "../../components/material/details-list-rows";
+import { materialPageDetailsRows } from "../../components/material/details-list-rows";
 import MaterialHeader from "../../components/material/MaterialHeader";
 import { MaterialReviews } from "../../components/material/MaterialReviews";
 import MaterialGridRelated from "../../components/material-grid-related/MaterialGridRelated";
@@ -49,12 +46,6 @@ const MaterialPageLayout: FC<MaterialPageLayoutProps> = ({
     workId,
     relations: { hasReview }
   } = work;
-  const detailsListData = getDetailsListData(materialPageDetailsRows, {
-    manifestation: selectedManifestations[0],
-    work,
-    t
-  });
-
   useScrollToLocation([work]);
 
   return (
@@ -81,7 +72,9 @@ const MaterialPageLayout: FC<MaterialPageLayoutProps> = ({
             <MaterialDetailsList
               id={`material-details-${workId}`}
               className="pl-80 pb-48"
-              data={detailsListData}
+              rowNames={materialPageDetailsRows}
+              manifestation={selectedManifestations[0]}
+              work={work}
             />
           </MaterialDisclosure>
           {hasReview && hasReview.length > 0 && (

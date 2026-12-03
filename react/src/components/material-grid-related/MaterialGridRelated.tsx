@@ -13,7 +13,7 @@ import MaterialGrid, {
 import MaterialGridSkeleton from "../material-grid/MaterialGridSkeleton";
 
 import { first } from "lodash";
-import { FC, useEffect, useMemo, useState } from "react";
+import { FC, memo, useEffect, useMemo, useState } from "react";
 import { flattenCreators, getWorkPid } from "../../core/utils/helpers/general";
 import {
   extractMaterialsFromComplexSearch,
@@ -169,4 +169,6 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
   );
 };
 
-export default MaterialGridRelated;
+// Only depends on the work, which stays the same while the page around it
+// re-renders for every answer it fetches.
+export default memo(MaterialGridRelated);

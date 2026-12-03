@@ -10,7 +10,7 @@ import {
 } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
 import MaterialDetailsList from "./MaterialDetailsList";
-import { editionDetailsRows, getDetailsListData } from "./details-list-rows";
+import { editionDetailsRows } from "./details-list-rows";
 import MaterialButtons from "./material-buttons/MaterialButtons";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
 import CopyLink from "../copy-link/CopyLink";
@@ -68,10 +68,6 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
   const author = creatorsToString(flattenCreators(creators), t);
   const languageCode = getManifestationLanguageCode([manifestation]);
   const materialType = getPrimaryMaterialType(manifestation) ?? "";
-  const detailsListData = getDetailsListData(editionDetailsRows, {
-    manifestation,
-    t
-  });
   const detailsId = `material-details-${pid}`;
   const manifestationId = createUrlHash(HashPrefix.MANIFESTATION, pid);
 
@@ -134,7 +130,8 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
             <MaterialDetailsList
               id={detailsId}
               className="mt-24"
-              data={detailsListData}
+              rowNames={editionDetailsRows}
+              manifestation={manifestation}
             />
             {manifestation.contents && (
               <div className="mt-24">

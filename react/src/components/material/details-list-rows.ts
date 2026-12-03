@@ -18,7 +18,6 @@ import { getPrimaryMaterialType } from "../../core/utils/helpers/manifestation-m
 import { getWorkFirstEditionYear } from "../../core/utils/helpers/work";
 import { UseTextFunction } from "../../core/utils/text";
 import { Manifestation, Work } from "../../core/utils/types/entities";
-import { DetailsListData } from "./MaterialDetailsList";
 
 type DetailsRowContext = {
   manifestation: Manifestation;
@@ -103,7 +102,7 @@ const detailsRows = {
   }
 } satisfies Record<string, DetailsRow>;
 
-type DetailsRowName = keyof typeof detailsRows;
+export type DetailsRowName = keyof typeof detailsRows;
 
 /** The rows of the details disclosure on the material page, in display order. */
 export const materialPageDetailsRows: DetailsRowName[] = [
@@ -137,6 +136,8 @@ export const editionDetailsRows: DetailsRowName[] = [
   "notes",
   "source"
 ];
+
+type DetailsListData = { label: string; value: string }[];
 
 /** Builds the label and value of each named row. */
 export const getDetailsListData = (

@@ -58,7 +58,7 @@ const ReviewExternal: React.FC<ReviewExternalProps> = ({
       {review?.rating && <ReviewHearts amountOfHearts={review.rating} />}
       {accessUrls.map(({ url, origin }, index) => {
         return (
-          <>
+          <React.Fragment key={url}>
             <span>{index > 0 ? ", " : ""}</span>
             <Link
               href={new URL(url)}
@@ -66,7 +66,7 @@ const ReviewExternal: React.FC<ReviewExternalProps> = ({
             >
               {origin}
             </Link>
-          </>
+          </React.Fragment>
         );
       })}
     </li>

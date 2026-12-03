@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { getFromUrlHash } from "./helpers/url";
 
 // Global registry to track which hashes have been scrolled to
@@ -7,7 +7,6 @@ const scrolledHashes = new Set<string>();
 // The dependency prop is given to the hook so that it can scroll based on
 // external changes (e.g. scroll when some data on the page loads).
 export const useScrollToLocation = (dependencies: Array<unknown>) => {
-  const stableDependencies = useMemo(() => dependencies, [dependencies]);
   const hash = getFromUrlHash();
 
   useEffect(() => {
@@ -22,5 +21,7 @@ export const useScrollToLocation = (dependencies: Array<unknown>) => {
         }, 300);
       }
     }
-  }, [hash, stableDependencies]);
+    // The array itself is new on every render; its entries are what count.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hash, ...dependencies]);
 };

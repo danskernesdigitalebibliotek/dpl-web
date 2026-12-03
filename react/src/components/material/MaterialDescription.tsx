@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import {
   getUniqueMovies,
   getDbcVerifiedSubjectsFirst,
@@ -188,4 +188,6 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work }) => {
   );
 };
 
-export default MaterialDescription;
+// Only depends on the work, which stays the same while the page around it
+// re-renders for every answer it fetches.
+export default memo(MaterialDescription);
