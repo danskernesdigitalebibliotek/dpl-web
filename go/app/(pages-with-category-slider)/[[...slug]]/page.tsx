@@ -47,12 +47,14 @@ export async function generateMetadata(props: { params: Promise<{ slug: string[]
 }
 
 async function BasicPage(props: { params: Promise<{ slug: string[] }> }) {
-  const data = await getPage((await props.params).slug)
+  const { slug } = await props.params
+  const data = await getPage(slug)
   const entity = getEntityFromPageData(data)
 
   return (
     <RedirectNotFoundOrRenderPage data={data} pageType="NodeGoPage">
-      <BasicPageLayout pageData={entity as NodeGoPage} />
+      {/* Without a slug, the page is the front page. */}
+      <BasicPageLayout pageData={entity as NodeGoPage} isFrontPage={!slug} />
     </RedirectNotFoundOrRenderPage>
   )
 }

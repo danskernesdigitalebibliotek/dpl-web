@@ -16,7 +16,11 @@ import {
 import { useModalFlow } from "@/components/shared/modalFlow/useModalFlow"
 import { cyKeys } from "@/cypress/support/constants"
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
-import type { TBookQuizAnswers } from "@/lib/book-quiz/profile"
+import {
+  type TBookQuizAnswers,
+  getBookQuizColor,
+  getBookQuizProfile,
+} from "@/lib/book-quiz/profile"
 import { QUESTIONS, type TBookQuizQuestionId } from "@/lib/book-quiz/questions"
 import { cn } from "@/lib/helpers/helper.cn"
 
@@ -41,21 +45,29 @@ import {
 // How long the loader shows at least, in ms.
 const MIN_LOADING_TIME = 4500
 
-// The quiz takes no props. `open`/`onClose` come from the DynamicModal host.
-export type BookQuizModalProps = object
+// `open`/`onClose` come from the DynamicModal host.
+export type BookQuizModalProps = {
+  // Answers chosen before the quiz is opened, see BookQuizTeaserQuestion. The
+  // quiz still opens at its intro.
+  initialAnswers?: TBookQuizAnswers
+}
 
 // An intro, one view per question, then a loader while the books are fetched
 // into the cache. The result page then shows them without loading.
 const BookQuizModal = ({
   open,
   onClose,
+  initialAnswers = {},
 }: BookQuizModalProps & { open: boolean; onClose: () => void }) => {
   const router = useRouter()
   const queryClient = useQueryClient()
   const flow = useModalFlow<"intro" | TBookQuizQuestionId | "loading">({ initial: "intro" })
-  const [answers, setAnswers] = useState<TBookQuizAnswers>({})
-  // Follows the last chosen answer, see getColorAfterSelect.
-  const [color, setColor] = useState<TBookQuizColor>("green")
+  const [answers, setAnswers] = useState<TBookQuizAnswers>(initialAnswers)
+  // Follows the last chosen answer, see getColorAfterSelect. Green without
+  // answers.
+  const [color, setColor] = useState<TBookQuizColor>(() =>
+    getBookQuizColor(getBookQuizProfile(initialAnswers))
+  )
 
   const questionIndex = QUESTIONS.findIndex(question => question.id === flow.view)
   const question = QUESTIONS[questionIndex]
