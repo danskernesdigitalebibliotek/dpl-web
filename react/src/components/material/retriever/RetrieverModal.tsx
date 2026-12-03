@@ -18,6 +18,33 @@ type RetrieverModalProps = {
   residency: Residency;
 };
 
+/** An article from the Retriever archive, shown to patrons who live here. */
+const RetrieverModal: React.FC<RetrieverModalProps> = ({
+  modalId,
+  manifestation,
+  retrieverId,
+  residency
+}) => {
+  const t = useText();
+
+  return (
+    <Modal
+      modalId={modalId}
+      screenReaderModalDescriptionText={t(
+        "retrieverModalScreenReaderModalDescriptionText"
+      )}
+      closeModalAriaLabelText={t("retrieverModalCloseModalAriaLabelText")}
+      dataCy="retriever-modal"
+    >
+      <RetrieverArticle
+        manifestation={manifestation}
+        retrieverId={retrieverId}
+        residency={residency}
+      />
+    </Modal>
+  );
+};
+
 type RetrieverArticleProps = Omit<RetrieverModalProps, "modalId">;
 
 /**
@@ -52,33 +79,6 @@ const RetrieverArticle: React.FC<RetrieverArticleProps> = ({
       publishingDate={article.publishingDate ?? ""}
       textHtml={article.fullTextHtml}
     />
-  );
-};
-
-/** An article from the Retriever archive, shown to patrons who live here. */
-const RetrieverModal: React.FC<RetrieverModalProps> = ({
-  modalId,
-  manifestation,
-  retrieverId,
-  residency
-}) => {
-  const t = useText();
-
-  return (
-    <Modal
-      modalId={modalId}
-      screenReaderModalDescriptionText={t(
-        "retrieverModalScreenReaderModalDescriptionText"
-      )}
-      closeModalAriaLabelText={t("retrieverModalCloseModalAriaLabelText")}
-      dataCy="retriever-modal"
-    >
-      <RetrieverArticle
-        manifestation={manifestation}
-        retrieverId={retrieverId}
-        residency={residency}
-      />
-    </Modal>
   );
 };
 

@@ -26,6 +26,45 @@ export type MaterialButtonsPhysicalProps = {
   dataCy: string;
 };
 
+/** The buttons of a physical material: reserve it, and find it on the shelf. */
+const MaterialButtonsPhysical: FC<MaterialButtonsPhysicalProps> = ({
+  action,
+  placement,
+  session,
+  workId,
+  dataCy
+}) => {
+  const { size, showsFindOnShelf } = placementSettings[placement];
+  const state = resolvePhysicalButtonsState({
+    reservation: action.reservation,
+    session
+  });
+
+  if (state.kind === "loading") {
+    return <MaterialButtonLoading classNames="reserve-button" />;
+  }
+
+  return (
+    <>
+      <ReserveButton
+        reserve={state.reserve}
+        action={action}
+        placement={placement}
+        workId={workId}
+        dataCy={`${dataCy}-physical`}
+      />
+      {state.canBeFoundOnShelf && showsFindOnShelf && (
+        <MaterialButtonsFindOnShelf
+          size={size}
+          modalId={getFindOnShelfModalId(action)}
+          dataCy={`${dataCy}-find-on-shelf`}
+          workId={workId}
+        />
+      )}
+    </>
+  );
+};
+
 type ReserveButtonProps = Omit<MaterialButtonsPhysicalProps, "session"> & {
   reserve: Extract<PhysicalButtonsState, { kind: "ready" }>["reserve"];
 };
@@ -66,45 +105,6 @@ const ReserveButton: FC<ReserveButtonProps> = ({
         />
       );
   }
-};
-
-/** The buttons of a physical material: reserve it, and find it on the shelf. */
-const MaterialButtonsPhysical: FC<MaterialButtonsPhysicalProps> = ({
-  action,
-  placement,
-  session,
-  workId,
-  dataCy
-}) => {
-  const { size, showsFindOnShelf } = placementSettings[placement];
-  const state = resolvePhysicalButtonsState({
-    reservation: action.reservation,
-    session
-  });
-
-  if (state.kind === "loading") {
-    return <MaterialButtonLoading classNames="reserve-button" />;
-  }
-
-  return (
-    <>
-      <ReserveButton
-        reserve={state.reserve}
-        action={action}
-        placement={placement}
-        workId={workId}
-        dataCy={`${dataCy}-physical`}
-      />
-      {state.canBeFoundOnShelf && showsFindOnShelf && (
-        <MaterialButtonsFindOnShelf
-          size={size}
-          modalId={getFindOnShelfModalId(action)}
-          dataCy={`${dataCy}-find-on-shelf`}
-          workId={workId}
-        />
-      )}
-    </>
-  );
 };
 
 export default MaterialButtonsPhysical;

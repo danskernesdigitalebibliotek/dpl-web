@@ -31,6 +31,54 @@ export interface MaterialDescriptionProps {
   work: Work;
 }
 
+const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work }) => {
+  const t = useText();
+  const u = useUrls();
+  const config = useConfig();
+  const { enabled: showShareButtons } = config<{ enabled: boolean }>(
+    "shareConfig",
+    { transformer: "jsonParse" }
+  );
+  const bestRepresentationContents =
+    work.manifestations.bestRepresentation?.contents;
+
+  return (
+    <section className="material-description" data-cy="material-description">
+      {!!work.abstract?.length && (
+        <>
+          <h2 className="material-description__heading">
+            {t("descriptionHeadlineText")}
+          </h2>
+          {work.abstract.map((line, index) => (
+            <p key={index} className="material-description__content">
+              {line}
+            </p>
+          ))}
+        </>
+      )}
+      {bestRepresentationContents && (
+        <MaterialContents contents={bestRepresentationContents} />
+      )}
+      <div className="material-description__links">
+        <SubjectNumberLine work={work} />
+        <SeriesList
+          series={work.series}
+          searchUrl={u("searchUrl")}
+          seriesUrl={u("seriesUrl")}
+          t={t}
+          dataCy="material-description-series"
+        />
+        <SeriesMembersLine work={work} />
+        <GenreAndFormLine work={work} />
+        <SubjectsLine work={work} />
+        <FictionNonfictionLine work={work} />
+        <FilmAdaptationsLine work={work} />
+      </div>
+      {showShareButtons && <ButtonShare className="mt-64" />}
+    </section>
+  );
+};
+
 type WorkLineProps = { work: Work };
 
 /** The DK5 classification, for nonfiction and for fiction in other languages. */
@@ -173,54 +221,6 @@ const FilmAdaptationsLine: React.FC<WorkLineProps> = ({
       linkList={filmAdaptationsList}
       dataCy="material-description-film-adaptations"
     />
-  );
-};
-
-const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work }) => {
-  const t = useText();
-  const u = useUrls();
-  const config = useConfig();
-  const { enabled: showShareButtons } = config<{ enabled: boolean }>(
-    "shareConfig",
-    { transformer: "jsonParse" }
-  );
-  const bestRepresentationContents =
-    work.manifestations.bestRepresentation?.contents;
-
-  return (
-    <section className="material-description" data-cy="material-description">
-      {!!work.abstract?.length && (
-        <>
-          <h2 className="material-description__heading">
-            {t("descriptionHeadlineText")}
-          </h2>
-          {work.abstract.map((line, index) => (
-            <p key={index} className="material-description__content">
-              {line}
-            </p>
-          ))}
-        </>
-      )}
-      {bestRepresentationContents && (
-        <MaterialContents contents={bestRepresentationContents} />
-      )}
-      <div className="material-description__links">
-        <SubjectNumberLine work={work} />
-        <SeriesList
-          series={work.series}
-          searchUrl={u("searchUrl")}
-          seriesUrl={u("seriesUrl")}
-          t={t}
-          dataCy="material-description-series"
-        />
-        <SeriesMembersLine work={work} />
-        <GenreAndFormLine work={work} />
-        <SubjectsLine work={work} />
-        <FictionNonfictionLine work={work} />
-        <FilmAdaptationsLine work={work} />
-      </div>
-      {showShareButtons && <ButtonShare className="mt-64" />}
-    </section>
   );
 };
 

@@ -9,40 +9,6 @@ import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
 import MaterialButtonLoading from "../generic/MaterialButtonLoading";
 import MaterialButtonUserBlocked from "../generic/MaterialButtonUserBlocked";
 
-type OpenArticleButtonProps = {
-  label: string;
-  modalId: string;
-  size: ButtonSize;
-  dataCy: string;
-  trackOnlineView?: () => Promise<unknown>;
-};
-
-/** Opens an article modal, after signing the visitor in when needed. */
-const OpenArticleButton: FC<OpenArticleButtonProps> = ({
-  label,
-  modalId,
-  size,
-  dataCy,
-  trackOnlineView
-}) => {
-  const u = useUrls();
-  const authUrl = u("authUrl");
-  const { openGuarded } = useModalButtonHandler();
-
-  return (
-    <Button
-      label={label}
-      buttonType="none"
-      variant="filled"
-      disabled={false}
-      collapsible={false}
-      size={size}
-      onClick={() => openGuarded({ authUrl, modalId, trackOnlineView })}
-      dataCy={dataCy}
-    />
-  );
-};
-
 export type MaterialButtonArticleProps = OpenArticleButtonProps & {
   access: ArticleAccess;
   blockedDataCy: string;
@@ -94,6 +60,40 @@ const MaterialButtonArticle: FC<MaterialButtonArticleProps> = ({
         />
       );
   }
+};
+
+type OpenArticleButtonProps = {
+  label: string;
+  modalId: string;
+  size: ButtonSize;
+  dataCy: string;
+  trackOnlineView?: () => Promise<unknown>;
+};
+
+/** Opens an article modal, after signing the visitor in when needed. */
+const OpenArticleButton: FC<OpenArticleButtonProps> = ({
+  label,
+  modalId,
+  size,
+  dataCy,
+  trackOnlineView
+}) => {
+  const u = useUrls();
+  const authUrl = u("authUrl");
+  const { openGuarded } = useModalButtonHandler();
+
+  return (
+    <Button
+      label={label}
+      buttonType="none"
+      variant="filled"
+      disabled={false}
+      collapsible={false}
+      size={size}
+      onClick={() => openGuarded({ authUrl, modalId, trackOnlineView })}
+      dataCy={dataCy}
+    />
+  );
 };
 
 export default MaterialButtonArticle;

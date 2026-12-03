@@ -40,6 +40,88 @@ import {
   opensInReader
 } from "../../../../core/utils/helpers/digital-loanable-manifestation";
 
+type MaterialButtonsOnlineInternalType = {
+  size: ButtonSize;
+  loanableManifestation: DigitalLoanableManifestation;
+  dataCy?: string;
+  mode: DigitalLoanButtonMode;
+  workId: WorkId;
+};
+
+/** The buttons that loan, reserve, open or sample a digital material. */
+const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
+  size,
+  loanableManifestation,
+  dataCy = "material-button-online-internal",
+  mode,
+  workId
+}) => {
+  const { open } = useModalButtonHandler();
+  const canCancelReservation = useCanCancelReservation();
+  const { identifier } = loanableManifestation;
+  const readerPlayer = useReaderPlayer(identifier);
+  const { canBeLoaned, canBeReserved, offerId, reservation } = readerPlayer;
+  const { handleModalLoanReservation, isSubmitting } =
+    useOnlineInternalHandleLoanReservation({
+      mode,
+      material: { identifier, canBeLoaned, canBeReserved, offerId },
+      workId
+    });
+  const [reservationToDelete, setReservationToDelete] =
+    useState<ReservationType | null>(null);
+
+  const opensConfirmation = mode.kind === "opens-confirmation";
+  const buttonState = resolveDigitalLoanButtonState({
+    ...readerPlayer,
+    isSubmitting,
+    canCancelReservation: reservation ? canCancelReservation(reservation) : true
+  });
+
+  // Only the material page offers an excerpt, and only of a material the
+  // patron does not hold. Not every material has one - hiding the teaser
+  // beats opening an empty reader or player.
+  const getSampleTeaserState = () => {
+    if (!opensConfirmation) return "none";
+    if (readerPlayer.isLoading) return "loading";
+
+    return readerPlayer.isAlreadyLoaned || !readerPlayer.canBeSampled
+      ? "none"
+      : "offer";
+  };
+
+  return (
+    <>
+      <MainButton
+        buttonState={buttonState}
+        loanableManifestation={loanableManifestation}
+        holdingProvider={readerPlayer.holdingProvider}
+        opensConfirmation={opensConfirmation}
+        size={size}
+        dataCy={`${dataCy}-${getOpensIn(loanableManifestation)}`}
+        workId={workId}
+        onAcquire={handleModalLoanReservation}
+        onRemoveReservation={(reservationToRemove) => {
+          setReservationToDelete(reservationToRemove);
+          open(deleteReservationModalId(reservationToRemove));
+        }}
+      />
+      <SampleTeaser
+        state={getSampleTeaserState()}
+        loanableManifestation={loanableManifestation}
+        size={size}
+        dataCy={dataCy}
+        workId={workId}
+      />
+      {reservationToDelete && (
+        <DeleteReservationModal
+          modalId={deleteReservationModalId(reservationToDelete)}
+          reservations={[reservationToDelete]}
+        />
+      )}
+    </>
+  );
+};
+
 const getMaterialTypeOf = ({ manifestation }: DigitalLoanableManifestation) =>
   getMaterialType([manifestation]);
 
@@ -383,88 +465,6 @@ const PlayerModalSampleButton: FC<PlayerModalSampleButtonProps> = ({
         dataCy={dataCy}
         ariaDescribedBy={t("onlineMaterialTeaserText")}
       />
-    </>
-  );
-};
-
-type MaterialButtonsOnlineInternalType = {
-  size: ButtonSize;
-  loanableManifestation: DigitalLoanableManifestation;
-  dataCy?: string;
-  mode: DigitalLoanButtonMode;
-  workId: WorkId;
-};
-
-/** The buttons that loan, reserve, open or sample a digital material. */
-const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
-  size,
-  loanableManifestation,
-  dataCy = "material-button-online-internal",
-  mode,
-  workId
-}) => {
-  const { open } = useModalButtonHandler();
-  const canCancelReservation = useCanCancelReservation();
-  const { identifier } = loanableManifestation;
-  const readerPlayer = useReaderPlayer(identifier);
-  const { canBeLoaned, canBeReserved, offerId, reservation } = readerPlayer;
-  const { handleModalLoanReservation, isSubmitting } =
-    useOnlineInternalHandleLoanReservation({
-      mode,
-      material: { identifier, canBeLoaned, canBeReserved, offerId },
-      workId
-    });
-  const [reservationToDelete, setReservationToDelete] =
-    useState<ReservationType | null>(null);
-
-  const opensConfirmation = mode.kind === "opens-confirmation";
-  const buttonState = resolveDigitalLoanButtonState({
-    ...readerPlayer,
-    isSubmitting,
-    canCancelReservation: reservation ? canCancelReservation(reservation) : true
-  });
-
-  // Only the material page offers an excerpt, and only of a material the
-  // patron does not hold. Not every material has one - hiding the teaser
-  // beats opening an empty reader or player.
-  const getSampleTeaserState = () => {
-    if (!opensConfirmation) return "none";
-    if (readerPlayer.isLoading) return "loading";
-
-    return readerPlayer.isAlreadyLoaned || !readerPlayer.canBeSampled
-      ? "none"
-      : "offer";
-  };
-
-  return (
-    <>
-      <MainButton
-        buttonState={buttonState}
-        loanableManifestation={loanableManifestation}
-        holdingProvider={readerPlayer.holdingProvider}
-        opensConfirmation={opensConfirmation}
-        size={size}
-        dataCy={`${dataCy}-${getOpensIn(loanableManifestation)}`}
-        workId={workId}
-        onAcquire={handleModalLoanReservation}
-        onRemoveReservation={(reservationToRemove) => {
-          setReservationToDelete(reservationToRemove);
-          open(deleteReservationModalId(reservationToRemove));
-        }}
-      />
-      <SampleTeaser
-        state={getSampleTeaserState()}
-        loanableManifestation={loanableManifestation}
-        size={size}
-        dataCy={dataCy}
-        workId={workId}
-      />
-      {reservationToDelete && (
-        <DeleteReservationModal
-          modalId={deleteReservationModalId(reservationToDelete)}
-          reservations={[reservationToDelete]}
-        />
-      )}
     </>
   );
 };

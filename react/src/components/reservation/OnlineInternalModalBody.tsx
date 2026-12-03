@@ -22,6 +22,33 @@ type OnlineInternalModalBodyProps = {
   patron: Patron | null;
 };
 
+const OnlineInternalModalBody = ({
+  modalId,
+  loanableManifestation,
+  workId,
+  patron
+}: OnlineInternalModalBodyProps) => {
+  // Null while the patron has yet to confirm, or the request is running.
+  const [outcome, setOutcome] = useState<DigitalLoanOutcome | null>(null);
+
+  return outcome ? (
+    <LoanOutcomeMessage
+      outcome={outcome}
+      onOutcome={setOutcome}
+      modalId={modalId}
+      loanableManifestation={loanableManifestation}
+      workId={workId}
+    />
+  ) : (
+    <LoanConfirmation
+      loanableManifestation={loanableManifestation}
+      workId={workId}
+      patron={patron}
+      onOutcome={setOutcome}
+    />
+  );
+};
+
 type LoanOutcomeMessageProps = Omit<OnlineInternalModalBodyProps, "patron"> & {
   outcome: DigitalLoanOutcome;
   onOutcome: (outcome: DigitalLoanOutcome) => void;
@@ -182,33 +209,6 @@ const LoanConfirmation = ({
         )}
       </div>
     </section>
-  );
-};
-
-const OnlineInternalModalBody = ({
-  modalId,
-  loanableManifestation,
-  workId,
-  patron
-}: OnlineInternalModalBodyProps) => {
-  // Null while the patron has yet to confirm, or the request is running.
-  const [outcome, setOutcome] = useState<DigitalLoanOutcome | null>(null);
-
-  return outcome ? (
-    <LoanOutcomeMessage
-      outcome={outcome}
-      onOutcome={setOutcome}
-      modalId={modalId}
-      loanableManifestation={loanableManifestation}
-      workId={workId}
-    />
-  ) : (
-    <LoanConfirmation
-      loanableManifestation={loanableManifestation}
-      workId={workId}
-      patron={patron}
-      onOutcome={setOutcome}
-    />
   );
 };
 

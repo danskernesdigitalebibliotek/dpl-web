@@ -22,23 +22,6 @@ export interface MaterialButtonOnlineExternalProps {
   ariaLabelledBy: string;
 }
 
-const getOnlineMaterialType = (
-  sourceName: AccessUrl["origin"],
-  materialTypes: MaterialType["materialTypeSpecific"]["display"][]
-) => {
-  if (sourceName.toLowerCase().includes("filmstriben")) {
-    return "emovie";
-  }
-  if (
-    materialTypes.find((element) =>
-      element.toLowerCase().includes(ManifestationMaterialType.audioBookGeneric)
-    )
-  ) {
-    return "audiobook";
-  }
-  return "unknown";
-};
-
 const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
   externalUrl,
   origin,
@@ -87,6 +70,23 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
       {label(origin, getMaterialTypes(manifestations))}
     </LinkButton>
   );
+};
+
+const getOnlineMaterialType = (
+  sourceName: AccessUrl["origin"],
+  materialTypes: MaterialType["materialTypeSpecific"]["display"][]
+) => {
+  if (sourceName.toLowerCase().includes("filmstriben")) {
+    return "emovie";
+  }
+  if (
+    materialTypes.find((element) =>
+      element.toLowerCase().includes(ManifestationMaterialType.audioBookGeneric)
+    )
+  ) {
+    return "audiobook";
+  }
+  return "unknown";
 };
 
 export default MaterialButtonOnlineExternal;

@@ -39,6 +39,120 @@ import { PeriodicalEdition } from "../../components/material/periodical/helper";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
 import { IssueSelection } from "./useSelectedIssue";
 
+type MaterialModalsProps = {
+  work: Work;
+  headerAction: MaterialAction;
+  editions: Edition[];
+  session: PatronSession;
+  residency: Residency;
+  physicalAvailability: Loadable<AvailabilityV3[]>;
+  issueSelection: IssueSelection;
+};
+
+/**
+ * The modals that carry out the actions of the material page. They are
+ * derived from the same actions as the buttons, and rendered under the id
+ * the buttons open, so a button always has its modal.
+ */
+const MaterialModals: FC<MaterialModalsProps> = ({
+  work,
+  headerAction,
+  editions,
+  session,
+  residency,
+  physicalAvailability,
+  issueSelection
+}) => {
+  const u = useUrls();
+  const authUrl = u("authUrl");
+  const dispatch = useDispatch();
+  const { open, openGuarded } = useModalButtonHandler();
+  const openModalIds = useSelector(selectOpenModalIds);
+  // The reservation whose edition the patron is about to switch.
+  const [reservationBeingSwitched, setReservationBeingSwitched] =
+    useState<MaterialActionOf<"reserve-physical"> | null>(null);
+
+  const firstAvailableAction = resolveFirstAvailableAction({
+    work,
+    headerAction,
+    reservationBeingSwitched
+  });
+  const editionActions = editions.map(({ action }) => action);
+  const actions = [headerAction, firstAvailableAction, ...editionActions];
+  // A closed modal shows nothing, so only the open ones are rendered - and
+  // most of the time none is open.
+  const actionsWithOpenModal =
+    openModalIds.length === 0
+      ? []
+      : uniqBy(actions, getMaterialActionKey).filter((action) =>
+          getModalIdsOfAction(action).some((modalId) =>
+            openModalIds.includes(modalId)
+          )
+        );
+
+  const articleAccess = resolveArticleAccess({ session, residency });
+  const getModalAccess = (action: MaterialAction) =>
+    resolveModalAccess({ action, session, articleAccess });
+
+  // A modal the visitor may not see can still be open, when a link names it.
+  // It is closed again, so the page is not left locked behind nothing.
+  const isKnownWhoTheVisitorIs = articleAccess.kind !== "loading";
+  const openModalIdsThatCannotBeShown = isKnownWhoTheVisitorIs
+    ? actionsWithOpenModal.flatMap((action) => {
+        const modalId = getModalIdOfAction(action);
+        const isOpen = modalId !== null && openModalIds.includes(modalId);
+        const isDenied = getModalAccess(action).kind === "denied";
+
+        return isOpen && isDenied ? [modalId] : [];
+      })
+    : [];
+
+  useEffect(() => {
+    if (openModalIdsThatCannotBeShown.length > 0) {
+      dispatch(closeModals({ modalIds: openModalIdsThatCannotBeShown }));
+    }
+    // Keyed on the ids, which is all that decides what is closed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openModalIdsThatCannotBeShown.join()]);
+
+  const handleReserveFirstAvailable = () => {
+    const modalId = getModalIdOfAction(firstAvailableAction);
+
+    if (modalId) {
+      openGuarded({ authUrl, modalId, options: { replaceOpenModals: true } });
+    }
+  };
+
+  return (
+    <>
+      {actionsWithOpenModal.map((action) => (
+        <ActionModals
+          key={getMaterialActionKey(action)}
+          action={action}
+          access={getModalAccess(action)}
+          work={work}
+          residency={residency}
+          physicalAvailability={physicalAvailability}
+          selectedIssue={issueSelection.getIssueOf(action)}
+          onSelectIssue={(issue) => issueSelection.selectIssueOf(action, issue)}
+          onSwitchEdition={(reservation) => {
+            setReservationBeingSwitched(reservation);
+            open(editionSwitchModalId());
+          }}
+        />
+      ))}
+      <EditionSwitchModal
+        work={work}
+        editions={editions}
+        session={session}
+        residency={residency}
+        physicalAvailability={physicalAvailability}
+        onReserveFirstAvailable={handleReserveFirstAvailable}
+      />
+    </>
+  );
+};
+
 type ModalAccess =
   { kind: "allowed"; patron: Patron | null } | { kind: "denied" };
 
@@ -178,120 +292,6 @@ const ActionModals: FC<ActionModalsProps> = ({
     case "unavailable":
       return null;
   }
-};
-
-type MaterialModalsProps = {
-  work: Work;
-  headerAction: MaterialAction;
-  editions: Edition[];
-  session: PatronSession;
-  residency: Residency;
-  physicalAvailability: Loadable<AvailabilityV3[]>;
-  issueSelection: IssueSelection;
-};
-
-/**
- * The modals that carry out the actions of the material page. They are
- * derived from the same actions as the buttons, and rendered under the id
- * the buttons open, so a button always has its modal.
- */
-const MaterialModals: FC<MaterialModalsProps> = ({
-  work,
-  headerAction,
-  editions,
-  session,
-  residency,
-  physicalAvailability,
-  issueSelection
-}) => {
-  const u = useUrls();
-  const authUrl = u("authUrl");
-  const dispatch = useDispatch();
-  const { open, openGuarded } = useModalButtonHandler();
-  const openModalIds = useSelector(selectOpenModalIds);
-  // The reservation whose edition the patron is about to switch.
-  const [reservationBeingSwitched, setReservationBeingSwitched] =
-    useState<MaterialActionOf<"reserve-physical"> | null>(null);
-
-  const firstAvailableAction = resolveFirstAvailableAction({
-    work,
-    headerAction,
-    reservationBeingSwitched
-  });
-  const editionActions = editions.map(({ action }) => action);
-  const actions = [headerAction, firstAvailableAction, ...editionActions];
-  // A closed modal shows nothing, so only the open ones are rendered - and
-  // most of the time none is open.
-  const actionsWithOpenModal =
-    openModalIds.length === 0
-      ? []
-      : uniqBy(actions, getMaterialActionKey).filter((action) =>
-          getModalIdsOfAction(action).some((modalId) =>
-            openModalIds.includes(modalId)
-          )
-        );
-
-  const articleAccess = resolveArticleAccess({ session, residency });
-  const getModalAccess = (action: MaterialAction) =>
-    resolveModalAccess({ action, session, articleAccess });
-
-  // A modal the visitor may not see can still be open, when a link names it.
-  // It is closed again, so the page is not left locked behind nothing.
-  const isKnownWhoTheVisitorIs = articleAccess.kind !== "loading";
-  const openModalIdsThatCannotBeShown = isKnownWhoTheVisitorIs
-    ? actionsWithOpenModal.flatMap((action) => {
-        const modalId = getModalIdOfAction(action);
-        const isOpen = modalId !== null && openModalIds.includes(modalId);
-        const isDenied = getModalAccess(action).kind === "denied";
-
-        return isOpen && isDenied ? [modalId] : [];
-      })
-    : [];
-
-  useEffect(() => {
-    if (openModalIdsThatCannotBeShown.length > 0) {
-      dispatch(closeModals({ modalIds: openModalIdsThatCannotBeShown }));
-    }
-    // Keyed on the ids, which is all that decides what is closed.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openModalIdsThatCannotBeShown.join()]);
-
-  const handleReserveFirstAvailable = () => {
-    const modalId = getModalIdOfAction(firstAvailableAction);
-
-    if (modalId) {
-      openGuarded({ authUrl, modalId, options: { replaceOpenModals: true } });
-    }
-  };
-
-  return (
-    <>
-      {actionsWithOpenModal.map((action) => (
-        <ActionModals
-          key={getMaterialActionKey(action)}
-          action={action}
-          access={getModalAccess(action)}
-          work={work}
-          residency={residency}
-          physicalAvailability={physicalAvailability}
-          selectedIssue={issueSelection.getIssueOf(action)}
-          onSelectIssue={(issue) => issueSelection.selectIssueOf(action, issue)}
-          onSwitchEdition={(reservation) => {
-            setReservationBeingSwitched(reservation);
-            open(editionSwitchModalId());
-          }}
-        />
-      ))}
-      <EditionSwitchModal
-        work={work}
-        editions={editions}
-        session={session}
-        residency={residency}
-        physicalAvailability={physicalAvailability}
-        onReserveFirstAvailable={handleReserveFirstAvailable}
-      />
-    </>
-  );
 };
 
 export default MaterialModals;

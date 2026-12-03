@@ -8,6 +8,27 @@ import MaterialPage from "./MaterialPage";
 import { useMaterialUrlState } from "./useMaterialUrlState";
 import { useSelectedManifestations } from "./useSelectedManifestations";
 
+export type MaterialProps = {
+  wid: WorkId;
+};
+
+/** The material page app: loads the work and shows its page. */
+const Material: FC<MaterialProps> = ({ wid }) => {
+  const loadedWork = useGetWork(wid);
+
+  if (loadedWork.status === "loading") {
+    return <MaterialSkeleton />;
+  }
+
+  if (loadedWork.status === "not-found") {
+    return null;
+  }
+
+  return (
+    <LoadedMaterial work={loadedWork.work} workType={loadedWork.workType} />
+  );
+};
+
 type LoadedMaterialProps = {
   work: Work;
   workType: "local" | "global";
@@ -31,27 +52,6 @@ const LoadedMaterial: FC<LoadedMaterialProps> = ({ work, workType }) => {
     <MaterialPage work={work} selection={selection} urlState={urlState} />
   ) : (
     <GlobalMaterialPage work={work} selection={selection} urlState={urlState} />
-  );
-};
-
-export type MaterialProps = {
-  wid: WorkId;
-};
-
-/** The material page app: loads the work and shows its page. */
-const Material: FC<MaterialProps> = ({ wid }) => {
-  const loadedWork = useGetWork(wid);
-
-  if (loadedWork.status === "loading") {
-    return <MaterialSkeleton />;
-  }
-
-  if (loadedWork.status === "not-found") {
-    return null;
-  }
-
-  return (
-    <LoadedMaterial work={loadedWork.work} workType={loadedWork.workType} />
   );
 };
 

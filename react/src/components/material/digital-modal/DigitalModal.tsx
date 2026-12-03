@@ -17,6 +17,34 @@ type DigitalModalProps = {
   patronEmail: string;
 };
 
+const DigitalModal: React.FC<DigitalModalProps> = ({
+  modalId,
+  pid,
+  workId,
+  patronEmail
+}) => {
+  const t = useText();
+
+  return (
+    <Modal
+      modalId={modalId}
+      screenReaderModalDescriptionText={t(
+        "orderDigitalCopyModalScreenReaderModalDescriptionText"
+      )}
+      closeModalAriaLabelText={t(
+        "orderDigitalCopyModalCloseModalAriaLabelText"
+      )}
+    >
+      <DigitalModalContent
+        modalId={modalId}
+        pid={pid}
+        workId={workId}
+        patronEmail={patronEmail}
+      />
+    </Modal>
+  );
+};
+
 /** The order form of a digital article copy, and the answer to the order. */
 const DigitalModalContent: React.FC<DigitalModalProps> = ({
   modalId,
@@ -64,34 +92,6 @@ const DigitalModalContent: React.FC<DigitalModalProps> = ({
       handleSubmit={orderDigitalCopy}
       isLoading={articleOrderLoading}
     />
-  );
-};
-
-const DigitalModal: React.FC<DigitalModalProps> = ({
-  modalId,
-  pid,
-  workId,
-  patronEmail
-}) => {
-  const t = useText();
-
-  return (
-    <Modal
-      modalId={modalId}
-      screenReaderModalDescriptionText={t(
-        "orderDigitalCopyModalScreenReaderModalDescriptionText"
-      )}
-      closeModalAriaLabelText={t(
-        "orderDigitalCopyModalCloseModalAriaLabelText"
-      )}
-    >
-      <DigitalModalContent
-        modalId={modalId}
-        pid={pid}
-        workId={workId}
-        patronEmail={patronEmail}
-      />
-    </Modal>
   );
 };
 

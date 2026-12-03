@@ -9,6 +9,47 @@ import { getParentAvailabilityLabelClass } from "./helper";
 import AvailabilityLabelInside from "./availability-label-inside";
 import { useAvailabilityStatus } from "./useAvailabilityStatus";
 
+export type AvailabilityLabelProps = Omit<
+  AvailabilityLabelViewProps,
+  "status"
+> & {
+  /** Who knows whether the material is available. */
+  source: AvailabilitySource;
+  /**
+   * The FBS availability of the material, when the caller has already asked
+   * for it. Without it a physical label asks on its own.
+   */
+  physicalAvailability?: Loadable<AvailabilityV3[]>;
+};
+
+/** A material type label that finds out the availability it shows. */
+export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
+  source,
+  physicalAvailability,
+  manifestText,
+  selected,
+  url,
+  handleSelectManifestation,
+  cursorPointer,
+  dataCy,
+  isVisualOnly
+}) => {
+  const status = useAvailabilityStatus({ source, physicalAvailability });
+
+  return (
+    <AvailabilityLabelView
+      manifestText={manifestText}
+      status={status}
+      selected={selected}
+      url={url}
+      handleSelectManifestation={handleSelectManifestation}
+      cursorPointer={cursorPointer}
+      dataCy={dataCy}
+      isVisualOnly={isVisualOnly}
+    />
+  );
+};
+
 type AvailabilityLabelViewProps = {
   manifestText: string;
   status: AvailabilityStatus;
@@ -80,46 +121,5 @@ const AvailabilityLabelView: React.FC<AvailabilityLabelViewProps> = ({
     >
       {availabilityLabel}
     </button>
-  );
-};
-
-export type AvailabilityLabelProps = Omit<
-  AvailabilityLabelViewProps,
-  "status"
-> & {
-  /** Who knows whether the material is available. */
-  source: AvailabilitySource;
-  /**
-   * The FBS availability of the material, when the caller has already asked
-   * for it. Without it a physical label asks on its own.
-   */
-  physicalAvailability?: Loadable<AvailabilityV3[]>;
-};
-
-/** A material type label that finds out the availability it shows. */
-export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
-  source,
-  physicalAvailability,
-  manifestText,
-  selected,
-  url,
-  handleSelectManifestation,
-  cursorPointer,
-  dataCy,
-  isVisualOnly
-}) => {
-  const status = useAvailabilityStatus({ source, physicalAvailability });
-
-  return (
-    <AvailabilityLabelView
-      manifestText={manifestText}
-      status={status}
-      selected={selected}
-      url={url}
-      handleSelectManifestation={handleSelectManifestation}
-      cursorPointer={cursorPointer}
-      dataCy={dataCy}
-      isVisualOnly={isVisualOnly}
-    />
   );
 };

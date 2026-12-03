@@ -28,6 +28,73 @@ export interface ReviewRetrieverProps {
   dataCy?: string;
 }
 
+const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
+  review,
+  retrieverId,
+  accessUrls,
+  dataCy = "review-retriever"
+}) => {
+  const { data, error, isLoading } = useGetRetrieverQuery({
+    id: retrieverId
+  });
+
+  useScrollToLocation([data, isLoading]);
+
+  if (error || !data) {
+    return null;
+  }
+
+  const { retriever } = data;
+  const id = createUrlHash(HashPrefix.REVIEW, retrieverId);
+
+  if (retriever.error) {
+    return (
+      <li
+        className="review text-small-caption"
+        id={id}
+        data-scroll-target={id}
+        data-cy={dataCy}
+      >
+        <ReviewHeader review={review} />
+        <div className="review__headline mb-8">
+          <ReviewNotShown
+            retrieverId={retrieverId}
+            needsLogin={retriever.error === "BORROWER_NOT_LOGGED_IN"}
+          />
+        </div>
+      </li>
+    );
+  }
+
+  const { authors, date } = getReviewCredits(review);
+  const [sourceUrl] = accessUrls;
+
+  return (
+    <li className="review text-small-caption" id={id} data-scroll-target={id}>
+      <ReviewHeader review={review} />
+      {retriever.article?.headline && (
+        <h3 className="review__headline mb-8">{retriever.article.headline}</h3>
+      )}
+      {/* We consider Retriever to be a trustworthy source & decided not to
+      sanitize the text data that we render as HTML. */}
+      {retriever.article?.fullTextHtml && (
+        <p
+          className="review__body mb-8"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: retriever.article?.fullTextHtml }}
+        />
+      )}
+      {sourceUrl && isUrlValid(sourceUrl.url) && (
+        <ReviewMetadata
+          author={authors}
+          date={date}
+          url={new URL(sourceUrl.url)}
+        />
+      )}
+    </li>
+  );
+};
+
 const getReviewCredits = ({
   recordCreationDate,
   workYear,
@@ -102,73 +169,6 @@ const ReviewNotShown: React.FC<ReviewNotShownProps> = ({
       variant="outline"
       onClick={logInAndReturnToReview}
     />
-  );
-};
-
-const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
-  review,
-  retrieverId,
-  accessUrls,
-  dataCy = "review-retriever"
-}) => {
-  const { data, error, isLoading } = useGetRetrieverQuery({
-    id: retrieverId
-  });
-
-  useScrollToLocation([data, isLoading]);
-
-  if (error || !data) {
-    return null;
-  }
-
-  const { retriever } = data;
-  const id = createUrlHash(HashPrefix.REVIEW, retrieverId);
-
-  if (retriever.error) {
-    return (
-      <li
-        className="review text-small-caption"
-        id={id}
-        data-scroll-target={id}
-        data-cy={dataCy}
-      >
-        <ReviewHeader review={review} />
-        <div className="review__headline mb-8">
-          <ReviewNotShown
-            retrieverId={retrieverId}
-            needsLogin={retriever.error === "BORROWER_NOT_LOGGED_IN"}
-          />
-        </div>
-      </li>
-    );
-  }
-
-  const { authors, date } = getReviewCredits(review);
-  const [sourceUrl] = accessUrls;
-
-  return (
-    <li className="review text-small-caption" id={id} data-scroll-target={id}>
-      <ReviewHeader review={review} />
-      {retriever.article?.headline && (
-        <h3 className="review__headline mb-8">{retriever.article.headline}</h3>
-      )}
-      {/* We consider Retriever to be a trustworthy source & decided not to
-      sanitize the text data that we render as HTML. */}
-      {retriever.article?.fullTextHtml && (
-        <p
-          className="review__body mb-8"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: retriever.article?.fullTextHtml }}
-        />
-      )}
-      {sourceUrl && isUrlValid(sourceUrl.url) && (
-        <ReviewMetadata
-          author={authors}
-          date={date}
-          url={new URL(sourceUrl.url)}
-        />
-      )}
-    </li>
   );
 };
 
