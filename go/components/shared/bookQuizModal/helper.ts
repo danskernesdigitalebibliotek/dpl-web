@@ -43,13 +43,14 @@ export const selectOption = (
   return { ...answers, [question.id]: [...kept, optionId] }
 }
 
-// The emoji of each question's answer for the progress circles: that of the
-// first choice.
+// The emojis of each question's answers for the progress circles, in the order
+// the answers were chosen.
 export const getStepEmojis = (answers: TBookQuizAnswers) =>
-  QUESTIONS.map(question => {
-    const [selectedId] = getSelectedIds(answers, question.id)
-    return question.options.find(option => option.id === selectedId)?.emoji
-  })
+  QUESTIONS.map(question =>
+    getSelectedIds(answers, question.id).flatMap(
+      selectedId => question.options.find(option => option.id === selectedId)?.emoji ?? []
+    )
+  )
 
 // The furthest question the progress bar may jump to: the first one that is
 // neither answered nor skipped, as every question before it has been passed.
