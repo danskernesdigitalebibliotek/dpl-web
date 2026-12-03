@@ -29,6 +29,16 @@ default_content:
     - 02858224-6bd4-41df-95e3-c2a9a6ad29b7
     - 33a56f4a-fa42-42e1-9097-84f759bbbe4c
     - 4ead3326-3b15-447e-851e-a30a49f8a77a
+    # Navigation grids with and without teaser images.
+    - 95e23ae7-bd28-4f6e-91d0-00ebc9239485
+    # Breadcrumb children for the example page above.
+    - 3cf9181f-3102-4e3d-bb55-549754b6a2cc
+    - c34d8793-1b81-44ab-bd25-3202202a1d7c
+    - 067bf9df-fd0f-4fce-9e5b-10ab2c23d7ca
+    - 51558630-2a44-4458-9990-3b226a760c57
+    - 84e61001-8530-492a-b1da-9f6505d38a61
+    - b973dbc3-4b2e-4909-b824-1bac6c13a05a
+    - 13fd0397-1c78-40c8-9e86-9481b31b44a5
     # GO Pages
     - 5395582b-a4a4-4f57-952e-38caae27d9aa
     - 5b67227c-adfb-46bd-8808-afc5494b24f9
@@ -107,6 +117,9 @@ default_content:
     - 0ec24a0b-c153-4619-a4f6-47dd8bb7f296
     - 052a2018-bb1f-4a9f-afb3-adb27ab369cf
   taxonomy_term:
+    # Breadcrumb terms for the navigation grid example page.
+    - f48c7989-9b9d-4832-b251-3325673047f0
+    - 530a56a6-63fe-42c1-9240-21c2429a1fca
     - f457c4c2-dc28-45cd-9b6e-fda4248d9d45
     - 92033694-15ac-4d9e-b275-ddfd18e48d9f
     - 1006441f-bb39-43b5-8c08-1a79344abf8b
