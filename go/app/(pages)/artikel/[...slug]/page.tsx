@@ -26,8 +26,6 @@ async function getPage(slug: string[]) {
   }
 
   if (cacheTags) {
-    // eslint-disable-next-line no-console
-    console.log("------- Storing [article] cacheTags -----", cacheTags)
     cacheTag(...cacheTags)
   }
 
