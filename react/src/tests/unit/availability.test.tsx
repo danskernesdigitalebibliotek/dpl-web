@@ -1,17 +1,10 @@
 import { renderHook } from "@testing-library/react";
-import {
-  afterEach,
-  beforeEach,
-  beforeAll,
-  describe,
-  expect,
-  it,
-  vi
-} from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { PublizonIdentifier, FaustId } from "../../core/utils/types/ids";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
-import usePhysicalAvailabilityData from "../../components/availability-label/usePhysicalAvailabilityData";
+import { useAvailabilityStatus } from "../../components/availability-label/useAvailabilityStatus";
+import { AvailabilitySource } from "../../core/utils/helpers/availability-source";
 import { useGetAvailabilityV3 } from "../../core/fbs/fbs";
 import { useConfig } from "../../core/utils/config";
 import {
@@ -62,210 +55,111 @@ vi.mock("../../core/utils/helpers/user", async (importOriginal) => ({
   isAnonymous: vi.fn()
 }));
 
-describe("usePhysicalAvailability tests", () => {
-  beforeAll(() => {
-    // Make sure that the config hook returns an array with an empty string.
-    // In that way we do not have any blacklisted branches (they are not needed for the test).
-    // Typescript does not understand our mocked hook.
-    // So we gracefully ignore the error :).
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useConfig.mockReturnValue(() => [""]);
+describe("useAvailabilityStatus for a physical material", () => {
+  const record = (recordId: string, available: boolean) => ({
+    recordId,
+    reservable: true,
+    available,
+    reservations: 0
   });
+  const fbsAnswers = (answer: { data: unknown; isLoading: boolean }) =>
+    vi.mocked(useGetAvailabilityV3).mockReturnValue({
+      ...answer,
+      isError: false
+    } as ReturnType<typeof useGetAvailabilityV3>);
+  const source: AvailabilitySource = {
+    kind: "physical",
+    faustIds: ["24859452" as FaustId]
+  };
 
   beforeEach(() => {
-    vi.useFakeTimers();
+    // No blacklisted branches - they are not what is under test.
+    vi.mocked(useConfig).mockReturnValue((() => []) as unknown as ReturnType<
+      typeof useConfig
+    >);
+    // Nobody is asked about an online material here.
+    const unanswered = { data: undefined, isLoading: false };
+    vi.mocked(useGetV1ProductsIdentifier).mockReturnValue(
+      unanswered as ReturnType<typeof useGetV1ProductsIdentifier>
+    );
+    vi.mocked(useGetV1LoanstatusIdentifier).mockReturnValue(
+      unanswered as ReturnType<typeof useGetV1LoanstatusIdentifier>
+    );
+    vi.mocked(useDigitalLoanDecision).mockReturnValue(
+      unanswered as ReturnType<typeof useDigitalLoanDecision>
+    );
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
+  it("is available when one of the records is on the shelf", () => {
+    fbsAnswers({
+      data: [record("24859451", true), record("24859450", false)],
+      isLoading: false
+    });
+
+    const { result } = renderHook(() => useAvailabilityStatus({ source }));
+
+    expect(result.current).toBe("available");
   });
 
-  it("Test that if one material is a book and is available, the hook returns that the material is available", () => {
-    // Typescript does not understand our mocked hook.
-    // So we gracefully ignore the error :).
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetAvailabilityV3.mockReturnValue({
-      data: [
-        {
-          recordId: "24859451",
-          reservable: true,
-          available: true,
-          reservations: 0
-        },
-        {
-          recordId: "24859450",
-          reservable: true,
-          available: false,
-          reservations: 0
+  it("is unavailable when none of the records is on the shelf", () => {
+    fbsAnswers({
+      data: [record("24859451", false), record("24859450", false)],
+      isLoading: false
+    });
+
+    const { result } = renderHook(() => useAvailabilityStatus({ source }));
+
+    expect(result.current).toBe("unavailable");
+  });
+
+  it("is loading until FBS has answered", () => {
+    fbsAnswers({ data: undefined, isLoading: true });
+
+    const { result } = renderHook(() => useAvailabilityStatus({ source }));
+
+    expect(result.current).toBe("loading");
+  });
+
+  it("does not ask FBS when the caller already has the answer", () => {
+    fbsAnswers({ data: undefined, isLoading: false });
+
+    const { result } = renderHook(() =>
+      useAvailabilityStatus({
+        source,
+        physicalAvailability: {
+          status: "loaded",
+          data: [record("24859452", true)]
         }
-      ],
-      isLoading: false,
-      isError: false
-    });
-
-    const { result } = renderHook(() =>
-      usePhysicalAvailabilityData({
-        enabled: true,
-        faustIds: ["24859452" as FaustId],
-        isArticle: false
       })
     );
 
-    act(() => {
-      expect(result.current).toEqual({
-        isLoading: false,
-        isAvailable: true
-      });
+    expect(result.current).toBe("available");
+    expect(useGetAvailabilityV3).toHaveBeenLastCalledWith(expect.anything(), {
+      query: { enabled: false }
     });
   });
 
-  it("Test that if the material is a book amd no material is available the hook returns that it is unavailable", async () => {
-    // Typescript does not understand our mocked hook.
-    // So we gracefully ignore the error :).
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetAvailabilityV3.mockReturnValue({
-      data: [
-        {
-          recordId: "24859451",
-          reservable: true,
-          available: false,
-          reservations: 0
-        },
-        {
-          recordId: "24859450",
-          reservable: true,
-          available: false,
-          reservations: 0
-        }
-      ],
-      isLoading: false,
-      isError: false
-    });
+  it("asks nobody about a material that is always available", () => {
+    fbsAnswers({ data: [record("24859452", false)], isLoading: false });
 
     const { result } = renderHook(() =>
-      usePhysicalAvailabilityData({
-        enabled: true,
-        faustIds: ["24859452" as FaustId],
-        isArticle: false
-      })
+      useAvailabilityStatus({ source: { kind: "always-available" } })
     );
 
-    act(() => {
-      expect(result.current).toEqual({
-        isLoading: false,
-        isAvailable: false
-      });
+    expect(result.current).toBe("available");
+    expect(useGetAvailabilityV3).toHaveBeenLastCalledWith(expect.anything(), {
+      query: { enabled: false }
     });
   });
 
-  it("Test that if the material is an article it will always be available even though the remote service tells otherwise", () => {
-    // Typescript does not understand our mocked hook.
-    // So we gracefully ignore the error :).
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetAvailabilityV3.mockReturnValue({
-      data: [
-        {
-          recordId: "24859451",
-          reservable: true,
-          available: false,
-          reservations: 0
-        },
-        {
-          recordId: "24859450",
-          reservable: true,
-          available: false,
-          reservations: 0
-        }
-      ],
-      isLoading: false,
-      isError: false
-    });
+  it("has no answer without a source", () => {
+    fbsAnswers({ data: undefined, isLoading: false });
 
     const { result } = renderHook(() =>
-      usePhysicalAvailabilityData({
-        enabled: true,
-        faustIds: ["24859452" as FaustId],
-        isArticle: true
-      })
+      useAvailabilityStatus({ source: null })
     );
 
-    act(() => {
-      expect(result.current).toEqual({
-        isLoading: false,
-        isAvailable: true
-      });
-    });
-  });
-
-  it("Test that if the material is an article it will always be available even though the remote service tells otherwise", () => {
-    // Typescript does not understand our mocked hook.
-    // So we gracefully ignore the error :).
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetAvailabilityV3.mockReturnValue({
-      data: [
-        {
-          recordId: "24859451",
-          reservable: true,
-          available: false,
-          reservations: 0
-        },
-        {
-          recordId: "24859450",
-          reservable: true,
-          available: false,
-          reservations: 0
-        }
-      ],
-      isLoading: false,
-      isError: false
-    });
-
-    const { result } = renderHook(() =>
-      usePhysicalAvailabilityData({
-        enabled: true,
-        faustIds: ["24859452" as FaustId],
-        isArticle: true
-      })
-    );
-
-    act(() => {
-      expect(result.current).toEqual({
-        isLoading: false,
-        isAvailable: true
-      });
-    });
-  });
-
-  it("Test that if the hook is not enabled it should return null statuses", () => {
-    // Typescript does not understand our mocked hook.
-    // So we gracefully ignore the error :).
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetAvailabilityV3.mockReturnValue({
-      data: undefined,
-      isLoading: false,
-      isError: false
-    });
-
-    const { result } = renderHook(() =>
-      usePhysicalAvailabilityData({
-        enabled: false,
-        faustIds: ["24859452" as FaustId],
-        isArticle: true
-      })
-    );
-
-    act(() => {
-      expect(result.current).toEqual({
-        isLoading: null,
-        isAvailable: null
-      });
-    });
+    expect(result.current).toBeNull();
   });
 });
 

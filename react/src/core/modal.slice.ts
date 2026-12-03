@@ -3,14 +3,14 @@ import { createSlice } from "@reduxjs/toolkit";
 export type ModalId = string;
 
 export type ModalOptions = {
-  updateUrl?: boolean;
-  modalsToClose?: string[];
+  /** Closes every open modal first, so the new one takes their place. */
+  replaceOpenModals?: boolean;
 };
 
 interface PayloadProps {
   payload: {
     modalId: ModalId;
-  } & ModalOptions;
+  };
 }
 
 export interface ModalState {

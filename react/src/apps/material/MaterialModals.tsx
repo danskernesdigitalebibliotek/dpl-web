@@ -1,67 +1,98 @@
-import React, { FC } from "react";
+import React, { FC, useState } from "react";
 import { uniqBy } from "lodash";
 import { useSelector } from "react-redux";
 import DigitalModal from "../../components/material/digital-modal/DigitalModal";
-import { Edition } from "../../components/material/EditionList";
-import { PeriodicalEdition } from "../../components/material/periodical/helper";
 import RetrieverModal from "../../components/material/retriever/RetrieverModal";
 import EditionSwitchModal from "../../components/reservation/EditionSwitchModal";
 import OnlineInternalModal from "../../components/reservation/OnlineInternalModal";
 import { AvailabilityV3 } from "../../core/fbs/model";
+import { Loadable } from "../../core/utils/helpers/loadable";
 import {
+  divideManifestationsByMaterialType,
+  getMaterialType
+} from "../../core/utils/helpers/manifestation-material-type";
+import {
+  Edition,
   getMaterialActionKey,
-  getModalIdsOfAction,
-  MaterialAction
+  MaterialAction,
+  MaterialActionOf,
+  resolveMaterialAction
 } from "../../core/utils/helpers/material-action";
-import { ModalIdsProps } from "../../core/utils/modal";
-import { Loadable } from "../../core/utils/helpers/physical-reservation";
-import { Work } from "../../core/utils/types/entities";
+import {
+  editionSwitchModalId,
+  getModalIdOfAction,
+  getModalIdsOfAction
+} from "../../core/utils/helpers/modal-ids";
 import {
   canActAsPatron,
-  PatronSession,
-  Residency
-} from "../../core/utils/usePatronSession";
+  getPatronOfSession,
+  PatronSession
+} from "../../core/utils/helpers/patron-session";
+import { ModalIdsProps, useModalButtonHandler } from "../../core/utils/modal";
+import { Work } from "../../core/utils/types/entities";
+import { useUrls } from "../../core/utils/url";
+import { Residency } from "../../core/utils/usePatronSession";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
-
-type ReservePhysicalAction = Extract<
-  MaterialAction,
-  { kind: "reserve-physical" }
->;
+import { IssueSelection } from "./useSelectedIssue";
 
 type MaterialModalsProps = {
   work: Work;
-  /** Every action a button on the page can carry out. */
-  actions: MaterialAction[];
+  headerAction: MaterialAction;
   editions: Edition[];
   session: PatronSession;
   residency: Residency;
   physicalAvailability: Loadable<AvailabilityV3[]>;
-  selectedPeriodical: PeriodicalEdition | null;
-  setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
-  onSwitchEdition: (reservation: ReservePhysicalAction) => void;
-  onReserveFirstAvailable: () => void;
+  issueSelection: IssueSelection;
 };
 
 /**
- * The modals behind the buttons of the material page. They are derived from
- * the same actions as the buttons, so a button always has a modal to open.
+ * The modals that carry out the actions of the material page. They are
+ * derived from the same actions as the buttons, and rendered under the id
+ * the buttons open, so a button always has its modal.
  */
 const MaterialModals: FC<MaterialModalsProps> = ({
   work,
-  actions,
+  headerAction,
   editions,
   session,
   residency,
   physicalAvailability,
-  selectedPeriodical,
-  setSelectedPeriodical,
-  onSwitchEdition,
-  onReserveFirstAvailable
+  issueSelection
 }) => {
   const { workId } = work;
+  const u = useUrls();
+  const authUrl = u("authUrl");
+  const { open, openGuarded } = useModalButtonHandler();
   const { modalIds: openModalIds } = useSelector(
     (state: ModalIdsProps) => state.modal
   );
+  // The reservation whose edition the patron is about to switch.
+  const [reservationBeingSwitched, setReservationBeingSwitched] =
+    useState<MaterialActionOf<"reserve-physical"> | null>(null);
+
+  // "Reserve the first available edition" reserves every edition of the
+  // material type the reservation is for.
+  const getFirstAvailableAction = () => {
+    if (!reservationBeingSwitched) {
+      return headerAction;
+    }
+
+    const manifestationsByMaterialType = divideManifestationsByMaterialType(
+      work.manifestations.all
+    );
+    const materialType = getMaterialType(
+      reservationBeingSwitched.manifestations
+    );
+
+    return resolveMaterialAction(
+      manifestationsByMaterialType[materialType] ??
+        reservationBeingSwitched.manifestations
+    );
+  };
+  const firstAvailableAction = getFirstAvailableAction();
+
+  const editionActions = editions.map(({ action }) => action);
+  const actions = [headerAction, firstAvailableAction, ...editionActions];
   // A closed modal shows nothing, so only the open ones are rendered.
   const distinctActions = uniqBy(actions, getMaterialActionKey);
   const actionsWithOpenModal = distinctActions.filter((action) =>
@@ -70,17 +101,30 @@ const MaterialModals: FC<MaterialModalsProps> = ({
     )
   );
 
+  const handleReserveFirstAvailable = () => {
+    const modalId = getModalIdOfAction(firstAvailableAction);
+
+    if (modalId) {
+      openGuarded({ authUrl, modalId, options: { replaceOpenModals: true } });
+    }
+  };
+
   const renderModals = (action: MaterialAction) => {
     switch (action.kind) {
       case "reserve-physical":
         return (
           <ReservationFindOnShelfModals
+            action={action}
             session={session}
-            manifestations={action.manifestations}
             physicalAvailability={physicalAvailability}
-            selectedPeriodical={selectedPeriodical}
-            setSelectedPeriodical={setSelectedPeriodical}
-            onSwitchEdition={() => onSwitchEdition(action)}
+            selectedIssue={issueSelection.getIssueOf(action)}
+            onSelectIssue={(issue) =>
+              issueSelection.selectIssueOf(action, issue)
+            }
+            onSwitchEdition={() => {
+              setReservationBeingSwitched(action);
+              open(editionSwitchModalId());
+            }}
             work={work}
           />
         );
@@ -88,8 +132,10 @@ const MaterialModals: FC<MaterialModalsProps> = ({
       case "loan-digital":
         return (
           <OnlineInternalModal
+            modalId={getModalIdOfAction(action)}
             workId={workId}
             loanableManifestation={action.loanableManifestation}
+            patron={getPatronOfSession(session)}
           />
         );
 
@@ -97,9 +143,10 @@ const MaterialModals: FC<MaterialModalsProps> = ({
         return (
           canActAsPatron(session) && (
             <DigitalModal
+              modalId={getModalIdOfAction(action)}
               pid={action.manifestation.pid}
               workId={workId}
-              patronEmail={session.patron?.emailAddress ?? ""}
+              patronEmail={session.patron.emailAddress ?? ""}
             />
           )
         );
@@ -108,6 +155,7 @@ const MaterialModals: FC<MaterialModalsProps> = ({
         return (
           canActAsPatron(session) && (
             <RetrieverModal
+              modalId={getModalIdOfAction(action)}
               manifestation={action.manifestation}
               retrieverId={action.retrieverId}
               residency={residency}
@@ -134,7 +182,7 @@ const MaterialModals: FC<MaterialModalsProps> = ({
         session={session}
         residency={residency}
         physicalAvailability={physicalAvailability}
-        onReserveFirstAvailable={onReserveFirstAvailable}
+        onReserveFirstAvailable={handleReserveFirstAvailable}
       />
     </>
   );

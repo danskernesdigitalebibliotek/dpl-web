@@ -7,7 +7,7 @@ import { orderManifestationsByYear } from "./helpers/general";
 import { Work } from "./types/entities";
 import { WorkId } from "./types/ids";
 
-export type LoadedWork =
+type LoadedWork =
   | { status: "loading" }
   | { status: "not-found" }
   | { status: "found"; work: Work; workType: "local" | "global" };

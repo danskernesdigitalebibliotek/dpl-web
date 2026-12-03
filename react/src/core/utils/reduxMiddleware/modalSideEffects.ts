@@ -15,23 +15,29 @@ import {
 
 type StateWithModals = { modal: ModalState };
 
-// The elements that had focus when a modal was opened, the newest last.
-const focusedBeforeModals: HTMLElement[] = [];
+// What had focus when each open modal was opened, the newest last. Null when
+// nothing worth returning to had focus, e.g. for a modal opened from the URL.
+const focusedBeforeModals: (HTMLElement | null)[] = [];
 
 const rememberFocusedElement = () => {
   const { activeElement } = document;
+  const hadFocus =
+    activeElement instanceof HTMLElement && activeElement.tagName !== "BODY";
 
-  // The body has focus when a modal is opened from the URL.
-  if (
-    activeElement instanceof HTMLElement &&
-    activeElement.tagName !== "BODY"
-  ) {
-    focusedBeforeModals.push(activeElement);
-  }
+  focusedBeforeModals.push(hadFocus ? activeElement : null);
 };
 
-const returnFocus = () => {
-  focusedBeforeModals.pop()?.focus();
+// Focus goes back to where it was before the oldest of the closed modals.
+const returnFocus = (closedModalCount: number) => {
+  const focusedBeforeClosedModals = focusedBeforeModals.splice(
+    -closedModalCount,
+    closedModalCount
+  );
+  const elementToFocus = focusedBeforeClosedModals.find(
+    (element) => element !== null
+  );
+
+  elementToFocus?.focus();
 };
 
 const addModalsToUrl = (modalIds: string[]) => {
@@ -77,16 +83,18 @@ const modalSideEffects: Middleware<object, StateWithModals> =
       document.body.style.overflow = "hidden";
       if (modalIdsAfter.length > modalIdsBefore.length) {
         addModalsToUrl(modalIdsAfter);
+        rememberFocusedElement();
       }
-      rememberFocusedElement();
     }
 
     if (isClosingAction(action)) {
-      const closedAModal = modalIdsAfter.length < modalIdsBefore.length;
+      const closedModalCount = modalIdsBefore.length - modalIdsAfter.length;
 
-      if (closedAModal || closeAllModals.match(action)) {
+      if (closedModalCount > 0 || closeAllModals.match(action)) {
         showNewestModalInUrl(modalIdsAfter);
-        returnFocus();
+      }
+      if (closedModalCount > 0) {
+        returnFocus(closedModalCount);
       }
       if (modalIdsAfter.length === 0 || closeLastModal.match(action)) {
         document.body.style.overflow = "";

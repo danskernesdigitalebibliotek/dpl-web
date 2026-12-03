@@ -1,24 +1,28 @@
 import React from "react";
-import { first } from "lodash";
 import FindOnShelfModal from "../../components/find-on-shelf/FindOnShelfModal";
 import { PeriodicalEdition } from "../../components/material/periodical/helper";
 import ReservationModal from "../../components/reservation/ReservationModal";
 import { AvailabilityV3 } from "../../core/fbs/model";
+import { Loadable } from "../../core/utils/helpers/loadable";
 import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
-import { Loadable } from "../../core/utils/helpers/physical-reservation";
-import { getWorkTitle } from "../../core/utils/helpers/work";
-import { Manifestation, Work } from "../../core/utils/types/entities";
+import { MaterialActionOf } from "../../core/utils/helpers/material-action";
+import {
+  getFindOnShelfModalId,
+  getModalIdOfAction
+} from "../../core/utils/helpers/modal-ids";
 import {
   canActAsPatron,
   PatronSession
-} from "../../core/utils/usePatronSession";
+} from "../../core/utils/helpers/patron-session";
+import { getWorkTitle } from "../../core/utils/helpers/work";
+import { Work } from "../../core/utils/types/entities";
 
 export type ReservationFindOnShelfModalsProps = {
+  action: MaterialActionOf<"reserve-physical">;
   session: PatronSession;
-  manifestations: Manifestation[];
   physicalAvailability: Loadable<AvailabilityV3[]>;
-  selectedPeriodical: PeriodicalEdition | null;
-  setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
+  selectedIssue: PeriodicalEdition | null;
+  onSelectIssue: (issue: PeriodicalEdition) => void;
   onSwitchEdition: () => void;
   work: Work;
 };
@@ -27,46 +31,45 @@ export type ReservationFindOnShelfModalsProps = {
 const ReservationFindOnShelfModals: React.FC<
   ReservationFindOnShelfModalsProps
 > = ({
+  action,
   session,
-  manifestations,
   physicalAvailability,
-  selectedPeriodical,
-  setSelectedPeriodical,
+  selectedIssue,
+  onSelectIssue,
   onSwitchEdition,
   work
 }) => {
-  const coversSeveralEditions = manifestations.length > 1;
-  const firstManifestation = first(manifestations);
-  const title =
-    coversSeveralEditions || !firstManifestation
-      ? getWorkTitle(work)
-      : getManifestationTitle(firstManifestation);
-  const authors =
-    coversSeveralEditions || !firstManifestation
-      ? work.creators
-      : firstManifestation.creators;
+  const { manifestations } = action;
+  // A reservation of several editions is presented as one of the work.
+  const singleEdition = manifestations.length === 1 ? manifestations[0] : null;
 
   return (
     <>
       {canActAsPatron(session) && (
         <ReservationModal
+          modalId={getModalIdOfAction(action)}
           selectedManifestations={manifestations}
-          selectedPeriodical={selectedPeriodical}
+          selectedPeriodical={selectedIssue}
           physicalAvailability={physicalAvailability}
           patron={session.patron}
           onSwitchEdition={onSwitchEdition}
           work={work}
           dataCy={
-            coversSeveralEditions ? "reservation-modal-parallel" : undefined
+            singleEdition ? "reservation-modal" : "reservation-modal-parallel"
           }
         />
       )}
       <FindOnShelfModal
+        modalId={getFindOnShelfModalId(action)}
         manifestations={manifestations}
-        workTitle={title}
-        authors={authors}
-        selectedPeriodical={selectedPeriodical}
-        setSelectedPeriodical={setSelectedPeriodical}
+        workTitle={
+          singleEdition
+            ? getManifestationTitle(singleEdition)
+            : getWorkTitle(work)
+        }
+        authors={singleEdition ? singleEdition.creators : work.creators}
+        selectedPeriodical={selectedIssue}
+        setSelectedPeriodical={onSelectIssue}
       />
     </>
   );

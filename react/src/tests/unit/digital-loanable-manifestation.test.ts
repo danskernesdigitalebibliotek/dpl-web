@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onlineInternalModalId } from "../../core/utils/helpers/modal-ids";
+import { getModalIdOfAction } from "../../core/utils/helpers/modal-ids";
 import { IdentifierTypeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { Manifestation } from "../../core/utils/types/entities";
 import { Pid } from "../../core/utils/types/ids";
@@ -115,10 +115,16 @@ const ebook2025 = manifestation(
   "2025"
 );
 
-describe("onlineInternalModalId", () => {
+describe("the modal id of a digital loan", () => {
   const modalIdFor = (manifestations: Manifestation[]) => {
     const lendable = getPublizonManifestation(manifestations);
-    return lendable && onlineInternalModalId(lendable);
+    return (
+      lendable &&
+      getModalIdOfAction({
+        kind: "loan-digital",
+        loanableManifestation: { ...lendable, opensIn: "reader" }
+      })
+    );
   };
 
   it("is the id of the manifestation that is going to be lent", () => {

@@ -6,7 +6,7 @@ import {
   PeriodicalEdition,
   makePeriodicalEditionsFromHoldings,
   filterAndSortPeriodicalEditions,
-  handleSelectYear,
+  selectLatestEditionOfYear,
   GroupList,
   handleSelectEdition
 } from "../material/periodical/helper";
@@ -44,9 +44,9 @@ const FindOnShelfPeriodicalDropdown: FC<FindOnShelfPeriodicalDropdownProps> = ({
   );
 
   const handleYearSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    handleSelectYear(
+    setSelectedYear(event.target.value);
+    selectLatestEditionOfYear(
       event.target.value,
-      setSelectedYear,
       setSelectedPeriodical,
       periodicalEditions,
       groupedPeriodicalEditionsBase as GroupList

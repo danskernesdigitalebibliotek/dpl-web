@@ -15,7 +15,11 @@ type PlacementSettings = {
   size: ButtonSize;
   isForOneEdition: boolean;
   showsFindOnShelf: boolean;
-  replacesOpenReservationModals: boolean;
+  /** Whether a modal opened from here takes the place of the open ones. */
+  replacesOpenModals: boolean;
+  /** How the button that reserves from the library's own holdings reads. */
+  reserveLabel: "reserve-material-type" | "reserve" | "choose";
+  hasSideMargins: boolean;
 };
 
 export const placementSettings: Record<
@@ -26,18 +30,24 @@ export const placementSettings: Record<
     size: "large",
     isForOneEdition: false,
     showsFindOnShelf: true,
-    replacesOpenReservationModals: false
+    replacesOpenModals: false,
+    reserveLabel: "reserve-material-type",
+    hasSideMargins: true
   },
   "edition-list": {
     size: "small",
     isForOneEdition: true,
     showsFindOnShelf: true,
-    replacesOpenReservationModals: false
+    replacesOpenModals: false,
+    reserveLabel: "reserve",
+    hasSideMargins: true
   },
   "edition-picker": {
     size: "small",
     isForOneEdition: true,
     showsFindOnShelf: false,
-    replacesOpenReservationModals: true
+    replacesOpenModals: true,
+    reserveLabel: "choose",
+    hasSideMargins: false
   }
 };

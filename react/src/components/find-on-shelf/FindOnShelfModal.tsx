@@ -1,14 +1,13 @@
 import * as React from "react";
 import { FC } from "react";
-import { getAllFaustIds } from "../../core/utils/helpers/general";
 import Modal from "../../core/utils/modal";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import FindOnShelfModalBody from "./FindOnShelfModalBody";
 import { useText } from "../../core/utils/text";
-import { findOnShelfModalId } from "../../core/utils/helpers/modal-ids";
 
 export interface FindOnShelfModalProps {
+  modalId: string;
   manifestations: Manifestation[];
   workTitle: string;
   authors: Work["creators"];
@@ -17,6 +16,7 @@ export interface FindOnShelfModalProps {
 }
 
 const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
+  modalId,
   manifestations,
   workTitle,
   authors,
@@ -24,10 +24,6 @@ const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
   setSelectedPeriodical
 }) => {
   const t = useText();
-  // If this modal is for all manifestations per material type, use all manifestations'
-  // faust ids to create the modal id.
-  const faustIds = getAllFaustIds(manifestations);
-  const modalId = findOnShelfModalId(faustIds);
 
   return (
     <Modal

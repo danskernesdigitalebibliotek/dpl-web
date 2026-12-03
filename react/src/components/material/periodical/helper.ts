@@ -76,15 +76,13 @@ export function handleSelectEdition(
   }
 }
 
-export function handleSelectYear(
+/** Selects the latest edition of the given year. */
+export function selectLatestEditionOfYear(
   year: string,
-  setYear: (value: React.SetStateAction<string>) => void,
   selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void,
   periodicalEditions: { [key: string]: string[] },
   groupList: GroupList
 ) {
-  setYear(year);
-  // Updates the selectedPeriodical to the first edition of the selected year.
   const changedEdition = getLatestEditionFromYear(year, periodicalEditions);
   handleSelectEdition(groupList, year, changedEdition, selectPeriodicalHandler);
 }

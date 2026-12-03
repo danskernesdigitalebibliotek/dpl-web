@@ -32,58 +32,26 @@ export const totalAvailableMaterials = (
   return materials.reduce((acc, curr) => (curr.available ? acc + 1 : acc), 0);
 };
 
-export type BlacklistType = "availability" | "pickup" | "both";
+export type BlacklistType = "availability" | "pickup";
 
-const formatBranches = (branches: string[][]) => {
-  return branches.flat().length ? { exclude: branches.flat() } : {};
+const blacklistConfigKeys: Record<BlacklistType, string> = {
+  availability: "blacklistedAvailabilityBranchesConfig",
+  pickup: "blacklistedPickupBranchesConfig"
 };
 
-const branchesFromConfig = (
-  blacklist: BlacklistType,
-  config: UseConfigFunction
-) => {
-  const configMap: Record<Exclude<BlacklistType, "both">, string> = {
-    availability: "blacklistedAvailabilityBranchesConfig",
-    pickup: "blacklistedPickupBranchesConfig"
-  };
-
-  type ConfigMapKey = keyof typeof configMap;
-
-  if (!configMap[blacklist as ConfigMapKey]) {
-    return [];
-  }
-
-  return config(configMap[blacklist as ConfigMapKey], {
-    transformer: "stringToArray"
-  }).filter((branch) => branch);
-};
-
-// Because we need to exclude the branches that are blacklisted, we need to
-// use a custom hook to prevent duplicate code
+/** The FBS query arguments for the given records, without the branches on a blacklist. */
 export const getBlacklistedQueryArgs = (
   faustIds: FaustId[],
   config: UseConfigFunction,
   blacklistType: BlacklistType
 ) => {
-  // Fixed arguments for the query.
-  const args = {
-    recordid: faustIds
-  };
-  // Return query args with the either availability or pickup branches excluded.
-  if (blacklistType !== "both") {
-    return {
-      ...args,
-      ...formatBranches([branchesFromConfig(blacklistType, config)])
-    };
-  }
+  const configuredBranches = config(blacklistConfigKeys[blacklistType], {
+    transformer: "stringToArray"
+  });
+  const blacklistedBranches = configuredBranches.filter((branch) => branch);
 
-  // If we want to blacklist both availability and pickup branches
-  // return query args with both blacklist types excluded.
   return {
-    ...args,
-    ...formatBranches([
-      branchesFromConfig("availability", config),
-      branchesFromConfig("pickup", config)
-    ])
+    recordid: faustIds,
+    ...(blacklistedBranches.length > 0 ? { exclude: blacklistedBranches } : {})
   };
 };

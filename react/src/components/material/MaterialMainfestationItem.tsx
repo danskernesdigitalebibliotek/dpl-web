@@ -2,14 +2,9 @@ import React, { useId, FC, useState } from "react";
 import clsx from "clsx";
 import ExpandIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/ExpandMore.svg";
 import { AvailabilityV3 } from "../../core/fbs/model";
-import {
-  AvailabilityLabel,
-  AvailabilityLabelView
-} from "../availability-label/availability-label";
-import { isArticleByLabelText, isOnline } from "../availability-label/helper";
+import { AvailabilityLabel } from "../availability-label/availability-label";
 import { Cover } from "../cover/cover";
 import {
-  convertPostIdToFaustId,
   creatorsToString,
   flattenCreators
 } from "../../core/utils/helpers/general";
@@ -32,18 +27,19 @@ import {
   HashPrefix
 } from "../../core/utils/helpers/url";
 import { getPrimaryMaterialType } from "../../core/utils/helpers/manifestation-material-type";
-import { getPublizonIdentifier } from "../../core/utils/helpers/digital-loanable-manifestation";
+import { resolveAvailabilitySource } from "../../core/utils/helpers/availability-source";
+import { Loadable } from "../../core/utils/helpers/loadable";
+import { PatronSession } from "../../core/utils/helpers/patron-session";
+import { PreparedMaterialAction } from "../../core/utils/helpers/prepared-material-action";
+import { Residency } from "../../core/utils/usePatronSession";
 import {
-  Loadable,
-  PreparedMaterialAction,
-  resolvePhysicalAvailabilityStatus
-} from "../../core/utils/helpers/physical-reservation";
-import { PatronSession, Residency } from "../../core/utils/usePatronSession";
-import { MaterialButtonsPlacement } from "./material-buttons/placement";
+  MaterialButtonsPlacement,
+  placementSettings
+} from "./material-buttons/placement";
 
 export type MaterialMainfestationItemProps = {
   manifestation: Manifestation;
-  action: PreparedMaterialAction | { kind: "unavailable" };
+  action: PreparedMaterialAction;
   placement: Exclude<MaterialButtonsPlacement, "header">;
   physicalAvailability: Loadable<AvailabilityV3[]>;
   session: PatronSession;
@@ -67,7 +63,6 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
   const mainfestationTitleId = useId();
   const t = useText();
   const [isOpen, setIsOpen] = useState(isInitiallyOpen);
-  const faustId = convertPostIdToFaustId(pid);
   const author = creatorsToString(flattenCreators(creators), t);
   const languageCode = getManifestationLanguageCode([manifestation]);
   const materialType = getPrimaryMaterialType(manifestation) ?? "";
@@ -75,7 +70,6 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
     manifestation,
     t
   });
-  const accessTypeCodes = manifestation.accessTypes.map(({ code }) => code);
   const detailsId = `material-details-${pid}`;
   const manifestationId = createUrlHash(HashPrefix.MANIFESTATION, pid);
 
@@ -83,31 +77,18 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
     <div
       className={clsx("material-manifestation-item", {
         "material-manifestation-item--no-side-margins":
-          placement === "edition-picker"
+          !placementSettings[placement].hasSideMargins
       })}
       id={manifestationId}
       data-scroll-target={manifestationId}
     >
       <div className="material-manifestation-item__availability">
-        {isOnline(accessTypeCodes) ? (
-          <AvailabilityLabel
-            manifestText={materialType}
-            faustIds={[faustId]}
-            identifier={getPublizonIdentifier(manifestation)}
-            accessTypes={accessTypeCodes}
-            isVisualOnly
-          />
-        ) : (
-          <AvailabilityLabelView
-            manifestText={materialType}
-            status={resolvePhysicalAvailabilityStatus({
-              availability: physicalAvailability,
-              faustIds: [faustId],
-              isArticle: isArticleByLabelText(materialType)
-            })}
-            isVisualOnly
-          />
-        )}
+        <AvailabilityLabel
+          manifestText={materialType}
+          source={resolveAvailabilitySource([manifestation])}
+          physicalAvailability={physicalAvailability}
+          isVisualOnly
+        />
       </div>
       <div className="material-manifestation-item__cover">
         <Cover ids={[pid]} size="small" animate={false} />

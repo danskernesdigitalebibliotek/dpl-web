@@ -5,8 +5,8 @@ import {
   getLatestEditionFromYear,
   GroupList,
   handleSelectEdition,
-  handleSelectYear,
-  PeriodicalEdition
+  PeriodicalEdition,
+  selectLatestEditionOfYear
 } from "./helper";
 
 interface MaterialPeriodicalSelectProps {
@@ -50,9 +50,9 @@ const MaterialPeriodicalSelect: React.FC<MaterialPeriodicalSelectProps> = ({
   ]);
 
   const handleYearSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    handleSelectYear(
+    setYear(event.target.value);
+    selectLatestEditionOfYear(
       event.target.value,
-      setYear,
       selectPeriodicalHandler,
       periodicalEditions,
       groupList

@@ -1,12 +1,10 @@
 import React, { FC } from "react";
-import { getMaterialType } from "../../../../core/utils/helpers/manifestation-material-type";
-import { PreparedMaterialAction } from "../../../../core/utils/helpers/physical-reservation";
+import { getFindOnShelfModalId } from "../../../../core/utils/helpers/modal-ids";
+import { PatronSession } from "../../../../core/utils/helpers/patron-session";
+import { resolvePhysicalButtonsState } from "../../../../core/utils/helpers/physical-reservation";
+import { AvailablePreparedMaterialAction } from "../../../../core/utils/helpers/prepared-material-action";
 import { useText } from "../../../../core/utils/text";
 import { WorkId } from "../../../../core/utils/types/ids";
-import {
-  isPatronBlocked,
-  PatronSession
-} from "../../../../core/utils/usePatronSession";
 import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
 import MaterialButtonLoading from "../generic/MaterialButtonLoading";
 import MaterialButtonUserBlocked from "../generic/MaterialButtonUserBlocked";
@@ -15,7 +13,10 @@ import MaterialButtonReservePhysical from "./MaterialButtonReservePhysical";
 import MaterialButtonsFindOnShelf from "./MaterialButtonsFindOnShelf";
 
 export type MaterialButtonsPhysicalProps = {
-  action: Extract<PreparedMaterialAction, { kind: "reserve-physical" }>;
+  action: Extract<
+    AvailablePreparedMaterialAction,
+    { kind: "reserve-physical" }
+  >;
   placement: MaterialButtonsPlacement;
   session: PatronSession;
   workId: WorkId;
@@ -24,7 +25,7 @@ export type MaterialButtonsPhysicalProps = {
 
 /** The buttons of a physical material: reserve it, and find it on the shelf. */
 const MaterialButtonsPhysical: FC<MaterialButtonsPhysicalProps> = ({
-  action: { reservation, manifestations, faustIds },
+  action,
   placement,
   session,
   workId,
@@ -33,57 +34,52 @@ const MaterialButtonsPhysical: FC<MaterialButtonsPhysicalProps> = ({
   const t = useText();
   const { size, showsFindOnShelf } = placementSettings[placement];
   const physicalDataCy = `${dataCy}-physical`;
+  const state = resolvePhysicalButtonsState({
+    reservation: action.reservation,
+    session
+  });
 
-  if (reservation.kind === "loading" || session.status === "loading") {
+  if (state.kind === "loading") {
     return <MaterialButtonLoading classNames="reserve-button" />;
   }
 
-  // Anonymous users get the reservation button too. There is no way to see if
-  // they are blocked, so the button redirects them to the login page instead.
-  const reserveButton = (
-    <MaterialButtonReservePhysical
-      manifestations={manifestations}
-      faustIds={faustIds}
-      materialType={getMaterialType(manifestations)}
-      isFromAnotherLibrary={reservation.kind === "interlibrary"}
-      placement={placement}
-      workId={workId}
-      dataCy={
-        reservation.kind === "interlibrary"
-          ? "material-button-reservable-on-another-library"
-          : physicalDataCy
-      }
-    />
-  );
-  const blockedButton = (
-    <MaterialButtonUserBlocked size={size} dataCy={physicalDataCy} />
-  );
+  const renderReserveButton = () => {
+    switch (state.reserve) {
+      case "blocked":
+        return (
+          <MaterialButtonUserBlocked size={size} dataCy={physicalDataCy} />
+        );
 
-  if (reservation.kind === "interlibrary") {
-    return isPatronBlocked(session) ? blockedButton : reserveButton;
-  }
+      case "cannot-reserve":
+        return (
+          <MaterialButtonDisabled
+            size={size}
+            label={t("cantReserveText")}
+            classNames="reserve-button"
+          />
+        );
 
-  const getLocalReserveButton = () => {
-    if (reservation.reservableManifestations.length < 1) {
-      return (
-        <MaterialButtonDisabled
-          size={size}
-          label={t("cantReserveText")}
-          classNames="reserve-button"
-        />
-      );
+      case "local":
+      case "interlibrary":
+        return (
+          <MaterialButtonReservePhysical
+            action={action}
+            from={state.reserve}
+            placement={placement}
+            workId={workId}
+            dataCy={physicalDataCy}
+          />
+        );
     }
-
-    return isPatronBlocked(session) ? blockedButton : reserveButton;
   };
 
   return (
     <>
-      {getLocalReserveButton()}
-      {showsFindOnShelf && (
+      {renderReserveButton()}
+      {state.canBeFoundOnShelf && showsFindOnShelf && (
         <MaterialButtonsFindOnShelf
           size={size}
-          faustIds={faustIds}
+          modalId={getFindOnShelfModalId(action)}
           dataCy={`${dataCy}-find-on-shelf`}
           workId={workId}
         />

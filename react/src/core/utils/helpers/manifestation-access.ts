@@ -2,15 +2,15 @@ import { Manifestation } from "../types/entities";
 import articleTypes from "../types/article-types";
 import { AccessTypeCodeEnum } from "../../dbc-gateway/generated/graphql";
 import { ManifestationMaterialType } from "../types/material-type";
-import { filterByTypename } from "./typename";
+import { filterByTypename, MemberOf } from "./typename";
 
-export type ManifestationAccess = Manifestation["access"][number];
+type ManifestationAccess = Manifestation["access"][number];
 
-export type ManifestationAccessTypename = ManifestationAccess["__typename"];
+type ManifestationAccessTypename = ManifestationAccess["__typename"];
 
 export type ManifestationAccessOf<
   Typename extends ManifestationAccessTypename
-> = Extract<ManifestationAccess, { __typename: Typename }>;
+> = MemberOf<ManifestationAccess, Typename>;
 
 /** The access entries of one kind that a manifestation offers. */
 export const getAccessesOfType = <Typename extends ManifestationAccessTypename>(
@@ -58,20 +58,33 @@ export const isArticle = (manifestations: Manifestation[]) => {
   );
 };
 
-export const isPeriodical = (manifestations: Manifestation[]) => {
-  return (
-    hasCorrectMaterialType(
-      ManifestationMaterialType.magazine,
-      manifestations
-    ) ||
-    hasCorrectMaterialType(
-      ManifestationMaterialType.yearBook,
-      manifestations
-    ) ||
-    hasCorrectMaterialType(
-      ManifestationMaterialType.yearBookOnline,
-      manifestations
-    ) ||
-    hasCorrectMaterialType(ManifestationMaterialType.newspaper, manifestations)
-  );
+const yearbookTypes = [
+  ManifestationMaterialType.yearBook,
+  ManifestationMaterialType.yearBookOnline
+];
+
+const otherPeriodicalTypes = [
+  ManifestationMaterialType.magazine,
+  ManifestationMaterialType.newspaper
+];
+
+/**
+ * How often a material comes out in issues. A periodical is reserved and
+ * found on the shelf by issue, and a yearbook has one issue a year.
+ */
+export type IssueFrequency = "none" | "yearly" | "several-a-year";
+
+export const getIssueFrequency = (
+  manifestations: Manifestation[]
+): IssueFrequency => {
+  const hasOneOf = (materialTypes: ManifestationMaterialType[]) =>
+    materialTypes.some((materialType) =>
+      hasCorrectMaterialType(materialType, manifestations)
+    );
+
+  if (hasOneOf(yearbookTypes)) {
+    return "yearly";
+  }
+
+  return hasOneOf(otherPeriodicalTypes) ? "several-a-year" : "none";
 };

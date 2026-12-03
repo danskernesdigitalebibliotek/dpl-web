@@ -2,30 +2,28 @@ import React, { FC } from "react";
 import { useModalButtonHandler } from "../../../../core/utils/modal";
 import { useText } from "../../../../core/utils/text";
 import { ButtonSize } from "../../../../core/utils/types/button";
-import { FaustId, WorkId } from "../../../../core/utils/types/ids";
+import { WorkId } from "../../../../core/utils/types/ids";
 import MaterialSecondaryButton from "../generic/MaterialSecondaryButton";
-import { findOnShelfModalId } from "../../../../core/utils/helpers/modal-ids";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
 import { statistics } from "../../../../core/statistics/statistics";
 
 export interface MaterialButtonsFindOnShelfProps {
-  size?: ButtonSize;
-  faustIds: FaustId[];
-  dataCy?: string;
+  size: ButtonSize;
+  modalId: string;
+  dataCy: string;
   workId: WorkId;
 }
 
 const MaterialButtonsFindOnShelf: FC<MaterialButtonsFindOnShelfProps> = ({
   size,
-  faustIds,
-  dataCy = "material-buttons-find-on-shelf",
+  modalId,
+  dataCy,
   workId
 }) => {
   const { track } = useEventStatistics();
 
   const t = useText();
   const { open } = useModalButtonHandler();
-  const modalId = findOnShelfModalId(faustIds);
 
   const onClick = () => {
     track("click", {
@@ -39,7 +37,7 @@ const MaterialButtonsFindOnShelf: FC<MaterialButtonsFindOnShelfProps> = ({
   return (
     <MaterialSecondaryButton
       label={t("findOnBookshelfText")}
-      size={size || "large"}
+      size={size}
       onClick={onClick}
       dataCy={dataCy}
       ariaDescribedBy={t("findOnShelfExpandButtonExplanationText")}

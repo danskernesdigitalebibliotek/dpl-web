@@ -18,15 +18,22 @@ export type DigitalLoanOutcome =
   | { kind: "reserved" }
   | { kind: "failed"; error: ApiResult | null };
 
+/**
+ * What a press on the loan or reserve button does.
+ *
+ * - `opens-confirmation`: the material page's button, which only opens the
+ *   modal where the patron confirms.
+ * - `confirms`: the button inside that modal, which makes the request and
+ *   tells how it ended. Nothing is told while it runs.
+ */
+export type DigitalLoanButtonMode =
+  | { kind: "opens-confirmation"; modalId: string; replacesOpenModals: boolean }
+  | { kind: "confirms"; onOutcome: (outcome: DigitalLoanOutcome) => void };
+
 type useOnlineInternalHandleLoanReservationType = {
-  openModal: boolean;
-  /** The confirmation modal the material page's button opens. */
-  modalId: string;
+  mode: DigitalLoanButtonMode;
   material: LoanableMaterial;
-  /** Told how a loan or a reservation ended. Nothing is told while it runs. */
-  onOutcome?: (outcome: DigitalLoanOutcome) => void;
   workId: WorkId;
-  modalsToClose?: string[];
 };
 
 /**
@@ -34,13 +41,11 @@ type useOnlineInternalHandleLoanReservationType = {
  * answer into what the modal shows.
  */
 const useOnlineInternalHandleLoanReservation = ({
-  openModal,
-  modalId,
+  mode,
   material,
-  onOutcome,
-  workId,
-  modalsToClose
+  workId
 }: useOnlineInternalHandleLoanReservationType) => {
+  const onOutcome = mode.kind === "confirms" ? mode.onOutcome : undefined;
   const u = useUrls();
   const authUrl = u("authUrl");
   const { openGuarded } = useModalButtonHandler();
@@ -76,12 +81,21 @@ const useOnlineInternalHandleLoanReservation = ({
   };
 
   const handleModalLoanReservation = () => {
-    const request = resolveLoanReservationRequest({ openModal, ...material });
+    const request = resolveLoanReservationRequest({
+      openModal: mode.kind === "opens-confirmation",
+      ...material
+    });
     if (!request) return;
 
     switch (request.kind) {
       case "open-modal":
-        openGuarded({ authUrl, modalId, options: { modalsToClose } });
+        if (mode.kind === "opens-confirmation") {
+          openGuarded({
+            authUrl,
+            modalId: mode.modalId,
+            options: { replaceOpenModals: mode.replacesOpenModals }
+          });
+        }
         break;
       case "accept-offer":
         requester.acceptOffer?.(request.offerId, reportLoan);

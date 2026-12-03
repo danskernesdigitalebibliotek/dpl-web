@@ -4,11 +4,13 @@ import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
 import { Work } from "../../core/utils/types/entities";
 import { editionSwitchModalId } from "../../core/utils/helpers/modal-ids";
-import { Loadable } from "../../core/utils/helpers/physical-reservation";
-import { PatronSession, Residency } from "../../core/utils/usePatronSession";
+import { Loadable } from "../../core/utils/helpers/loadable";
+import { Edition } from "../../core/utils/helpers/material-action";
+import { PatronSession } from "../../core/utils/helpers/patron-session";
+import { Residency } from "../../core/utils/usePatronSession";
 import { Button } from "../Buttons/Button";
 import { materialIsFiction } from "../../core/utils/helpers/general";
-import EditionList, { Edition } from "../material/EditionList";
+import EditionList from "../material/EditionList";
 
 export type EditionSwitchModalProps = {
   work: Work;
@@ -17,7 +19,6 @@ export type EditionSwitchModalProps = {
   residency: Residency;
   physicalAvailability: Loadable<AvailabilityV3[]>;
   onReserveFirstAvailable: () => void;
-  dataCy?: string;
 };
 
 /** Lets a patron who is making a reservation pick another edition. */
@@ -27,8 +28,7 @@ const EditionSwitchModal = ({
   session,
   residency,
   physicalAvailability,
-  onReserveFirstAvailable,
-  dataCy
+  onReserveFirstAvailable
 }: EditionSwitchModalProps) => {
   const t = useText();
 
@@ -43,7 +43,7 @@ const EditionSwitchModal = ({
         "editionSwitchModalScreenReaderDescriptionText"
       )}
       closeModalAriaLabelText={t("editionSwitchModalCloseAriaLabelText")}
-      dataCy={dataCy || "edition-switch-modal"}
+      dataCy="edition-switch-modal"
     >
       <section className="reservation-modal reservation-modal--edition-switch">
         <header className="reservation-modal-header">

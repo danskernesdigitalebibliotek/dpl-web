@@ -1,8 +1,10 @@
 import CreateIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Create.svg";
 import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Receipt.svg";
 import VariousIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
-import React, { FC, useEffect, useId, useMemo, useState } from "react";
+import React, { FC, useEffect, useId, useMemo } from "react";
+import { uniq } from "lodash";
 import { AvailabilityLabels } from "../../components/availability-label/availability-labels";
+import { useAvailabilityStatus } from "../../components/availability-label/useAvailabilityStatus";
 import EditionList from "../../components/material/EditionList";
 import MaterialDescription from "../../components/material/MaterialDescription";
 import MaterialDetailsList from "../../components/material/MaterialDetailsList";
@@ -14,26 +16,19 @@ import MaterialHeader from "../../components/material/MaterialHeader";
 import MaterialHeaderActions from "../../components/material/MaterialHeaderActions";
 import { MaterialReviews } from "../../components/material/MaterialReviews";
 import MaterialUnavailableNotice from "../../components/material/MaterialUnavailableNotice/MaterialUnavailableNotice";
-import { PeriodicalEdition } from "../../components/material/periodical/helper";
 import MaterialGridRelated from "../../components/material-grid-related/MaterialGridRelated";
 import { usePageStatistics } from "../../core/statistics/useStatistics";
-import { useConfig } from "../../core/utils/config";
-import { getAllFaustIds, getWorkPid } from "../../core/utils/helpers/general";
+import { resolveAvailabilitySource } from "../../core/utils/helpers/availability-source";
+import { toLoadable } from "../../core/utils/helpers/loadable";
+import { getManifestationsOrderByTypeAndYear } from "../../core/utils/helpers/manifestation-material-type";
 import {
-  divideManifestationsByMaterialType,
-  getManifestationsOrderByTypeAndYear,
-  getMaterialType
-} from "../../core/utils/helpers/manifestation-material-type";
-import {
-  MaterialAction,
+  Edition,
+  isArticleAction,
   resolveMaterialAction
 } from "../../core/utils/helpers/material-action";
-import { editionSwitchModalId } from "../../core/utils/helpers/modal-ids";
-import { prepareMaterialAction } from "../../core/utils/helpers/physical-reservation";
-import { useModalButtonHandler } from "../../core/utils/modal";
+import { prepareMaterialAction } from "../../core/utils/helpers/prepared-material-action";
 import { useText } from "../../core/utils/text";
 import { Work } from "../../core/utils/types/entities";
-import { useEditionSwitch } from "../../core/utils/useEditionSwitch";
 import useGetAvailability from "../../core/utils/useGetAvailability";
 import { useGetHoldings } from "../../core/utils/useGetHoldings";
 import {
@@ -49,6 +44,7 @@ import {
 } from "./useMaterialPageStatistics";
 import { MaterialUrlState } from "./useMaterialUrlState";
 import { ManifestationSelection } from "./useSelectedManifestations";
+import { useSelectedIssue } from "./useSelectedIssue";
 
 type MaterialPageProps = {
   work: Work;
@@ -56,10 +52,6 @@ type MaterialPageProps = {
   selection: ManifestationSelection;
   urlState: MaterialUrlState;
 };
-
-const isArticleAction = (action: MaterialAction) =>
-  action.kind === "order-digital-article" ||
-  action.kind === "read-retriever-article";
 
 /**
  * The material page of a loaded work. Decides what can be done with the
@@ -76,9 +68,7 @@ const MaterialPage: FC<MaterialPageProps> = ({
   urlState: { setMaterialType, openDisclosures, linkedManifestationPid }
 }) => {
   const t = useText();
-  const config = useConfig();
   const materialTitleId = useId();
-  const { open } = useModalButtonHandler();
   const { updatePageStatistics } = usePageStatistics();
   const {
     workId,
@@ -89,13 +79,7 @@ const MaterialPage: FC<MaterialPageProps> = ({
   // be reserved nor loaned here, and their editions cannot be trusted.
   const isLocalWork = workType === "local";
 
-  const [selectedPeriodical, setSelectedPeriodical] =
-    useState<PeriodicalEdition | null>(null);
-  // The material type of the reservation whose edition is being switched.
-  const [editionSwitchMaterialType, setEditionSwitchMaterialType] = useState<
-    string | null
-  >(null);
-
+  const issueSelection = useSelectedIssue();
   const headerAction = useMemo(
     () => resolveMaterialAction(selectedManifestations),
     [selectedManifestations]
@@ -104,70 +88,70 @@ const MaterialPage: FC<MaterialPageProps> = ({
     const orderedManifestations =
       getManifestationsOrderByTypeAndYear(manifestations);
 
-    return orderedManifestations.map((manifestation) => ({
+    return orderedManifestations.map((manifestation): Edition => ({
       manifestation,
       action: resolveMaterialAction([manifestation])
     }));
   }, [manifestations]);
-  const editionSwitchAction = useMemo(() => {
-    const manifestationsByMaterialType =
-      divideManifestationsByMaterialType(manifestations);
-    const manifestationsToSwitchBetween = editionSwitchMaterialType
-      ? manifestationsByMaterialType[editionSwitchMaterialType]
-      : selectedManifestations;
-
-    return resolveMaterialAction(manifestationsToSwitchBetween ?? []);
-  }, [manifestations, editionSwitchMaterialType, selectedManifestations]);
-  const editionActions = editions.map(({ action }) => action);
-  const actions = [headerAction, editionSwitchAction, ...editionActions];
+  const actions = [headerAction, ...editions.map(({ action }) => action)];
+  const physicalFaustIds = uniq(
+    actions.flatMap((action) =>
+      action.kind === "reserve-physical" ? action.faustIds : []
+    )
+  );
 
   const session = usePatronSession();
   const residency = useResidency({ enabled: actions.some(isArticleAction) });
-  const availabilityQuery = useGetAvailability({
-    faustIds: getAllFaustIds(manifestations),
-    config,
-    options: { query: { enabled: isLocalWork } }
-  });
-  const physicalAvailability = {
-    data: availabilityQuery.data,
-    isLoading: availabilityQuery.isLoading
-  };
-  const headerHoldings = useGetHoldings({
-    faustIds:
-      headerAction.kind === "reserve-physical" ? headerAction.faustIds : [],
-    config,
-    blacklist: "availability",
-    options: {
-      query: {
-        enabled: isLocalWork && headerAction.kind === "reserve-physical"
+  const physicalAvailability = toLoadable(
+    useGetAvailability({
+      faustIds: physicalFaustIds,
+      options: {
+        query: { enabled: isLocalWork && physicalFaustIds.length > 0 }
       }
-    }
+    })
+  );
+  const headerHoldings = toLoadable(
+    useGetHoldings({
+      faustIds:
+        headerAction.kind === "reserve-physical" ? headerAction.faustIds : [],
+      blacklist: "availability",
+      options: {
+        query: {
+          enabled: isLocalWork && headerAction.kind === "reserve-physical"
+        }
+      }
+    })
+  );
+  const selectedAvailabilityStatus = useAvailabilityStatus({
+    source: isLocalWork
+      ? resolveAvailabilitySource(selectedManifestations)
+      : null,
+    physicalAvailability
   });
-  const { handleReserveFirstAvailable } = useEditionSwitch(editionSwitchAction);
+  const selectedIssue = issueSelection.getIssueOf(headerAction);
 
   useMaterialPageStatistics(work);
-  useSelectionStatistics(selectedManifestations);
+  useSelectionStatistics({
+    selectedManifestations,
+    availabilityStatus: selectedAvailabilityStatus
+  });
   useScrollToLocation([work]);
 
   useEffect(() => {
     updatePageStatistics({ waitTime: 2500 });
     // The page view is tracked again whenever the selection changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedMaterialType, selectedPeriodical]);
+  }, [selectedMaterialType, selectedIssue]);
 
-  const pid = getWorkPid(work);
   const detailsListData = getDetailsListData(materialPageDetailsRows, {
     manifestation: selectedManifestations[0],
     work,
     t
   });
-  const preparedHeaderAction =
-    headerAction.kind === "unavailable"
-      ? headerAction
-      : prepareMaterialAction(headerAction, {
-          availability: physicalAvailability,
-          holdings: headerHoldings
-        });
+  const preparedHeaderAction = prepareMaterialAction(headerAction, {
+    availability: physicalAvailability,
+    holdings: headerHoldings
+  });
 
   return (
     <>
@@ -192,10 +176,8 @@ const MaterialPage: FC<MaterialPageProps> = ({
           {isLocalWork ? (
             <MaterialHeaderActions
               action={preparedHeaderAction}
-              selectedManifestations={selectedManifestations}
-              allManifestations={manifestations}
-              selectedPeriodical={selectedPeriodical}
-              onSelectPeriodical={setSelectedPeriodical}
+              selectedIssue={selectedIssue}
+              onSelectIssue={issueSelection.selectIssueOf}
               session={session}
               residency={residency}
               workId={workId}
@@ -210,23 +192,15 @@ const MaterialPage: FC<MaterialPageProps> = ({
         {isLocalWork && (
           <MaterialModals
             work={work}
-            actions={actions}
+            headerAction={headerAction}
             editions={editions}
             session={session}
             residency={residency}
             physicalAvailability={physicalAvailability}
-            selectedPeriodical={selectedPeriodical}
-            setSelectedPeriodical={setSelectedPeriodical}
-            onSwitchEdition={(reservation) => {
-              setEditionSwitchMaterialType(
-                getMaterialType(reservation.manifestations)
-              );
-              open(editionSwitchModalId());
-            }}
-            onReserveFirstAvailable={handleReserveFirstAvailable}
+            issueSelection={issueSelection}
           />
         )}
-        <MaterialDescription pid={pid} work={work} />
+        <MaterialDescription work={work} />
         <div className="disclosure-section">
           {isLocalWork && (
             <MaterialDisclosure

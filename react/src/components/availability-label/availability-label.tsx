@@ -1,18 +1,13 @@
 import React from "react";
-import { useDeepCompareEffect } from "react-use";
+import { AvailabilityV3 } from "../../core/fbs/model";
+import { AvailabilitySource } from "../../core/utils/helpers/availability-source";
+import { Loadable } from "../../core/utils/helpers/loadable";
 import { useText } from "../../core/utils/text";
+import { AvailabilityStatus } from "../../core/utils/types/availability-status";
 import LinkNoStyle from "../atoms/links/LinkNoStyle";
-import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
-import { statistics } from "../../core/statistics/statistics";
-import {
-  getParentAvailabilityLabelClass,
-  isArticleByLabelText
-} from "./helper";
+import { getParentAvailabilityLabelClass } from "./helper";
 import AvailabilityLabelInside from "./availability-label-inside";
-import { FaustId, PublizonIdentifier } from "../../core/utils/types/ids";
-import useAvailabilityData from "./useAvailabilityData";
-import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
-import { AvailabilityStatus } from "../../core/utils/helpers/physical-reservation";
+import { useAvailabilityStatus } from "./useAvailabilityStatus";
 
 export type AvailabilityLabelViewProps = {
   manifestText: string;
@@ -36,7 +31,6 @@ export const AvailabilityLabelView: React.FC<AvailabilityLabelViewProps> = ({
   dataCy = "availability-label",
   isVisualOnly
 }) => {
-  const { collectPageStatistics } = useCollectPageStatistics();
   const t = useText();
   const isLoading = status === "loading";
   const isAvailable = status === "available";
@@ -44,24 +38,6 @@ export const AvailabilityLabelView: React.FC<AvailabilityLabelViewProps> = ({
   const availabilityText = isAvailable
     ? t("availabilityAvailableText")
     : t("availabilityUnavailableText");
-
-  useDeepCompareEffect(() => {
-    // Track material availability (status) if the button is active - also meaning
-    // it is displayed on the material page and represent the active manifestation
-    // material type
-    if (selected && !isLoading) {
-      collectPageStatistics({
-        ...statistics.materialStatus,
-        trackedData: availabilityText
-      });
-    }
-  }, [
-    availabilityText,
-    collectPageStatistics,
-    manifestText,
-    isLoading,
-    selected
-  ]);
 
   const availabilityLabel = (
     <AvailabilityLabelInside
@@ -111,18 +87,19 @@ export type AvailabilityLabelProps = Omit<
   AvailabilityLabelViewProps,
   "status"
 > & {
-  accessTypes: AccessTypeCodeEnum[];
-  faustIds: FaustId[];
-  // The same identifier the loan buttons use, so both ask about the same
-  // edition and share one request.
-  identifier: PublizonIdentifier | null;
+  /** Who knows whether the material is available. */
+  source: AvailabilitySource;
+  /**
+   * The FBS availability of the material, when the caller has already asked
+   * for it. Without it a physical label asks on its own.
+   */
+  physicalAvailability?: Loadable<AvailabilityV3[]>;
 };
 
-/** A material type label that asks for the availability it shows. */
+/** A material type label that finds out the availability it shows. */
 export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
-  accessTypes,
-  faustIds,
-  identifier,
+  source,
+  physicalAvailability,
   manifestText,
   selected,
   url,
@@ -131,22 +108,12 @@ export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
   dataCy,
   isVisualOnly
 }) => {
-  const { isLoading, isAvailable } = useAvailabilityData({
-    accessTypes,
-    faustIds,
-    identifier,
-    isArticle: isArticleByLabelText(manifestText)
-  });
-
-  const getStatus = (): AvailabilityStatus => {
-    if (isLoading) return "loading";
-    return isAvailable ? "available" : "unavailable";
-  };
+  const status = useAvailabilityStatus({ source, physicalAvailability });
 
   return (
     <AvailabilityLabelView
       manifestText={manifestText}
-      status={getStatus()}
+      status={status}
       selected={selected}
       url={url}
       handleSelectManifestation={handleSelectManifestation}

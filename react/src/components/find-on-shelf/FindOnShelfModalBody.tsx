@@ -12,7 +12,6 @@ import {
   flattenCreators,
   getAllFaustIds
 } from "../../core/utils/helpers/general";
-import { isPeriodical } from "../../core/utils/helpers/manifestation-access";
 import { useText } from "../../core/utils/text";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 import Disclosure from "../Disclosures/disclosure";
@@ -51,8 +50,7 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
   });
   const { data } = useGetHoldings({
     faustIds: getAllFaustIds(manifestations),
-    blacklist: "availability",
-    config
+    blacklist: "availability"
   });
 
   if (!data || data.length < 1) {
@@ -76,7 +74,7 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
         {workTitle}
         {author && ` / ${author}`}
       </h2>
-      {isPeriodical(manifestations) && selectedPeriodical && (
+      {selectedPeriodical && (
         <FindOnShelfPeriodicalDropdowns
           manifestationsHoldings={data}
           setSelectedPeriodical={setSelectedPeriodical}

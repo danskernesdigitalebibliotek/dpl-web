@@ -4,26 +4,29 @@ import { useText } from "../../core/utils/text";
 import { Cover } from "../cover/cover";
 import { getAuthorLine } from "./helper";
 import ModalMessage from "../message/modal-message/ModalMessage";
-import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import MaterialAvailabilityTextOnline from "../material/MaterialAvailabilityText/online/MaterialAvailabilityTextOnline";
 import useReaderPlayer from "../../core/utils/useReaderPlayer";
 import NotificationListItems from "./NotificationListItems";
 import MaterialButtonsOnlineInternal from "../material/material-buttons/online/MaterialButtonsOnlineInternal";
-import { onlineInternalModalId } from "../../core/utils/helpers/modal-ids";
 import { DigitalLoanOutcome } from "../../core/utils/useOnlineInternalHandleLoanReservation";
 import { formatDate } from "../../core/utils/helpers/date";
 import { getPublizonErrorStatusText } from "../../core/utils/helpers/publizon";
+import { Patron } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
 type OnlineInternalModalBodyProps = {
+  modalId: string;
   loanableManifestation: DigitalLoanableManifestation;
   workId: WorkId;
+  patron: Patron | null;
 };
 
 const OnlineInternalModalBody = ({
+  modalId,
   loanableManifestation,
-  workId
+  workId,
+  patron
 }: OnlineInternalModalBodyProps) => {
   const t = useText();
   // Null while the patron has yet to confirm, or the request is running.
@@ -33,7 +36,6 @@ const OnlineInternalModalBody = ({
   const manifestationType = getMaterialType([manifestation]);
   const authorLine = getAuthorLine(manifestation, t);
 
-  const { data: userData } = usePatronData();
   const { canBeReserved } = useReaderPlayer(loanableManifestation.identifier);
 
   if (outcome?.kind === "loaned") {
@@ -60,7 +62,8 @@ const OnlineInternalModalBody = ({
           </p>
         )}
         <MaterialButtonsOnlineInternal
-          openModal={false}
+          mode={{ kind: "confirms", onOutcome: setOutcome }}
+          size="large"
           loanableManifestation={loanableManifestation}
           workId={workId}
         />
@@ -106,7 +109,7 @@ const OnlineInternalModalBody = ({
         })}
         ctaButton={{
           text: t("tryAginButtonText"),
-          modalId: onlineInternalModalId(loanableManifestation),
+          modalId,
           dataCy: "online-internal-close-button"
         }}
       >
@@ -145,18 +148,16 @@ const OnlineInternalModalBody = ({
             loanableManifestation={loanableManifestation}
           />
           <MaterialButtonsOnlineInternal
+            mode={{ kind: "confirms", onOutcome: setOutcome }}
+            size="large"
             workId={workId}
-            openModal={false}
             loanableManifestation={loanableManifestation}
-            onOutcome={setOutcome}
           />
         </div>
         {canBeReserved && (
           <>
             <div className="reservation-modal-list">
-              {userData?.patron && (
-                <NotificationListItems patron={userData.patron} />
-              )}
+              {patron && <NotificationListItems patron={patron} />}
             </div>
             <p className="mt-16 text-small-caption">
               {t("onlineInternalModalEnsureNotificationText")}

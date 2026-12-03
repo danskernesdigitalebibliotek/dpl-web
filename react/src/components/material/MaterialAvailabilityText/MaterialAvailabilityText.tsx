@@ -1,8 +1,6 @@
 import * as React from "react";
-import {
-  getStockAndReservationCounts,
-  PreparedMaterialAction
-} from "../../../core/utils/helpers/physical-reservation";
+import { getStockAndReservationCounts } from "../../../core/utils/helpers/physical-reservation";
+import { PreparedMaterialAction } from "../../../core/utils/helpers/prepared-material-action";
 import { useText } from "../../../core/utils/text";
 import StockAndReservationInfo from "../StockAndReservationInfo";
 import MaterialAvailabilityTextParagraph from "./generic/MaterialAvailabilityTextParagraph";
@@ -14,7 +12,8 @@ type MaterialAvailabilityTextProps = {
 
 /**
  * The line under the header buttons that says how much of the material the
- * library has. Only physical reservations and digital loans have one.
+ * library has. Only digital loans and physical reservations have one - and
+ * not a periodical, which is reserved by issue, so the totals say nothing.
  */
 const MaterialAvailabilityText: React.FC<MaterialAvailabilityTextProps> = ({
   action
@@ -30,7 +29,7 @@ const MaterialAvailabilityText: React.FC<MaterialAvailabilityTextProps> = ({
     );
   }
 
-  if (action.kind !== "reserve-physical") {
+  if (action.kind !== "reserve-physical" || action.issues !== "none") {
     return null;
   }
 
@@ -44,12 +43,15 @@ const MaterialAvailabilityText: React.FC<MaterialAvailabilityTextProps> = ({
     );
   }
 
-  if (reservation.kind === "loading" || !reservation.holdings) {
+  if (
+    reservation.kind !== "local" ||
+    reservation.holdings.status !== "loaded"
+  ) {
     return null;
   }
 
   const { stockCount, reservationCount } = getStockAndReservationCounts(
-    reservation.holdings
+    reservation.holdings.data
   );
 
   return (

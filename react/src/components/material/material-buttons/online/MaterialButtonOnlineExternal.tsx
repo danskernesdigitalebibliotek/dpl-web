@@ -15,10 +15,10 @@ import MaterialButtonLoading from "../generic/MaterialButtonLoading";
 export interface MaterialButtonOnlineExternalProps {
   externalUrl: string;
   origin: string;
-  size?: ButtonSize;
+  size: ButtonSize;
   trackOnlineView: () => Promise<unknown>;
   manifestations: Manifestation[];
-  dataCy?: string;
+  dataCy: string;
   ariaLabelledBy: string;
 }
 
@@ -45,7 +45,7 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
   size,
   trackOnlineView,
   manifestations,
-  dataCy = "material-button-online-external",
+  dataCy,
   ariaLabelledBy
 }) => {
   const t = useText();
@@ -70,7 +70,7 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
   };
 
   if (isLoading) {
-    return <MaterialButtonLoading size={size || "large"} />;
+    return <MaterialButtonLoading size={size} />;
   }
 
   return (
@@ -78,7 +78,7 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
       url={new URL(proxiedUrl ?? externalUrl)}
       buttonType="external-link"
       variant="filled"
-      size={size || "large"}
+      size={size}
       iconClassNames="invert"
       trackClick={trackOnlineView}
       dataCy={dataCy}

@@ -10,13 +10,9 @@ import { resolveReviewSource } from "./review-source";
 
 export interface MaterialReviewsProps {
   pids: Pid[];
-  dataCy?: string;
 }
 
-export const MaterialReviews: React.FC<MaterialReviewsProps> = ({
-  pids,
-  dataCy = "material-reviews"
-}) => {
+export const MaterialReviews: React.FC<MaterialReviewsProps> = ({ pids }) => {
   const { data, isLoading } = useGetReviewManifestationsQuery({
     pid: pids
   });
@@ -32,7 +28,7 @@ export const MaterialReviews: React.FC<MaterialReviewsProps> = ({
   const { manifestations: reviews } = data;
 
   return (
-    <ul className="reviews" data-cy={dataCy}>
+    <ul className="reviews" data-cy="material-reviews">
       {reviews.map((fetchedReview) => {
         if (!fetchedReview) {
           return null;
@@ -49,7 +45,7 @@ export const MaterialReviews: React.FC<MaterialReviewsProps> = ({
                 review={review}
                 retrieverId={source.retrieverId}
                 accessUrls={source.accessUrls}
-                dataCy={`${dataCy}-retriever`}
+                dataCy="material-reviews-retriever"
               />
             );
           case "external":
@@ -58,7 +54,7 @@ export const MaterialReviews: React.FC<MaterialReviewsProps> = ({
                 key={review.pid}
                 review={review}
                 accessUrls={source.accessUrls}
-                dataCy={`${dataCy}-external`}
+                dataCy="material-reviews-external"
               />
             );
           case "librarian":
@@ -66,7 +62,7 @@ export const MaterialReviews: React.FC<MaterialReviewsProps> = ({
               <ReviewLibrarian
                 key={review.pid}
                 review={review}
-                dataCy={`${dataCy}-librarian`}
+                dataCy="material-reviews-librarian"
               />
             );
           case "unknown":

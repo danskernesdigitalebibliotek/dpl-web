@@ -4,7 +4,7 @@ import { MaterialProps } from "../../loan-list/materials/utils/material-fetch-ho
 import { FeeMaterialV2 } from "../../../core/fbs/model";
 import SelectableMaterial from "../../loan-list/materials/selectable-material/selectable-material";
 import StatusBadge from "../../loan-list/materials/utils/status-badge";
-import { FaustId } from "../../../core/utils/types/ids";
+import { faustIdFromFbsRecordId } from "../../../core/utils/helpers/general";
 
 interface StackableFeeListProps {
   materials: FeeMaterialV2[];
@@ -24,7 +24,7 @@ const StackableFeeList: FC<StackableFeeListProps & MaterialProps> = ({
           focused={false}
           disabled
           statusBadgeComponent={<StatusBadge dangerText={reasonForFee} />}
-          item={{ faust: recordId as FaustId }}
+          item={{ faust: faustIdFromFbsRecordId(recordId) }}
           key={recordId}
           statusMessageComponentMobile={
             <div className="list-materials__status__note-mobile">

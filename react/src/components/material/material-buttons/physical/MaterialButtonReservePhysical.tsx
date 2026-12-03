@@ -1,22 +1,20 @@
 import React, { FC } from "react";
-import { first } from "lodash";
 import { statistics } from "../../../../core/statistics/statistics";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
-import { reservationModalId } from "../../../../core/utils/helpers/modal-ids";
+import { getMaterialType } from "../../../../core/utils/helpers/manifestation-material-type";
+import { MaterialActionOf } from "../../../../core/utils/helpers/material-action";
+import { getModalIdOfAction } from "../../../../core/utils/helpers/modal-ids";
 import { useModalButtonHandler } from "../../../../core/utils/modal";
 import { useText } from "../../../../core/utils/text";
-import { Manifestation } from "../../../../core/utils/types/entities";
-import { FaustId, WorkId } from "../../../../core/utils/types/ids";
+import { WorkId } from "../../../../core/utils/types/ids";
 import { useUrls } from "../../../../core/utils/url";
-import { useModalIdsToCloseForReservation } from "../../../../core/utils/useModalIdsToCloseForReservation";
 import { Button } from "../../../Buttons/Button";
 import { MaterialButtonsPlacement, placementSettings } from "../placement";
 
 export type MaterialButtonReservePhysicalProps = {
-  manifestations: Manifestation[];
-  faustIds: FaustId[];
-  materialType: string;
-  isFromAnotherLibrary: boolean;
+  action: MaterialActionOf<"reserve-physical">;
+  /** Whether the library's own holdings or another library delivers. */
+  from: "local" | "interlibrary";
   placement: MaterialButtonsPlacement;
   workId: WorkId;
   dataCy: string;
@@ -24,10 +22,8 @@ export type MaterialButtonReservePhysicalProps = {
 
 /** Opens the reservation modal for one or more physical manifestations. */
 const MaterialButtonReservePhysical: FC<MaterialButtonReservePhysicalProps> = ({
-  manifestations,
-  faustIds,
-  materialType,
-  isFromAnotherLibrary,
+  action,
+  from,
   placement,
   workId,
   dataCy
@@ -37,22 +33,25 @@ const MaterialButtonReservePhysical: FC<MaterialButtonReservePhysicalProps> = ({
   const u = useUrls();
   const authUrl = u("authUrl");
   const { openGuarded } = useModalButtonHandler();
-  const openReservationModalIds = useModalIdsToCloseForReservation();
-  const { size, isForOneEdition, replacesOpenReservationModals } =
+  const { size, isForOneEdition, replacesOpenModals, reserveLabel } =
     placementSettings[placement];
+  const isFromAnotherLibrary = from === "interlibrary";
+  const materialType = getMaterialType(action.manifestations);
 
   const getLabel = () => {
-    if (placement === "edition-picker" && !isFromAnotherLibrary) {
-      return t("editionSwitchButtonChooseText");
+    switch (reserveLabel) {
+      case "reserve-material-type":
+        return t("reserveWithMaterialTypeText", {
+          placeholders: { "@materialType": materialType }
+        });
+      // An edition from another library is ordered, not chosen.
+      case "choose":
+        return isFromAnotherLibrary
+          ? t("reserveText")
+          : t("editionSwitchButtonChooseText");
+      case "reserve":
+        return t("reserveText");
     }
-
-    if (size === "small") {
-      return t("reserveText");
-    }
-
-    return t("reserveWithMaterialTypeText", {
-      placeholders: { "@materialType": materialType }
-    });
   };
 
   const trackClick = () => {
@@ -65,12 +64,11 @@ const MaterialButtonReservePhysical: FC<MaterialButtonReservePhysicalProps> = ({
       return;
     }
 
-    const editionPid = first(manifestations)?.pid;
-    if (isForOneEdition && editionPid) {
+    if (isForOneEdition) {
       track("click", {
         id: statistics.reserveSpecificManifestation.id,
         name: statistics.reserveSpecificManifestation.name,
-        trackedData: editionPid
+        trackedData: action.manifestations[0].pid
       });
     }
   };
@@ -79,20 +77,19 @@ const MaterialButtonReservePhysical: FC<MaterialButtonReservePhysicalProps> = ({
     trackClick();
     openGuarded({
       authUrl,
-      modalId: reservationModalId(faustIds),
-      options: {
-        modalsToClose:
-          replacesOpenReservationModals && !isFromAnotherLibrary
-            ? openReservationModalIds
-            : undefined
-      }
+      modalId: getModalIdOfAction(action),
+      options: { replaceOpenModals: replacesOpenModals }
     });
   };
 
   return (
     <Button
       classNames={isFromAnotherLibrary ? undefined : "reserve-button"}
-      dataCy={dataCy}
+      dataCy={
+        isFromAnotherLibrary
+          ? "material-button-reservable-on-another-library"
+          : dataCy
+      }
       label={getLabel()}
       buttonType="none"
       variant="filled"

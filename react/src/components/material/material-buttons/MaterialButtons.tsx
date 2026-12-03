@@ -1,18 +1,17 @@
 import React, { FC } from "react";
 import { statistics } from "../../../core/statistics/statistics";
 import { useEventStatistics } from "../../../core/statistics/useStatistics";
-import {
-  digitalArticleModalId,
-  retrieverModalId
-} from "../../../core/utils/helpers/modal-ids";
-import { PreparedMaterialAction } from "../../../core/utils/helpers/physical-reservation";
-import { useText } from "../../../core/utils/text";
-import { WorkId } from "../../../core/utils/types/ids";
+import { MaterialActionOf } from "../../../core/utils/helpers/material-action";
+import { getModalIdOfAction } from "../../../core/utils/helpers/modal-ids";
 import {
   isPatronBlocked,
-  PatronSession,
-  Residency
-} from "../../../core/utils/usePatronSession";
+  PatronSession
+} from "../../../core/utils/helpers/patron-session";
+import { AvailablePreparedMaterialAction } from "../../../core/utils/helpers/prepared-material-action";
+import { useText } from "../../../core/utils/text";
+import { WorkId } from "../../../core/utils/types/ids";
+import { Residency } from "../../../core/utils/usePatronSession";
+import MaterialButtonDisabled from "./generic/MaterialButtonDisabled";
 import MaterialButtonUserBlocked from "./generic/MaterialButtonUserBlocked";
 import MaterialButtonArticle from "./online/MaterialButtonArticle";
 import MaterialButtonOnlineExternal from "./online/MaterialButtonOnlineExternal";
@@ -21,7 +20,7 @@ import MaterialButtonsPhysical from "./physical/MaterialButtonsPhysical";
 import { MaterialButtonsPlacement, placementSettings } from "./placement";
 
 export type MaterialButtonsProps = {
-  action: PreparedMaterialAction;
+  action: AvailablePreparedMaterialAction;
   placement: MaterialButtonsPlacement;
   session: PatronSession;
   residency: Residency;
@@ -42,7 +41,7 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
 }) => {
   const t = useText();
   const { track } = useEventStatistics();
-  const { size } = placementSettings[placement];
+  const { size, replacesOpenModals } = placementSettings[placement];
   const onlineDataCy = `${dataCy}-online`;
   const trackOnlineView = () =>
     track("click", {
@@ -50,6 +49,41 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
       name: statistics.onlineReservation.name,
       trackedData: workId
     });
+
+  // The article modals are only rendered for a patron who is known and not
+  // blocked, so anyone else gets a button that says why instead.
+  const renderArticleButton = ({
+    articleAction,
+    label,
+    kindDataCy,
+    onOpen
+  }: {
+    articleAction: MaterialActionOf<
+      "order-digital-article" | "read-retriever-article"
+    >;
+    label: string;
+    kindDataCy: string;
+    onOpen?: () => Promise<unknown>;
+  }) => {
+    if (isPatronBlocked(session)) {
+      return <MaterialButtonUserBlocked size={size} dataCy={onlineDataCy} />;
+    }
+
+    if (session.status === "patron-unavailable") {
+      return <MaterialButtonDisabled label={t("cantViewText")} size={size} />;
+    }
+
+    return (
+      <MaterialButtonArticle
+        label={label}
+        modalId={getModalIdOfAction(articleAction)}
+        residency={residency}
+        size={size}
+        dataCy={`${onlineDataCy}-${kindDataCy}`}
+        trackOnlineView={onOpen}
+      />
+    );
+  };
 
   switch (action.kind) {
     case "reserve-physical":
@@ -66,12 +100,15 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
     case "loan-digital":
       return (
         <MaterialButtonsOnlineInternal
-          openModal
+          mode={{
+            kind: "opens-confirmation",
+            modalId: getModalIdOfAction(action),
+            replacesOpenModals
+          }}
           size={size}
           loanableManifestation={action.loanableManifestation}
           dataCy={`${onlineDataCy}-internal`}
           workId={workId}
-          isEditionPicker={placement === "edition-picker"}
         />
       );
 
@@ -88,38 +125,20 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
         />
       );
 
-    // The article modals are only rendered for a patron who is not blocked,
-    // so a blocked patron gets a button that says so instead.
     case "order-digital-article":
-      if (isPatronBlocked(session)) {
-        return <MaterialButtonUserBlocked size={size} dataCy={onlineDataCy} />;
-      }
-
-      return (
-        <MaterialButtonArticle
-          label={t("orderDigitalCopyButtonText")}
-          modalId={digitalArticleModalId(action.manifestation.pid)}
-          residency={residency}
-          size={size}
-          dataCy={`${onlineDataCy}-digital-article`}
-        />
-      );
+      return renderArticleButton({
+        articleAction: action,
+        label: t("orderDigitalCopyButtonText"),
+        kindDataCy: "digital-article"
+      });
 
     case "read-retriever-article":
-      if (isPatronBlocked(session)) {
-        return <MaterialButtonUserBlocked size={size} dataCy={onlineDataCy} />;
-      }
-
-      return (
-        <MaterialButtonArticle
-          label={t("readArticleText")}
-          modalId={retrieverModalId(action.manifestation.pid)}
-          residency={residency}
-          size={size}
-          dataCy={`${onlineDataCy}-retriever-article`}
-          trackOnlineView={trackOnlineView}
-        />
-      );
+      return renderArticleButton({
+        articleAction: action,
+        label: t("readArticleText"),
+        kindDataCy: "retriever-article",
+        onOpen: trackOnlineView
+      });
   }
 };
 

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { first } from "lodash";
 import Various from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -8,10 +7,7 @@ import {
   getWorkPid,
   materialIsFiction
 } from "../../core/utils/helpers/general";
-import {
-  filterManifestationsByType,
-  getMaterialType
-} from "../../core/utils/helpers/manifestation-material-type";
+import { getMaterialType } from "../../core/utils/helpers/manifestation-material-type";
 import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
 import { Cover } from "../cover/cover";
@@ -26,13 +22,14 @@ import {
 import UserListItems from "./UserListItems";
 import ReservationSucces from "./ReservationSucces";
 import ReservationError from "./ReservationError";
-import { reservationModalId } from "../../core/utils/helpers/modal-ids";
 import { useGetHoldings } from "../../core/utils/useGetHoldings";
+import { Loadable, toLoadable } from "../../core/utils/helpers/loadable";
+import { NonEmptyArray } from "../../core/utils/helpers/non-empty-array";
 import {
   getLeastReservedOtherManifestation,
   getStockAndReservationCounts,
-  Loadable,
-  resolvePhysicalReservation
+  resolvePhysicalReservation,
+  resolveReservationSubmit
 } from "../../core/utils/helpers/physical-reservation";
 import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
 import {
@@ -41,11 +38,9 @@ import {
 } from "../../core/fbs/fbs";
 import { Manifestation, Patron, Work } from "../../core/utils/types/entities";
 import {
-  canSubmitOpenOrderReservation,
   getPreferredBranch,
   constructReservationData,
   getAuthorLine,
-  getManifestationsToReserve,
   getInstantLoanBranchHoldings,
   getInstantLoanBranchHoldingsAboveThreshold,
   removePrefixFromBranchId,
@@ -76,7 +71,7 @@ import {
 } from "../../core/utils/helpers/date";
 import MaterialGrid from "../material-grid/MaterialGrid";
 import { WORK_RECOMMENDATIONS_LIMIT } from "../material-grid-related/helper";
-import { WorkId } from "../../core/utils/types/ids";
+import { Pid, WorkId } from "../../core/utils/types/ids";
 
 /**
  * How far the reservation has come.
@@ -120,16 +115,18 @@ const toRequestStatus = (submission: ReservationSubmission): RequestStatus => {
 };
 
 type ReservationModalProps = {
-  selectedManifestations: Manifestation[];
+  modalId: string;
+  selectedManifestations: NonEmptyArray<Manifestation>;
   selectedPeriodical: PeriodicalEdition | null;
   /** The FBS availability of every edition of the work. */
   physicalAvailability: Loadable<AvailabilityV3[]>;
-  patron: Patron | null;
+  patron: Patron;
   onSwitchEdition: () => void;
   work: Work;
 };
 
 export const ReservationModalBody = ({
+  modalId,
   selectedManifestations,
   selectedPeriodical,
   physicalAvailability,
@@ -178,132 +175,144 @@ export const ReservationModalBody = ({
   const faustIds = convertPostIdsToFaustIds(allPids);
   const { mutate: mutateAddReservations } = useAddReservationsV2();
   const { mutate: mutateOpenOrder } = useOpenOrderMutation();
-  const holdings = useGetHoldings({
-    faustIds,
-    config,
-    blacklist: "availability"
-  });
+  const holdings = toLoadable(
+    useGetHoldings({ faustIds, blacklist: "availability" })
+  );
   const { track } = useEventStatistics();
   const reservationStatus = toRequestStatus(submission);
 
-  // If we don't have all data for displaying the view render nothing.
-  if (!patron || !holdings.data) {
+  // Without the holdings there is nothing to show yet.
+  if (holdings.status !== "loaded") {
     return null;
   }
   const holdingsData = holdings.data;
   const { stockCount, reservationCount } =
     getStockAndReservationCounts(holdingsData);
   const reservation = resolvePhysicalReservation({
-    manifestations: filterManifestationsByType(
-      materialType,
-      selectedManifestations
-    ),
+    manifestations: selectedManifestations,
     availability: physicalAvailability,
     holdings
   });
-  const materialIsReservableFromAnotherLibrary =
-    reservation.kind === "interlibrary";
-  const reservablePidsFromAnotherLibrary =
-    reservation.kind === "interlibrary" ? reservation.pids : [];
-  const manifestationsToReserve = getManifestationsToReserve(
-    reservation.kind === "local" ? reservation.reservableManifestations : [],
-    !!selectedPeriodical
-  );
+  const isFromAnotherLibrary = reservation.kind === "interlibrary";
+  const submit = resolveReservationSubmit({
+    reservation,
+    patron,
+    isForOneIssue: selectedPeriodical !== null
+  });
+  const manifestationsToReserve =
+    submit.kind === "fbs" ? submit.manifestations : [];
   const otherManifestationPreferred = getLeastReservedOtherManifestation({
     manifestations: work.manifestations.all,
-    availabilityRecords: physicalAvailability.data ?? [],
+    availabilityRecords:
+      physicalAvailability.status === "loaded" ? physicalAvailability.data : [],
     currentPids: allPids
   });
-  const authorLine = getAuthorLine(first(selectedManifestations), t);
+  const authorLine = getAuthorLine(selectedManifestations[0], t);
   const interestPeriods = config<Periods>("interestPeriodsConfig", {
     transformer: "jsonParse"
   });
   const interestPeriod =
     selectedInterest || interestPeriods.defaultInterestPeriod.value;
 
-  const userHasEmail = Boolean(patron?.emailAddress);
+  const saveToFbs = (manifestations: NonEmptyArray<Manifestation>) => {
+    setSubmission({ kind: "pending" });
+    mutateAddReservations(
+      {
+        data: constructReservationData({
+          manifestations,
+          selectedBranch,
+          expiryDate: getFutureDateString(interestPeriod),
+          periodical: selectedPeriodical
+        })
+      },
+      {
+        onSuccess: (response) => {
+          // Track only if the reservation has been successfully saved.
+          track("click", {
+            id: statistics.reservation.id,
+            name: statistics.reservation.name,
+            trackedData: `${work.workId} ${materialType}`
+          });
+          setSubmission(toReservationSubmission(response));
+          // A reservation changes the queue of every holdings answer that
+          // covers the record, whichever records it was asked for with.
+          queryClient.invalidateQueries({
+            queryKey: getGetHoldingsLogisticsV1QueryKey()
+          });
+        },
+        onError: () => {
+          setSubmission({ kind: "failed" });
+        }
+      }
+    );
+  };
 
-  const canSubmitFbs =
-    manifestationsToReserve?.length && !materialIsReservableFromAnotherLibrary;
-  const canSubmitOpenOrder = canSubmitOpenOrderReservation({
-    materialIsReservableFromAnotherLibrary,
-    patron
-  });
+  const saveAsOpenOrder = (pids: NonEmptyArray<Pid>) => {
+    setSubmission({ kind: "pending" });
+    const { patronId, name, emailAddress, preferredPickupBranch } = patron;
+    mutateOpenOrder(
+      {
+        input: {
+          pids,
+          pickUpBranch: selectedBranch
+            ? removePrefixFromBranchId(selectedBranch)
+            : removePrefixFromBranchId(preferredPickupBranch),
+          expires: getFutureDateStringISO(
+            Number(selectedInterest ?? defaultInterestDaysForOpenOrder)
+          ),
+          userParameters: {
+            userId: patronId.toString(),
+            userName: name,
+            userMail: emailAddress
+          }
+        }
+      },
+      {
+        onSuccess: (response) => {
+          const status = response.submitOrder?.status;
+          setSubmission(
+            status ? { kind: "ordered", status } : { kind: "failed" }
+          );
+        },
+        onError: () => {
+          setSubmission({ kind: "failed" });
+        }
+      }
+    );
+  };
 
   const saveReservation = () => {
-    if (canSubmitFbs) {
-      setSubmission({ kind: "pending" });
-      // Save reservation to FBS.
-      mutateAddReservations(
-        {
-          data: constructReservationData({
-            manifestations: manifestationsToReserve,
-            selectedBranch,
-            expiryDate: getFutureDateString(interestPeriod),
-            periodical: selectedPeriodical
-          })
-        },
-        {
-          onSuccess: (response) => {
-            // Track only if the reservation has been successfully saved.
-            track("click", {
-              id: statistics.reservation.id,
-              name: statistics.reservation.name,
-              trackedData: `${work.workId} ${materialType}`
-            });
-            setSubmission(toReservationSubmission(response));
-            // Because after a successful reservation the holdings (reservations) are updated.
-            queryClient.invalidateQueries({
-              queryKey: getGetHoldingsLogisticsV1QueryKey({
-                recordid: faustIds
-              })
-            });
-          },
-          onError: () => {
-            setSubmission({ kind: "failed" });
-          }
-        }
-      );
-    } else if (canSubmitOpenOrder && patron) {
-      setSubmission({ kind: "pending" });
-      const { patronId, name, emailAddress, preferredPickupBranch } = patron;
-      // Save reservation to open order.
-      mutateOpenOrder(
-        {
-          input: {
-            pids: reservablePidsFromAnotherLibrary,
-            pickUpBranch: selectedBranch
-              ? removePrefixFromBranchId(selectedBranch)
-              : removePrefixFromBranchId(preferredPickupBranch),
-            expires: getFutureDateStringISO(
-              Number(selectedInterest ?? defaultInterestDaysForOpenOrder)
-            ),
-            userParameters: {
-              userId: patronId.toString(),
-              userName: name,
-              userMail: emailAddress
-            }
-          }
-        },
-        {
-          onSuccess: (response) => {
-            const status = response.submitOrder?.status;
-            setSubmission(
-              status ? { kind: "ordered", status } : { kind: "failed" }
-            );
-          },
-          onError: () => {
-            setSubmission({ kind: "failed" });
-          }
-        }
-      );
+    switch (submit.kind) {
+      case "fbs":
+        return saveToFbs(submit.manifestations);
+      case "open-order":
+        return saveAsOpenOrder(submit.pids);
+      case "missing-email":
+      case "not-possible":
+        return undefined;
     }
   };
 
-  const manifestation =
-    manifestationsToReserve?.[0] || selectedManifestations[0];
+  const renderAvailabilityText = () => {
+    switch (submit.kind) {
+      case "open-order":
+        return t("reservableFromAnotherLibraryExtraInfoText");
+      case "missing-email":
+        return t("reservableFromAnotherLibraryMissingEmailText");
+      case "fbs":
+      case "not-possible":
+        return (
+          <StockAndReservationInfo
+            stockCount={stockCount}
+            reservationCount={reservationCount}
+          />
+        );
+    }
+  };
+
+  const manifestation = manifestationsToReserve[0] ?? selectedManifestations[0];
   const editionText =
-    !materialIsFiction(work) || manifestationsToReserve?.length === 1
+    !materialIsFiction(work) || manifestationsToReserve.length === 1
       ? manifestation.edition?.summary
       : t("firstAvailableEditionText");
 
@@ -319,13 +328,12 @@ export const ReservationModalBody = ({
       instantLoanThreshold
     );
 
-  // Disable submit based on the exact conditions used in saveReservation
   const showsForm =
     submission.kind === "not-submitted" ||
     submission.kind === "pending" ||
     submission.kind === "failed";
-  const isSubmitDisabled =
-    submission.kind === "pending" || !(canSubmitFbs || canSubmitOpenOrder);
+  const canSubmit = submit.kind === "fbs" || submit.kind === "open-order";
+  const isSubmitDisabled = submission.kind === "pending" || !canSubmit;
 
   return (
     <>
@@ -347,18 +355,7 @@ export const ReservationModalBody = ({
           <div>
             <div className="reservation-modal-submit">
               <MaterialAvailabilityTextParagraph>
-                {materialIsReservableFromAnotherLibrary ? (
-                  userHasEmail ? (
-                    t("reservableFromAnotherLibraryExtraInfoText")
-                  ) : (
-                    t("reservableFromAnotherLibraryMissingEmailText")
-                  )
-                ) : (
-                  <StockAndReservationInfo
-                    stockCount={stockCount}
-                    reservationCount={reservationCount}
-                  />
-                )}
+                {renderAvailabilityText()}
               </MaterialAvailabilityTextParagraph>
               <Button
                 dataCy="reservation-modal-submit-button"
@@ -406,23 +403,20 @@ export const ReservationModalBody = ({
                   })}
                 />
               )}
-              {patron && (
-                <UserListItems
-                  whitelistBranches={whitelistBranches}
-                  patron={patron}
-                  branches={branches}
-                  selectedBranch={selectedBranch}
-                  selectBranchHandler={setSelectedBranch}
-                  selectedInterest={
-                    materialIsReservableFromAnotherLibrary &&
-                    selectedInterest === null
-                      ? Number(defaultInterestDaysForOpenOrder)
-                      : selectedInterest
-                  }
-                  setSelectedInterest={setSelectedInterest}
-                  reservationStatus={reservationStatus}
-                />
-              )}
+              <UserListItems
+                whitelistBranches={whitelistBranches}
+                patron={patron}
+                branches={branches}
+                selectedBranch={selectedBranch}
+                selectBranchHandler={setSelectedBranch}
+                selectedInterest={
+                  isFromAnotherLibrary && selectedInterest === null
+                    ? Number(defaultInterestDaysForOpenOrder)
+                    : selectedInterest
+                }
+                setSelectedInterest={setSelectedInterest}
+                reservationStatus={reservationStatus}
+              />
             </div>
           </div>
         </section>
@@ -433,7 +427,7 @@ export const ReservationModalBody = ({
           subTitle={manifestation.titles.main[0]}
           ctaButton={{
             text: t("okButtonText"),
-            modalId: reservationModalId(faustIds),
+            modalId,
             dataCy: "reservation-success-close-button"
           }}
         >

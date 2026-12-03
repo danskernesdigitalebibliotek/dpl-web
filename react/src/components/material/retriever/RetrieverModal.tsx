@@ -1,6 +1,6 @@
 import React from "react";
 import { useGetRetrieverQuery } from "../../../core/dbc-gateway/generated/graphql";
-import Modal, { useIsModalOpen } from "../../../core/utils/modal";
+import Modal from "../../../core/utils/modal";
 import { useText } from "../../../core/utils/text";
 import RetrieverModalBody from "./RetrieverModalBody";
 import { Manifestation } from "../../../core/utils/types/entities";
@@ -9,10 +9,10 @@ import {
   getManifestationAuthors,
   getManifestationTitle
 } from "../../../core/utils/helpers/manifestation-fields";
-import { retrieverModalId } from "../../../core/utils/helpers/modal-ids";
 import { Residency } from "../../../core/utils/usePatronSession";
 
 type RetrieverModalProps = {
+  modalId: string;
   manifestation: Manifestation;
   retrieverId: string;
   residency: Residency;
@@ -20,24 +20,19 @@ type RetrieverModalProps = {
 
 /** An article from the Retriever archive, shown to patrons who live here. */
 const RetrieverModal: React.FC<RetrieverModalProps> = ({
+  modalId,
   manifestation,
   retrieverId,
   residency
 }) => {
   const t = useText();
-  const modalId = retrieverModalId(manifestation.pid);
-  const isModalOpen = useIsModalOpen(modalId);
-
-  // The article body is only worth fetching once the reader asks for it: a
-  // modal is rendered for every edition of the work, and each fetch returns a
-  // whole article.
   const {
     data,
     error,
     isLoading: isLoadingRetriever
   } = useGetRetrieverQuery(
     { id: retrieverId },
-    { enabled: residency === "resident" && isModalOpen }
+    { enabled: residency === "resident" }
   );
 
   if (error) {

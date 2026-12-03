@@ -30,7 +30,7 @@ describe("listItemToRecommendationSeed", () => {
     expect(
       listItemToRecommendationSeed(
         {
-          identifier: "9788700000000" as FaustId,
+          identifier: "9788700000000",
           faust: "11111111" as FaustId
         },
         "loan"

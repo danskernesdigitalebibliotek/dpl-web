@@ -7,7 +7,6 @@ import {
   opensIn
 } from "@danskernesdigitalebibliotek/dpl-service-layer";
 import { LoanV2 } from "../../fbs/model";
-import { FaustId } from "../types/ids";
 import { ManifestationBasicDetailsFragment } from "../../dbc-gateway/generated/graphql";
 import { BasicDetailsType } from "../types/basic-details-type";
 import { Product, Loan, Reservation } from "../../publizon/model";
@@ -18,7 +17,7 @@ import {
 import { LoanType } from "../types/loan-type";
 import { store } from "../../store";
 import { ReservationType } from "../types/reservation-type";
-import { getContributors } from "./general";
+import { faustIdFromFbsRecordId, getContributors } from "./general";
 import { getBiblioDueDate } from "./date";
 import { ReservationGroupDetails } from "../useGetReservationGroups";
 import {
@@ -137,7 +136,9 @@ export const mapFBSLoanToLoanType = (list: LoanV2[]): LoanType[] => {
       materialItemNumber: loanDetails.materialItemNumber,
       loanType: loanDetails.loanType,
       identifier: null,
-      faust: (loanDetails.recordId as FaustId) || null,
+      faust: loanDetails.recordId
+        ? faustIdFromFbsRecordId(loanDetails.recordId)
+        : null,
       loanId: loanDetails.loanId,
       details: loanDetails.ilBibliographicRecord
         ? {
@@ -352,9 +353,11 @@ export const mapFBSReservationGroupToReservationType = (
       records,
       ilBibliographicRecord
     }) => {
+      const recordId = head(keys(records));
+
       return {
         periodical: periodical?.displayText || "",
-        faust: head(keys(records)) as FaustId,
+        faust: recordId ? faustIdFromFbsRecordId(recordId) : null,
         dateOfReservation,
         expiryDate,
         numberInQueue,

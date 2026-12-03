@@ -133,6 +133,9 @@ export const convertPostIdToFaustId = (postId: Pid) => {
   throw new Error(`Unable to extract faust id from post id "${postId}"`);
 };
 
+/** FBS names its records by faust id, so a record id is one. */
+export const faustIdFromFbsRecordId = (recordId: string) => recordId as FaustId;
+
 export const convertPostIdsToFaustIds = (postIds: Pid[]) => {
   return postIds.map((pid) => convertPostIdToFaustId(pid));
 };
@@ -307,6 +310,9 @@ export const getAllPids = (manifestations: Manifestation[]) => {
 export const getAllFaustIds = (manifestations: Manifestation[]) => {
   return convertPostIdsToFaustIds(getAllPids(manifestations));
 };
+
+/** Orders ids so the same set always reads the same, whatever its order. */
+export const inStableOrder = <Id extends string>(ids: Id[]) => [...ids].sort();
 
 export const getScrollClass = (modalIds: string[]) => {
   return modalIds.length > 0 ? "scroll-lock-background" : "";

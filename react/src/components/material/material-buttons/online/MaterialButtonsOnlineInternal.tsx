@@ -20,9 +20,8 @@ import DeleteReservationModal, {
 } from "../../../../apps/reservation-list/modal/delete-reservation/delete-reservation-modal";
 import { ReservationType } from "../../../../core/utils/types/reservation-type";
 import useOnlineInternalHandleLoanReservation, {
-  DigitalLoanOutcome
+  DigitalLoanButtonMode
 } from "../../../../core/utils/useOnlineInternalHandleLoanReservation";
-import { onlineInternalModalId } from "../../../../core/utils/helpers/modal-ids";
 import { WorkId } from "../../../../core/utils/types/ids";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
 import { statistics } from "../../../../core/statistics/statistics";
@@ -30,7 +29,6 @@ import PlayerModal from "../../player-modal/PlayerModal";
 import PlayerButton from "../../../reader-player/PlayerButton";
 import MaterialButtonLoading from "../generic/MaterialButtonLoading";
 import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
-import { useModalIdsToCloseForReservation } from "../../../../core/utils/useModalIdsToCloseForReservation";
 import { resolveDigitalLoanButtonState } from "../../../../core/utils/helpers/digital-loan-button";
 import useCanCancelReservation from "../../../../core/utils/useCanCancelReservation";
 import {
@@ -39,31 +37,30 @@ import {
 } from "../../../../core/utils/helpers/digital-loanable-manifestation";
 
 type MaterialButtonsOnlineInternalType = {
-  size?: ButtonSize;
+  size: ButtonSize;
   loanableManifestation: DigitalLoanableManifestation;
   dataCy?: string;
-  openModal: boolean;
-  onOutcome?: (outcome: DigitalLoanOutcome) => void;
+  mode: DigitalLoanButtonMode;
   workId: WorkId;
-  isEditionPicker?: boolean;
 };
 
+/** The buttons that loan, reserve, open or sample a digital material. */
 const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
   size,
   loanableManifestation,
   dataCy = "material-button-online-internal",
-  openModal,
-  onOutcome,
-  workId,
-  isEditionPicker = false
+  mode,
+  workId
 }) => {
   const { track } = useEventStatistics();
   const t = useText();
   const viaBiblioAdapter = useBiblioAdapter();
   const { open } = useModalButtonHandler();
   const canCancelReservation = useCanCancelReservation();
-  const modalsToClose = useModalIdsToCloseForReservation();
-  const modalCloseOptions = isEditionPicker ? { modalsToClose } : undefined;
+  const opensConfirmation = mode.kind === "opens-confirmation";
+  const modalOptions = {
+    replaceOpenModals: opensConfirmation && mode.replacesOpenModals
+  };
 
   const { identifier } = loanableManifestation;
   const {
@@ -82,12 +79,9 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
 
   const { handleModalLoanReservation, isSubmitting } =
     useOnlineInternalHandleLoanReservation({
-      openModal,
-      modalId: onlineInternalModalId(loanableManifestation),
+      mode,
       material: { identifier, canBeLoaned, canBeReserved, offerId },
-      onOutcome,
-      workId,
-      modalsToClose: isEditionPicker ? modalsToClose : undefined
+      workId
     });
   const [reservationToDelete, setReservationToDelete] =
     useState<ReservationType | null>(null);
@@ -95,13 +89,13 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
   const manifestationType = getMaterialType([
     loanableManifestation.manifestation
   ]);
-  const reseveLabel = openModal
+  const reseveLabel = opensConfirmation
     ? t("reserveWithMaterialTypeText", {
         placeholders: { "@materialType": manifestationType }
       })
     : t("approveReservationText");
 
-  const loanLabel = openModal
+  const loanLabel = opensConfirmation
     ? t("loanWithMaterialTypeText", {
         placeholders: { "@materialType": manifestationType }
       })
@@ -141,7 +135,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
           url={readerUrl(loanOrderId, holdingProvider)}
           buttonType="none"
           variant="filled"
-          size={size || "large"}
+          size={size}
           dataCy={buttonDataCy}
           trackClick={trackOpeningLoan}
         >
@@ -161,12 +155,10 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
           label={t("onlineMaterialPlayerText", {
             placeholders: { "@materialType": manifestationType }
           })}
-          size={size || "large"}
+          size={size}
           dataCy={buttonDataCy}
           trackClick={trackOpeningLoan}
-          onPlayInModal={() =>
-            open(playerModalId(loanOrderId), modalCloseOptions)
-          }
+          onPlayInModal={() => open(playerModalId(loanOrderId), modalOptions)}
         />
       </>
     );
@@ -193,7 +185,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
             dataCy="remove-digital-reservation-button"
             label={t("reservationDetailsRemoveDigitalReservationText")}
             buttonType="none"
-            size={size || "large"}
+            size={size}
             variant="filled"
             collapsible={false}
             disabled={false}
@@ -201,7 +193,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
               setReservationToDelete(buttonState.reservation);
               open(
                 deleteReservationModalId(buttonState.reservation),
-                modalCloseOptions
+                modalOptions
               );
             }}
           />
@@ -227,7 +219,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
             label={buttonState.by === "reservation" ? reseveLabel : loanLabel}
             buttonType="none"
             variant="filled"
-            size={size || "large"}
+            size={size}
             onClick={handleModalLoanReservation}
             disabled={false}
             collapsible={false}
@@ -252,7 +244,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
   const renderSampleLink = (kind: "ebook" | "audiobook") => (
     <MaterialSecondaryLink
       label={tryLabel}
-      size={size || "large"}
+      size={size}
       url={sampleUrl(identifier, kind)}
       dataCy={`${dataCy}-${kind === "audiobook" ? "player" : "reader"}-teaser`}
       trackClick={() =>
@@ -269,7 +261,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
   // the providers: a teaser that shows while the loan is still being looked up
   // would flash and vanish.
   const sampleTeaserState = () => {
-    if (!openModal) return "none";
+    if (!opensConfirmation) return "none";
     if (isLoading) return "loading";
     if (isAlreadyLoaned) return "none";
     // Not every material has an excerpt - hiding the teaser beats opening an
@@ -303,14 +295,14 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
         <PlayerModal identifier={identifier} />
         <MaterialSecondaryButton
           label={tryLabel}
-          size={size || "large"}
+          size={size}
           onClick={() => {
             track("click", {
               id: statistics.publizonTry.id,
               name: statistics.publizonTry.name,
               trackedData: workId
             });
-            open(playerModalId(identifier), modalCloseOptions);
+            open(playerModalId(identifier), modalOptions);
           }}
           dataCy={`${dataCy}-player-teaser`}
           ariaDescribedBy={t("onlineMaterialTeaserText")}

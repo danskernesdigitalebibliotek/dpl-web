@@ -1,4 +1,5 @@
 import React, { FC, ReactNode } from "react";
+import { getAllPids } from "../../core/utils/helpers/general";
 import { getManifestationLanguageCode } from "../../core/utils/helpers/manifestation-fields";
 import { getWorkTitle } from "../../core/utils/helpers/work";
 import { Manifestation, Work } from "../../core/utils/types/entities";
@@ -33,7 +34,7 @@ const MaterialHeader: FC<MaterialHeaderProps> = ({
   } = work;
   const addToListRequest = useAddFavorite({ app: "material" });
   const title = getWorkTitle(work);
-  const coverPids = selectedManifestations.map(({ pid }) => pid);
+  const coverPids = getAllPids(selectedManifestations);
   const languageCode = getManifestationLanguageCode(selectedManifestations);
 
   return (

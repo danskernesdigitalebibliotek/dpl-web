@@ -167,39 +167,19 @@ export type GuardedOpenModalProps = {
   options?: ModalOptions;
 };
 
-// Whether the modal with this id is the one currently shown, for work that is
-// only worth doing while the reader is looking at it.
-export const useIsModalOpen = (modalId: string) => {
-  const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
-
-  return !!modalIds?.includes(modalId);
-};
-
 export const useModalButtonHandler = () => {
   const dispatch = useDispatch();
-  const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
 
-  const closeModals = (modalsToClose: string[]) => {
-    modalsToClose.forEach((id) => {
-      if (modalIds.includes(id)) {
-        dispatch(closeModal({ modalId: id }));
-      }
-    });
+  const openModalWithOptions = (modalId: ModalId, options?: ModalOptions) => {
+    if (options?.replaceOpenModals) {
+      dispatch(closeAllModals());
+    }
+
+    return dispatch(openModal({ modalId }));
   };
 
   return {
-    open: (modalId: ModalId, options?: ModalOptions) => {
-      if (options?.modalsToClose) {
-        closeModals(options.modalsToClose);
-      }
-
-      return dispatch(
-        openModal({
-          modalId,
-          updateUrl: options?.updateUrl
-        })
-      );
-    },
+    open: openModalWithOptions,
     close: (modalId: ModalId) => {
       return dispatch(closeModal({ modalId }));
     },
@@ -226,20 +206,11 @@ export const useModalButtonHandler = () => {
         return;
       }
 
-      if (options?.modalsToClose) {
-        closeModals(options.modalsToClose);
-      }
-
       if (trackOnlineView) {
         trackOnlineView();
       }
 
-      dispatch(
-        openModal({
-          modalId,
-          updateUrl: options?.updateUrl
-        })
-      );
+      openModalWithOptions(modalId, options);
     }
   };
 };

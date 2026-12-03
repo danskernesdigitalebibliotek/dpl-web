@@ -1,20 +1,21 @@
 import React, { FC } from "react";
 import { AvailabilityV3 } from "../../core/fbs/model";
-import { useConfig } from "../../core/utils/config";
 import { convertPostIdToFaustId } from "../../core/utils/helpers/general";
-import { MaterialAction } from "../../core/utils/helpers/material-action";
 import {
   Loadable,
-  prepareMaterialAction
-} from "../../core/utils/helpers/physical-reservation";
+  mapLoaded,
+  toLoadable
+} from "../../core/utils/helpers/loadable";
+import { Edition } from "../../core/utils/helpers/material-action";
+import { PatronSession } from "../../core/utils/helpers/patron-session";
+import { isRecordOf } from "../../core/utils/helpers/physical-reservation";
+import { prepareMaterialAction } from "../../core/utils/helpers/prepared-material-action";
 import { Manifestation } from "../../core/utils/types/entities";
 import { Pid, WorkId } from "../../core/utils/types/ids";
 import { useGetHoldings } from "../../core/utils/useGetHoldings";
-import { PatronSession, Residency } from "../../core/utils/usePatronSession";
+import { Residency } from "../../core/utils/usePatronSession";
 import { MaterialButtonsPlacement } from "./material-buttons/placement";
 import MaterialMainfestationItem from "./MaterialMainfestationItem";
-
-export type Edition = { manifestation: Manifestation; action: MaterialAction };
 
 type EditionListProps = {
   editions: Edition[];
@@ -40,25 +41,21 @@ const EditionList: FC<EditionListProps> = ({
   workId,
   linkedPid = null
 }) => {
-  const config = useConfig();
   const physicalFaustIds = editions.flatMap(({ action }) =>
     action.kind === "reserve-physical" ? action.faustIds : []
   );
-  const holdings = useGetHoldings({
-    faustIds: physicalFaustIds,
-    config,
-    blacklist: "availability",
-    options: { query: { enabled: physicalFaustIds.length > 0 } }
-  });
+  const holdings = toLoadable(
+    useGetHoldings({
+      faustIds: physicalFaustIds,
+      blacklist: "availability",
+      options: { query: { enabled: physicalFaustIds.length > 0 } }
+    })
+  );
 
-  const getHoldingsOfEdition = ({ pid }: Manifestation) => {
-    const faustId = convertPostIdToFaustId(pid);
-    const holdingsOfEdition = holdings.data?.filter(
-      (record) => record.recordId === faustId
+  const getHoldingsOfEdition = ({ pid }: Manifestation) =>
+    mapLoaded(holdings, (records) =>
+      records.filter(isRecordOf([convertPostIdToFaustId(pid)]))
     );
-
-    return { data: holdingsOfEdition, isLoading: holdings.isLoading };
-  };
 
   return (
     <>
@@ -66,14 +63,10 @@ const EditionList: FC<EditionListProps> = ({
         <MaterialMainfestationItem
           key={manifestation.pid}
           manifestation={manifestation}
-          action={
-            action.kind === "unavailable"
-              ? action
-              : prepareMaterialAction(action, {
-                  availability: physicalAvailability,
-                  holdings: getHoldingsOfEdition(manifestation)
-                })
-          }
+          action={prepareMaterialAction(action, {
+            availability: physicalAvailability,
+            holdings: getHoldingsOfEdition(manifestation)
+          })}
           placement={placement}
           physicalAvailability={physicalAvailability}
           session={session}

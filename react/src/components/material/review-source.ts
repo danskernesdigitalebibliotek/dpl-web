@@ -1,9 +1,9 @@
-import { filterByTypename } from "../../core/utils/helpers/typename";
+import { filterByTypename, MemberOf } from "../../core/utils/helpers/typename";
 import { ReviewManifestation } from "../../core/utils/types/entities";
 
-export type ReviewAccessUrl = Extract<
+export type ReviewAccessUrl = MemberOf<
   ReviewManifestation["access"][number],
-  { __typename: "AccessUrl" }
+  "AccessUrl"
 >;
 
 /**
@@ -13,7 +13,7 @@ export type ReviewAccessUrl = Extract<
  * - `external`: on another site, or only at another library.
  * - `librarian`: written by librarians and delivered with the review.
  */
-export type ReviewSource =
+type ReviewSource =
   | { kind: "retriever"; retrieverId: string; accessUrls: ReviewAccessUrl[] }
   | { kind: "external"; accessUrls: ReviewAccessUrl[] }
   | { kind: "librarian" }

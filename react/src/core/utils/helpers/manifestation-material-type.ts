@@ -2,6 +2,7 @@ import { first, groupBy, uniq } from "lodash";
 import { orderManifestationsByYear } from "./general";
 import { Manifestation, Work } from "../types/entities";
 import { ManifestationMaterialType } from "../types/material-type";
+import { NonEmptyArray } from "./non-empty-array";
 import vitestData from "./__vitest_data__/manifestation-material-type";
 
 /**
@@ -22,10 +23,13 @@ const hasPrimaryMaterialType = (manifestation: Manifestation) =>
  */
 export const divideManifestationsByMaterialType = (
   manifestations: Manifestation[]
-): { [materialType: string]: Manifestation[] } => {
+) => {
   const manifestationsWithType = manifestations.filter(hasPrimaryMaterialType);
 
-  return groupBy(manifestationsWithType, getPrimaryMaterialType);
+  // A group only exists because a manifestation was put in it.
+  return groupBy(manifestationsWithType, getPrimaryMaterialType) as {
+    [materialType: string]: NonEmptyArray<Manifestation>;
+  };
 };
 
 export const getManifestationsOrderByTypeAndYear = (

@@ -1,6 +1,5 @@
 import { isEmpty } from "lodash";
 import React, { FC } from "react";
-import { useConfig } from "../../../core/utils/config";
 import { groupObjectArrayByProperty } from "../../../core/utils/helpers/general";
 import { FaustId } from "../../../core/utils/types/ids";
 import {
@@ -15,20 +14,17 @@ export interface MaterialPeriodicalProps {
   faustId: FaustId;
   selectedPeriodical: PeriodicalEdition | null;
   selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void;
-  isYearbook?: boolean;
+  isYearbook: boolean;
 }
 
 const MaterialPeriodical: FC<MaterialPeriodicalProps> = ({
   faustId,
   selectedPeriodical,
   selectPeriodicalHandler,
-  isYearbook = false
+  isYearbook
 }) => {
-  const config = useConfig();
-
   const { data, isLoading, isError } = useGetHoldings({
     faustIds: [faustId],
-    config,
     blacklist: "pickup"
   });
 

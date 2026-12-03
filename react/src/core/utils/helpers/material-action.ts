@@ -10,29 +10,26 @@ import {
   DigitalLoanableManifestation,
   getDigitalLoanableManifestation
 } from "./digital-loanable-manifestation";
-import { getAllFaustIds } from "./general";
-import {
-  digitalArticleModalId,
-  findOnShelfModalId,
-  onlineInternalModalId,
-  reservationModalId,
-  retrieverModalId
-} from "./modal-ids";
+import { getAllFaustIds, inStableOrder } from "./general";
 import { isUrlValid } from "./url";
 import {
   getAccessesOfType,
+  getIssueFrequency,
   hasCorrectAccess,
   hasCorrectAccessType,
   hasCorrectMaterialType,
   isArticle,
+  IssueFrequency,
   ManifestationAccessOf
 } from "./manifestation-access";
+import { NonEmptyArray } from "./non-empty-array";
 
 /**
  * What a patron can do with a set of manifestations. Buttons, modals and
  * availability texts are all derived from this one answer, so they agree.
  *
- * - `reserve-physical`: a physical material reserved through FBS.
+ * - `reserve-physical`: a physical material reserved through FBS. A
+ *   periodical is reserved by issue, so it carries how often issues come out.
  * - `loan-digital`: an e-book or audiobook loaned and opened in the reader or
  *   player. Carries the manifestation it lends.
  * - `open-external-link`: a link out to another service, e.g. Filmstriben.
@@ -44,8 +41,9 @@ import {
 export type MaterialAction =
   | {
       kind: "reserve-physical";
-      manifestations: Manifestation[];
+      manifestations: NonEmptyArray<Manifestation>;
       faustIds: FaustId[];
+      issues: IssueFrequency;
     }
   | {
       kind: "loan-digital";
@@ -54,7 +52,7 @@ export type MaterialAction =
   | {
       kind: "open-external-link";
       access: ManifestationAccessOf<"AccessUrl">;
-      manifestations: Manifestation[];
+      manifestations: NonEmptyArray<Manifestation>;
     }
   | { kind: "order-digital-article"; manifestation: Manifestation }
   | {
@@ -64,21 +62,25 @@ export type MaterialAction =
     }
   | { kind: "unavailable" };
 
-export type AvailableMaterialAction = Exclude<
+export type MaterialActionOf<Kind extends MaterialAction["kind"]> = Extract<
   MaterialAction,
-  { kind: "unavailable" }
+  { kind: Kind }
 >;
+
+/** One edition of a work, and what a patron can do with it. */
+export type Edition = { manifestation: Manifestation; action: MaterialAction };
+
+export const isArticleAction = (action: MaterialAction) =>
+  action.kind === "order-digital-article" ||
+  action.kind === "read-retriever-article";
 
 const unavailable: MaterialAction = { kind: "unavailable" };
 
 /**
  * Picks the access url to link to, preferring DBC Webarkiv over other origins.
  */
-const findActiveAccessUrl = (manifestations: Manifestation[]) => {
-  const manifestation = first(manifestations);
-  const accessUrls = manifestation
-    ? getAccessesOfType(manifestation, "AccessUrl")
-    : [];
+const findActiveAccessUrl = ([manifestation]: NonEmptyArray<Manifestation>) => {
+  const accessUrls = getAccessesOfType(manifestation, "AccessUrl");
   const activeAccessUrls = accessUrls.filter(
     (accessUrl) => accessUrl.status === LinkStatusEnum.Ok
   );
@@ -91,7 +93,7 @@ const findActiveAccessUrl = (manifestations: Manifestation[]) => {
   invalidAccessUrls.forEach(({ origin, url }) => {
     // eslint-disable-next-line no-console
     console.error("AccessUrl is invalid", {
-      pid: manifestation?.pid,
+      pid: manifestation.pid,
       origin,
       url
     });
@@ -123,26 +125,27 @@ const findRetrieverArticle = (manifestations: Manifestation[]) => {
 };
 
 /**
- * Decides what a patron can do with the given manifestations.
+ * Whether the manifestations are a physical material that is reserved.
  *
  * A material is physical or online, never both. Articles are the sanctioned
  * exception: a paper article carries both access types, and the digital
  * article order must still be offered for it. Articles are therefore never
- * reserved physically and fall through to the online actions.
+ * reserved physically.
  */
-export const resolveMaterialAction = (
-  manifestations: Manifestation[]
-): MaterialAction => {
-  const isPhysical = hasCorrectAccessType(
-    AccessTypeCodeEnum.Physical,
-    manifestations
-  );
+export const isReservedPhysically = (manifestations: Manifestation[]) =>
+  hasCorrectAccessType(AccessTypeCodeEnum.Physical, manifestations) &&
+  !isArticle(manifestations);
 
-  if (isPhysical && !isArticle(manifestations)) {
+/** Decides what a patron can do with the given manifestations. */
+export const resolveMaterialAction = (
+  manifestations: NonEmptyArray<Manifestation>
+): MaterialAction => {
+  if (isReservedPhysically(manifestations)) {
     return {
       kind: "reserve-physical",
       manifestations,
-      faustIds: getAllFaustIds(manifestations)
+      faustIds: getAllFaustIds(manifestations),
+      issues: getIssueFrequency(manifestations)
     };
   }
 
@@ -190,7 +193,7 @@ export const resolveMaterialAction = (
 export const getMaterialActionKey = (action: MaterialAction) => {
   switch (action.kind) {
     case "reserve-physical":
-      return `${action.kind}:${[...action.faustIds].sort().join(",")}`;
+      return `${action.kind}:${inStableOrder(action.faustIds).join(",")}`;
     case "loan-digital":
       return `${action.kind}:${action.loanableManifestation.manifestation.pid}`;
     case "open-external-link":
@@ -200,25 +203,5 @@ export const getMaterialActionKey = (action: MaterialAction) => {
       return `${action.kind}:${action.manifestation.pid}`;
     case "unavailable":
       return action.kind;
-  }
-};
-
-/** The ids of the modals the buttons of an action can open. */
-export const getModalIdsOfAction = (action: MaterialAction): string[] => {
-  switch (action.kind) {
-    case "reserve-physical":
-      return [
-        reservationModalId(action.faustIds),
-        findOnShelfModalId(action.faustIds)
-      ];
-    case "loan-digital":
-      return [onlineInternalModalId(action.loanableManifestation)];
-    case "order-digital-article":
-      return [digitalArticleModalId(action.manifestation.pid)];
-    case "read-retriever-article":
-      return [retrieverModalId(action.manifestation.pid)];
-    case "open-external-link":
-    case "unavailable":
-      return [];
   }
 };

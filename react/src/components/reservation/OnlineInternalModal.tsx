@@ -1,37 +1,42 @@
 import React from "react";
-import { onlineInternalModalId } from "../../core/utils/helpers/modal-ids";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
 import OnlineInternalModalBody from "./OnlineInternalModalBody";
+import { Patron } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
 export type OnlineInternalModalProps = {
+  modalId: string;
   loanableManifestation: DigitalLoanableManifestation;
   workId: WorkId;
-  dataCy?: string;
+  /** Who is notified about a reservation, when their record is known. */
+  patron: Patron | null;
 };
 
 const OnlineInternalModal = ({
+  modalId,
   loanableManifestation,
   workId,
-  dataCy
+  patron
 }: OnlineInternalModalProps) => {
   const t = useText();
 
   return (
     <Modal
-      modalId={onlineInternalModalId(loanableManifestation)}
+      modalId={modalId}
       screenReaderModalDescriptionText={t(
         "onlineInternalModalScreenReaderDescriptionText"
       )}
       closeModalAriaLabelText={t("onlineInternalModalCloseAriaLabelText")}
-      dataCy={dataCy || "online-internal-modal"}
+      dataCy="online-internal-modal"
       classNames="modal-cta"
     >
       <OnlineInternalModalBody
+        modalId={modalId}
         loanableManifestation={loanableManifestation}
         workId={workId}
+        patron={patron}
       />
     </Modal>
   );

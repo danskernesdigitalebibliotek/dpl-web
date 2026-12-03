@@ -1,18 +1,9 @@
 import useUserInfo from "../adgangsplatformen/useUserInfo";
 import { useConfig } from "./config";
+import { PatronSession } from "./helpers/patron-session";
 import { usePatronData } from "./helpers/usePatronData";
 import { isAnonymous, isBlocked } from "./helpers/user";
 import { isResident } from "./helpers/userInfo";
-import { Patron } from "./types/entities";
-
-/**
- * Who is using the page. A signed-in patron's record can fail to load, in
- * which case nothing is known about them and they are not treated as blocked.
- */
-export type PatronSession =
-  | { status: "anonymous" }
-  | { status: "loading" }
-  | { status: "signed-in"; patron: Patron | null; isBlocked: boolean };
 
 export const usePatronSession = (): PatronSession => {
   const { data, isLoading } = usePatronData();
@@ -25,23 +16,12 @@ export const usePatronSession = (): PatronSession => {
     return { status: "loading" };
   }
 
-  const patron = data?.patron ?? null;
+  const patron = data?.patron;
 
-  return {
-    status: "signed-in",
-    patron,
-    isBlocked: patron ? isBlocked(patron) : false
-  };
+  return patron
+    ? { status: "signed-in", patron, isBlocked: isBlocked(patron) }
+    : { status: "patron-unavailable" };
 };
-
-/** Modals that act on a patron's behalf need a patron who is not blocked. */
-export const canActAsPatron = (
-  session: PatronSession
-): session is Extract<PatronSession, { status: "signed-in" }> =>
-  session.status === "signed-in" && !session.isBlocked;
-
-export const isPatronBlocked = (session: PatronSession) =>
-  session.status === "signed-in" && session.isBlocked;
 
 /**
  * Whether the patron lives in the library's municipality. "unknown" covers

@@ -4,6 +4,8 @@ import { statistics } from "../../core/statistics/statistics";
 import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
 import { getManifestationChildrenOrAdults } from "../../core/utils/helpers/manifestation-fields";
 import { getMaterialTypes } from "../../core/utils/helpers/manifestation-material-type";
+import { useText } from "../../core/utils/text";
+import { AvailabilityStatus } from "../../core/utils/types/availability-status";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 
 /** Collects the page statistics that describe the work itself. */
@@ -51,12 +53,22 @@ export const useMaterialPageStatistics = (work: Work) => {
   }, [work]);
 };
 
-/** Collects the page statistics that describe the selected material type. */
-export const useSelectionStatistics = (
-  selectedManifestations: Manifestation[]
-) => {
+/**
+ * Collects the page statistics that describe the selected material type.
+ * Its availability is collected once it is known.
+ */
+export const useSelectionStatistics = ({
+  selectedManifestations,
+  availabilityStatus
+}: {
+  selectedManifestations: Manifestation[];
+  availabilityStatus: AvailabilityStatus | null;
+}) => {
+  const t = useText();
   const { collectPageStatistics } = useCollectPageStatistics();
   const materialTypes = getMaterialTypes(selectedManifestations);
+  const isAvailabilityKnown =
+    availabilityStatus !== null && availabilityStatus !== "loading";
 
   useDeepCompareEffect(() => {
     collectPageStatistics({
@@ -70,4 +82,20 @@ export const useSelectionStatistics = (
     // Tracked once per selected material type, not per render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [materialTypes]);
+
+  useDeepCompareEffect(() => {
+    if (!isAvailabilityKnown) {
+      return;
+    }
+
+    collectPageStatistics({
+      ...statistics.materialStatus,
+      trackedData:
+        availabilityStatus === "available"
+          ? t("availabilityAvailableText")
+          : t("availabilityUnavailableText")
+    });
+    // Tracked once per selected material type and answer, not per render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [materialTypes, availabilityStatus]);
 };
