@@ -35,6 +35,7 @@ import {
   getChosenOptions,
   getColorAfterSelect,
   getFurthestStep,
+  getLoadingColors,
   getSelectedIds,
   getStepEmojis,
   prefetchBookQuizResults,
@@ -161,7 +162,10 @@ const BookQuizModal = ({
                     }}
                   />
                 ) : (
-                  <BookQuizLoading options={getChosenOptions(answers)} />
+                  <BookQuizLoading
+                    colors={getLoadingColors(color)}
+                    options={getChosenOptions(answers)}
+                  />
                 )}
               </div>
               {question && (

@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest"
 
-import { selectOption } from "@/components/shared/bookQuizModal/helper"
-import { ANIMALS, FANTASY, FUNNY, SPORT } from "@/lib/book-quiz/groups"
 import {
-  DIGITAL_CQL,
-  MAX_SECTIONS,
-  getLadderSteps,
-  getShownSteps,
-} from "@/lib/book-quiz/ladder"
+  getLoadingColors,
+  getStepEmojis,
+  selectOption,
+} from "@/components/shared/bookQuizModal/helper"
+import { ANIMALS, FANTASY, FUNNY, SPORT } from "@/lib/book-quiz/groups"
+import { DIGITAL_CQL, MAX_SECTIONS, getLadderSteps, getShownSteps } from "@/lib/book-quiz/ladder"
 import { getBookQuizProfile } from "@/lib/book-quiz/profile"
 import { getQuestion } from "@/lib/book-quiz/questions"
 import {
@@ -78,6 +77,26 @@ describe("getBookQuizProfile", () => {
     expect(profile.groups).toEqual([])
     expect(profile.ageRanges).toEqual([])
     expect(profile.readingLevel).toBeUndefined()
+  })
+})
+
+describe("getLoadingColors", () => {
+  it("gives the content colours without the colour of the quiz", () => {
+    expect(getLoadingColors("green")).toEqual(["orange", "blue", "purple", "pink"])
+    expect(getLoadingColors("orange")).toEqual(["blue", "purple", "pink"])
+    expect(getLoadingColors("purple")).toEqual(["orange", "blue", "pink"])
+  })
+})
+
+describe("getStepEmojis", () => {
+  it("gives the emojis of every answer to a question, in the order they were chosen", () => {
+    const emojis = getStepEmojis({
+      genre: ["genre-fantasy"],
+      mood: null,
+      subjects: ["subject-sport", "subject-animals"],
+    })
+
+    expect(emojis).toEqual([["🦄"], [], ["⚽", "🐰"], [], []])
   })
 })
 

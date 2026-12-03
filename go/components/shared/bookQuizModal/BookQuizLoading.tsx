@@ -7,6 +7,8 @@ import { buttonVariants } from "@/components/shared/button/Button"
 import type { TBookQuizOption } from "@/lib/book-quiz/questions"
 import { cn } from "@/lib/helpers/helper.cn"
 
+import type { TBookQuizContentColor } from "./helper"
+
 // Shown one after the other while the books are found.
 const MESSAGES = ["Blander dine svar …", "Leder på hylderne …", "Finder dine bøger …"]
 const MESSAGE_INTERVAL = 1500
@@ -42,36 +44,55 @@ const FLIGHT_ENDS = [
   { left: "77%", top: "55%" },
 ]
 
-// Geometric shapes that fly along with the answers. They are always part of
-// the stream, so there is something to look at when no answers are chosen.
+// The loader only uses content colours, in their strong shade. As text colour,
+// so both the SVGs and the masks can take it as currentColor. Pink's shades are
+// numbered differently: 300 is the strong one, see QUIZ_COLOR_CLASSES.
+const STRONG_SHADE_CLASSES: Record<TBookQuizContentColor, string> = {
+  orange: "text-content-orange-200",
+  blue: "text-content-blue-200",
+  purple: "text-content-purple-200",
+  pink: "text-content-pink-300",
+}
+
+// The abstract shapes that fly along with the answers: the size and the mask
+// of each. They are always part of the stream, so there is something to look
+// at when no answers are chosen. The SVG is used as a mask, so its colour comes
+// from the background, and the aspect ratio is that of the SVG. Not Icon: SVGR
+// drops the viewBox, so Icon can't scale it. Literal classes, so Tailwind finds
+// them.
 const SHAPES = [
-  <span key="circle" className="bg-warning-orange-300 block h-12 w-12 rounded-full" />,
-  <svg key="bow" viewBox="0 0 48 32" className="text-warning-orange-300 h-10 w-14" fill="none">
-    <path d="M2 4 24 12 46 2 44 30 24 20 4 28Z" stroke="currentColor" strokeWidth="2" />
-  </svg>,
-  <svg key="cloud" viewBox="0 0 52 48" className="h-14 w-16" fill="none">
-    <path
-      d="M20 24a12 12 0 1 1 14-14 11 11 0 1 1 6 20 12 12 0 1 1-20-6Z"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-  </svg>,
-  <svg key="triangle" viewBox="0 0 32 28" className="text-content-purple-300 h-10 w-12">
-    <path d="M16 2 30 26H2Z" fill="currentColor" />
-  </svg>,
+  "aspect-[196/198] h-12 mask-[url(/icons/abstract-shape.svg)]",
+  "aspect-[173/181] h-12 mask-[url(/icons/abstract-shape-3.svg)]",
+  "aspect-[212/196] h-12 mask-[url(/icons/abstract-shape-4.svg)]",
+  "aspect-[194/198] h-14 mask-[url(/icons/abstract-shape-6.svg)]",
 ]
 
 type TBookQuizLoadingProps = {
+  // The colours of the shapes, see getLoadingColors. The first two are for the
+  // two big shapes.
+  colors: TBookQuizContentColor[]
   // The chosen answers, which fly from one shape into the other.
   options: TBookQuizOption[]
 }
 
-// An abstract loader: the answers, their emojis and a few geometric shapes
-// fly in arcs out of the left shape and into the right one, in an endless
+// An abstract loader: the answers, their emojis and a few abstract shapes fly
+// in arcs out of the left shape and into the right one, in an endless
 // stream. Without answers the shapes fly alone. With reduced motion only the
 // two big shapes and the text are shown.
-const BookQuizLoading = ({ options }: TBookQuizLoadingProps) => {
+const BookQuizLoading = ({ colors, options }: TBookQuizLoadingProps) => {
   const isReducedMotion = useReducedMotion()
+  const [sheetColor, ovalColor] = colors
+  // The small shapes start with the colours the big shapes do not have.
+  const shapes = SHAPES.map((shape, index) => (
+    <span
+      key={shape}
+      className={cn(
+        "block bg-current mask-contain mask-no-repeat",
+        shape,
+        STRONG_SHADE_CLASSES[colors[(index + 2) % colors.length]]
+      )}
+    />
+  ))
   const [messageIndex, setMessageIndex] = useState(0)
   useEffect(() => {
     const timer = setInterval(
@@ -83,7 +104,7 @@ const BookQuizLoading = ({ options }: TBookQuizLoadingProps) => {
 
   // Emoji, answer, shape, emoji, answer, shape … Every shape takes part at
   // least once, so with few or no answers the rest of them follow at the end.
-  const rounds = Math.max(options.length, SHAPES.length)
+  const rounds = Math.max(options.length, shapes.length)
   const items = Array.from({ length: rounds }, (_, index) => {
     const option = options.at(index)
     return [
@@ -105,7 +126,7 @@ const BookQuizLoading = ({ options }: TBookQuizLoadingProps) => {
             </span>,
           ]
         : []),
-      SHAPES[index % SHAPES.length],
+      shapes[index % shapes.length],
     ]
   }).flat()
   // Fills the pause, so the stream is evenly spaced when it loops.
@@ -127,21 +148,21 @@ const BookQuizLoading = ({ options }: TBookQuizLoadingProps) => {
             slanted sheet with round corners (the wide stroke rounds them) and
             a tilted oval. */}
         <motion.div
-          className="absolute inset-0"
+          className={cn("absolute inset-0", STRONG_SHADE_CLASSES[sheetColor])}
           style={{ originX: 0.28, originY: 0.48 }}
           animate={isReducedMotion ? undefined : { rotate: [0, 3, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
           <svg viewBox="0 0 1172 736" className="h-full w-full">
             <path
               d="M172 138 425 128 495 468 265 585Z"
-              className="fill-warning-orange-200 stroke-warning-orange-200"
+              className="fill-current stroke-current"
               strokeWidth="44"
               strokeLinejoin="round"
             />
           </svg>
         </motion.div>
         <motion.div
-          className="absolute inset-0"
+          className={cn("absolute inset-0", STRONG_SHADE_CLASSES[ovalColor])}
           style={{ originX: 0.78, originY: 0.52 }}
           animate={isReducedMotion ? undefined : { scale: [1, 1.06, 1] }}
           transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>
@@ -152,7 +173,7 @@ const BookQuizLoading = ({ options }: TBookQuizLoadingProps) => {
               rx="118"
               ry="222"
               transform="rotate(30 916 380)"
-              className="fill-content-purple-200"
+              className="fill-current"
             />
           </svg>
         </motion.div>
