@@ -43,13 +43,14 @@ export const selectOption = (
   return { ...answers, [question.id]: [...kept, optionId] }
 }
 
-// The emoji of each question's answer for the progress circles: that of the
-// first choice.
+// The emojis of each question's answers for the progress circles, in the order
+// the answers were chosen.
 export const getStepEmojis = (answers: TBookQuizAnswers) =>
-  QUESTIONS.map(question => {
-    const [selectedId] = getSelectedIds(answers, question.id)
-    return question.options.find(option => option.id === selectedId)?.emoji
-  })
+  QUESTIONS.map(question =>
+    getSelectedIds(answers, question.id).flatMap(
+      selectedId => question.options.find(option => option.id === selectedId)?.emoji ?? []
+    )
+  )
 
 // The furthest question the progress bar may jump to: the first one that is
 // neither answered nor skipped, as every question before it has been passed.
@@ -71,6 +72,17 @@ export const getColorAfterSelect = (
   if (!getSelectedIds(answers, question.id).includes(optionId)) return color
   return question.options.find(option => option.id === optionId)?.group?.color ?? color
 }
+
+// The content colours, which are the colours of the quiz without green.
+export type TBookQuizContentColor = Exclude<TBookQuizColor, "green">
+
+const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pink"]
+
+// The colours of the shapes in the loader: the content colours without the
+// colour of the quiz, so the shapes stand out from its background and
+// watermark. The first two are for the two big shapes.
+export const getLoadingColors = (color: TBookQuizColor) =>
+  CONTENT_COLORS.filter(contentColor => contentColor !== color)
 
 // All chosen options in question order, for the loader.
 export const getChosenOptions = (answers: TBookQuizAnswers) =>

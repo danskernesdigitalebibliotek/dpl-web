@@ -6,6 +6,8 @@ import React, { useEffect, useState } from "react"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
+import BookQuizFloatingEmoji from "./BookQuizFloatingEmoji"
+
 // Where the emojis burst from: the light in the book, in % of the photo's size.
 const ORIGIN = { left: 53, top: 76 }
 // Where each emoji lands, as offsets from the origin in % of the photo's size,
@@ -30,9 +32,9 @@ type TBookQuizBurstProps = {
   imageClassName?: string
 }
 
-// The girl from the quiz, with emojis bursting out of her book. With reduced
-// motion the emojis are just shown in place. Shared by the quiz intro and the
-// hero on the result page.
+// The girl from the quiz, with emojis bursting out of her book, where they then
+// float in place. With reduced motion the emojis are just shown in place.
+// Shared by the quiz intro and the hero on the result page.
 const BookQuizBurst = ({ emojis, imageClassName = "w-48 lg:w-64" }: TBookQuizBurstProps) => {
   const isReducedMotion = useReducedMotion()
   // The emojis are first rendered at the origin, and the burst is started
@@ -77,7 +79,7 @@ const BookQuizBurst = ({ emojis, imageClassName = "w-48 lg:w-64" }: TBookQuizBur
                 ? { duration: 0 }
                 : { delay: 0.3 + index * 0.1, duration: 0.7, ease: "backOut" }
             }>
-            {emoji}
+            <BookQuizFloatingEmoji emoji={emoji} delay={(index % 5) * 0.4} />
           </motion.span>
         )
       })}
