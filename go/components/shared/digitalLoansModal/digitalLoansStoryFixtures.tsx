@@ -1,6 +1,7 @@
 import {
   type DigitalLoan,
   ServiceLayerProvider,
+  digitalLoanDecisionQueryKey,
 } from "@danskernesdigitalebibliotek/dpl-service-layer"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import React from "react"
@@ -11,7 +12,6 @@ import { worksWithIdentifiersFactory } from "@/cypress/factories/fbi/factory-par
 import { placeholderImageUrl } from "@/cypress/factories/placeholder-image"
 import {
   getGetV1LibraryProfileAdapterQueryKey,
-  getGetV1ProductsIdentifierAdapterQueryKey,
   getGetV1UserLoansAdapterQueryKey,
 } from "@/lib/rest/publizon/adapter/generated/publizon"
 
@@ -137,17 +137,20 @@ export const seedClient = (loanData = loanListResult) => {
     maxConcurrentEbookLoansPerBorrower: 3,
     maxConcurrentAudioLoansPerBorrower: 3,
   })
+  // Each card asks for the loan decision of its material, which also says
+  // whether it is cost-free ("BLÅ"). Seeded, so no card waits for a request.
+  // The identifier is the material id here: these manifestations carry no
+  // PUBLIZON identifier, so the card falls back to the ISBN.
   fixtureLoans.forEach(l => {
-    client.setQueryData(getGetV1ProductsIdentifierAdapterQueryKey(l.identifier), {
-      product: { costFree: l.costFree },
+    client.setQueryData(digitalLoanDecisionQueryKey(l.identifier), {
+      status: "loanable",
+      ...(l.costFree ? { loanProvider: "selection" } : {}),
     })
   })
-  // The "BLÅ" lookup runs per shown material, so the Biblio works need an
+  // The decision is asked for per shown material, so the Biblio works need an
   // answer too — seeded as not cost-free.
   biblioIdentifiers.forEach(identifier => {
-    client.setQueryData(getGetV1ProductsIdentifierAdapterQueryKey(identifier), {
-      product: { costFree: false },
-    })
+    client.setQueryData(digitalLoanDecisionQueryKey(identifier), { status: "loanable" })
   })
   return client
 }
