@@ -10,7 +10,7 @@ import { ReservationType } from "../types/reservation-type";
  * - `acquire` says how the material is acquired, which is what a press does:
  *   a loan when one is possible, else a reservation.
  */
-type DigitalLoanButtonState =
+export type DigitalLoanButtonState =
   | { kind: "loading" }
   | { kind: "reservation-frozen" }
   | { kind: "reserved"; reservation: ReservationType }

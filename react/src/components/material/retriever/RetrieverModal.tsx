@@ -18,6 +18,43 @@ type RetrieverModalProps = {
   residency: Residency;
 };
 
+type RetrieverArticleProps = Omit<RetrieverModalProps, "modalId">;
+
+/**
+ * The article itself. One that cannot be shown leaves the modal empty, but
+ * there to close: without the modal the page would stay locked behind nothing.
+ */
+const RetrieverArticle: React.FC<RetrieverArticleProps> = ({
+  manifestation,
+  retrieverId,
+  residency
+}) => {
+  const { data, isLoading } = useGetRetrieverQuery(
+    { id: retrieverId },
+    { enabled: residency === "resident" }
+  );
+  const article = data?.retriever?.article;
+
+  if (isLoading) {
+    return <RetrieverSkeleton />;
+  }
+
+  if (!article?.fullTextHtml) {
+    return null;
+  }
+
+  return (
+    <RetrieverModalBody
+      headline={getManifestationTitle(manifestation)}
+      subHeadline={article.subHeadline ?? ""}
+      sourceName={article.sourceName ?? ""}
+      byLine={getManifestationAuthors(manifestation)}
+      publishingDate={article.publishingDate ?? ""}
+      textHtml={article.fullTextHtml}
+    />
+  );
+};
+
 /** An article from the Retriever archive, shown to patrons who live here. */
 const RetrieverModal: React.FC<RetrieverModalProps> = ({
   modalId,
@@ -26,34 +63,6 @@ const RetrieverModal: React.FC<RetrieverModalProps> = ({
   residency
 }) => {
   const t = useText();
-  const { data, isLoading: isLoadingRetriever } = useGetRetrieverQuery(
-    { id: retrieverId },
-    { enabled: residency === "resident" }
-  );
-  const article = data?.retriever?.article;
-
-  // An article that cannot be shown leaves the modal empty, but there to
-  // close: without the modal the page would stay locked behind nothing.
-  const renderArticle = () => {
-    if (isLoadingRetriever) {
-      return <RetrieverSkeleton />;
-    }
-
-    if (!article?.fullTextHtml) {
-      return null;
-    }
-
-    return (
-      <RetrieverModalBody
-        headline={getManifestationTitle(manifestation)}
-        subHeadline={article.subHeadline ?? ""}
-        sourceName={article.sourceName ?? ""}
-        byLine={getManifestationAuthors(manifestation)}
-        publishingDate={article.publishingDate ?? ""}
-        textHtml={article.fullTextHtml}
-      />
-    );
-  };
 
   return (
     <Modal
@@ -64,7 +73,11 @@ const RetrieverModal: React.FC<RetrieverModalProps> = ({
       closeModalAriaLabelText={t("retrieverModalCloseModalAriaLabelText")}
       dataCy="retriever-modal"
     >
-      {renderArticle()}
+      <RetrieverArticle
+        manifestation={manifestation}
+        retrieverId={retrieverId}
+        residency={residency}
+      />
     </Modal>
   );
 };

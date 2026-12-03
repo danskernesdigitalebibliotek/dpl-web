@@ -1,7 +1,10 @@
 import React, { FC } from "react";
 import { getFindOnShelfModalId } from "../../../../core/utils/helpers/modal-ids";
 import { PatronSession } from "../../../../core/utils/helpers/patron-session";
-import { resolvePhysicalButtonsState } from "../../../../core/utils/helpers/physical-reservation";
+import {
+  PhysicalButtonsState,
+  resolvePhysicalButtonsState
+} from "../../../../core/utils/helpers/physical-reservation";
 import { AvailablePreparedMaterialAction } from "../../../../core/utils/helpers/prepared-material-action";
 import { useText } from "../../../../core/utils/text";
 import { WorkId } from "../../../../core/utils/types/ids";
@@ -23,6 +26,48 @@ export type MaterialButtonsPhysicalProps = {
   dataCy: string;
 };
 
+type ReserveButtonProps = Omit<MaterialButtonsPhysicalProps, "session"> & {
+  reserve: Extract<PhysicalButtonsState, { kind: "ready" }>["reserve"];
+};
+
+/** Reserves the material, or says why it cannot be reserved. */
+const ReserveButton: FC<ReserveButtonProps> = ({
+  reserve,
+  action,
+  placement,
+  workId,
+  dataCy
+}) => {
+  const t = useText();
+  const { size } = placementSettings[placement];
+
+  switch (reserve) {
+    case "blocked":
+      return <MaterialButtonUserBlocked size={size} dataCy={dataCy} />;
+
+    case "cannot-reserve":
+      return (
+        <MaterialButtonDisabled
+          size={size}
+          label={t("cantReserveText")}
+          classNames="reserve-button"
+        />
+      );
+
+    case "local":
+    case "interlibrary":
+      return (
+        <MaterialButtonReservePhysical
+          action={action}
+          from={reserve}
+          placement={placement}
+          workId={workId}
+          dataCy={dataCy}
+        />
+      );
+  }
+};
+
 /** The buttons of a physical material: reserve it, and find it on the shelf. */
 const MaterialButtonsPhysical: FC<MaterialButtonsPhysicalProps> = ({
   action,
@@ -31,9 +76,7 @@ const MaterialButtonsPhysical: FC<MaterialButtonsPhysicalProps> = ({
   workId,
   dataCy
 }) => {
-  const t = useText();
   const { size, showsFindOnShelf } = placementSettings[placement];
-  const physicalDataCy = `${dataCy}-physical`;
   const state = resolvePhysicalButtonsState({
     reservation: action.reservation,
     session
@@ -43,39 +86,15 @@ const MaterialButtonsPhysical: FC<MaterialButtonsPhysicalProps> = ({
     return <MaterialButtonLoading classNames="reserve-button" />;
   }
 
-  const renderReserveButton = () => {
-    switch (state.reserve) {
-      case "blocked":
-        return (
-          <MaterialButtonUserBlocked size={size} dataCy={physicalDataCy} />
-        );
-
-      case "cannot-reserve":
-        return (
-          <MaterialButtonDisabled
-            size={size}
-            label={t("cantReserveText")}
-            classNames="reserve-button"
-          />
-        );
-
-      case "local":
-      case "interlibrary":
-        return (
-          <MaterialButtonReservePhysical
-            action={action}
-            from={state.reserve}
-            placement={placement}
-            workId={workId}
-            dataCy={physicalDataCy}
-          />
-        );
-    }
-  };
-
   return (
     <>
-      {renderReserveButton()}
+      <ReserveButton
+        reserve={state.reserve}
+        action={action}
+        placement={placement}
+        workId={workId}
+        dataCy={`${dataCy}-physical`}
+      />
       {state.canBeFoundOnShelf && showsFindOnShelf && (
         <MaterialButtonsFindOnShelf
           size={size}

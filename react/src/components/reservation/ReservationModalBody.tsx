@@ -14,6 +14,8 @@ import ReservationFormListItem from "./ReservationFormListItem";
 import {
   AgencyBranch,
   AvailabilityV3,
+  HoldingsForBibliographicalRecordLogisticsV1,
+  HoldingsLogisticsV1,
   ReservationDetailsV2,
   ReservationResponseV2,
   ReservationResultV2
@@ -27,6 +29,7 @@ import { NonEmptyArray } from "../../core/utils/helpers/non-empty-array";
 import {
   getLeastReservedOtherManifestation,
   getStockAndReservationCounts,
+  ReservationSubmit,
   resolvePhysicalReservation,
   resolveReservationSubmit
 } from "../../core/utils/helpers/physical-reservation";
@@ -113,6 +116,155 @@ const toRequestStatus = (submission: ReservationSubmission): RequestStatus => {
   }
 };
 
+type ReservationHeaderProps = {
+  /** The manifestation the reservation is presented by. */
+  manifestation: Manifestation;
+  /** The manifestation whose creators are credited. */
+  creditedManifestation: Manifestation;
+  materialType: string;
+  selectedPeriodical: PeriodicalEdition | null;
+};
+
+const ReservationHeader = ({
+  manifestation,
+  creditedManifestation,
+  materialType,
+  selectedPeriodical
+}: ReservationHeaderProps) => {
+  const t = useText();
+  const authorLine = getAuthorLine(creditedManifestation, t);
+
+  return (
+    <header className="reservation-modal-header">
+      <Cover ids={[manifestation.pid]} size="medium" animate />
+      <div className="reservation-modal-description">
+        <div className="reservation-modal-tag">{materialType}</div>
+        <h2 className="text-header-h2 mt-22 mb-8">
+          {getManifestationTitle(manifestation)}
+          {selectedPeriodical && ` ${selectedPeriodical.displayText}`}
+        </h2>
+        {authorLine && <p className="text-body-medium-regular">{authorLine}</p>}
+      </div>
+    </header>
+  );
+};
+
+type ReservationAvailabilityTextProps = {
+  submit: ReservationSubmit;
+  holdings: HoldingsForBibliographicalRecordLogisticsV1[];
+};
+
+/** What the patron should know about the material before confirming. */
+const ReservationAvailabilityText = ({
+  submit,
+  holdings
+}: ReservationAvailabilityTextProps) => {
+  const t = useText();
+
+  switch (submit.kind) {
+    case "open-order":
+      return t("reservableFromAnotherLibraryExtraInfoText");
+    case "missing-email":
+      return t("reservableFromAnotherLibraryMissingEmailText");
+    case "fbs":
+    case "not-possible": {
+      const { stockCount, reservationCount } =
+        getStockAndReservationCounts(holdings);
+
+      return (
+        <StockAndReservationInfo
+          stockCount={stockCount}
+          reservationCount={reservationCount}
+        />
+      );
+    }
+  }
+};
+
+type InstantLoanOfferProps = {
+  manifestation: Manifestation;
+  holdings: HoldingsLogisticsV1[];
+  whitelistBranches: AgencyBranch[];
+};
+
+/** Points to the branches where the material can be picked up right away. */
+const InstantLoanOffer = ({
+  manifestation,
+  holdings,
+  whitelistBranches
+}: InstantLoanOfferProps) => {
+  const config = useConfig();
+  const { matchStrings, threshold, enabled } = config<InstantLoanConfigType>(
+    "instantLoanConfig",
+    { transformer: "jsonParse" }
+  );
+  const instantLoanBranchHoldings = getInstantLoanBranchHoldings(
+    holdings,
+    whitelistBranches,
+    matchStrings ?? []
+  );
+  const branchHoldingsAboveThreshold =
+    getInstantLoanBranchHoldingsAboveThreshold(
+      instantLoanBranchHoldings,
+      threshold
+    );
+
+  if (!enabled || branchHoldingsAboveThreshold.length === 0) {
+    return null;
+  }
+
+  return (
+    <InstantLoan
+      manifestation={manifestation}
+      instantLoanBranchHoldings={branchHoldingsAboveThreshold}
+    />
+  );
+};
+
+type OtherEditionPromoProps = {
+  work: Work;
+  physicalAvailability: Loadable<AvailabilityV3[]>;
+  /** The manifestations that are being reserved. */
+  currentPids: Pid[];
+};
+
+/**
+ * Tells that another edition of a nonfiction work has a shorter queue. The
+ * editions of fiction are reserved together, so there it would say nothing.
+ */
+const OtherEditionPromo = ({
+  work,
+  physicalAvailability,
+  currentPids
+}: OtherEditionPromoProps) => {
+  const t = useText();
+  const otherEdition = getLeastReservedOtherManifestation({
+    manifestations: work.manifestations.all,
+    availabilityRecords:
+      physicalAvailability.status === "loaded" ? physicalAvailability.data : [],
+    currentPids
+  });
+
+  if (materialIsFiction(work) || !otherEdition) {
+    return null;
+  }
+
+  return (
+    <PromoBar
+      classNames="px-35"
+      sticky
+      type="info"
+      text={t("materialIsAvailableInAnotherEditionText", {
+        placeholders: {
+          "@title": getManifestationTitle(otherEdition),
+          "@authorAndYear": getAuthorLine(otherEdition, t) ?? "",
+          "@reservations": otherEdition.reservations
+        }
+      })}
+    />
+  );
+};
+
 type ReservationModalProps = {
   modalId: string;
   selectedManifestations: NonEmptyArray<Manifestation>;
@@ -142,14 +294,6 @@ export const ReservationModalBody = ({
     "reservation",
     configuration
   );
-  const {
-    matchStrings: instantLoanMatchStrings,
-    threshold: instantLoanThreshold,
-    enabled: instantLoanEnabled
-  } = config<InstantLoanConfigType>("instantLoanConfig", {
-    transformer: "jsonParse"
-  });
-
   const branches = config<AgencyBranch[]>("branchesConfig", {
     transformer: "jsonParse"
   });
@@ -187,8 +331,7 @@ export const ReservationModalBody = ({
     return null;
   }
   const holdingsData = holdings.data;
-  const { stockCount, reservationCount } =
-    getStockAndReservationCounts(holdingsData);
+  const { stockCount } = getStockAndReservationCounts(holdingsData);
   const reservation = resolvePhysicalReservation({
     manifestations: selectedManifestations,
     availability: physicalAvailability,
@@ -202,13 +345,6 @@ export const ReservationModalBody = ({
   });
   const manifestationsToReserve =
     submit.kind === "fbs" ? submit.manifestations : [];
-  const otherManifestationPreferred = getLeastReservedOtherManifestation({
-    manifestations: work.manifestations.all,
-    availabilityRecords:
-      physicalAvailability.status === "loaded" ? physicalAvailability.data : [],
-    currentPids: allPids
-  });
-  const authorLine = getAuthorLine(selectedManifestations[0], t);
   const interestPeriods = config<Periods>("interestPeriodsConfig", {
     transformer: "jsonParse"
   });
@@ -295,40 +431,11 @@ export const ReservationModalBody = ({
     }
   };
 
-  const renderAvailabilityText = () => {
-    switch (submit.kind) {
-      case "open-order":
-        return t("reservableFromAnotherLibraryExtraInfoText");
-      case "missing-email":
-        return t("reservableFromAnotherLibraryMissingEmailText");
-      case "fbs":
-      case "not-possible":
-        return (
-          <StockAndReservationInfo
-            stockCount={stockCount}
-            reservationCount={reservationCount}
-          />
-        );
-    }
-  };
-
   const manifestation = manifestationsToReserve[0] ?? selectedManifestations[0];
   const editionText =
     !materialIsFiction(work) || manifestationsToReserve.length === 1
       ? manifestation.edition?.summary
       : t("firstAvailableEditionText");
-
-  const instantLoanBranchHoldings = getInstantLoanBranchHoldings(
-    holdingsData[0].holdings,
-    whitelistBranches,
-    instantLoanMatchStrings ?? []
-  );
-
-  const instantLoanBranchHoldingsAboveThreshold =
-    getInstantLoanBranchHoldingsAboveThreshold(
-      instantLoanBranchHoldings,
-      instantLoanThreshold
-    );
 
   const showsForm =
     submission.kind === "not-submitted" ||
@@ -341,23 +448,19 @@ export const ReservationModalBody = ({
     <>
       {showsForm && (
         <section className="reservation-modal">
-          <header className="reservation-modal-header">
-            <Cover ids={[manifestation.pid]} size="medium" animate />
-            <div className="reservation-modal-description">
-              <div className="reservation-modal-tag">{materialType}</div>
-              <h2 className="text-header-h2 mt-22 mb-8">
-                {getManifestationTitle(manifestation)}
-                {selectedPeriodical && ` ${selectedPeriodical.displayText}`}
-              </h2>
-              {authorLine && (
-                <p className="text-body-medium-regular">{authorLine}</p>
-              )}
-            </div>
-          </header>
+          <ReservationHeader
+            manifestation={manifestation}
+            creditedManifestation={selectedManifestations[0]}
+            materialType={materialType}
+            selectedPeriodical={selectedPeriodical}
+          />
           <div>
             <div className="reservation-modal-submit">
               <MaterialAvailabilityTextParagraph>
-                {renderAvailabilityText()}
+                <ReservationAvailabilityText
+                  submit={submit}
+                  holdings={holdingsData}
+                />
               </MaterialAvailabilityTextParagraph>
               <Button
                 dataCy="reservation-modal-submit-button"
@@ -371,15 +474,11 @@ export const ReservationModalBody = ({
               />
             </div>
             <div className="reservation-modal-list">
-              {instantLoanEnabled &&
-                instantLoanBranchHoldingsAboveThreshold.length > 0 && (
-                  <InstantLoan
-                    manifestation={manifestation}
-                    instantLoanBranchHoldings={
-                      instantLoanBranchHoldingsAboveThreshold
-                    }
-                  />
-                )}
+              <InstantLoanOffer
+                manifestation={manifestation}
+                holdings={holdingsData[0].holdings}
+                whitelistBranches={whitelistBranches}
+              />
               <ReservationFormListItem
                 icon={Various}
                 title={t("editionText")}
@@ -388,23 +487,11 @@ export const ReservationModalBody = ({
                 changeHandler={onSwitchEdition}
                 buttonAriaLabel={t("editionSwitchButtonChangeText")}
               />
-              {!materialIsFiction(work) && otherManifestationPreferred && (
-                <PromoBar
-                  classNames="px-35"
-                  sticky
-                  type="info"
-                  text={t("materialIsAvailableInAnotherEditionText", {
-                    placeholders: {
-                      "@title": getManifestationTitle(
-                        otherManifestationPreferred
-                      ),
-                      "@authorAndYear":
-                        getAuthorLine(otherManifestationPreferred, t) ?? "",
-                      "@reservations": otherManifestationPreferred.reservations
-                    }
-                  })}
-                />
-              )}
+              <OtherEditionPromo
+                work={work}
+                physicalAvailability={physicalAvailability}
+                currentPids={allPids}
+              />
               <UserListItems
                 whitelistBranches={whitelistBranches}
                 patron={patron}

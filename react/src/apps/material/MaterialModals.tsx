@@ -27,6 +27,7 @@ import {
   canActAsPatron,
   getPatronOfSession,
   PatronSession,
+  ArticleAccess,
   Residency,
   resolveArticleAccess
 } from "../../core/utils/helpers/patron-session";
@@ -34,11 +35,150 @@ import { closeModals, selectOpenModalIds } from "../../core/modal.slice";
 import { useModalButtonHandler } from "../../core/utils/modal";
 import { Patron, Work } from "../../core/utils/types/entities";
 import { useUrls } from "../../core/utils/url";
+import { PeriodicalEdition } from "../../components/material/periodical/helper";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
 import { IssueSelection } from "./useSelectedIssue";
 
 type ModalAccess =
   { kind: "allowed"; patron: Patron | null } | { kind: "denied" };
+
+/**
+ * Whether the modal that carries an action out can be shown to the visitor,
+ * and the patron it then acts for.
+ */
+const resolveModalAccess = ({
+  action,
+  session,
+  articleAccess
+}: {
+  action: MaterialAction;
+  session: PatronSession;
+  articleAccess: ArticleAccess;
+}): ModalAccess => {
+  switch (action.kind) {
+    case "reserve-physical":
+      return canActAsPatron(session)
+        ? { kind: "allowed", patron: session.patron }
+        : { kind: "denied" };
+    case "order-digital-article":
+    case "read-retriever-article":
+      return articleAccess.kind === "granted"
+        ? { kind: "allowed", patron: articleAccess.patron }
+        : { kind: "denied" };
+    case "loan-digital":
+    case "open-external-link":
+    case "unavailable":
+      return { kind: "allowed", patron: getPatronOfSession(session) };
+  }
+};
+
+/**
+ * The action behind "reserve the first available edition": every edition of
+ * the material type the reservation is for. Without a reservation being
+ * switched it is the header's action.
+ */
+const resolveFirstAvailableAction = ({
+  work,
+  headerAction,
+  reservationBeingSwitched
+}: {
+  work: Work;
+  headerAction: MaterialAction;
+  reservationBeingSwitched: MaterialActionOf<"reserve-physical"> | null;
+}) => {
+  if (!reservationBeingSwitched) {
+    return headerAction;
+  }
+
+  const manifestationsByMaterialType = divideManifestationsByMaterialType(
+    work.manifestations.all
+  );
+  const materialType = getMaterialType(reservationBeingSwitched.manifestations);
+
+  return resolveMaterialAction(
+    manifestationsByMaterialType[materialType] ??
+      reservationBeingSwitched.manifestations
+  );
+};
+
+type ActionModalsProps = {
+  action: MaterialAction;
+  access: ModalAccess;
+  work: Work;
+  residency: Residency;
+  physicalAvailability: Loadable<AvailabilityV3[]>;
+  selectedIssue: PeriodicalEdition | null;
+  onSelectIssue: (issue: PeriodicalEdition) => void;
+  onSwitchEdition: (reservation: MaterialActionOf<"reserve-physical">) => void;
+};
+
+/** The modals that carry one action out. */
+const ActionModals: FC<ActionModalsProps> = ({
+  action,
+  access,
+  work,
+  residency,
+  physicalAvailability,
+  selectedIssue,
+  onSelectIssue,
+  onSwitchEdition
+}) => {
+  const patron = access.kind === "allowed" ? access.patron : null;
+
+  switch (action.kind) {
+    // Finding the material on the shelf is open to everyone.
+    case "reserve-physical":
+      return (
+        <ReservationFindOnShelfModals
+          action={action}
+          patron={patron}
+          physicalAvailability={physicalAvailability}
+          selectedIssue={selectedIssue}
+          onSelectIssue={onSelectIssue}
+          onSwitchEdition={() => onSwitchEdition(action)}
+          work={work}
+        />
+      );
+
+    case "loan-digital":
+      return (
+        <OnlineInternalModal
+          modalId={getModalIdOfAction(action)}
+          workId={work.workId}
+          loanableManifestation={action.loanableManifestation}
+          patron={patron}
+        />
+      );
+
+    case "order-digital-article":
+      return (
+        access.kind === "allowed" && (
+          <DigitalModal
+            modalId={getModalIdOfAction(action)}
+            pid={action.manifestation.pid}
+            workId={work.workId}
+            patronEmail={patron?.emailAddress ?? ""}
+          />
+        )
+      );
+
+    case "read-retriever-article":
+      return (
+        access.kind === "allowed" && (
+          <RetrieverModal
+            modalId={getModalIdOfAction(action)}
+            manifestation={action.manifestation}
+            retrieverId={action.retrieverId}
+            residency={residency}
+          />
+        )
+      );
+
+    case "open-external-link":
+    case "unavailable":
+      return null;
+  }
+};
 
 type MaterialModalsProps = {
   work: Work;
@@ -64,7 +204,6 @@ const MaterialModals: FC<MaterialModalsProps> = ({
   physicalAvailability,
   issueSelection
 }) => {
-  const { workId } = work;
   const u = useUrls();
   const authUrl = u("authUrl");
   const dispatch = useDispatch();
@@ -74,27 +213,11 @@ const MaterialModals: FC<MaterialModalsProps> = ({
   const [reservationBeingSwitched, setReservationBeingSwitched] =
     useState<MaterialActionOf<"reserve-physical"> | null>(null);
 
-  // "Reserve the first available edition" reserves every edition of the
-  // material type the reservation is for.
-  const getFirstAvailableAction = () => {
-    if (!reservationBeingSwitched) {
-      return headerAction;
-    }
-
-    const manifestationsByMaterialType = divideManifestationsByMaterialType(
-      work.manifestations.all
-    );
-    const materialType = getMaterialType(
-      reservationBeingSwitched.manifestations
-    );
-
-    return resolveMaterialAction(
-      manifestationsByMaterialType[materialType] ??
-        reservationBeingSwitched.manifestations
-    );
-  };
-  const firstAvailableAction = getFirstAvailableAction();
-
+  const firstAvailableAction = resolveFirstAvailableAction({
+    work,
+    headerAction,
+    reservationBeingSwitched
+  });
   const editionActions = editions.map(({ action }) => action);
   const actions = [headerAction, firstAvailableAction, ...editionActions];
   // A closed modal shows nothing, so only the open ones are rendered - and
@@ -109,26 +232,8 @@ const MaterialModals: FC<MaterialModalsProps> = ({
         );
 
   const articleAccess = resolveArticleAccess({ session, residency });
-
-  // Whether the modal that carries the action out can be shown to the
-  // visitor, and the patron it then acts for.
-  const resolveModalAccess = (action: MaterialAction): ModalAccess => {
-    switch (action.kind) {
-      case "reserve-physical":
-        return canActAsPatron(session)
-          ? { kind: "allowed", patron: session.patron }
-          : { kind: "denied" };
-      case "order-digital-article":
-      case "read-retriever-article":
-        return articleAccess.kind === "granted"
-          ? { kind: "allowed", patron: articleAccess.patron }
-          : { kind: "denied" };
-      case "loan-digital":
-      case "open-external-link":
-      case "unavailable":
-        return { kind: "allowed", patron: getPatronOfSession(session) };
-    }
-  };
+  const getModalAccess = (action: MaterialAction) =>
+    resolveModalAccess({ action, session, articleAccess });
 
   // A modal the visitor may not see can still be open, when a link names it.
   // It is closed again, so the page is not left locked behind nothing.
@@ -137,7 +242,7 @@ const MaterialModals: FC<MaterialModalsProps> = ({
     ? actionsWithOpenModal.flatMap((action) => {
         const modalId = getModalIdOfAction(action);
         const isOpen = modalId !== null && openModalIds.includes(modalId);
-        const isDenied = resolveModalAccess(action).kind === "denied";
+        const isDenied = getModalAccess(action).kind === "denied";
 
         return isOpen && isDenied ? [modalId] : [];
       })
@@ -159,76 +264,23 @@ const MaterialModals: FC<MaterialModalsProps> = ({
     }
   };
 
-  const renderModals = (action: MaterialAction) => {
-    const access = resolveModalAccess(action);
-    const patron = access.kind === "allowed" ? access.patron : null;
-
-    switch (action.kind) {
-      // Finding the material on the shelf is open to everyone.
-      case "reserve-physical":
-        return (
-          <ReservationFindOnShelfModals
-            action={action}
-            patron={patron}
-            physicalAvailability={physicalAvailability}
-            selectedIssue={issueSelection.getIssueOf(action)}
-            onSelectIssue={(issue) =>
-              issueSelection.selectIssueOf(action, issue)
-            }
-            onSwitchEdition={() => {
-              setReservationBeingSwitched(action);
-              open(editionSwitchModalId());
-            }}
-            work={work}
-          />
-        );
-
-      case "loan-digital":
-        return (
-          <OnlineInternalModal
-            modalId={getModalIdOfAction(action)}
-            workId={workId}
-            loanableManifestation={action.loanableManifestation}
-            patron={patron}
-          />
-        );
-
-      case "order-digital-article":
-        return (
-          access.kind === "allowed" && (
-            <DigitalModal
-              modalId={getModalIdOfAction(action)}
-              pid={action.manifestation.pid}
-              workId={workId}
-              patronEmail={patron?.emailAddress ?? ""}
-            />
-          )
-        );
-
-      case "read-retriever-article":
-        return (
-          access.kind === "allowed" && (
-            <RetrieverModal
-              modalId={getModalIdOfAction(action)}
-              manifestation={action.manifestation}
-              retrieverId={action.retrieverId}
-              residency={residency}
-            />
-          )
-        );
-
-      case "open-external-link":
-      case "unavailable":
-        return null;
-    }
-  };
-
   return (
     <>
       {actionsWithOpenModal.map((action) => (
-        <React.Fragment key={getMaterialActionKey(action)}>
-          {renderModals(action)}
-        </React.Fragment>
+        <ActionModals
+          key={getMaterialActionKey(action)}
+          action={action}
+          access={getModalAccess(action)}
+          work={work}
+          residency={residency}
+          physicalAvailability={physicalAvailability}
+          selectedIssue={issueSelection.getIssueOf(action)}
+          onSelectIssue={(issue) => issueSelection.selectIssueOf(action, issue)}
+          onSwitchEdition={(reservation) => {
+            setReservationBeingSwitched(reservation);
+            open(editionSwitchModalId());
+          }}
+        />
       ))}
       <EditionSwitchModal
         work={work}
