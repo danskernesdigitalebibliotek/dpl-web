@@ -11,9 +11,6 @@ describes the scope. In short:
 - What the linters enforce is not repeated here. The rules are in
   `eslint.config.mjs`, `.stylelintrc` and `.prettierrc` in `design-system/`.
   `task dev:lint` runs them and `task dev:format` fixes what can be fixed.
-- How the design system works is described in [the README](./README.md) and
-  the topic docs in this folder, and the reasoning behind decisions in the
-  ADRs in `architecture/`.
 
 Not all older code follows these rules yet. New code must.
 
@@ -21,14 +18,16 @@ Not all older code follows these rules yet. New code must.
 
 The other projects use the design system's CSS with their own markup, so the
 class names are the contract. Renaming or removing a class is a breaking
-change for them. The markup in the stories is only used in Storybook and its
-visual regression tests.
+change for them.
+
+The markup in the design system is there to test the styling. React and the
+CMS have no visual regression tests of their own, so the stories are where the
+CSS they use is tested.
 
 ## Naming
 
-- Name components as the designers have named them in Figma.
-- Start the title of a story with "Library" or "Blocks", and use `/` to divide
-  it into folders, e.g. `Library / Buttons / Button`.
+Start the title of a story with "Library" or "Blocks", and use `/` to divide it
+into folders, e.g. `Library / Buttons / Button`.
 
 ## SCSS
 

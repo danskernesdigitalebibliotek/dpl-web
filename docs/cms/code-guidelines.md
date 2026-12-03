@@ -11,8 +11,6 @@ describes the scope. In short:
 * What the linters enforce is not repeated here. The rules are in `.phpcs.xml`,
   `phpstan.neon.dist`, `.twig-cs-fixer.php`, `eslint.config.mjs` and
   `.prettierrc.json` in `cms/`, and `task dev:format` runs them.
-* How the CMS works is described in the topic docs in this folder, and the
-  reasoning behind decisions in [`architecture/`](./architecture/README.md).
 
 ## Coding standards
 

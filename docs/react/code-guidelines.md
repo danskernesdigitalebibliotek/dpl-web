@@ -13,9 +13,6 @@ describes the scope. In short:
   `task dev:lint` runs them and `task dev:format` fixes what can be fixed.
   [ADR-009](./architecture/adr-009-remove-airbnb-lint-rules.md) describes the
   choice of rules.
-- How the apps work is described in [the README](./README.md) and the topic
-  docs in this folder, and the reasoning behind decisions in
-  [`architecture/`](./architecture/README.md).
 
 ## Coding standards
 

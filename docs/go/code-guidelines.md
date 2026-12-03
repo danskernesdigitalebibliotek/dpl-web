@@ -11,9 +11,6 @@ describes the scope. In short:
 - What the linters enforce is not repeated here. The rules are in
   `eslint.config.mjs` and `.prettierrc` in `go/`. `pnpm run lint` and
   `pnpm run format:check` run them.
-- How GO works is described in [the README](./README.md) and the topic docs in
-  this folder, and the reasoning behind decisions in the ADRs in
-  `architecture/`.
 
 ## Language
 
