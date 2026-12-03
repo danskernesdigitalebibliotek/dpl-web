@@ -1,0 +1,11 @@
+uuid: 962d0261-44fc-4ba7-a93f-5410958d4bb8
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.with_images
+label: 'With images'
+description: ''
+targetEntityType: paragraph
+cache: true
