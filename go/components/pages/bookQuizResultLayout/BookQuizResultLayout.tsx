@@ -2,7 +2,6 @@ import React from "react"
 
 import BookQuizBurst from "@/components/shared/bookQuizModal/BookQuizBurst"
 import BookQuizWatermark from "@/components/shared/bookQuizModal/BookQuizWatermark"
-import OpenBookQuizButton from "@/components/shared/bookQuizModal/OpenBookQuizButton"
 import {
   QUIZ_COLOR_CLASSES,
   QUIZ_EMPTY_COLOR_CLASSES,
@@ -12,6 +11,7 @@ import { type TBookQuizProfile, getBookQuizColor } from "@/lib/book-quiz/profile
 import { cn } from "@/lib/helpers/helper.cn"
 
 import BookQuizSections from "./BookQuizSections"
+import OpenBookQuizButton from "./OpenBookQuizButton"
 import { getHeroEmojis, getHeroTexts } from "./helper"
 
 type TBookQuizResultLayoutProps = {
