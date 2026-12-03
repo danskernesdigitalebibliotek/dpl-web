@@ -1,7 +1,8 @@
 import CreateIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Create.svg";
 import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Receipt.svg";
 import VariousIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { parseAsString, useQueryStates } from "nuqs";
 import { useDeepCompareEffect, useUpdateEffect } from "react-use";
 import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
 import MaterialDescription from "../../components/material/MaterialDescription";
@@ -17,10 +18,6 @@ import {
   usePageStatistics
 } from "../../core/statistics/useStatistics";
 import { getAllFaustIds, getWorkPid } from "../../core/utils/helpers/general";
-import {
-  getUrlQueryParam,
-  setQueryParametersInUrl
-} from "../../core/utils/helpers/url";
 import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { useText } from "../../core/utils/text";
 import { Manifestation, Work } from "../../core/utils/types/entities";
@@ -28,13 +25,12 @@ import { WorkId } from "../../core/utils/types/ids";
 import { useGetWork } from "../../core/utils/useGetWork";
 import { useEditionSwitch } from "../../core/utils/useEditionSwitch";
 import {
-  divideManifestationsByMaterialType,
-  getBestMaterialTypeForWork,
   getDetailsListData,
   getManifestationChildrenOrAdults,
   getManifestationsOrderByTypeAndYear,
   isParallelReservation,
-  getDisclosureOpenStatesFromUrl
+  getDisclosureOpenStatesFromUrl,
+  resolveMaterialSelection
 } from "./helper";
 import MaterialDisclosure from "./MaterialDisclosure";
 import ArticleModals from "./ArticleModals";
@@ -50,14 +46,27 @@ export interface MaterialProps {
   wid: WorkId;
 }
 
+const materialSelectionSearchParams = {
+  type: parseAsString
+};
+
 const Material: React.FC<MaterialProps> = ({ wid }) => {
   const t = useText();
-  const [selectedManifestations, setSelectedManifestations] = useState<
-    Manifestation[] | null
-  >(null);
+  const [requestedSelection, setRequestedSelection] = useQueryStates(
+    materialSelectionSearchParams
+  );
   const [selectedPeriodical, setSelectedPeriodical] =
     useState<PeriodicalEdition | null>(null);
   const { data, isLoading, workType } = useGetWork(wid);
+  const materialSelection = useMemo(
+    () =>
+      data?.work
+        ? resolveMaterialSelection(data.work as Work, requestedSelection)
+        : null,
+    [data, requestedSelection]
+  );
+  const selectedMaterialType = materialSelection?.materialType ?? null;
+  const selectedManifestations = materialSelection?.manifestations ?? null;
   const { data: userData } = usePatronData();
   const { updatePageStatistics } = usePageStatistics();
   const { collectPageStatistics } = useCollectPageStatistics();
@@ -68,7 +77,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
 
   useUpdateEffect(() => {
     updatePageStatistics({ waitTime: 2500 });
-  }, [selectedManifestations, selectedPeriodical]);
+  }, [selectedMaterialType, selectedPeriodical]);
 
   useDeepCompareEffect(() => {
     if (data?.work?.genreAndForm) {
@@ -109,28 +118,15 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
+  // Write a fallback selection back, so the URL always names what is shown.
   useEffect(() => {
-    if (!data?.work) return;
-    const { work } = data as { work: Work };
-
-    const urlType = getUrlQueryParam("type");
-    const manifestationsByMaterialType = divideManifestationsByMaterialType(
-      work.manifestations.all
-    );
-
-    const urlTypeIsPresentInManifestations =
-      urlType && manifestationsByMaterialType[urlType]?.length > 0;
-
-    if (urlTypeIsPresentInManifestations) {
-      // Use the type from the URL if it's present in the manifestations
-      setSelectedManifestations(manifestationsByMaterialType[urlType]);
-    } else {
-      // Otherwise, fallback to the best material type for the work
-      const bestMaterialType = getBestMaterialTypeForWork(work);
-      setSelectedManifestations(manifestationsByMaterialType[bestMaterialType]);
-      setQueryParametersInUrl({ type: bestMaterialType });
+    if (
+      selectedMaterialType &&
+      selectedMaterialType !== requestedSelection.type
+    ) {
+      setRequestedSelection({ type: selectedMaterialType });
     }
-  }, [data]);
+  }, [selectedMaterialType, requestedSelection.type, setRequestedSelection]);
 
   // We need availability in order to show availability text under action buttons
   const { isAvailable, isLoading: isAvailabilityLoading } = useAvailabilityData(
@@ -149,7 +145,12 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
 
   useScrollToLocation([data?.work, isAvailabilityLoading]);
 
-  if (isLoading || !data?.work || !selectedManifestations) {
+  if (
+    isLoading ||
+    !data?.work ||
+    !selectedMaterialType ||
+    !selectedManifestations
+  ) {
     return <MaterialSkeleton />;
   }
 
@@ -175,7 +176,10 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
           wid={wid}
           work={work}
           selectedManifestations={selectedManifestations}
-          setSelectedManifestations={setSelectedManifestations}
+          selectedMaterialType={selectedMaterialType}
+          onSelectMaterialType={(materialType) =>
+            setRequestedSelection({ type: materialType })
+          }
           selectedPeriodical={selectedPeriodical}
           selectPeriodicalHandler={setSelectedPeriodical}
           isGlobalMaterial={workType === "global"}

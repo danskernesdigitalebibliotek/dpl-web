@@ -34,7 +34,8 @@ interface MaterialHeaderProps {
   wid: WorkId;
   work: Work;
   selectedManifestations: Manifestation[];
-  setSelectedManifestations: (manifestations: Manifestation[]) => void;
+  selectedMaterialType: string;
+  onSelectMaterialType: (materialType: string) => void;
   selectedPeriodical: PeriodicalEdition | null;
   selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void;
   children: React.ReactNode;
@@ -50,7 +51,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   },
   work,
   selectedManifestations,
-  setSelectedManifestations,
+  selectedMaterialType,
+  onSelectMaterialType,
   selectedPeriodical,
   selectPeriodicalHandler,
   children,
@@ -139,8 +141,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
                 cursorPointer
                 workId={wid}
                 manifestations={manifestations}
-                selectedManifestations={selectedManifestations}
-                setSelectedManifestations={setSelectedManifestations}
+                selectedMaterialType={selectedMaterialType}
+                onSelectMaterialType={onSelectMaterialType}
               />
             )}
           </div>
