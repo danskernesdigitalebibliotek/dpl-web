@@ -1,0 +1,706 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 95e23ae7-bd28-4f6e-91d0-00ebc9239485
+  bundle: page
+  default_langcode: da
+  depends:
+    982e0d87-f6b8-4b84-8de8-c8c8bcfef557: node
+    2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1: node
+    479ad4da-b402-4eab-801f-0d3db375df1c: node
+    d7698885-e81c-4bec-888f-71c786201b96: node
+    b0db20b5-da9c-4ac2-8272-6ad133ca66c3: node
+    33a56f4a-fa42-42e1-9097-84f759bbbe4c: node
+    2929bb32-bbf4-4b5d-975b-7c24a3ae949b: taxonomy_term
+    a6ad2b81-5337-4f46-be41-f1e6d4a201df: taxonomy_term
+    f48c7989-9b9d-4832-b251-3325673047f0: taxonomy_term
+    530a56a6-63fe-42c1-9240-21c2429a1fca: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Eksempel: Navigation med teaserbilleder'
+  created:
+    -
+      value: 1796302164
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  bnf_state:
+    -
+      value: 0
+  entity_clone_template_active:
+    -
+      value: false
+  path:
+    -
+      alias: /eksempel-navigation-med-teaserbilleder
+      langcode: und
+      pathauto: 0
+  field_paragraphs:
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: a21eab0f-b430-4c68-bd95-bc1c33acb56b
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302893
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – med billeder, 1 element'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 95756dec-6dd0-4bb3-93b7-7d8bca0d0b1b
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302893
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – med billeder, 2 elementer'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 1bdae3d4-c345-47a8-8206-b988c675fe78
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302893
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – med billeder, 3 elementer'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 74054684-03c6-40f0-9235-3ea136c57fb2
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302893
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – uden billeder, 1 element'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 3322f285-10e5-4499-a980-f8c1c24b0248
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302893
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – uden billeder, 2 elementer'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 50b2e59d-450e-4e23-8721-c23f2a127590
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302893
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – uden billeder, 3 elementer'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 686709a6-160d-4ae7-8d33-20c0e00b4254
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302164
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: d7698885-e81c-4bec-888f-71c786201b96
+            -
+              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – med billeder'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: b6ab1c94-fa1c-4299-b743-633f4592ac8c
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302164
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: d7698885-e81c-4bec-888f-71c786201b96
+            -
+              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: false
+          field_title:
+            -
+              value: 'Navigationskomponent – med billeder, uden undertekster'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: e034ba1d-1c02-4ddd-affc-233651c3ec89
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302164
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: d7698885-e81c-4bec-888f-71c786201b96
+            -
+              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – uden billeder'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 2acc0e38-e2bc-4ba0-b551-fc465be8264d
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302345
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: d7698885-e81c-4bec-888f-71c786201b96
+            -
+              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: false
+          field_title:
+            -
+              value: 'Navigationskomponent – uden billeder og undertekster'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 4d9205f2-e03b-4ed6-86e4-6b7eae1c77e8
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302164
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: 2929bb32-bbf4-4b5d-975b-7c24a3ae949b
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Sidebørn – med billeder'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: dc6e47ad-ce79-4835-aa63-2d39eb970940
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302345
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: 2929bb32-bbf4-4b5d-975b-7c24a3ae949b
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: false
+          field_title:
+            -
+              value: 'Sidebørn – med billeder, uden undertekster'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 6a3032a8-cd4d-4da2-9701-6cbd9e10acd4
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302164
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: 2929bb32-bbf4-4b5d-975b-7c24a3ae949b
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Sidebørn – uden billeder'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: a455ab39-efc3-4c46-943c-8bfd6e317c32
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796302345
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: 2929bb32-bbf4-4b5d-975b-7c24a3ae949b
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: false
+          field_title:
+            -
+              value: 'Sidebørn – uden billeder og undertekster'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 38b46c67-cec5-4f3c-82ec-70d3c71e81fb
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796303131
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: a6ad2b81-5337-4f46-be41-f1e6d4a201df
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Sidebørn – med billeder, 1 element'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 40eb23f6-e75c-47e2-9580-f948c47e69f8
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796303131
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: f48c7989-9b9d-4832-b251-3325673047f0
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Sidebørn – med billeder, 3 elementer'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 1d45a78e-14f7-4128-8e9c-65eebe05e32d
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796303131
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: 530a56a6-63fe-42c1-9240-21c2429a1fca
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Sidebørn – med billeder, 4 elementer'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: fc1abd37-da80-4d06-b76e-777bee45d0d1
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796303131
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: a6ad2b81-5337-4f46-be41-f1e6d4a201df
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Sidebørn – uden billeder, 1 element'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 43106d9b-e507-4df6-847f-75c9e4ff2659
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796303131
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: f48c7989-9b9d-4832-b251-3325673047f0
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Sidebørn – uden billeder, 3 elementer'
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 81c0b35b-51e5-41f1-a749-77b61c74e9e8
+          bundle: breadcrumb_children
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796303131
+          behavior_settings:
+            -
+              value: {  }
+          field_breadcrumb_target:
+            -
+              entity: 530a56a6-63fe-42c1-9240-21c2429a1fca
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Sidebørn – uden billeder, 4 elementer'
+  field_publication_date:
+    -
+      value: '2026-12-03'
