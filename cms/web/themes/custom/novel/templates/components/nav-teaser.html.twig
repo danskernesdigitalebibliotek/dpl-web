@@ -1,11 +1,32 @@
-<article {{ attributes.addClass('nav-teaser') }}>
-  <a href="{{ url }}">
+{%
+  set classes = [
+    'nav-teaser',
+    show_media ? 'nav-teaser--with-media' : '',
+  ]
+%}
+
+<article {{ attributes.addClass(classes) }}>
+  <a href="{{ url }}" class="nav-teaser__link">
+    {% if show_media %}
+      {# The title names the link, so the image is decorative here. #}
+      <figure class="nav-teaser__media" aria-hidden="true">
+        {{ include('@novel/components/media-container.html.twig'
+          , {
+          attributes: create_attribute(),
+          media: media,
+          has_media: has_media,
+        }, false) }}
+      </figure>
+    {% endif %}
+
     <h3 class="nav-teaser__title">{{ title }}</h3>
 
     {% if subtitle %}
       <p class="nav-teaser__subtitle">{{ subtitle }}</p>
     {% endif %}
 
-    {{ source(baseIconPath ~ '/arrow-ui/icon-arrow-ui-nav.svg') }}
+    <span class="nav-teaser__arrow">
+      {{ source(baseIconPath ~ '/arrow-ui/icon-arrow-ui-nav.svg') }}
+    </span>
   </a>
 </article>
