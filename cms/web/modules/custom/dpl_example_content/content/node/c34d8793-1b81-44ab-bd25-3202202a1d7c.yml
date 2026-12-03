@@ -1,0 +1,54 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: c34d8793-1b81-44ab-bd25-3202202a1d7c
+  bundle: page
+  default_langcode: da
+  depends:
+    f48c7989-9b9d-4832-b251-3325673047f0: taxonomy_term
+    aba3cea8-cee5-42c1-a152-e30c2ab135e2: media
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: Brætspilsaften
+  created:
+    -
+      value: 1796303131
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  bnf_state:
+    -
+      value: 0
+  entity_clone_template_active:
+    -
+      value: false
+  path:
+    -
+      alias: /braetspilsaften
+      langcode: und
+      pathauto: 1
+  field_breadcrumb_parent:
+    -
+      entity: f48c7989-9b9d-4832-b251-3325673047f0
+  field_publication_date:
+    -
+      value: '2026-12-03'
+  field_subtitle:
+    -
+      value: 'Prøv nye spil sammen med andre spilleglade.'
+  field_teaser_image:
+    -
+      entity: aba3cea8-cee5-42c1-a152-e30c2ab135e2
