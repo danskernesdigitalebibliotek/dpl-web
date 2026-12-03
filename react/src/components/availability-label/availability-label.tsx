@@ -9,7 +9,7 @@ import { getParentAvailabilityLabelClass } from "./helper";
 import AvailabilityLabelInside from "./availability-label-inside";
 import { useAvailabilityStatus } from "./useAvailabilityStatus";
 
-export type AvailabilityLabelViewProps = {
+type AvailabilityLabelViewProps = {
   manifestText: string;
   status: AvailabilityStatus;
   selected?: boolean;
@@ -21,7 +21,7 @@ export type AvailabilityLabelViewProps = {
 };
 
 /** A material type label showing an availability that is already known. */
-export const AvailabilityLabelView: React.FC<AvailabilityLabelViewProps> = ({
+const AvailabilityLabelView: React.FC<AvailabilityLabelViewProps> = ({
   manifestText,
   status,
   selected = false,

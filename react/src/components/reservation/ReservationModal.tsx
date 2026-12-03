@@ -2,6 +2,7 @@ import React from "react";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
 import { Manifestation, Patron, Work } from "../../core/utils/types/entities";
+import { FaustId } from "../../core/utils/types/ids";
 import { AvailabilityV3 } from "../../core/fbs/model";
 import { Loadable } from "../../core/utils/helpers/loadable";
 import { NonEmptyArray } from "../../core/utils/helpers/non-empty-array";
@@ -11,6 +12,7 @@ import { ReservationModalBody } from "./ReservationModalBody";
 export type ReservationModalProps = {
   modalId: string;
   selectedManifestations: NonEmptyArray<Manifestation>;
+  faustIds: FaustId[];
   selectedPeriodical: PeriodicalEdition | null;
   physicalAvailability: Loadable<AvailabilityV3[]>;
   patron: Patron;
@@ -22,6 +24,7 @@ export type ReservationModalProps = {
 const ReservationModal = ({
   modalId,
   selectedManifestations,
+  faustIds,
   selectedPeriodical,
   physicalAvailability,
   patron,
@@ -44,6 +47,7 @@ const ReservationModal = ({
       <ReservationModalBody
         modalId={modalId}
         selectedManifestations={selectedManifestations}
+        faustIds={faustIds}
         selectedPeriodical={selectedPeriodical}
         physicalAvailability={physicalAvailability}
         patron={patron}

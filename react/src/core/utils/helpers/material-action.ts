@@ -10,7 +10,11 @@ import {
   DigitalLoanableManifestation,
   getDigitalLoanableManifestation
 } from "./digital-loanable-manifestation";
-import { getAllFaustIds, inStableOrder } from "./general";
+import {
+  convertPostIdToFaustId,
+  getAllFaustIds,
+  inStableOrder
+} from "./general";
 import { isUrlValid } from "./url";
 import {
   getAccessesOfType,
@@ -69,6 +73,15 @@ export type MaterialActionOf<Kind extends MaterialAction["kind"]> = Extract<
 
 /** One edition of a work, and what a patron can do with it. */
 export type Edition = { manifestation: Manifestation; action: MaterialAction };
+
+/**
+ * The record whose issues a periodical is reserved by: that of its first
+ * manifestation. Null for an action that is not reserved by issue.
+ */
+export const getIssueRecordId = (action: MaterialAction): FaustId | null =>
+  action.kind === "reserve-physical" && action.issues !== "none"
+    ? convertPostIdToFaustId(action.manifestations[0].pid)
+    : null;
 
 export const isArticleAction = (action: MaterialAction) =>
   action.kind === "order-digital-article" ||

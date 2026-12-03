@@ -39,7 +39,7 @@ const ReservationFindOnShelfModals: React.FC<
   onSwitchEdition,
   work
 }) => {
-  const { manifestations } = action;
+  const { manifestations, faustIds } = action;
   // A reservation of several editions is presented as one of the work.
   const singleEdition = manifestations.length === 1 ? manifestations[0] : null;
 
@@ -49,6 +49,7 @@ const ReservationFindOnShelfModals: React.FC<
         <ReservationModal
           modalId={getModalIdOfAction(action)}
           selectedManifestations={manifestations}
+          faustIds={faustIds}
           selectedPeriodical={selectedIssue}
           physicalAvailability={physicalAvailability}
           patron={session.patron}
@@ -62,6 +63,7 @@ const ReservationFindOnShelfModals: React.FC<
       <FindOnShelfModal
         modalId={getFindOnShelfModalId(action)}
         manifestations={manifestations}
+        faustIds={faustIds}
         workTitle={
           singleEdition
             ? getManifestationTitle(singleEdition)

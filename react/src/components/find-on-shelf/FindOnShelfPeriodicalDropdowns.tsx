@@ -1,16 +1,12 @@
 import * as React from "react";
-import { FC, useState } from "react";
+import { FC } from "react";
 import Dropdown from "../Dropdown/Dropdown";
 import { HoldingsForBibliographicalRecordLogisticsV1 } from "../../core/fbs/model";
 import {
-  PeriodicalEdition,
-  makePeriodicalEditionsFromHoldings,
-  filterAndSortPeriodicalEditions,
-  selectLatestEditionOfYear,
-  GroupList,
-  handleSelectEdition
+  getIssuePicker,
+  groupIssuesByYear,
+  PeriodicalEdition
 } from "../material/periodical/helper";
-import { groupObjectArrayByProperty } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
 
 export interface FindOnShelfPeriodicalDropdownProps {
@@ -25,72 +21,43 @@ const FindOnShelfPeriodicalDropdown: FC<FindOnShelfPeriodicalDropdownProps> = ({
   selectedPeriodical
 }) => {
   const t = useText();
-  const periodicalEditionsBase = makePeriodicalEditionsFromHoldings(
-    manifestationsHoldings[0].holdings
-  );
-  const groupedPeriodicalEditionsBase = groupObjectArrayByProperty(
-    periodicalEditionsBase,
-    "volumeYear"
-  );
+  const {
+    years,
+    selectedYear,
+    volumesOfSelectedYear,
+    selectYear,
+    selectVolume
+  } = getIssuePicker({
+    issuesByYear: groupIssuesByYear(manifestationsHoldings[0].holdings),
+    selectedIssue: selectedPeriodical,
+    onSelectIssue: setSelectedPeriodical
+  });
 
-  const periodicalEditions = filterAndSortPeriodicalEditions(
-    groupedPeriodicalEditionsBase
-  );
-
-  const sortedPeriodicalYears = Object.keys(periodicalEditions).sort();
-
-  const [selectedYear, setSelectedYear] = useState<string>(
-    selectedPeriodical.volumeYear
-  );
-
-  const handleYearSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedYear(event.target.value);
-    selectLatestEditionOfYear(
-      event.target.value,
-      setSelectedPeriodical,
-      periodicalEditions,
-      groupedPeriodicalEditionsBase as GroupList
-    );
-  };
-
-  const handleEditionSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    handleSelectEdition(
-      groupedPeriodicalEditionsBase as GroupList,
-      selectedYear,
-      event.target.value,
-      setSelectedPeriodical
-    );
-  };
-
+  // The dropdowns keep their own value, so they are keyed on the selected
+  // issue to follow it when it is picked somewhere else.
   return (
     <div className="modal-find-on-shelf__periodical-dropdowns">
       <Dropdown
+        key={selectedYear}
         classNames="dropdown--grey-borders"
-        options={sortedPeriodicalYears.map((volumeYear) => ({
-          label: volumeYear,
-          value: volumeYear
-        }))}
+        options={years.map((year) => ({ label: year, value: year }))}
         arrowIcon="chevron"
         defaultValue={selectedYear}
-        handleOnChange={handleYearSelect}
+        handleOnChange={(event) => selectYear(event.target.value)}
         ariaLabel={t("findOnShelfModalPeriodicalYearDropdownText")}
       />
-
-      {selectedYear && (
-        <Dropdown
-          classNames="dropdown--grey-borders"
-          options={periodicalEditions[selectedYear].map(
-            (periodicalEdition) => ({
-              label: periodicalEdition,
-              value: periodicalEdition
-            })
-          )}
-          arrowIcon="chevron"
-          defaultValue={selectedPeriodical.volumeNumber}
-          handleOnChange={handleEditionSelect}
-          ariaLabel={t("findOnShelfModalPeriodicalEditionDropdownText")}
-        />
-      )}
+      <Dropdown
+        key={`${selectedYear}-${selectedPeriodical.volumeNumber}`}
+        classNames="dropdown--grey-borders"
+        options={volumesOfSelectedYear.map((volumeNumber) => ({
+          label: volumeNumber,
+          value: volumeNumber
+        }))}
+        arrowIcon="chevron"
+        defaultValue={selectedPeriodical.volumeNumber}
+        handleOnChange={(event) => selectVolume(event.target.value)}
+        ariaLabel={t("findOnShelfModalPeriodicalEditionDropdownText")}
+      />
     </div>
   );
 };

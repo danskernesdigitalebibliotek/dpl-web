@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import Various from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  convertPostIdsToFaustIds,
   getAllPids,
   getWorkPid,
   materialIsFiction
@@ -71,7 +70,7 @@ import {
 } from "../../core/utils/helpers/date";
 import MaterialGrid from "../material-grid/MaterialGrid";
 import { WORK_RECOMMENDATIONS_LIMIT } from "../material-grid-related/helper";
-import { Pid, WorkId } from "../../core/utils/types/ids";
+import { FaustId, Pid, WorkId } from "../../core/utils/types/ids";
 
 /**
  * How far the reservation has come.
@@ -117,6 +116,8 @@ const toRequestStatus = (submission: ReservationSubmission): RequestStatus => {
 type ReservationModalProps = {
   modalId: string;
   selectedManifestations: NonEmptyArray<Manifestation>;
+  /** The records of the manifestations, as the page asks FBS about them. */
+  faustIds: FaustId[];
   selectedPeriodical: PeriodicalEdition | null;
   /** The FBS availability of every edition of the work. */
   physicalAvailability: Loadable<AvailabilityV3[]>;
@@ -128,6 +129,7 @@ type ReservationModalProps = {
 export const ReservationModalBody = ({
   modalId,
   selectedManifestations,
+  faustIds,
   selectedPeriodical,
   physicalAvailability,
   patron,
@@ -172,7 +174,6 @@ export const ReservationModalBody = ({
   const [selectedBranch, setSelectedBranch] = useState<string | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<number | null>(null);
   const allPids = getAllPids(selectedManifestations);
-  const faustIds = convertPostIdsToFaustIds(allPids);
   const { mutate: mutateAddReservations } = useAddReservationsV2();
   const { mutate: mutateOpenOrder } = useOpenOrderMutation();
   const holdings = toLoadable(

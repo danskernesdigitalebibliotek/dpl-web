@@ -58,9 +58,6 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
   const { open } = useModalButtonHandler();
   const canCancelReservation = useCanCancelReservation();
   const opensConfirmation = mode.kind === "opens-confirmation";
-  const modalOptions = {
-    replaceOpenModals: opensConfirmation && mode.replacesOpenModals
-  };
 
   const { identifier } = loanableManifestation;
   const {
@@ -158,7 +155,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
           size={size}
           dataCy={buttonDataCy}
           trackClick={trackOpeningLoan}
-          onPlayInModal={() => open(playerModalId(loanOrderId), modalOptions)}
+          onPlayInModal={() => open(playerModalId(loanOrderId))}
         />
       </>
     );
@@ -191,10 +188,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
             disabled={false}
             onClick={() => {
               setReservationToDelete(buttonState.reservation);
-              open(
-                deleteReservationModalId(buttonState.reservation),
-                modalOptions
-              );
+              open(deleteReservationModalId(buttonState.reservation));
             }}
           />
         );
@@ -302,7 +296,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
               name: statistics.publizonTry.name,
               trackedData: workId
             });
-            open(playerModalId(identifier), modalOptions);
+            open(playerModalId(identifier));
           }}
           dataCy={`${dataCy}-player-teaser`}
           ariaDescribedBy={t("onlineMaterialTeaserText")}

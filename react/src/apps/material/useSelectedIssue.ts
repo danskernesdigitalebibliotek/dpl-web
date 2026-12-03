@@ -1,46 +1,76 @@
-import { useCallback, useState } from "react";
-import { PeriodicalEdition } from "../../components/material/periodical/helper";
-import { convertPostIdToFaustId } from "../../core/utils/helpers/general";
+import { useCallback, useMemo, useState } from "react";
 import {
-  MaterialAction,
-  MaterialActionOf
+  getDefaultIssue,
+  groupIssuesByYear,
+  PeriodicalEdition
+} from "../../components/material/periodical/helper";
+import {
+  getIssueRecordId,
+  MaterialAction
 } from "../../core/utils/helpers/material-action";
 import { FaustId } from "../../core/utils/types/ids";
+import { useGetHoldings } from "../../core/utils/useGetHoldings";
 
-type SelectedIssue = { faustId: FaustId; issue: PeriodicalEdition };
-
-// The issues of a periodical are those of its first manifestation's record.
-const getIssueRecordId = ({
-  manifestations: [firstManifestation]
-}: MaterialActionOf<"reserve-physical">) =>
-  convertPostIdToFaustId(firstManifestation.pid);
+type PickedIssue = { recordId: FaustId; issue: PeriodicalEdition };
 
 /**
- * The issue of a periodical the patron has picked. An issue belongs to one
- * record, so it only applies to the reservations that cover that record.
+ * The issue of a periodical that is reserved and found on the shelf. The
+ * issues are those of the record the header's action is reserved by; until
+ * the patron picks one, the latest is selected. An issue belongs to one
+ * record, so it only applies to the actions that are reserved by that record.
  */
-export const useSelectedIssue = () => {
-  const [selectedIssue, setSelectedIssue] = useState<SelectedIssue | null>(
-    null
-  );
+export const useSelectedIssue = (headerAction: MaterialAction) => {
+  const [pickedIssue, setPickedIssue] = useState<PickedIssue | null>(null);
+  const headerRecordId = getIssueRecordId(headerAction);
+  const { data: holdings } = useGetHoldings({
+    faustIds: headerRecordId ? [headerRecordId] : [],
+    blacklist: "pickup",
+    options: { query: { enabled: headerRecordId !== null } }
+  });
+  const issueHoldings = headerRecordId ? holdings?.[0]?.holdings : undefined;
+  const isReleasedYearly =
+    headerAction.kind === "reserve-physical" &&
+    headerAction.issues === "yearly";
+  // Memoised so the selected issue is the same object from render to render.
+  const { issuesByYear, defaultIssue } = useMemo(() => {
+    const groupedIssues = issueHoldings
+      ? groupIssuesByYear(issueHoldings)
+      : null;
+
+    return {
+      issuesByYear: groupedIssues,
+      defaultIssue: groupedIssues
+        ? getDefaultIssue(groupedIssues, isReleasedYearly)
+        : null
+    };
+  }, [issueHoldings, isReleasedYearly]);
 
   const getIssueOf = (action: MaterialAction) => {
-    if (action.kind !== "reserve-physical" || action.issues === "none") {
+    const recordId = getIssueRecordId(action);
+
+    if (!recordId) {
       return null;
     }
 
-    return selectedIssue?.faustId === getIssueRecordId(action)
-      ? selectedIssue.issue
-      : null;
+    if (pickedIssue?.recordId === recordId) {
+      return pickedIssue.issue;
+    }
+
+    return recordId === headerRecordId ? defaultIssue : null;
   };
 
   const selectIssueOf = useCallback(
-    (action: MaterialActionOf<"reserve-physical">, issue: PeriodicalEdition) =>
-      setSelectedIssue({ faustId: getIssueRecordId(action), issue }),
+    (action: MaterialAction, issue: PeriodicalEdition) => {
+      const recordId = getIssueRecordId(action);
+
+      if (recordId) {
+        setPickedIssue({ recordId, issue });
+      }
+    },
     []
   );
 
-  return { getIssueOf, selectIssueOf };
+  return { issuesByYear, isReleasedYearly, getIssueOf, selectIssueOf };
 };
 
 export type IssueSelection = ReturnType<typeof useSelectedIssue>;

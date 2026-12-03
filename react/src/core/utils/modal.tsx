@@ -6,8 +6,9 @@ import { FocusTrap } from "focus-trap-react";
 import {
   closeAllModals,
   closeModal,
+  ModalId,
   openModal,
-  ModalOptions
+  selectOpenModalIds
 } from "../modal.slice";
 import { isAnonymous } from "./helpers/user";
 import {
@@ -16,7 +17,10 @@ import {
 } from "./helpers/url";
 import { isEnterOrSpacePressed } from "./helpers/general";
 
-type ModalId = string;
+type ModalOptions = {
+  /** Closes every open modal first, so the new one takes their place. */
+  replaceOpenModals?: boolean;
+};
 
 type ModalProps = {
   children: ReactNode;
@@ -30,12 +34,6 @@ type ModalProps = {
     close?: () => void;
   };
 };
-
-export interface ModalIdsProps {
-  modal: {
-    modalIds: ModalId[];
-  };
-}
 
 const MODAL_Z_INDEX = 400;
 
@@ -69,7 +67,7 @@ function Modal({
   eventCallbacks
 }: ModalProps) {
   const dispatch = useDispatch();
-  const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
+  const modalIds = useSelector(selectOpenModalIds);
 
   // Check if the modal should be open
   if (modalIds && !modalIds.includes(modalId)) {

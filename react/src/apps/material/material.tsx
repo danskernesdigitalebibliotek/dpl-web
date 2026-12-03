@@ -3,6 +3,7 @@ import MaterialSkeleton from "../../components/material/MaterialSkeleton";
 import { Work } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { useGetWork } from "../../core/utils/useGetWork";
+import GlobalMaterialPage from "./GlobalMaterialPage";
 import MaterialPage from "./MaterialPage";
 import { useMaterialUrlState } from "./useMaterialUrlState";
 import { useSelectedManifestations } from "./useSelectedManifestations";
@@ -26,13 +27,10 @@ const LoadedMaterial: FC<LoadedMaterialProps> = ({ work, workType }) => {
     return null;
   }
 
-  return (
-    <MaterialPage
-      work={work}
-      workType={workType}
-      selection={selection}
-      urlState={urlState}
-    />
+  return workType === "local" ? (
+    <MaterialPage work={work} selection={selection} urlState={urlState} />
+  ) : (
+    <GlobalMaterialPage work={work} selection={selection} urlState={urlState} />
   );
 };
 

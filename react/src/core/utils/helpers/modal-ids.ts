@@ -48,11 +48,13 @@ export const getFindOnShelfModalId = (
 export const getModalIdsOfAction = (action: MaterialAction): string[] => {
   const modalId = getModalIdOfAction(action);
 
-  if (action.kind === "reserve-physical") {
-    return [getModalIdOfAction(action), getFindOnShelfModalId(action)];
+  if (!modalId) {
+    return [];
   }
 
-  return modalId ? [modalId] : [];
+  return action.kind === "reserve-physical"
+    ? [modalId, getFindOnShelfModalId(action)]
+    : [modalId];
 };
 
 export const editionSwitchModalId = () => "edition-switch-modal";

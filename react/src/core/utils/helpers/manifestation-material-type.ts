@@ -45,7 +45,7 @@ export const getManifestationsOrderByTypeAndYear = (
   return alphabeticalTypes.flatMap((type) => manifestationsByType[type]);
 };
 
-export const filterManifestationsByType = (
+const filterManifestationsByType = (
   type: string,
   manifestations: Manifestation[]
 ) =>

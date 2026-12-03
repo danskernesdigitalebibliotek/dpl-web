@@ -2,11 +2,6 @@ import { createSlice } from "@reduxjs/toolkit";
 
 export type ModalId = string;
 
-export type ModalOptions = {
-  /** Closes every open modal first, so the new one takes their place. */
-  replaceOpenModals?: boolean;
-};
-
 interface PayloadProps {
   payload: {
     modalId: ModalId;
@@ -48,6 +43,10 @@ const modalSlice = createSlice({
     }
   }
 });
+
+/** The ids of the open modals, the newest last. */
+export const selectOpenModalIds = (state: { modal: ModalState }) =>
+  state.modal.modalIds;
 
 export const { openModal, closeModal, closeLastModal, closeAllModals } =
   modalSlice.actions;

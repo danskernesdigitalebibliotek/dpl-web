@@ -2,6 +2,7 @@ import * as React from "react";
 import { FC } from "react";
 import Modal from "../../core/utils/modal";
 import { Manifestation, Work } from "../../core/utils/types/entities";
+import { FaustId } from "../../core/utils/types/ids";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import FindOnShelfModalBody from "./FindOnShelfModalBody";
 import { useText } from "../../core/utils/text";
@@ -9,6 +10,7 @@ import { useText } from "../../core/utils/text";
 export interface FindOnShelfModalProps {
   modalId: string;
   manifestations: Manifestation[];
+  faustIds: FaustId[];
   workTitle: string;
   authors: Work["creators"];
   selectedPeriodical: PeriodicalEdition | null;
@@ -18,6 +20,7 @@ export interface FindOnShelfModalProps {
 const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
   modalId,
   manifestations,
+  faustIds,
   workTitle,
   authors,
   selectedPeriodical,
@@ -36,6 +39,7 @@ const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
     >
       <FindOnShelfModalBody
         manifestations={manifestations}
+        faustIds={faustIds}
         workTitle={workTitle}
         authors={authors}
         selectedPeriodical={selectedPeriodical}

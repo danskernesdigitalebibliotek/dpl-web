@@ -1,5 +1,6 @@
 import { mapValues, uniq } from "lodash";
 import { HoldingsLogisticsV1, Periodical } from "../../../core/fbs/model";
+import { groupObjectArrayByProperty } from "../../../core/utils/helpers/general";
 
 export type PeriodicalEdition = {
   displayText: string;
@@ -22,7 +23,7 @@ export interface PartialPeriodicalEdition extends Omit<
   displayText?: string;
 }
 
-export const getLatestEditionFromYear = <T extends string>(
+const getLatestEditionFromYear = <T extends string>(
   year: T,
   groupList: { [key in T]: string[] }
 ) => {
@@ -30,9 +31,7 @@ export const getLatestEditionFromYear = <T extends string>(
 };
 
 // This makes a array of all periodical editions
-export function makePeriodicalEditionsFromHoldings(
-  holdings: HoldingsLogisticsV1[]
-) {
+function makePeriodicalEditionsFromHoldings(holdings: HoldingsLogisticsV1[]) {
   return holdings
     .map((holding: HoldingsLogisticsV1) => {
       // Make all editions from holdings into one array
@@ -44,7 +43,7 @@ export function makePeriodicalEditionsFromHoldings(
     .flat();
 }
 
-export function filterAndSortPeriodicalEditions(baseData: {
+function filterAndSortPeriodicalEditions(baseData: {
   [key: string]: PartialPeriodicalEdition[];
 }) {
   const yearVolumes = mapValues(baseData, (editions) => {
@@ -62,27 +61,79 @@ export function filterAndSortPeriodicalEditions(baseData: {
   return yearVolumesSortedUnique;
 }
 
-export function handleSelectEdition(
-  groupList: GroupList,
-  year: string,
-  editionToMatch: string,
-  selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void
-) {
-  const changedFullPeriodicalEdition = groupList[year].find((edition) => {
-    return edition.volumeNumber === editionToMatch;
-  });
-  if (changedFullPeriodicalEdition) {
-    selectPeriodicalHandler(changedFullPeriodicalEdition);
-  }
-}
+/** The issues found in the holdings of a periodical, by the year they came out. */
+export const groupIssuesByYear = (holdings: HoldingsLogisticsV1[]) =>
+  groupObjectArrayByProperty(
+    makePeriodicalEditionsFromHoldings(holdings),
+    "volumeYear"
+  ) as GroupList;
 
-/** Selects the latest edition of the given year. */
-export function selectLatestEditionOfYear(
+const findIssue = (
+  issuesByYear: GroupList,
   year: string,
-  selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void,
-  periodicalEditions: { [key: string]: string[] },
-  groupList: GroupList
-) {
-  const changedEdition = getLatestEditionFromYear(year, periodicalEditions);
-  handleSelectEdition(groupList, year, changedEdition, selectPeriodicalHandler);
-}
+  volumeNumber: string
+) => issuesByYear[year]?.find((issue) => issue.volumeNumber === volumeNumber);
+
+const getLatestIssueOfYear = (issuesByYear: GroupList, year: string) => {
+  const volumesByYear = filterAndSortPeriodicalEditions(issuesByYear);
+
+  return findIssue(
+    issuesByYear,
+    year,
+    getLatestEditionFromYear(year, volumesByYear)
+  );
+};
+
+/**
+ * The issue a periodical opens on: the latest one of the latest year. A
+ * yearbook has one issue a year, which is the first one listed.
+ */
+export const getDefaultIssue = (
+  issuesByYear: GroupList,
+  isReleasedYearly: boolean
+): PeriodicalEdition | null => {
+  const latestYear = Object.keys(issuesByYear).sort().pop();
+
+  if (!latestYear) {
+    return null;
+  }
+
+  const issue = isReleasedYearly
+    ? issuesByYear[latestYear][0]
+    : getLatestIssueOfYear(issuesByYear, latestYear);
+
+  return issue ?? null;
+};
+
+/**
+ * What an issue picker offers, given the issue that is selected: the years,
+ * the volumes of the selected year, and what picking one of them selects.
+ */
+export const getIssuePicker = ({
+  issuesByYear,
+  selectedIssue,
+  onSelectIssue
+}: {
+  issuesByYear: GroupList;
+  selectedIssue: PeriodicalEdition;
+  onSelectIssue: (issue: PeriodicalEdition) => void;
+}) => {
+  const volumesByYear = filterAndSortPeriodicalEditions(issuesByYear);
+  const selectedYear = selectedIssue.volumeYear;
+  const select = (issue: PeriodicalEdition | undefined) => {
+    if (issue) {
+      onSelectIssue(issue);
+    }
+  };
+
+  return {
+    years: Object.keys(volumesByYear).sort(),
+    selectedYear,
+    volumesOfSelectedYear: volumesByYear[selectedYear] ?? [],
+    // Picking a year selects its latest issue.
+    selectYear: (year: string) =>
+      select(getLatestIssueOfYear(issuesByYear, year)),
+    selectVolume: (volumeNumber: string) =>
+      select(findIssue(issuesByYear, selectedYear, volumeNumber))
+  };
+};

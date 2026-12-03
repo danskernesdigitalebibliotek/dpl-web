@@ -1,23 +1,28 @@
 import React, { FC } from "react";
-import { convertPostIdToFaustId } from "../../core/utils/helpers/general";
-import { MaterialActionOf } from "../../core/utils/helpers/material-action";
-import { PatronSession } from "../../core/utils/helpers/patron-session";
+import {
+  PatronSession,
+  Residency
+} from "../../core/utils/helpers/patron-session";
 import { PreparedMaterialAction } from "../../core/utils/helpers/prepared-material-action";
 import { WorkId } from "../../core/utils/types/ids";
-import { Residency } from "../../core/utils/usePatronSession";
 import MaterialAvailabilityText from "./MaterialAvailabilityText/MaterialAvailabilityText";
 import MaterialButtons from "./material-buttons/MaterialButtons";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
-import { PeriodicalEdition } from "./periodical/helper";
-import MaterialPeriodical from "./periodical/MaterialPeriodical";
+import { GroupList, PeriodicalEdition } from "./periodical/helper";
+import MaterialPeriodicalSelect from "./periodical/MaterialPeriodicalSelect";
+
+/** What picking an issue of a periodical needs. */
+export type IssuePicker = {
+  issuesByYear: GroupList;
+  selectedIssue: PeriodicalEdition;
+  isReleasedYearly: boolean;
+  onSelectIssue: (issue: PeriodicalEdition) => void;
+};
 
 type MaterialHeaderActionsProps = {
   action: PreparedMaterialAction;
-  selectedIssue: PeriodicalEdition | null;
-  onSelectIssue: (
-    action: MaterialActionOf<"reserve-physical">,
-    issue: PeriodicalEdition
-  ) => void;
+  /** Null for a material that is not reserved by issue. */
+  issuePicker: IssuePicker | null;
   session: PatronSession;
   residency: Residency;
   workId: WorkId;
@@ -27,47 +32,38 @@ type MaterialHeaderActionsProps = {
 /** What a patron can do with the selected material type, in the header. */
 const MaterialHeaderActions: FC<MaterialHeaderActionsProps> = ({
   action,
-  selectedIssue,
-  onSelectIssue,
+  issuePicker,
   session,
   residency,
   workId,
   materialTitleId
-}) => {
-  const issueRecordId =
-    action.kind === "reserve-physical" && action.issues !== "none"
-      ? convertPostIdToFaustId(action.manifestations[0].pid)
-      : null;
-
-  return (
-    <>
-      {action.kind === "reserve-physical" && issueRecordId && (
-        <MaterialPeriodical
-          key={issueRecordId}
-          faustId={issueRecordId}
-          selectedPeriodical={selectedIssue}
-          selectPeriodicalHandler={(issue) => onSelectIssue(action, issue)}
-          isYearbook={action.issues === "yearly"}
+}) => (
+  <>
+    {issuePicker && (
+      <MaterialPeriodicalSelect
+        issuesByYear={issuePicker.issuesByYear}
+        selectedIssue={issuePicker.selectedIssue}
+        onSelectIssue={issuePicker.onSelectIssue}
+        isReleasedYearly={issuePicker.isReleasedYearly}
+      />
+    )}
+    <div className="material-header__button">
+      {action.kind === "unavailable" ? (
+        <MaterialUnavailableNotice />
+      ) : (
+        <MaterialButtons
+          action={action}
+          placement="header"
+          session={session}
+          residency={residency}
+          workId={workId}
+          dataCy="material-header-buttons"
+          materialTitleId={materialTitleId}
         />
       )}
-      <div className="material-header__button">
-        {action.kind === "unavailable" ? (
-          <MaterialUnavailableNotice />
-        ) : (
-          <MaterialButtons
-            action={action}
-            placement="header"
-            session={session}
-            residency={residency}
-            workId={workId}
-            dataCy="material-header-buttons"
-            materialTitleId={materialTitleId}
-          />
-        )}
-      </div>
-      <MaterialAvailabilityText action={action} />
-    </>
-  );
-};
+    </div>
+    <MaterialAvailabilityText action={action} />
+  </>
+);
 
 export default MaterialHeaderActions;

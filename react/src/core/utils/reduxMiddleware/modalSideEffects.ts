@@ -4,7 +4,8 @@ import {
   closeLastModal,
   closeModal,
   ModalState,
-  openModal
+  openModal,
+  selectOpenModalIds
 } from "../../modal.slice";
 import {
   getCurrentLocation,
@@ -12,8 +13,6 @@ import {
   removeQueryParametersFromUrl,
   setQueryParametersInUrl
 } from "../helpers/url";
-
-type StateWithModals = { modal: ModalState };
 
 // What had focus when each open modal was opened, the newest last. Null when
 // nothing worth returning to had focus, e.g. for a modal opened from the URL.
@@ -71,13 +70,13 @@ const isClosingAction = isAnyOf(closeModal, closeLastModal, closeAllModals);
  * the background does not scroll behind them, and focus returns to where it
  * was when they close.
  */
-const modalSideEffects: Middleware<object, StateWithModals> =
+const modalSideEffects: Middleware<object, { modal: ModalState }> =
   ({ getState }) =>
   (next) =>
   (action) => {
-    const modalIdsBefore = getState().modal.modalIds;
+    const modalIdsBefore = selectOpenModalIds(getState());
     const result = next(action);
-    const modalIdsAfter = getState().modal.modalIds;
+    const modalIdsAfter = selectOpenModalIds(getState());
 
     if (openModal.match(action)) {
       document.body.style.overflow = "hidden";

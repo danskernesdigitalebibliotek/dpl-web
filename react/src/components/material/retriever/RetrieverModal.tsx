@@ -9,7 +9,7 @@ import {
   getManifestationAuthors,
   getManifestationTitle
 } from "../../../core/utils/helpers/manifestation-fields";
-import { Residency } from "../../../core/utils/usePatronSession";
+import { Residency } from "../../../core/utils/helpers/patron-session";
 
 type RetrieverModalProps = {
   modalId: string;

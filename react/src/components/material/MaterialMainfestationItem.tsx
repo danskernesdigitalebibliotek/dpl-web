@@ -29,9 +29,11 @@ import {
 import { getPrimaryMaterialType } from "../../core/utils/helpers/manifestation-material-type";
 import { resolveAvailabilitySource } from "../../core/utils/helpers/availability-source";
 import { Loadable } from "../../core/utils/helpers/loadable";
-import { PatronSession } from "../../core/utils/helpers/patron-session";
+import {
+  PatronSession,
+  Residency
+} from "../../core/utils/helpers/patron-session";
 import { PreparedMaterialAction } from "../../core/utils/helpers/prepared-material-action";
-import { Residency } from "../../core/utils/usePatronSession";
 import {
   MaterialButtonsPlacement,
   placementSettings

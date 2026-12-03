@@ -4,14 +4,15 @@ import { useEventStatistics } from "../../../core/statistics/useStatistics";
 import { MaterialActionOf } from "../../../core/utils/helpers/material-action";
 import { getModalIdOfAction } from "../../../core/utils/helpers/modal-ids";
 import {
-  isPatronBlocked,
-  PatronSession
+  PatronSession,
+  Residency,
+  resolveArticleAccess
 } from "../../../core/utils/helpers/patron-session";
 import { AvailablePreparedMaterialAction } from "../../../core/utils/helpers/prepared-material-action";
 import { useText } from "../../../core/utils/text";
 import { WorkId } from "../../../core/utils/types/ids";
-import { Residency } from "../../../core/utils/usePatronSession";
 import MaterialButtonDisabled from "./generic/MaterialButtonDisabled";
+import MaterialButtonLoading from "./generic/MaterialButtonLoading";
 import MaterialButtonUserBlocked from "./generic/MaterialButtonUserBlocked";
 import MaterialButtonArticle from "./online/MaterialButtonArticle";
 import MaterialButtonOnlineExternal from "./online/MaterialButtonOnlineExternal";
@@ -50,8 +51,8 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
       trackedData: workId
     });
 
-  // The article modals are only rendered for a patron who is known and not
-  // blocked, so anyone else gets a button that says why instead.
+  // The article modals are only rendered for a patron who has access, so
+  // anyone else gets a button that says why not.
   const renderArticleButton = ({
     articleAction,
     label,
@@ -65,24 +66,39 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
     kindDataCy: string;
     onOpen?: () => Promise<unknown>;
   }) => {
-    if (isPatronBlocked(session)) {
-      return <MaterialButtonUserBlocked size={size} dataCy={onlineDataCy} />;
-    }
+    const access = resolveArticleAccess({ session, residency });
 
-    if (session.status === "patron-unavailable") {
-      return <MaterialButtonDisabled label={t("cantViewText")} size={size} />;
-    }
+    switch (access.kind) {
+      case "loading":
+        return <MaterialButtonLoading />;
 
-    return (
-      <MaterialButtonArticle
-        label={label}
-        modalId={getModalIdOfAction(articleAction)}
-        residency={residency}
-        size={size}
-        dataCy={`${onlineDataCy}-${kindDataCy}`}
-        trackOnlineView={onOpen}
-      />
-    );
+      case "blocked":
+        return <MaterialButtonUserBlocked size={size} dataCy={onlineDataCy} />;
+
+      case "patron-unavailable":
+        return <MaterialButtonDisabled label={t("cantViewText")} size={size} />;
+
+      case "not-resident":
+        return (
+          <MaterialButtonDisabled
+            label={t("cantViewText")}
+            reason={t("notLivingInMunicipalityText")}
+            size={size}
+          />
+        );
+
+      case "sign-in-required":
+      case "granted":
+        return (
+          <MaterialButtonArticle
+            label={label}
+            modalId={getModalIdOfAction(articleAction)}
+            size={size}
+            dataCy={`${onlineDataCy}-${kindDataCy}`}
+            trackOnlineView={onOpen}
+          />
+        );
+    }
   };
 
   switch (action.kind) {

@@ -6,8 +6,10 @@ import { Work } from "../../core/utils/types/entities";
 import { editionSwitchModalId } from "../../core/utils/helpers/modal-ids";
 import { Loadable } from "../../core/utils/helpers/loadable";
 import { Edition } from "../../core/utils/helpers/material-action";
-import { PatronSession } from "../../core/utils/helpers/patron-session";
-import { Residency } from "../../core/utils/usePatronSession";
+import {
+  PatronSession,
+  Residency
+} from "../../core/utils/helpers/patron-session";
 import { Button } from "../Buttons/Button";
 import { materialIsFiction } from "../../core/utils/helpers/general";
 import EditionList from "../material/EditionList";

@@ -16,13 +16,16 @@ import { Loadable, mapLoaded } from "./loadable";
 import { isNonEmpty, NonEmptyArray } from "./non-empty-array";
 import { isPatronBlocked, PatronSession } from "./patron-session";
 
+const getReservableRecords = (availabilityRecords: AvailabilityV3[]) =>
+  availabilityRecords.filter((record) => record.reservable);
+
 // FBS names its records by faust id.
 export const isRecordOf =
   (faustIds: FaustId[]) =>
   ({ recordId }: { recordId: string }) =>
     faustIds.some((faustId) => faustId === recordId);
 
-const findManifestationOfRecord = (
+export const findManifestationOfRecord = (
   manifestations: Manifestation[],
   { recordId }: { recordId: string }
 ) =>
@@ -59,19 +62,18 @@ export const resolvePhysicalAvailabilityStatus = ({
     mapLoaded(availability, (records) => records.filter(isRecordOf(faustIds)))
   );
 
+export const isRecordOfManifestation = ({ pid }: Manifestation) =>
+  isRecordOf([convertPostIdToFaustId(pid)]);
+
 /** The manifestations FBS says can be reserved. */
 const getReservableManifestations = (
   manifestations: Manifestation[],
   availabilityRecords: AvailabilityV3[]
 ) => {
-  const reservableRecords = availabilityRecords.filter(
-    (record) => record.reservable
-  );
+  const reservableRecords = getReservableRecords(availabilityRecords);
 
   return manifestations.filter((manifestation) =>
-    reservableRecords.some(
-      isRecordOf([convertPostIdToFaustId(manifestation.pid)])
-    )
+    reservableRecords.some(isRecordOfManifestation(manifestation))
   );
 };
 
@@ -158,7 +160,7 @@ export const resolvePhysicalReservation = ({
 /**
  * Which of the reservable manifestations a reservation is made for.
  */
-export const getManifestationsToReserve = (
+const getManifestationsToReserve = (
   reservableManifestations: Manifestation[],
   isForOneIssue: boolean
 ) => {
@@ -251,43 +253,35 @@ export const resolvePhysicalButtonsState = ({
     return { kind: "loading" };
   }
 
-  // Anonymous users get the reservation button too. There is no way to see
-  // if they are blocked, so the button sends them to the login page instead.
-  const reserveUnlessBlocked = (from: "local" | "interlibrary") =>
-    isPatronBlocked(session) ? "blocked" : from;
+  const resolveReserve = () => {
+    if (session.status === "patron-unavailable") {
+      return "cannot-reserve";
+    }
 
-  if (session.status === "patron-unavailable") {
-    return {
-      kind: "ready",
-      reserve: "cannot-reserve",
-      canBeFoundOnShelf: reservation.kind !== "interlibrary"
-    };
-  }
+    const hasNothingToReserve =
+      reservation.kind === "unknown" ||
+      (reservation.kind === "local" &&
+        !isNonEmpty(reservation.reservableManifestations));
 
-  switch (reservation.kind) {
-    case "interlibrary":
-      return {
-        kind: "ready",
-        reserve: reserveUnlessBlocked("interlibrary"),
-        canBeFoundOnShelf: false
-      };
+    if (hasNothingToReserve) {
+      return "cannot-reserve";
+    }
 
-    case "unknown":
-      return {
-        kind: "ready",
-        reserve: "cannot-reserve",
-        canBeFoundOnShelf: true
-      };
+    // Anonymous users get the reservation button too. There is no way to see
+    // if they are blocked, so the button sends them to the login page instead.
+    if (isPatronBlocked(session)) {
+      return "blocked";
+    }
 
-    case "local":
-      return {
-        kind: "ready",
-        reserve: isNonEmpty(reservation.reservableManifestations)
-          ? reserveUnlessBlocked("local")
-          : "cannot-reserve",
-        canBeFoundOnShelf: true
-      };
-  }
+    return reservation.kind === "interlibrary" ? "interlibrary" : "local";
+  };
+
+  return {
+    kind: "ready",
+    reserve: resolveReserve(),
+    // What another library delivers is not on the shelf here.
+    canBeFoundOnShelf: reservation.kind !== "interlibrary"
+  };
 };
 
 /**
@@ -303,9 +297,7 @@ export const getLeastReservedOtherManifestation = ({
   availabilityRecords: AvailabilityV3[];
   currentPids: Pid[];
 }) => {
-  const reservableRecords = availabilityRecords.filter(
-    (record) => record.reservable
-  );
+  const reservableRecords = getReservableRecords(availabilityRecords);
   const [leastReservedRecord] = sortBy(reservableRecords, "reservations");
   const leastReservedManifestation = leastReservedRecord
     ? findManifestationOfRecord(manifestations, leastReservedRecord)

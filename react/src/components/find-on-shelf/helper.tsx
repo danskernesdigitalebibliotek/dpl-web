@@ -3,7 +3,7 @@ import {
   HoldingsForBibliographicalRecordLogisticsV1,
   HoldingsLogisticsV1
 } from "../../core/fbs/model";
-import { convertPostIdToFaustId } from "../../core/utils/helpers/general";
+import { findManifestationOfRecord } from "../../core/utils/helpers/physical-reservation";
 import { totalAvailableMaterials } from "../../core/utils/helpers/holdings";
 import { Manifestation } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../material/periodical/helper";
@@ -90,9 +90,7 @@ export const groupHoldingsByBranch = ({
   blacklistedBranchIds: string[];
 }): ManifestationHoldings[] => {
   const editionHoldings = holdingsRecords.flatMap((record) => {
-    const manifestation = manifestations.find(
-      ({ pid }) => convertPostIdToFaustId(pid) === record.recordId
-    );
+    const manifestation = findManifestationOfRecord(manifestations, record);
 
     return manifestation
       ? record.holdings.map((holding) => ({ manifestation, holding }))

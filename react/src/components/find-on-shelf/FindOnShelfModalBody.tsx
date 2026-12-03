@@ -9,11 +9,11 @@ import {
 } from "./helper";
 import {
   creatorsToString,
-  flattenCreators,
-  getAllFaustIds
+  flattenCreators
 } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
 import { Manifestation, Work } from "../../core/utils/types/entities";
+import { FaustId } from "../../core/utils/types/ids";
 import Disclosure from "../Disclosures/disclosure";
 import FindOnShelfManifestationList from "./FindOnShelfManifestationList";
 import FindOnShelfPeriodicalDropdowns from "./FindOnShelfPeriodicalDropdowns";
@@ -24,6 +24,7 @@ import { isConfigValueOne } from "../reservation/helper";
 
 export interface FindOnShelfModalBodyProps {
   manifestations: Manifestation[];
+  faustIds: FaustId[];
   workTitle: string;
   authors: Work["creators"];
   selectedPeriodical: PeriodicalEdition | null;
@@ -32,6 +33,7 @@ export interface FindOnShelfModalBodyProps {
 
 const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
   manifestations,
+  faustIds,
   workTitle,
   authors,
   selectedPeriodical,
@@ -49,7 +51,7 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
     transformer: "stringToArray"
   });
   const { data } = useGetHoldings({
-    faustIds: getAllFaustIds(manifestations),
+    faustIds,
     blacklist: "availability"
   });
 

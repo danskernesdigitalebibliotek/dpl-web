@@ -1,19 +1,20 @@
 import React, { FC } from "react";
 import { AvailabilityV3 } from "../../core/fbs/model";
-import { convertPostIdToFaustId } from "../../core/utils/helpers/general";
 import {
   Loadable,
   mapLoaded,
   toLoadable
 } from "../../core/utils/helpers/loadable";
 import { Edition } from "../../core/utils/helpers/material-action";
-import { PatronSession } from "../../core/utils/helpers/patron-session";
-import { isRecordOf } from "../../core/utils/helpers/physical-reservation";
+import {
+  PatronSession,
+  Residency
+} from "../../core/utils/helpers/patron-session";
+import { isRecordOfManifestation } from "../../core/utils/helpers/physical-reservation";
 import { prepareMaterialAction } from "../../core/utils/helpers/prepared-material-action";
 import { Manifestation } from "../../core/utils/types/entities";
 import { Pid, WorkId } from "../../core/utils/types/ids";
 import { useGetHoldings } from "../../core/utils/useGetHoldings";
-import { Residency } from "../../core/utils/usePatronSession";
 import { MaterialButtonsPlacement } from "./material-buttons/placement";
 import MaterialMainfestationItem from "./MaterialMainfestationItem";
 
@@ -52,9 +53,9 @@ const EditionList: FC<EditionListProps> = ({
     })
   );
 
-  const getHoldingsOfEdition = ({ pid }: Manifestation) =>
+  const getHoldingsOfEdition = (manifestation: Manifestation) =>
     mapLoaded(holdings, (records) =>
-      records.filter(isRecordOf([convertPostIdToFaustId(pid)]))
+      records.filter(isRecordOfManifestation(manifestation))
     );
 
   return (

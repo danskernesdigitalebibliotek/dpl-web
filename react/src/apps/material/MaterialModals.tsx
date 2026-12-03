@@ -1,4 +1,4 @@
-import React, { FC, useState } from "react";
+import React, { FC, useEffect, useState } from "react";
 import { uniqBy } from "lodash";
 import { useSelector } from "react-redux";
 import DigitalModal from "../../components/material/digital-modal/DigitalModal";
@@ -26,12 +26,14 @@ import {
 import {
   canActAsPatron,
   getPatronOfSession,
-  PatronSession
+  PatronSession,
+  Residency,
+  resolveArticleAccess
 } from "../../core/utils/helpers/patron-session";
-import { ModalIdsProps, useModalButtonHandler } from "../../core/utils/modal";
+import { selectOpenModalIds } from "../../core/modal.slice";
+import { useModalButtonHandler } from "../../core/utils/modal";
 import { Work } from "../../core/utils/types/entities";
 import { useUrls } from "../../core/utils/url";
-import { Residency } from "../../core/utils/usePatronSession";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
 import { IssueSelection } from "./useSelectedIssue";
 
@@ -62,10 +64,8 @@ const MaterialModals: FC<MaterialModalsProps> = ({
   const { workId } = work;
   const u = useUrls();
   const authUrl = u("authUrl");
-  const { open, openGuarded } = useModalButtonHandler();
-  const { modalIds: openModalIds } = useSelector(
-    (state: ModalIdsProps) => state.modal
-  );
+  const { open, openGuarded, close } = useModalButtonHandler();
+  const openModalIds = useSelector(selectOpenModalIds);
   // The reservation whose edition the patron is about to switch.
   const [reservationBeingSwitched, setReservationBeingSwitched] =
     useState<MaterialActionOf<"reserve-physical"> | null>(null);
@@ -100,6 +100,42 @@ const MaterialModals: FC<MaterialModalsProps> = ({
       openModalIds.includes(modalId)
     )
   );
+
+  const articleAccess = resolveArticleAccess({ session, residency });
+  const isKnownWhoTheVisitorIs =
+    session.status !== "loading" && articleAccess.kind !== "loading";
+
+  // Whether the modal that carries the action out can be shown to the visitor.
+  const canShowModalOf = (action: MaterialAction) => {
+    switch (action.kind) {
+      case "reserve-physical":
+        return canActAsPatron(session);
+      case "order-digital-article":
+      case "read-retriever-article":
+        return articleAccess.kind === "granted";
+      case "loan-digital":
+      case "open-external-link":
+      case "unavailable":
+        return true;
+    }
+  };
+
+  // A modal the visitor may not see can still be open, when a link names it.
+  // It is closed again, so the page is not left locked behind nothing.
+  const openModalIdsThatCannotBeShown = isKnownWhoTheVisitorIs
+    ? actionsWithOpenModal.flatMap((action) => {
+        const modalId = getModalIdOfAction(action);
+        const isOpen = modalId !== null && openModalIds.includes(modalId);
+
+        return isOpen && !canShowModalOf(action) ? [modalId] : [];
+      })
+    : [];
+
+  useEffect(() => {
+    openModalIdsThatCannotBeShown.forEach((modalId) => close(modalId));
+    // Keyed on the ids, which is all that decides what is closed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openModalIdsThatCannotBeShown.join()]);
 
   const handleReserveFirstAvailable = () => {
     const modalId = getModalIdOfAction(firstAvailableAction);
@@ -141,19 +177,19 @@ const MaterialModals: FC<MaterialModalsProps> = ({
 
       case "order-digital-article":
         return (
-          canActAsPatron(session) && (
+          articleAccess.kind === "granted" && (
             <DigitalModal
               modalId={getModalIdOfAction(action)}
               pid={action.manifestation.pid}
               workId={workId}
-              patronEmail={session.patron.emailAddress ?? ""}
+              patronEmail={articleAccess.patron.emailAddress ?? ""}
             />
           )
         );
 
       case "read-retriever-article":
         return (
-          canActAsPatron(session) && (
+          articleAccess.kind === "granted" && (
             <RetrieverModal
               modalId={getModalIdOfAction(action)}
               manifestation={action.manifestation}

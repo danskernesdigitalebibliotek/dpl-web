@@ -81,22 +81,19 @@ const useOnlineInternalHandleLoanReservation = ({
   };
 
   const handleModalLoanReservation = () => {
-    const request = resolveLoanReservationRequest({
-      openModal: mode.kind === "opens-confirmation",
-      ...material
-    });
+    if (mode.kind === "opens-confirmation") {
+      openGuarded({
+        authUrl,
+        modalId: mode.modalId,
+        options: { replaceOpenModals: mode.replacesOpenModals }
+      });
+      return;
+    }
+
+    const request = resolveLoanReservationRequest(material);
     if (!request) return;
 
     switch (request.kind) {
-      case "open-modal":
-        if (mode.kind === "opens-confirmation") {
-          openGuarded({
-            authUrl,
-            modalId: mode.modalId,
-            options: { replaceOpenModals: mode.replacesOpenModals }
-          });
-        }
-        break;
       case "accept-offer":
         requester.acceptOffer?.(request.offerId, reportLoan);
         break;
