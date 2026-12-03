@@ -72,6 +72,17 @@ export const getColorAfterSelect = (
   return question.options.find(option => option.id === optionId)?.group?.color ?? color
 }
 
+// The content colours, which are the colours of the quiz without green.
+export type TBookQuizContentColor = Exclude<TBookQuizColor, "green">
+
+const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pink"]
+
+// The colours of the shapes in the loader: the content colours without the
+// colour of the quiz, so the shapes stand out from its background and
+// watermark. The first two are for the two big shapes.
+export const getLoadingColors = (color: TBookQuizColor) =>
+  CONTENT_COLORS.filter(contentColor => contentColor !== color)
+
 // All chosen options in question order, for the loader.
 export const getChosenOptions = (answers: TBookQuizAnswers) =>
   QUESTIONS.flatMap(question =>
