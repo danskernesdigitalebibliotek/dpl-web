@@ -30,3 +30,9 @@ export const QUIZ_COLOR_CLASSES: Record<TBookQuizColor, string> = {
 // shade as watermark, so it stands apart from the colours of the answers.
 export const QUIZ_EMPTY_COLOR_CLASSES =
   "[--quiz-bg:var(--content-purple-200)] [--quiz-shape:var(--content-purple-300)]"
+
+// The way into the quiz in the header: the green of the logo as background and
+// the dark green as shape. The same in light and dark mode, so it stands out
+// beside the search field in both.
+export const QUIZ_ENTRY_COLOR_CLASSES =
+  "[--quiz-bg:var(--go-green)] [--quiz-shape:var(--success-green-500)]"

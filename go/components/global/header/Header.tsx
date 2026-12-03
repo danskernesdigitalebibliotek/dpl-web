@@ -6,6 +6,7 @@ import SearchInput from "@/components/shared/searchInput/SearchInput"
 import SmartLink from "@/components/shared/smartLink/SmartLink"
 import { cyKeys } from "@/cypress/support/constants"
 
+import BookQuizButton from "./BookQuizButton"
 import LinkToParentLibrary from "./LinkToParentLibrary"
 import ProfileButton from "./ProfileButton"
 
@@ -36,10 +37,11 @@ function Header() {
       </div>
       <div className="h-navigation-search-height">
         <div className="content-container">
-          <div className="flex h-full w-full items-center">
+          <div className="flex h-full w-full items-center gap-2">
             <Suspense fallback={<p>Loading...</p>}>
               <SearchInput placeholder="Søg" />
             </Suspense>
+            <BookQuizButton />
           </div>
         </div>
       </div>
