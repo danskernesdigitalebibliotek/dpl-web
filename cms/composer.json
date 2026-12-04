@@ -121,7 +121,7 @@
         "drupal/paragraphs_ee": "^10",
         "drupal/password_policy": "^4.0",
         "drupal/pathauto": "^1.13",
-        "drupal/potx": "^2",
+        "drupal/potx": "^3",
         "drupal/purge": "^3.6",
         "drupal/purge_queues": "^2.1",
         "drupal/queue_ui": "^3.2",
@@ -349,8 +349,7 @@
                 "3106254: Sorting paragraph list alphabetically in modal": "patches/vendor/paragraphs_ee_sort.patch"
             },
             "drupal/potx": {
-                "Scan TranslationInterface::translate() calls": "patches/potx-scan-translationinterface-translate.patch",
-                "3615813 and escaping: two fixes to the @Translation annotation extractor": "patches/potx-translation-annotations.patch"
+                "Scan TranslationInterface::translate() calls": "patches/potx-scan-translationinterface-translate.patch"
             },
             "drupal/purge": {
                 "3058155: Disable late runtime processor for CLI commands (MR !89)": "patches/vendor/purge-b22edeac13d542e97db84ccd117f339f76267db3.patch"
