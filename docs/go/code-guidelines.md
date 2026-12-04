@@ -52,12 +52,6 @@ English: identifiers, ids, constants and test names.
 - Read app configuration, such as routes, search defaults and service URLs,
   with `goConfig()`. See [ADR-001](./architecture/adr-001-configuration.md).
 
-## Data
-
-Data from FBS is read and written through the service layer,
-`@danskernesdigitalebibliotek/dpl-service-layer`. Do not call FBS directly
-from GO. See [ADR-010](./architecture/adr-010-service-layer.md).
-
 ## State
 
 - XState is only used for the search feature. See

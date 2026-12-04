@@ -8,7 +8,7 @@ Read [the root `AGENTS.md`](../AGENTS.md) first if you haven't.
 
 Read [the GO code guidelines](../docs/go/code-guidelines.md) before writing
 code. They cover language, the Server vs. Client Component boundary,
-components, configuration, data, state, types, styling and tests.
+components, configuration, state, types, styling and tests.
 
 ## Configuration is two systems, don't confuse them
 
