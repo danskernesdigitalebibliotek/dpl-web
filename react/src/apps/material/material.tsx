@@ -1,8 +1,7 @@
 import CreateIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Create.svg";
 import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Receipt.svg";
 import VariousIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
-import React, { useEffect, useMemo, useState } from "react";
-import { parseAsString, useQueryState } from "nuqs";
+import React, { useState } from "react";
 import { useDeepCompareEffect, useUpdateEffect } from "react-use";
 import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
 import MaterialDescription from "../../components/material/MaterialDescription";
@@ -29,9 +28,9 @@ import {
   getManifestationChildrenOrAdults,
   getManifestationsOrderByTypeAndYear,
   isParallelReservation,
-  getDisclosureOpenStatesFromUrl,
-  resolveMaterialSelection
+  getDisclosureOpenStatesFromUrl
 } from "./helper";
+import { useMaterialSelection } from "./useMaterialSelection";
 import MaterialDisclosure from "./MaterialDisclosure";
 import ArticleModals from "./ArticleModals";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
@@ -49,38 +48,26 @@ export interface MaterialProps {
 const Material: React.FC<MaterialProps> = ({ wid }) => {
   const t = useText();
 
-  // For reading and writing the `?type` query parameter in the URL
-  const [requestedMaterialType, setRequestedMaterialType] = useQueryState(
-    "type",
-    parseAsString
-  );
-
   const [selectedPeriodical, setSelectedPeriodical] =
     useState<PeriodicalEdition | null>(null);
 
   const { data, isLoading, workType } = useGetWork(wid);
 
-  const materialSelection = useMemo(() => {
-    if (!data?.work) {
-      return null;
-    }
+  const { materialSelection, selectMaterialType } = useMaterialSelection(
+    data?.work ? (data.work as Work) : null
+  );
 
-    return resolveMaterialSelection(data.work as Work, requestedMaterialType);
-  }, [data, requestedMaterialType]);
-
-  const selectedMaterialType = materialSelection?.materialType ?? null;
-  const selectedManifestations = materialSelection?.manifestations ?? null;
   const { data: userData } = usePatronData();
   const { updatePageStatistics } = usePageStatistics();
   const { collectPageStatistics } = useCollectPageStatistics();
   const disclosureOpenStates = getDisclosureOpenStatesFromUrl();
   const { handleReserveFirstAvailable } = useEditionSwitch(
-    selectedManifestations
+    materialSelection?.manifestations ?? null
   );
 
   useUpdateEffect(() => {
     updatePageStatistics({ waitTime: 2500 });
-  }, [selectedMaterialType, selectedPeriodical]);
+  }, [materialSelection?.materialType, selectedPeriodical]);
 
   useDeepCompareEffect(() => {
     if (data?.work?.genreAndForm) {
@@ -121,41 +108,31 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  // Write a fallback selection back, so the URL always names what is shown.
-  useEffect(() => {
-    if (
-      selectedMaterialType &&
-      selectedMaterialType !== requestedMaterialType
-    ) {
-      setRequestedMaterialType(selectedMaterialType);
-    }
-  }, [selectedMaterialType, requestedMaterialType, setRequestedMaterialType]);
-
   // We need availability in order to show availability text under action buttons
   const { isAvailable, isLoading: isAvailabilityLoading } = useAvailabilityData(
     {
       accessTypes: [AccessTypeCodeEnum.Physical, AccessTypeCodeEnum.Online],
-      faustIds: selectedManifestations
-        ? getAllFaustIds(selectedManifestations)
+      faustIds: materialSelection
+        ? getAllFaustIds(materialSelection.manifestations)
         : [],
       identifier: null, // Not needed.
       // "manifestText" is used inside the availability hook to check whether the material is an article
       // which we check inside shouldShowMaterialAvailabilityText() helper here.
       manifestText: "NOT AN ARTICLE",
-      enabled: !!selectedManifestations
+      enabled: !!materialSelection
     }
   );
 
   useScrollToLocation([data?.work, isAvailabilityLoading]);
 
-  if (
-    isLoading ||
-    !data?.work ||
-    !selectedMaterialType ||
-    !selectedManifestations
-  ) {
+  if (isLoading || !data?.work || !materialSelection) {
     return <MaterialSkeleton />;
   }
+
+  const {
+    materialType: selectedMaterialType,
+    manifestations: selectedManifestations
+  } = materialSelection;
 
   const {
     work,
@@ -180,7 +157,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
           work={work}
           selectedManifestations={selectedManifestations}
           selectedMaterialType={selectedMaterialType}
-          onSelectMaterialType={setRequestedMaterialType}
+          onSelectMaterialType={selectMaterialType}
           selectedPeriodical={selectedPeriodical}
           selectPeriodicalHandler={setSelectedPeriodical}
           isGlobalMaterial={workType === "global"}
