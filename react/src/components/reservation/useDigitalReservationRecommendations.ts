@@ -48,10 +48,11 @@ export const selectRecommendationsOfType = (
  */
 export const useDigitalReservationRecommendations = (
   workId: WorkId,
+  pid: string,
   materialType: ManifestationMaterialType
 ): MaterialGridItemProps[] => {
   const { data } = useGetDigitalReservationRecommendationsQuery(
-    { id: workId, limit: FETCH_LIMIT },
+    { id: workId, pid, limit: FETCH_LIMIT },
     // The recommendations are an extra on a reservation that already
     // succeeded, so a failure hides them instead of replacing the success
     // message with an error.

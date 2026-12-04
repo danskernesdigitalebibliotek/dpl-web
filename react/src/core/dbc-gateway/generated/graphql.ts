@@ -8188,6 +8188,7 @@ export type PlaceCopyMutation = {
 
 export type GetDigitalReservationRecommendationsQueryVariables = Exact<{
   id: Scalars["String"]["input"];
+  pid: Scalars["String"]["input"];
   limit: Scalars["Int"]["input"];
 }>;
 
@@ -14034,8 +14035,8 @@ export const usePlaceCopyMutation = <TError = unknown, TContext = unknown>(
 
 export const GetDigitalReservationRecommendationsDocument =
   new TypedDocumentString(`
-    query getDigitalReservationRecommendations($id: String!, $limit: Int!) {
-  recommend(id: $id, limit: $limit) {
+    query getDigitalReservationRecommendations($id: String!, $pid: String!, $limit: Int!) {
+  recommend(id: $id, pid: $pid, limit: $limit) {
     result {
       work {
         workId

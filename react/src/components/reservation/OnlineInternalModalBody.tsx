@@ -23,6 +23,7 @@ import { WorkId } from "../../core/utils/types/ids";
 import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useDigitalReservationRecommendations } from "./useDigitalReservationRecommendations";
+import { useGetWork } from "../../core/utils/useGetWork";
 
 type OnlineInternalModalBodyProps = {
   loanableManifestation: DigitalLoanableManifestation;
@@ -260,8 +261,13 @@ const DigitalReservationRecommendations = (props: {
 }) => {
   const { workId, materialType } = props;
 
+  const { data } = useGetWork(workId);
+  const bestRepresentationPid =
+    data?.work?.manifestations.bestRepresentation.pid ?? "";
+
   const recommendations = useDigitalReservationRecommendations(
     workId,
+    bestRepresentationPid,
     materialType
   );
 
