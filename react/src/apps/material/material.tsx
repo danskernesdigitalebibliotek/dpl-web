@@ -30,7 +30,7 @@ import {
   isParallelReservation,
   getDisclosureOpenStatesFromUrl
 } from "./helper";
-import { useMaterialSelection } from "./useMaterialSelection";
+import { useMaterialTypeSelection } from "./useMaterialTypeSelection";
 import MaterialDisclosure from "./MaterialDisclosure";
 import ArticleModals from "./ArticleModals";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
@@ -53,21 +53,20 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
 
   const { data, isLoading, workType } = useGetWork(wid);
 
-  const { materialSelection, selectMaterialType } = useMaterialSelection(
-    data?.work ? (data.work as Work) : null
-  );
+  const { materialTypeSelection, selectMaterialType } =
+    useMaterialTypeSelection(data?.work ? (data.work as Work) : null);
 
   const { data: userData } = usePatronData();
   const { updatePageStatistics } = usePageStatistics();
   const { collectPageStatistics } = useCollectPageStatistics();
   const disclosureOpenStates = getDisclosureOpenStatesFromUrl();
   const { handleReserveFirstAvailable } = useEditionSwitch(
-    materialSelection?.manifestations ?? null
+    materialTypeSelection?.manifestations ?? null
   );
 
   useUpdateEffect(() => {
     updatePageStatistics({ waitTime: 2500 });
-  }, [materialSelection?.materialType, selectedPeriodical]);
+  }, [materialTypeSelection?.materialType, selectedPeriodical]);
 
   useDeepCompareEffect(() => {
     if (data?.work?.genreAndForm) {
@@ -112,27 +111,27 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
   const { isAvailable, isLoading: isAvailabilityLoading } = useAvailabilityData(
     {
       accessTypes: [AccessTypeCodeEnum.Physical, AccessTypeCodeEnum.Online],
-      faustIds: materialSelection
-        ? getAllFaustIds(materialSelection.manifestations)
+      faustIds: materialTypeSelection
+        ? getAllFaustIds(materialTypeSelection.manifestations)
         : [],
       identifier: null, // Not needed.
       // "manifestText" is used inside the availability hook to check whether the material is an article
       // which we check inside shouldShowMaterialAvailabilityText() helper here.
       manifestText: "NOT AN ARTICLE",
-      enabled: !!materialSelection
+      enabled: !!materialTypeSelection
     }
   );
 
   useScrollToLocation([data?.work, isAvailabilityLoading]);
 
-  if (isLoading || !data?.work || !materialSelection) {
+  if (isLoading || !data?.work || !materialTypeSelection) {
     return <MaterialSkeleton />;
   }
 
   const {
     materialType: selectedMaterialType,
     manifestations: selectedManifestations
-  } = materialSelection;
+  } = materialTypeSelection;
 
   const {
     work,

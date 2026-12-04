@@ -456,7 +456,7 @@ export const getBestMaterialTypeForWork = (work: Work) => {
     .materialTypes[0].materialTypeSpecific.display;
 };
 
-export type MaterialSelection = {
+export type MaterialTypeSelection = {
   materialType: string;
   manifestations: Manifestation[];
 };
@@ -467,10 +467,10 @@ export type MaterialSelection = {
  * type when the requested type is missing or not present in the work, and
  * returns null when no manifestation has that type as its first type.
  */
-export const resolveMaterialSelection = (
+export const resolveMaterialTypeSelection = (
   work: Work,
   requestedMaterialType: string | null
-): MaterialSelection | null => {
+): MaterialTypeSelection | null => {
   const manifestationsByMaterialType = divideManifestationsByMaterialType(
     work.manifestations.all
   );
@@ -729,7 +729,7 @@ if (import.meta.vitest) {
     });
   });
 
-  describe("resolveMaterialSelection", () => {
+  describe("resolveMaterialTypeSelection", () => {
     const createManifestation = (pid: string, materialType: string) =>
       ({
         pid,
@@ -747,21 +747,21 @@ if (import.meta.vitest) {
     } as unknown as Work;
 
     it("selects every manifestation of the requested material type", () => {
-      expect(resolveMaterialSelection(work, "e-bog")).toEqual({
+      expect(resolveMaterialTypeSelection(work, "e-bog")).toEqual({
         materialType: "e-bog",
         manifestations: [ebook, secondEbook]
       });
     });
 
     it("falls back to the best material type when no type is requested", () => {
-      expect(resolveMaterialSelection(work, null)).toEqual({
+      expect(resolveMaterialTypeSelection(work, null)).toEqual({
         materialType: "bog",
         manifestations: [book]
       });
     });
 
     it("falls back to the best material type when the requested type is not in the work", () => {
-      expect(resolveMaterialSelection(work, "lydbog (cd)")).toEqual({
+      expect(resolveMaterialTypeSelection(work, "lydbog (cd)")).toEqual({
         materialType: "bog",
         manifestations: [book]
       });
@@ -782,7 +782,9 @@ if (import.meta.vitest) {
         }
       } as unknown as Work;
 
-      expect(resolveMaterialSelection(workWithoutBookGroup, null)).toBeNull();
+      expect(
+        resolveMaterialTypeSelection(workWithoutBookGroup, null)
+      ).toBeNull();
     });
   });
 
