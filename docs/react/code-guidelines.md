@@ -36,7 +36,7 @@ own named function. Named functions are easier to debug in stack traces.
   component works and provide a suitable translation. See
   [Data attributes and props](./README.md#data-attributes-and-props).
 - Write components as function components, and share logic between them with
-  hooks. Do not add new higher-order components.
+  hooks and pure helper functions. Do not add new higher-order components.
 - The entry component is wrapped in the existing higher-order components
   `withText`, `withConfig` and `withUrls`. Components read the values with
   `useText`, `useConfig` and `useUrls`. Do not pass them down by hand. See
