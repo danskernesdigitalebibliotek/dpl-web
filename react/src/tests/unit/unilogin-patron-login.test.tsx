@@ -88,9 +88,7 @@ describe("starting a patron login", () => {
     act(() => uniloginUser.requestPatronLogin(proceed));
 
     expect(proceed).not.toHaveBeenCalled();
-    expect(open).toHaveBeenCalledWith("unilogin-patron-login", {
-      updateUrl: false
-    });
+    expect(open).toHaveBeenCalledWith("unilogin-patron-login");
 
     fireEvent.mouseUp(screen.getByText("uniloginPatronLoginConfirmText"));
     expect(proceed).toHaveBeenCalled();

@@ -1,85 +1,110 @@
-import React from "react";
+import React, { FC } from "react";
+import { getFindOnShelfModalId } from "../../../../core/utils/helpers/modal-ids";
+import { PatronSession } from "../../../../core/utils/helpers/patron-session";
 import {
-  getAllFaustIds,
-  getAllPids,
-  getMaterialType
-} from "../../../../core/utils/helpers/general";
-import { isBlocked } from "../../../../core/utils/helpers/user";
-import { ButtonSize } from "../../../../core/utils/types/button";
-import { Manifestation } from "../../../../core/utils/types/entities";
-import UseReservableManifestations from "../../../../core/utils/UseReservableManifestations";
-import MaterialButtonUserBlocked from "../generic/MaterialButtonUserBlocked";
-import MaterialButtonReservePhysical from "./MaterialButtonPhysical";
-import MaterialButtonLoading from "../generic/MaterialButtonLoading";
-import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
+  PhysicalButtonsState,
+  resolvePhysicalButtonsState
+} from "../../../../core/utils/helpers/physical-reservation";
+import { AvailablePreparedMaterialAction } from "../../../../core/utils/helpers/prepared-material-action";
 import { useText } from "../../../../core/utils/text";
-import { usePatronData } from "../../../../core/utils/helpers/usePatronData";
-import useGetAvailability from "../../../../core/utils/useGetAvailability";
-import { useConfig } from "../../../../core/utils/config";
+import { WorkId } from "../../../../core/utils/types/ids";
+import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
+import MaterialButtonLoading from "../generic/MaterialButtonLoading";
+import MaterialButtonUserBlocked from "../generic/MaterialButtonUserBlocked";
+import { MaterialButtonsPlacement, placementSettings } from "../placement";
+import MaterialButtonReservePhysical from "./MaterialButtonReservePhysical";
+import MaterialButtonsFindOnShelf from "./MaterialButtonsFindOnShelf";
 
-export interface MaterialButtonsPhysicalProps {
-  isSpecificManifestation?: boolean;
-  manifestations: Manifestation[];
-  size?: ButtonSize;
-  dataCy?: string;
-  isEditionPicker?: boolean;
-}
+export type MaterialButtonsPhysicalProps = {
+  action: Extract<
+    AvailablePreparedMaterialAction,
+    { kind: "reserve-physical" }
+  >;
+  placement: MaterialButtonsPlacement;
+  session: PatronSession;
+  workId: WorkId;
+  dataCy: string;
+};
 
-const MaterialButtonsPhysical: React.FC<MaterialButtonsPhysicalProps> = ({
-  isSpecificManifestation,
-  manifestations,
-  size,
-  dataCy = "material-buttons-physical",
-  isEditionPicker = false
+/** The buttons of a physical material: reserve it, and find it on the shelf. */
+const MaterialButtonsPhysical: FC<MaterialButtonsPhysicalProps> = ({
+  action,
+  placement,
+  session,
+  workId,
+  dataCy
 }) => {
-  const t = useText();
-  const config = useConfig();
-  const faustIds = getAllFaustIds(manifestations);
-  const pids = getAllPids(manifestations);
-  // We extract loading of Availability here, as it isn't possible within
-  // UseReservableManifestations. React query uses cached version of the data
-  // so we can determine if the request inside UseReservableManifestations is
-  // loading this way.
-  const { isLoading: isLoadingAvailability } = useGetAvailability({
-    faustIds,
-    config
+  const { size, showsFindOnShelf } = placementSettings[placement];
+  const state = resolvePhysicalButtonsState({
+    reservation: action.reservation,
+    session
   });
-  const { reservableManifestations } = UseReservableManifestations({
-    manifestations
-  });
-  const { data: userData, isLoading } = usePatronData();
-  const isUserBlocked = userData?.patron ? isBlocked(userData.patron) : false;
 
-  if (isLoading || isLoadingAvailability) {
+  if (state.kind === "loading") {
     return <MaterialButtonLoading classNames="reserve-button" />;
   }
 
-  if (!reservableManifestations || reservableManifestations.length < 1) {
-    return (
-      <MaterialButtonDisabled
-        size={size}
-        label={t("cantReserveText")}
-        classNames="reserve-button"
-      />
-    );
-  }
-
-  if (isUserBlocked) {
-    return <MaterialButtonUserBlocked size={size} dataCy={dataCy} />;
-  }
-
-  // Anonymous users get the reservation button too. There is no way to see if
-  // they are blocked, so the button redirects them to the login page instead.
   return (
-    <MaterialButtonReservePhysical
-      dataCy={dataCy}
-      manifestationMaterialType={getMaterialType(manifestations)}
-      size={size}
-      isSpecificManifestation={isSpecificManifestation}
-      pids={pids}
-      isEditionPicker={isEditionPicker}
-    />
+    <>
+      <ReserveButton
+        reserve={state.reserve}
+        action={action}
+        placement={placement}
+        workId={workId}
+        dataCy={`${dataCy}-physical`}
+      />
+      {state.canBeFoundOnShelf && showsFindOnShelf && (
+        <MaterialButtonsFindOnShelf
+          size={size}
+          modalId={getFindOnShelfModalId(action)}
+          dataCy={`${dataCy}-find-on-shelf`}
+          workId={workId}
+        />
+      )}
+    </>
   );
+};
+
+type ReserveButtonProps = Omit<MaterialButtonsPhysicalProps, "session"> & {
+  reserve: Extract<PhysicalButtonsState, { kind: "ready" }>["reserve"];
+};
+
+/** Reserves the material, or says why it cannot be reserved. */
+const ReserveButton: FC<ReserveButtonProps> = ({
+  reserve,
+  action,
+  placement,
+  workId,
+  dataCy
+}) => {
+  const t = useText();
+  const { size } = placementSettings[placement];
+
+  switch (reserve) {
+    case "blocked":
+      return <MaterialButtonUserBlocked size={size} dataCy={dataCy} />;
+
+    case "cannot-reserve":
+      return (
+        <MaterialButtonDisabled
+          size={size}
+          label={t("cantReserveText")}
+          classNames="reserve-button"
+        />
+      );
+
+    case "local":
+    case "interlibrary":
+      return (
+        <MaterialButtonReservePhysical
+          action={action}
+          from={reserve}
+          placement={placement}
+          workId={workId}
+          dataCy={dataCy}
+        />
+      );
+  }
 };
 
 export default MaterialButtonsPhysical;

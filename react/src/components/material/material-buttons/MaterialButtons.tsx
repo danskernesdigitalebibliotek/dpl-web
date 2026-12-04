@@ -1,89 +1,116 @@
-import * as React from "react";
-import { FC } from "react";
+import React, { FC } from "react";
+import { statistics } from "../../../core/statistics/statistics";
+import { useEventStatistics } from "../../../core/statistics/useStatistics";
+import { getModalIdOfAction } from "../../../core/utils/helpers/modal-ids";
 import {
-  getAllFaustIds,
-  getMaterialType
-} from "../../../core/utils/helpers/general";
-import { ButtonSize } from "../../../core/utils/types/button";
-import { Manifestation } from "../../../core/utils/types/entities";
+  PatronSession,
+  Residency,
+  resolveArticleAccess
+} from "../../../core/utils/helpers/patron-session";
+import { AvailablePreparedMaterialAction } from "../../../core/utils/helpers/prepared-material-action";
+import { useText } from "../../../core/utils/text";
 import { WorkId } from "../../../core/utils/types/ids";
-import MaterialButtonsOnline from "./online/MaterialButtonsOnline";
-import MaterialButtonsFindOnShelf from "./physical/MaterialButtonsFindOnShelf";
+import MaterialButtonArticle from "./online/MaterialButtonArticle";
+import MaterialButtonOnlineExternal from "./online/MaterialButtonOnlineExternal";
+import MaterialButtonsOnlineInternal from "./online/MaterialButtonsOnlineInternal";
 import MaterialButtonsPhysical from "./physical/MaterialButtonsPhysical";
-import MaterialButtonReservableFromAnotherLibrary from "./physical/MaterialButtonReservableFromAnotherLibrary";
-import useReservableFromAnotherLibrary from "../../../core/utils/useReservableFromAnotherLibrary";
-import { MaterialButtonsType } from "./resolveMaterialButtonsType";
+import { MaterialButtonsPlacement, placementSettings } from "./placement";
 
-export interface MaterialButtonsProps {
-  type: MaterialButtonsType;
-  isSpecificManifestation?: boolean;
-  manifestations: Manifestation[];
-  size?: ButtonSize;
+export type MaterialButtonsProps = {
+  action: AvailablePreparedMaterialAction;
+  placement: MaterialButtonsPlacement;
+  session: PatronSession;
+  residency: Residency;
   workId: WorkId;
   dataCy?: string;
   materialTitleId: string;
-  isEditionPicker?: boolean;
-}
+};
 
+/** The buttons that carry out a material action. */
 const MaterialButtons: FC<MaterialButtonsProps> = ({
-  type,
-  isSpecificManifestation = false,
-  manifestations,
-  size,
+  action,
+  placement,
+  session,
+  residency,
   workId,
   dataCy = "material-buttons",
-  materialTitleId,
-  isEditionPicker = false
+  materialTitleId
 }) => {
-  const faustIds = getAllFaustIds(manifestations);
-  const { materialIsReservableFromAnotherLibrary } =
-    useReservableFromAnotherLibrary(manifestations);
+  const t = useText();
+  const { track } = useEventStatistics();
+  const { size, replacesOpenModals } = placementSettings[placement];
+  const onlineDataCy = `${dataCy}-online`;
+  const trackOnlineView = () =>
+    track("click", {
+      id: statistics.onlineReservation.id,
+      name: statistics.onlineReservation.name,
+      trackedData: workId
+    });
 
-  switch (type.type) {
-    case "physical":
-      // Reserving from another library is a physical reservation, and it opens
-      // the same modal the ordinary reserve button does.
-      if (materialIsReservableFromAnotherLibrary) {
-        return (
-          <MaterialButtonReservableFromAnotherLibrary
-            workId={workId}
-            size={size}
-            manifestationMaterialType={getMaterialType(manifestations)}
-            faustIds={faustIds}
-          />
-        );
-      }
+  const articleAccess = resolveArticleAccess({ session, residency });
 
+  switch (action.kind) {
+    case "reserve-physical":
       return (
-        <>
-          <MaterialButtonsPhysical
-            manifestations={manifestations}
-            size={size}
-            dataCy={`${dataCy}-physical`}
-            isSpecificManifestation={isSpecificManifestation}
-            isEditionPicker={isEditionPicker}
-          />
-          {!isEditionPicker && (
-            <MaterialButtonsFindOnShelf
-              size={size}
-              faustIds={faustIds}
-              dataCy={`${dataCy}-find-on-shelf`}
-              workId={workId}
-            />
-          )}
-        </>
+        <MaterialButtonsPhysical
+          action={action}
+          placement={placement}
+          session={session}
+          workId={workId}
+          dataCy={dataCy}
+        />
       );
 
-    case "online":
+    case "loan-digital":
       return (
-        <MaterialButtonsOnline
-          type={type.online}
-          manifestations={manifestations}
+        <MaterialButtonsOnlineInternal
+          mode={{
+            kind: "opens-confirmation",
+            modalId: getModalIdOfAction(action),
+            replacesOpenModals
+          }}
           size={size}
+          loanableManifestation={action.loanableManifestation}
+          dataCy={`${onlineDataCy}-internal`}
           workId={workId}
-          dataCy={`${dataCy}-online`}
+        />
+      );
+
+    case "open-external-link":
+      return (
+        <MaterialButtonOnlineExternal
+          externalUrl={action.access.url}
+          origin={action.access.origin}
+          size={size}
+          trackOnlineView={trackOnlineView}
+          manifestations={action.manifestations}
+          dataCy={`${onlineDataCy}-external`}
           ariaLabelledBy={materialTitleId}
-          isEditionPicker={isEditionPicker}
+        />
+      );
+
+    case "order-digital-article":
+      return (
+        <MaterialButtonArticle
+          access={articleAccess}
+          label={t("orderDigitalCopyButtonText")}
+          modalId={getModalIdOfAction(action)}
+          size={size}
+          dataCy={`${onlineDataCy}-digital-article`}
+          blockedDataCy={onlineDataCy}
+        />
+      );
+
+    case "read-retriever-article":
+      return (
+        <MaterialButtonArticle
+          access={articleAccess}
+          label={t("readArticleText")}
+          modalId={getModalIdOfAction(action)}
+          size={size}
+          dataCy={`${onlineDataCy}-retriever-article`}
+          blockedDataCy={onlineDataCy}
+          trackOnlineView={trackOnlineView}
         />
       );
   }

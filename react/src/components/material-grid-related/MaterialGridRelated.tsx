@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { cqlString } from "../../core/utils/helpers/cql";
 import {
   useComplexSearchWithPaginationQuery,
   useWorkRecommendationsQuery
@@ -12,13 +13,14 @@ import MaterialGrid, {
 import MaterialGridSkeleton from "../material-grid/MaterialGridSkeleton";
 
 import { first } from "lodash";
-import { FC, useEffect, useMemo, useState } from "react";
+import { FC, memo, useEffect, useMemo, useState } from "react";
 import { flattenCreators, getWorkPid } from "../../core/utils/helpers/general";
 import {
   extractMaterialsFromComplexSearch,
   extractMaterialsFromRecommendations,
   getPreferredFallback,
-  prepareCreatorCql
+  prepareCreatorCql,
+  WORK_RECOMMENDATIONS_LIMIT
 } from "./helper";
 import { MaterialGridFilterType } from "./MaterialGridRelated.types";
 import { MaterialGridRelatedInlineFilters } from "./MaterialGridRelatedInlineFilters";
@@ -48,10 +50,7 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
 
   const { data: recommendationData, isLoading: recommendationLoading } =
     useWorkRecommendationsQuery(
-      {
-        pid,
-        limit: 8
-      },
+      { pid, limit: WORK_RECOMMENDATIONS_LIMIT },
       { enabled: !!pid }
     );
 
@@ -71,7 +70,7 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
   const { data: seriesData, isLoading: seriesLoading } =
     useComplexSearchWithPaginationQuery(
       {
-        cql: `term.series='${seriesObject?.title}'`,
+        cql: `term.series="${cqlString(seriesObject?.title ?? "")}"`,
         limit: 8,
         offset: 0,
         filters: {}
@@ -170,4 +169,6 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
   );
 };
 
-export default MaterialGridRelated;
+// Only depends on the work, which stays the same while the page around it
+// re-renders for every answer it fetches.
+export default memo(MaterialGridRelated);

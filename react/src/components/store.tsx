@@ -8,6 +8,7 @@ import FetcherHttpError from "../core/fetchers/FetcherHttpError";
 import FetcherError from "../core/fetchers/FetcherError";
 import FetcherCriticalHttpError from "../core/fetchers/FetcherCriticalHttpError";
 import getServiceLayerConfig from "../core/serviceLayerConfig";
+import { ModalsFromUrl } from "../core/utils/modal";
 
 const queryErrorHandler = (error: unknown) => {
   // If we get an error that controls the error boundary make sure it does just that.
@@ -53,6 +54,7 @@ function Store({ children }: StoreProps) {
       <QueryClientProvider client={queryClient}>
         <PersistGate persistor={persistor}>
           <ServiceLayerProvider config={serviceLayerConfig}>
+            <ModalsFromUrl />
             {children}
           </ServiceLayerProvider>
         </PersistGate>

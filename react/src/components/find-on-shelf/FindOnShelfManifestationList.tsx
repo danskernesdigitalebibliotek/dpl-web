@@ -1,6 +1,6 @@
 import * as React from "react";
 import { FC } from "react";
-import { totalAvailableMaterials } from "../../apps/material/helper";
+import { totalAvailableMaterials } from "../../core/utils/helpers/holdings";
 import { useText } from "../../core/utils/text";
 import { ManifestationHoldings } from "./types";
 import FindOnShelfManifestationListItem from "./FindOnShelfManifestationListItem";

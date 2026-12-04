@@ -22,6 +22,7 @@ import blockModalReducer from "./blockedModal.slice";
 // eslint-disable-next-line import/no-cycle
 import guardedRequestsReducer from "./guardedRequests.slice";
 import extractServiceBaseUrls from "./utils/reduxMiddleware/extractServiceBaseUrls";
+import modalSideEffects from "./utils/reduxMiddleware/modalSideEffects";
 
 const persistConfig = {
   key: "dpl-react",
@@ -35,7 +36,9 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: ["persist/PERSIST", "persist/REHYDRATE"]
       }
-    }).prepend(extractServiceBaseUrls as Middleware),
+    })
+      .prepend(extractServiceBaseUrls as Middleware)
+      .concat(modalSideEffects as Middleware),
   reducer: persistReducer(
     persistConfig,
     combineReducers({

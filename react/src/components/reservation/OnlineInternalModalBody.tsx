@@ -1,190 +1,215 @@
 import React, { useState } from "react";
-import { getMaterialType } from "../../core/utils/helpers/general";
+import { getMaterialType } from "../../core/utils/helpers/manifestation-material-type";
 import { useText } from "../../core/utils/text";
 import { Cover } from "../cover/cover";
 import { getAuthorLine } from "./helper";
 import ModalMessage from "../message/modal-message/ModalMessage";
-import { usePatronData } from "../../core/utils/helpers/usePatronData";
-import { RequestStatus } from "../../core/utils/types/request";
 import MaterialAvailabilityTextOnline from "../material/MaterialAvailabilityText/online/MaterialAvailabilityTextOnline";
 import useReaderPlayer from "../../core/utils/useReaderPlayer";
-import OnlineInternalModalUserListItems from "./OnlineInternalModalUserListItems";
+import NotificationListItems from "./NotificationListItems";
 import MaterialButtonsOnlineInternal from "../material/material-buttons/online/MaterialButtonsOnlineInternal";
-import { onlineInternalModalId } from "../../apps/material/helper";
-import { ApiResult, CreateLoanResult } from "../../core/publizon/model";
+import { DigitalLoanOutcome } from "../../core/utils/useOnlineInternalHandleLoanReservation";
 import { formatDate } from "../../core/utils/helpers/date";
 import { getPublizonErrorStatusText } from "../../core/utils/helpers/publizon";
+import { Patron } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
 type OnlineInternalModalBodyProps = {
+  modalId: string;
   loanableManifestation: DigitalLoanableManifestation;
   workId: WorkId;
+  patron: Patron | null;
 };
 
 const OnlineInternalModalBody = ({
+  modalId,
+  loanableManifestation,
+  workId,
+  patron
+}: OnlineInternalModalBodyProps) => {
+  // Null while the patron has yet to confirm, or the request is running.
+  const [outcome, setOutcome] = useState<DigitalLoanOutcome | null>(null);
+
+  return outcome ? (
+    <LoanOutcomeMessage
+      outcome={outcome}
+      onOutcome={setOutcome}
+      modalId={modalId}
+      loanableManifestation={loanableManifestation}
+      workId={workId}
+    />
+  ) : (
+    <LoanConfirmation
+      loanableManifestation={loanableManifestation}
+      workId={workId}
+      patron={patron}
+      onOutcome={setOutcome}
+    />
+  );
+};
+
+type LoanOutcomeMessageProps = Omit<OnlineInternalModalBodyProps, "patron"> & {
+  outcome: DigitalLoanOutcome;
+  onOutcome: (outcome: DigitalLoanOutcome) => void;
+};
+
+/** Tells the patron how the loan or the reservation ended. */
+const LoanOutcomeMessage = ({
+  outcome,
+  onOutcome,
+  modalId,
   loanableManifestation,
   workId
-}: OnlineInternalModalBodyProps) => {
+}: LoanOutcomeMessageProps) => {
   const t = useText();
-  const [loanStatus, setloanStatus] = useState<RequestStatus>("idle");
-  const [reservationStatus, setReservationStatus] =
-    useState<RequestStatus>("idle");
-  const [loanResponse, setLoanResponse] = useState<CreateLoanResult | null>(
-    null
-  );
-  const [reservationOrLoanErrorResponse, setReservationOrLoanErrorResponse] =
-    useState<ApiResult | null>(null);
+  const title = loanableManifestation.manifestation.titles.main[0];
 
-  const { manifestation } = loanableManifestation;
-  const manifestationType = getMaterialType([manifestation]);
-  const authorLine = getAuthorLine(manifestation, t);
+  switch (outcome.kind) {
+    case "loaned":
+      return (
+        <ModalMessage
+          title={t("onlineInternalResponseLoanedTitleText")}
+          subTitle={t("onlineInternalResponseLoanedSubtitleText", {
+            placeholders: { "@title": title }
+          })}
+        >
+          {/* Accepting an offer answers with the loan id only, so the
+              expiration date is not always known - the loan succeeded either
+              way, and the sentence about the date is simply left out. */}
+          {outcome.expirationDateUtc && (
+            <p
+              data-cy="open-oprder-response-status-text"
+              className="text-body-medium-regular pt-24 mb-24"
+            >
+              {t("onlineInternalSuccessLoanedText", {
+                placeholders: {
+                  "@expirationDate": formatDate(outcome.expirationDateUtc)
+                }
+              })}
+            </p>
+          )}
+          <MaterialButtonsOnlineInternal
+            mode={{ kind: "confirms", onOutcome }}
+            size="large"
+            loanableManifestation={loanableManifestation}
+            workId={workId}
+          />
+        </ModalMessage>
+      );
 
-  const { data: userData } = usePatronData();
-  const { canBeReserved } = useReaderPlayer(loanableManifestation.identifier);
-
-  if (loanStatus === "success") {
-    return (
-      <ModalMessage
-        title={t("onlineInternalResponseLoanedTitleText")}
-        subTitle={t("onlineInternalResponseLoanedSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
-        })}
-      >
-        {/* Accepting an offer answers with the loan id only, so the
-            expiration date is not always known - the loan succeeded either
-            way, and the sentence about the date is simply left out. */}
-        {loanResponse?.expirationDateUtc && (
+    case "reserved":
+      return (
+        <ModalMessage
+          title={t("onlineInternalResponseReservedTitleText")}
+          subTitle={t("onlineInternalResponseReservedSubtitleText", {
+            placeholders: { "@title": title }
+          })}
+          ctaButton={{
+            text: t("okButtonText"),
+            closeAllModals: true,
+            dataCy: "online-internal-close-button"
+          }}
+        >
           <p
             data-cy="open-oprder-response-status-text"
-            className="text-body-medium-regular pt-24 mb-24"
+            className="text-body-medium-regular pt-24"
           >
-            {t("onlineInternalSuccessLoanedText", {
-              placeholders: {
-                "@expirationDate": formatDate(loanResponse.expirationDateUtc)
-              }
-            })}
+            {t("onlineInternalSuccessReservedText")}
           </p>
-        )}
-        <MaterialButtonsOnlineInternal
-          openModal={false}
-          loanableManifestation={loanableManifestation}
-          workId={workId}
-        />
-      </ModalMessage>
-    );
-  }
+          <p
+            data-cy="open-oprder-response-status-text"
+            className="text-body-medium-regular pt-24"
+          >
+            {t("onlineInternalSuccessManualBorrowingNoticeText")}
+          </p>
+        </ModalMessage>
+      );
 
-  if (reservationStatus === "success") {
-    return (
-      <ModalMessage
-        title={t("onlineInternalResponseReservedTitleText")}
-        subTitle={t("onlineInternalResponseReservedSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
-        })}
-        ctaButton={{
-          text: t("okButtonText"),
-          closeAllModals: true,
-          dataCy: "online-internal-close-button"
-        }}
-      >
-        <p
-          data-cy="open-oprder-response-status-text"
-          className="text-body-medium-regular pt-24"
+    case "failed":
+      return (
+        <ModalMessage
+          title={t("onlineInternalResponseErrorTitleText")}
+          subTitle={t("onlineInternalResponseErrorSubtitleText", {
+            placeholders: { "@title": title }
+          })}
+          ctaButton={{
+            text: t("tryAginButtonText"),
+            modalId,
+            dataCy: "online-internal-close-button"
+          }}
         >
-          {t("onlineInternalSuccessReservedText")}
-        </p>
-        <p
-          data-cy="open-oprder-response-status-text"
-          className="text-body-medium-regular pt-24"
-        >
-          {t("onlineInternalSuccessManualBorrowingNoticeText")}
-        </p>
-      </ModalMessage>
-    );
+          <p
+            data-cy="open-oprder-response-status-text"
+            className="text-body-medium-regular pt-24"
+          >
+            {outcome.error
+              ? getPublizonErrorStatusText(outcome.error, t)
+              : t("onlineInternalErrorsText")}
+          </p>
+        </ModalMessage>
+      );
   }
+};
 
-  if (reservationStatus === "error" || loanStatus === "error") {
-    return (
-      <ModalMessage
-        title={t("onlineInternalResponseErrorTitleText")}
-        subTitle={t("onlineInternalResponseErrorSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
-        })}
-        ctaButton={{
-          text: t("tryAginButtonText"),
-          modalId: onlineInternalModalId(loanableManifestation),
-          dataCy: "online-internal-close-button"
-        }}
-      >
-        <p
-          data-cy="open-oprder-response-status-text"
-          className="text-body-medium-regular pt-24"
-        >
-          {reservationOrLoanErrorResponse ? (
-            <>{getPublizonErrorStatusText(reservationOrLoanErrorResponse, t)}</>
-          ) : (
-            <>{t("onlineInternalErrorsText")}</>
-          )}
-        </p>
-      </ModalMessage>
-    );
-  }
+type LoanConfirmationProps = Omit<OnlineInternalModalBodyProps, "modalId"> & {
+  onOutcome: (outcome: DigitalLoanOutcome) => void;
+};
 
-  if (reservationStatus === "idle" || loanStatus === "idle") {
-    return (
-      <section className="reservation-modal">
-        <header className="reservation-modal-header">
-          <Cover ids={[manifestation.pid]} size="medium" animate />
-          <div className="reservation-modal-description">
-            <div className="reservation-modal-tag">{manifestationType}</div>
-            <h2 className="text-header-h2 mt-22 mb-8">
-              {manifestation.titles.main}
-            </h2>
-            {authorLine && (
-              <p className="text-body-medium-regular">{authorLine}</p>
-            )}
+/** Where the patron confirms a loan or a reservation of a digital material. */
+const LoanConfirmation = ({
+  loanableManifestation,
+  workId,
+  patron,
+  onOutcome
+}: LoanConfirmationProps) => {
+  const t = useText();
+  const { manifestation } = loanableManifestation;
+  const authorLine = getAuthorLine(manifestation, t);
+  const { canBeReserved } = useReaderPlayer(loanableManifestation.identifier);
+
+  return (
+    <section className="reservation-modal">
+      <header className="reservation-modal-header">
+        <Cover ids={[manifestation.pid]} size="medium" animate />
+        <div className="reservation-modal-description">
+          <div className="reservation-modal-tag">
+            {getMaterialType([manifestation])}
           </div>
-        </header>
-
-        <div>
-          <div className="reservation-modal-submit">
-            <MaterialAvailabilityTextOnline
-              loanableManifestation={loanableManifestation}
-            />
-            <MaterialButtonsOnlineInternal
-              workId={workId}
-              openModal={false}
-              loanableManifestation={loanableManifestation}
-              setReservationStatus={setReservationStatus}
-              setLoanStatus={setloanStatus}
-              setLoanResponse={setLoanResponse}
-              setReservationOrLoanErrorResponse={
-                setReservationOrLoanErrorResponse
-              }
-            />
-          </div>
-          {canBeReserved && (
-            <>
-              <div className="reservation-modal-list">
-                {userData?.patron && (
-                  <OnlineInternalModalUserListItems
-                    patron={userData.patron}
-                    reservationStatus={reservationStatus}
-                  />
-                )}
-              </div>
-              <p className="mt-16 text-small-caption">
-                {t("onlineInternalModalEnsureNotificationText")}
-              </p>
-            </>
+          <h2 className="text-header-h2 mt-22 mb-8">
+            {manifestation.titles.main}
+          </h2>
+          {authorLine && (
+            <p className="text-body-medium-regular">{authorLine}</p>
           )}
         </div>
-      </section>
-    );
-  }
+      </header>
 
-  return null;
+      <div>
+        <div className="reservation-modal-submit">
+          <MaterialAvailabilityTextOnline
+            loanableManifestation={loanableManifestation}
+          />
+          <MaterialButtonsOnlineInternal
+            mode={{ kind: "confirms", onOutcome }}
+            size="large"
+            workId={workId}
+            loanableManifestation={loanableManifestation}
+          />
+        </div>
+        {canBeReserved && (
+          <>
+            <div className="reservation-modal-list">
+              {patron && <NotificationListItems patron={patron} />}
+            </div>
+            <p className="mt-16 text-small-caption">
+              {t("onlineInternalModalEnsureNotificationText")}
+            </p>
+          </>
+        )}
+      </div>
+    </section>
+  );
 };
 
 export default OnlineInternalModalBody;

@@ -17,28 +17,19 @@ export type LoanableMaterial = Pick<
   "canBeLoaned" | "canBeReserved" | "offerId"
 > & { identifier: PublizonIdentifier };
 
-/**
- * What pressing the loan or reserve button should do. `open-modal` is the
- * material page's button, which only opens the confirmation modal.
- */
+/** The request a press on the confirming loan or reserve button makes. */
 export type LoanReservationRequest =
-  | { kind: "open-modal" }
   | { kind: "accept-offer"; offerId: string }
   | { kind: "loan"; identifier: PublizonIdentifier }
   | { kind: "reserve"; identifier: PublizonIdentifier };
 
 /** The whole decision of what a press means, with no side effects. */
 export const resolveLoanReservationRequest = ({
-  openModal,
   canBeLoaned,
   canBeReserved,
   identifier,
   offerId
-}: LoanableMaterial & {
-  openModal: boolean;
-}): LoanReservationRequest | null => {
-  if (openModal) return { kind: "open-modal" };
-
+}: LoanableMaterial): LoanReservationRequest | null => {
   if (canBeLoaned) {
     // Only the adapter has offers, and they are claimed rather than borrowed.
     if (offerId) return { kind: "accept-offer", offerId };

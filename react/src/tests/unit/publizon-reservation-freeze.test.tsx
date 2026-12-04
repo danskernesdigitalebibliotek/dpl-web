@@ -12,6 +12,7 @@ import { isAnonymous } from "../../core/utils/helpers/user";
 import { ReservationType } from "../../core/utils/types/reservation-type";
 import { ContentLoanStatusEnum } from "../../core/publizon/model";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
+import { FaustId } from "../../core/utils/types/ids";
 
 /**
  * TEMPORARY: the Publizon reservation queue standing still while Biblio
@@ -81,7 +82,7 @@ const biblioReservation: ReservationType = {
   digitalReservationId: RESERVATION_ID
 };
 const physicalReservation: ReservationType = {
-  faust: "12345678",
+  faust: "12345678" as FaustId,
   reservationIds: [1234]
 };
 

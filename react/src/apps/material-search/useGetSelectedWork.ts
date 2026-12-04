@@ -6,7 +6,7 @@ import {
   GetMaterialQueryVariables
 } from "../../core/dbc-gateway/generated/graphql";
 import { fetcher } from "../../core/dbc-gateway/graphql-fetcher";
-import { getMaterialTypes } from "../../core/utils/helpers/general";
+import { getMaterialTypes } from "../../core/utils/helpers/manifestation-material-type";
 import { Work } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";

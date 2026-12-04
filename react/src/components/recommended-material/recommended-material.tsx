@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
   getAvailablePriorityMaterialType,
   getManifestationBasedOnType
-} from "../../apps/material/helper";
+} from "../../core/utils/helpers/manifestation-material-type";
 import RecommendedMaterialSkeleton from "./RecommendedMaterialSkeleton";
 import ButtonFavourite from "../../components/button-favourite/button-favourite";
 import { Cover } from "../../components/cover/cover";

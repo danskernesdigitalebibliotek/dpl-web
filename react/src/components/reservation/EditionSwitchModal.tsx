@@ -1,34 +1,38 @@
 import React from "react";
+import { AvailabilityV3 } from "../../core/fbs/model";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
-import MaterialMainfestationItem from "../material/MaterialMainfestationItem";
+import { Work } from "../../core/utils/types/entities";
+import { editionSwitchModalId } from "../../core/utils/helpers/modal-ids";
+import { Loadable } from "../../core/utils/helpers/loadable";
+import { Edition } from "../../core/utils/helpers/material-action";
 import {
-  getManifestationsOrderByTypeAndYear,
-  editionSwitchModalId
-} from "../../apps/material/helper";
-import { WorkId } from "../../core/utils/types/ids";
+  PatronSession,
+  Residency
+} from "../../core/utils/helpers/patron-session";
 import { Button } from "../Buttons/Button";
 import { materialIsFiction } from "../../core/utils/helpers/general";
+import EditionList from "../material/EditionList";
 
 export type EditionSwitchModalProps = {
   work: Work;
-  workId: WorkId;
-  handleReserveFirstAvailable: () => void;
-  dataCy?: string;
+  editions: Edition[];
+  session: PatronSession;
+  residency: Residency;
+  physicalAvailability: Loadable<AvailabilityV3[]>;
+  onReserveFirstAvailable: () => void;
 };
 
+/** Lets a patron who is making a reservation pick another edition. */
 const EditionSwitchModal = ({
   work,
-  workId,
-  handleReserveFirstAvailable,
-  dataCy
+  editions,
+  session,
+  residency,
+  physicalAvailability,
+  onReserveFirstAvailable
 }: EditionSwitchModalProps) => {
   const t = useText();
-
-  const allManifestations = getManifestationsOrderByTypeAndYear(
-    work.manifestations.all
-  );
 
   const editionButtonText = materialIsFiction(work)
     ? t("editionSwitchButtonFictionText")
@@ -41,7 +45,7 @@ const EditionSwitchModal = ({
         "editionSwitchModalScreenReaderDescriptionText"
       )}
       closeModalAriaLabelText={t("editionSwitchModalCloseAriaLabelText")}
-      dataCy={dataCy || "edition-switch-modal"}
+      dataCy="edition-switch-modal"
     >
       <section className="reservation-modal reservation-modal--edition-switch">
         <header className="reservation-modal-header">
@@ -64,19 +68,17 @@ const EditionSwitchModal = ({
                 variant="filled"
                 collapsible={false}
                 size="small"
-                onClick={handleReserveFirstAvailable}
+                onClick={onReserveFirstAvailable}
               />
             </div>
-            {allManifestations.map((manifestation: Manifestation) => {
-              return (
-                <MaterialMainfestationItem
-                  key={manifestation.pid}
-                  manifestation={manifestation}
-                  workId={workId}
-                  isEditionPicker
-                />
-              );
-            })}
+            <EditionList
+              editions={editions}
+              placement="edition-picker"
+              physicalAvailability={physicalAvailability}
+              session={session}
+              residency={residency}
+              workId={work.workId}
+            />
           </div>
         </div>
       </section>

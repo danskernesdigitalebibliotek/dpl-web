@@ -11,10 +11,8 @@ import {
   getUrlQueryParam
 } from "../../../core/utils/helpers/url";
 import { useText } from "../../../core/utils/text";
-import {
-  useModalButtonHandler,
-  ModalIdsProps
-} from "../../../core/utils/modal";
+import { useModalButtonHandler } from "../../../core/utils/modal";
+import { selectOpenModalIds } from "../../../core/modal.slice";
 import List from "./list";
 import { isLoanType, LoanType } from "../../../core/utils/types/loan-type";
 import { ListView } from "../../../core/utils/types/list-view";
@@ -50,7 +48,7 @@ interface LoanListProps {
 }
 
 const LoanList: FC<LoanListProps> = ({ pageSize }) => {
-  const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
+  const modalIds = useSelector(selectOpenModalIds);
   const { open } = useModalButtonHandler();
   const { loanDetails, allLoansId, dueDateModal } = getModalIds();
   const t = useText();

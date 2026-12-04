@@ -1,7 +1,6 @@
 import { useUrls } from "./url";
 import { useModalButtonHandler } from "./modal";
-import { RequestStatus } from "./types/request";
-import { ApiResult, CreateLoanResult } from "../publizon/model";
+import { ApiResult } from "../publizon/model";
 import { WorkId } from "./types/ids";
 import useBiblioAdapter from "./useBiblioAdapter";
 import useDigitalLoanRequests from "./useDigitalLoanRequests";
@@ -13,17 +12,28 @@ import {
   resolveLoanReservationRequest
 } from "./helpers/digital-loan-request";
 
+/** How an attempt to loan or reserve a digital material ended. */
+export type DigitalLoanOutcome =
+  | { kind: "loaned"; expirationDateUtc: string | null }
+  | { kind: "reserved" }
+  | { kind: "failed"; error: ApiResult | null };
+
+/**
+ * What a press on the loan or reserve button does.
+ *
+ * - `opens-confirmation`: the material page's button, which only opens the
+ *   modal where the patron confirms.
+ * - `confirms`: the button inside that modal, which makes the request and
+ *   tells how it ended. Nothing is told while it runs.
+ */
+export type DigitalLoanButtonMode =
+  | { kind: "opens-confirmation"; modalId: string; replacesOpenModals: boolean }
+  | { kind: "confirms"; onOutcome: (outcome: DigitalLoanOutcome) => void };
+
 type useOnlineInternalHandleLoanReservationType = {
-  openModal: boolean;
-  /** The confirmation modal the material page's button opens. */
-  modalId: string;
+  mode: DigitalLoanButtonMode;
   material: LoanableMaterial;
-  setReservationStatus?: (status: RequestStatus) => void;
-  setLoanResponse?: (response: CreateLoanResult | null) => void;
-  setLoanStatus?: (status: RequestStatus) => void;
-  setReservationOrLoanErrorResponse?: (error: ApiResult) => void;
   workId: WorkId;
-  modalsToClose?: string[];
 };
 
 /**
@@ -31,16 +41,11 @@ type useOnlineInternalHandleLoanReservationType = {
  * answer into what the modal shows.
  */
 const useOnlineInternalHandleLoanReservation = ({
-  openModal,
-  modalId,
+  mode,
   material,
-  setReservationStatus,
-  setLoanResponse,
-  setLoanStatus,
-  setReservationOrLoanErrorResponse,
-  workId,
-  modalsToClose
+  workId
 }: useOnlineInternalHandleLoanReservationType) => {
+  const onOutcome = mode.kind === "confirms" ? mode.onOutcome : undefined;
   const u = useUrls();
   const authUrl = u("authUrl");
   const { openGuarded } = useModalButtonHandler();
@@ -54,26 +59,41 @@ const useOnlineInternalHandleLoanReservation = ({
   const requester = viaBiblioAdapter ? digital : publizon;
 
   const reportLoan = ({ status, loanResponse, error }: LoanRequestOutcome) => {
-    if (error) setReservationOrLoanErrorResponse?.(error);
-    // Null rather than left alone: the success modal reads this, and a
-    // redeemed offer has no expiration date to show yet.
-    if (status === "success") setLoanResponse?.(loanResponse ?? null);
-    setLoanStatus?.(status);
+    if (status === "success") {
+      // A redeemed offer has no expiration date to show yet.
+      onOutcome?.({
+        kind: "loaned",
+        expirationDateUtc: loanResponse?.expirationDateUtc ?? null
+      });
+    }
+    if (status === "error") {
+      onOutcome?.({ kind: "failed", error: error ?? null });
+    }
   };
 
   const reportReservation = ({ status, error }: LoanRequestOutcome) => {
-    if (error) setReservationOrLoanErrorResponse?.(error);
-    setReservationStatus?.(status);
+    if (status === "success") {
+      onOutcome?.({ kind: "reserved" });
+    }
+    if (status === "error") {
+      onOutcome?.({ kind: "failed", error: error ?? null });
+    }
   };
 
   const handleModalLoanReservation = () => {
-    const request = resolveLoanReservationRequest({ openModal, ...material });
+    if (mode.kind === "opens-confirmation") {
+      openGuarded({
+        authUrl,
+        modalId: mode.modalId,
+        options: { replaceOpenModals: mode.replacesOpenModals }
+      });
+      return;
+    }
+
+    const request = resolveLoanReservationRequest(material);
     if (!request) return;
 
     switch (request.kind) {
-      case "open-modal":
-        openGuarded({ authUrl, modalId, options: { modalsToClose } });
-        break;
       case "accept-offer":
         requester.acceptOffer?.(request.offerId, reportLoan);
         break;

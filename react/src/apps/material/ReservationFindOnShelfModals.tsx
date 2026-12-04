@@ -1,58 +1,78 @@
 import React from "react";
-import ReservationModal from "../../components/reservation/ReservationModal";
 import FindOnShelfModal from "../../components/find-on-shelf/FindOnShelfModal";
-import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
-import { PatronV5 } from "../../core/fbs/model";
-import { Manifestation, Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../../components/material/periodical/helper";
-import { getManifestationTitle, getWorkTitle } from "./helper";
-import { first } from "lodash";
+import ReservationModal from "../../components/reservation/ReservationModal";
+import { AvailabilityV3 } from "../../core/fbs/model";
+import { Loadable } from "../../core/utils/helpers/loadable";
+import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
+import {
+  getIssueRecordId,
+  MaterialActionOf
+} from "../../core/utils/helpers/material-action";
+import {
+  getFindOnShelfModalId,
+  getModalIdOfAction
+} from "../../core/utils/helpers/modal-ids";
+import { getWorkTitle } from "../../core/utils/helpers/work";
+import { Patron, Work } from "../../core/utils/types/entities";
 
-export interface ReservationFindOnShelfModalsProps {
-  patron: PatronV5 | undefined;
-  manifestations: Manifestation[];
-  selectedPeriodical: PeriodicalEdition | null;
-  setSelectedPeriodical: React.Dispatch<
-    React.SetStateAction<PeriodicalEdition | null>
-  >;
+export type ReservationFindOnShelfModalsProps = {
+  action: MaterialActionOf<"reserve-physical">;
+  /** The patron to reserve for. Without one there is no reservation modal. */
+  patron: Patron | null;
+  physicalAvailability: Loadable<AvailabilityV3[]>;
+  selectedIssue: PeriodicalEdition | null;
+  onSelectIssue: (issue: PeriodicalEdition) => void;
+  onSwitchEdition: () => void;
   work: Work;
-}
+};
 
+/** The two modals behind the buttons of a physical material. */
 const ReservationFindOnShelfModals: React.FC<
   ReservationFindOnShelfModalsProps
 > = ({
+  action,
   patron,
-  manifestations,
-  selectedPeriodical,
-  setSelectedPeriodical,
+  physicalAvailability,
+  selectedIssue,
+  onSelectIssue,
+  onSwitchEdition,
   work
 }) => {
-  const isUserBlocked = !!(patron && isBlocked(patron));
-  const title =
-    manifestations.length > 1
-      ? getWorkTitle(work)
-      : getManifestationTitle(first(manifestations)!);
-  const authors =
-    manifestations.length > 1 ? work.creators : manifestations[0].creators;
+  const { manifestations, faustIds } = action;
+  // A reservation of several editions is presented as one of the work.
+  const singleEdition = manifestations.length === 1 ? manifestations[0] : null;
 
   return (
     <>
-      {!isAnonymous() && !isUserBlocked && (
+      {patron && (
         <ReservationModal
+          modalId={getModalIdOfAction(action)}
           selectedManifestations={manifestations}
-          selectedPeriodical={selectedPeriodical}
+          faustIds={faustIds}
+          selectedPeriodical={selectedIssue}
+          physicalAvailability={physicalAvailability}
+          patron={patron}
+          onSwitchEdition={onSwitchEdition}
           work={work}
           dataCy={
-            manifestations.length > 1 ? "reservation-modal-parallel" : undefined
+            singleEdition ? "reservation-modal" : "reservation-modal-parallel"
           }
         />
       )}
       <FindOnShelfModal
+        modalId={getFindOnShelfModalId(action)}
         manifestations={manifestations}
-        workTitle={title}
-        authors={authors}
-        selectedPeriodical={selectedPeriodical}
-        setSelectedPeriodical={setSelectedPeriodical}
+        faustIds={faustIds}
+        issueRecordId={getIssueRecordId(action)}
+        workTitle={
+          singleEdition
+            ? getManifestationTitle(singleEdition)
+            : getWorkTitle(work)
+        }
+        authors={singleEdition ? singleEdition.creators : work.creators}
+        selectedPeriodical={selectedIssue}
+        setSelectedPeriodical={onSelectIssue}
       />
     </>
   );

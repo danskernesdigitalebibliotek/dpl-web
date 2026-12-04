@@ -29,18 +29,17 @@ const Menu: FC<MenuProps> = ({ pageSize }) => {
   // A Unilogin student is logged in without being a patron.
   const config = useConfig();
   const uniloginUserId = config("uniloginUserIdConfig") || null;
-  const openMenuOptions = { updateUrl: false };
   const openMenu = () => {
     // Without a patron the menu only offers to log out.
     if (isUnregistered() || uniloginUserId) {
-      open(userMenuUnregisteredModalId as string, openMenuOptions);
+      open(userMenuUnregisteredModalId as string);
       return;
     }
     if (isAnonymous()) {
-      open(userMenuAnonymousModalId as string, openMenuOptions);
+      open(userMenuAnonymousModalId as string);
       return;
     }
-    open(userMenuAuthenticatedModalId as string, openMenuOptions);
+    open(userMenuAuthenticatedModalId as string);
   };
   const getAriaLabel = () => {
     if (isLoading) {

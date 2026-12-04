@@ -1,5 +1,4 @@
 import React from "react";
-import { AccessUrl } from "../../core/dbc-gateway/generated/graphql";
 import ReviewMetadata from "./ReviewMetadata";
 import ReviewHearts from "./ReviewHearts";
 import {
@@ -9,10 +8,12 @@ import {
 } from "../../core/utils/helpers/general";
 import { ReviewManifestation } from "../../core/utils/types/entities";
 import Link from "../atoms/links/Link";
+import { ReviewAccessUrl } from "./review-source";
 import { createUrlHash, HashPrefix } from "../../core/utils/helpers/url";
 
 export interface ReviewExternalProps {
   review: ReviewManifestation;
+  accessUrls: ReviewAccessUrl[];
   dataCy?: string;
 }
 
@@ -24,10 +25,10 @@ const ReviewExternal: React.FC<ReviewExternalProps> = ({
     dateFirstEdition,
     creators,
     review,
-    access,
     edition,
     hostPublication
   },
+  accessUrls,
   dataCy = "review-external"
 }) => {
   const date = getReviewRelease(
@@ -38,11 +39,6 @@ const ReviewExternal: React.FC<ReviewExternalProps> = ({
   );
   const authors = getAuthorNames(creators);
   const publication = getPublicationName(hostPublication);
-  // This value needs to be casted, because TS for some reason doesn't accept that we filter the access
-  const accessUrls = access.filter(
-    (accessItem) => accessItem.__typename === "AccessUrl"
-  ) as Pick<AccessUrl, "origin" | "url">[];
-
   const id = createUrlHash(HashPrefix.REVIEW, pid);
 
   return (
@@ -60,20 +56,19 @@ const ReviewExternal: React.FC<ReviewExternalProps> = ({
         />
       )}
       {review?.rating && <ReviewHearts amountOfHearts={review.rating} />}
-      {accessUrls &&
-        accessUrls.map(({ url, origin }, index) => {
-          return (
-            <>
-              <span>{index > 0 ? ", " : ""}</span>
-              <Link
-                href={new URL(url)}
-                className="link-tag text-small-caption mb-8"
-              >
-                {origin}
-              </Link>
-            </>
-          );
-        })}
+      {accessUrls.map(({ url, origin }, index) => {
+        return (
+          <React.Fragment key={url}>
+            <span>{index > 0 ? ", " : ""}</span>
+            <Link
+              href={new URL(url)}
+              className="link-tag text-small-caption mb-8"
+            >
+              {origin}
+            </Link>
+          </React.Fragment>
+        );
+      })}
     </li>
   );
 };

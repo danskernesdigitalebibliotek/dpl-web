@@ -7,8 +7,13 @@ import { withUrls } from "../../core/utils/url";
 import { AvailabilityLabel } from "./availability-label";
 import globalTextArgs from "../../core/storybook/globalTextArgs";
 import globalConfigArgs from "../../core/storybook/globalConfigArgs";
-import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
-import { PublizonIdentifier } from "../../core/utils/types/ids";
+import { AvailabilitySource } from "../../core/utils/helpers/availability-source";
+import { PublizonIdentifier, FaustId } from "../../core/utils/types/ids";
+
+const physical = (...faustIds: string[]): AvailabilitySource => ({
+  kind: "physical",
+  faustIds: faustIds as FaustId[]
+});
 
 // The configuration below addresses the different variables,
 // their default values, and how they translate into storybook
@@ -20,8 +25,8 @@ const meta: Meta<typeof AvailabilityLabel> = {
     ...serviceUrlArgs,
     ...globalTextArgs,
     ...globalConfigArgs,
-    faustIds: {
-      name: "Faust Ids",
+    source: {
+      name: "Availability source",
       control: { type: "object" }
     },
     manifestText: {
@@ -43,26 +48,15 @@ const meta: Meta<typeof AvailabilityLabel> = {
     dataCy: {
       name: "Cypress data attribute",
       control: { type: "text" }
-    },
-    identifier: {
-      name: "Digital identifier",
-      control: { type: "text" }
-    },
-    accessTypes: {
-      name: "Access types",
-      options: [...Object.values(AccessTypeCodeEnum)],
-      control: { type: "check" }
     }
   },
   args: {
     ...serviceUrlArgs,
     ...globalTextArgs,
     ...globalConfigArgs,
-    faustIds: ["62523611"],
+    source: physical("62523611"),
     cursorPointer: false,
     dataCy: "",
-    identifier: null,
-    accessTypes: [],
     manifestText: "Bog",
     url: new URL("/", getCurrentLocation()),
     selected: false
@@ -81,19 +75,18 @@ type Story = StoryObj<typeof AvailabilityLabel>;
 
 export const Available: Story = {
   args: {
-    faustIds: ["61435867"]
+    source: physical("61435867")
   }
 };
 
 export const MoreThanOneID: Story = {
   args: {
-    faustIds: ["62523611", "62150041", "61435867"]
+    source: physical("62523611", "62150041", "61435867")
   }
 };
 
 export const Selected: Story = {
   args: {
-    faustIds: ["62523611"],
     manifestText: "lydbog (cd-mp3)",
     selected: true
   }
@@ -101,15 +94,16 @@ export const Selected: Story = {
 
 export const Unavailable: Story = {
   args: {
-    faustIds: ["62523611"],
     manifestText: "ebog"
   }
 };
 
 export const EBogPrinsenHarry: Story = {
   args: {
-    identifier: "9788763844123" as PublizonIdentifier,
-    manifestText: "ebog",
-    accessTypes: [AccessTypeCodeEnum.Online]
+    source: {
+      kind: "online",
+      identifier: "9788763844123" as PublizonIdentifier
+    },
+    manifestText: "ebog"
   }
 };

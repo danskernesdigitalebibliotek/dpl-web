@@ -7,16 +7,17 @@ import {
   orderRecommendationSeeds,
   workIdsToRecommendationSeeds
 } from "../../apps/dashboard/recommendationSeed";
+import { FaustId } from "../../core/utils/types/ids";
 
 const loanSeed = (faust: string): RecommendationSeed => ({
   origin: "loan",
   type: "faust",
-  faust
+  faust: faust as FaustId
 });
 const reservationSeed = (faust: string): RecommendationSeed => ({
   origin: "reservation",
   type: "faust",
-  faust
+  faust: faust as FaustId
 });
 const favoriteSeed: RecommendationSeed = {
   origin: "favorite",
@@ -28,7 +29,10 @@ describe("listItemToRecommendationSeed", () => {
   it("uses the ISBN of a digital item rather than its faust", () => {
     expect(
       listItemToRecommendationSeed(
-        { identifier: "9788700000000", faust: "11111111" },
+        {
+          identifier: "9788700000000",
+          faust: "11111111" as FaustId
+        },
         "loan"
       )
     ).toEqual({ origin: "loan", type: "isbn", isbn: "9788700000000" });
@@ -36,7 +40,10 @@ describe("listItemToRecommendationSeed", () => {
 
   it("uses the faust of a physical item", () => {
     expect(
-      listItemToRecommendationSeed({ faust: "11111111" }, "reservation")
+      listItemToRecommendationSeed(
+        { faust: "11111111" as FaustId },
+        "reservation"
+      )
     ).toEqual(reservationSeed("11111111"));
   });
 
@@ -49,7 +56,11 @@ describe("listItemsToRecommendationSeeds", () => {
   it("tags every seed with the origin and drops unusable items", () => {
     expect(
       listItemsToRecommendationSeeds(
-        [{ faust: "11111111" }, {}, { faust: "22222222" }],
+        [
+          { faust: "11111111" as FaustId },
+          {},
+          { faust: "22222222" as FaustId }
+        ],
         "loan"
       )
     ).toEqual([loanSeed("11111111"), loanSeed("22222222")]);

@@ -9,11 +9,10 @@ import {
   convertPostIdToFaustId,
   creatorsToString,
   flattenCreators,
-  getLatestManifestation,
   getManifestationPublicationYear,
   materialIsFiction
 } from "../../core/utils/helpers/general";
-import { Manifestation, Patron } from "../../core/utils/types/entities";
+import { Manifestation } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import { ModalReservationFormTextType } from "./forms/helper";
 import invalidSwitchCase from "../../core/utils/helpers/invalid-switch-case";
@@ -22,20 +21,6 @@ import { Periods } from "./types";
 
 export const isConfigValueOne = (configValue: string | undefined | string[]) =>
   configValue === "1";
-
-// Interlibrary loan ("overbygningsmateriale") requires an email on the patron
-// profile so the OpenOrder mutation's userMail field is populated. Submitting
-// without one results in orders that the receiving library cannot fulfil.
-export const canSubmitOpenOrderReservation = ({
-  materialIsReservableFromAnotherLibrary,
-  patron
-}: {
-  materialIsReservableFromAnotherLibrary: boolean;
-  patron: Pick<Patron, "emailAddress"> | null | undefined;
-}): boolean =>
-  Boolean(
-    materialIsReservableFromAnotherLibrary && patron && patron.emailAddress
-  );
 
 export const getPreferredBranch = (id: string, array: AgencyBranch[]) => {
   const locationItem = array.find((item) => item.branchId === id);
@@ -158,28 +143,6 @@ export const getAuthorLine = (
   return !author
     ? null
     : [t("materialHeaderAuthorByText"), author, year].join(" ");
-};
-
-export const getManifestationsToReserve = (
-  reservableManifestations: Manifestation[],
-  isPeriodical?: boolean
-) => {
-  if (isPeriodical) {
-    // Specific issues of periodical works usually don't have multiple
-    // manifestations - eg. there only is one version of Vogue January 2023.
-    return reservableManifestations;
-  }
-  if (!reservableManifestations || reservableManifestations.length < 1) {
-    return [];
-  }
-  // Newer nonfiction-work's editions have updated more accurate content, so we
-  // want to always reserve the latest edition.
-  if (!materialIsFiction(reservableManifestations[0])) {
-    return [getLatestManifestation(reservableManifestations)];
-  }
-  // Fictional work editions don't change content, only appearance, and so we can
-  // reserve whichever one of the reservable manifestations will be home soonest.
-  return reservableManifestations;
 };
 
 export const getReservationModalTypeTranslation = (

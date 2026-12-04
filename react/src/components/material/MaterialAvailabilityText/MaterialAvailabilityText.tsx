@@ -1,62 +1,67 @@
 import * as React from "react";
-import { AccessTypeCodeEnum } from "../../../core/dbc-gateway/generated/graphql";
-import {
-  getAllPids,
-  getMaterialType
-} from "../../../core/utils/helpers/general";
-import { Manifestation } from "../../../core/utils/types/entities";
-import { hasCorrectAccessType } from "../material-buttons/helper";
-import MaterialAvailabilityTextOnline from "./online/MaterialAvailabilityTextOnline";
-import MaterialAvailabilityTextPhysical from "./physical/MaterialAvailabilityTextPhysical";
-import useReservableFromAnotherLibrary from "../../../core/utils/useReservableFromAnotherLibrary";
-import MaterialAvailabilityTextParagraph from "./generic/MaterialAvailabilityTextParagraph";
+import { getStockAndReservationCounts } from "../../../core/utils/helpers/physical-reservation";
+import { PreparedMaterialAction } from "../../../core/utils/helpers/prepared-material-action";
 import { useText } from "../../../core/utils/text";
-import { DigitalLoanableManifestation } from "../../../core/utils/helpers/digital-loanable-manifestation";
+import StockAndReservationInfo from "../StockAndReservationInfo";
+import MaterialAvailabilityTextParagraph from "./generic/MaterialAvailabilityTextParagraph";
+import MaterialAvailabilityTextOnline from "./online/MaterialAvailabilityTextOnline";
 
-interface Props {
-  manifestations: Manifestation[];
-  /** The manifestation the header buttons lend, if they lend one. */
-  loanableManifestation: DigitalLoanableManifestation | null;
-}
+type MaterialAvailabilityTextProps = {
+  action: PreparedMaterialAction;
+};
 
-const MaterialAvailabilityText: React.FC<Props> = ({
-  manifestations,
-  loanableManifestation
+/**
+ * The line under the header buttons that says how much of the material the
+ * library has. Only digital loans and physical reservations have one - and
+ * not a periodical, which is reserved by issue, so the totals say nothing.
+ */
+const MaterialAvailabilityText: React.FC<MaterialAvailabilityTextProps> = ({
+  action
 }) => {
   const t = useText();
-  const materialType = getMaterialType(manifestations);
-  const { materialIsReservableFromAnotherLibrary } =
-    useReservableFromAnotherLibrary(manifestations);
 
-  if (hasCorrectAccessType(AccessTypeCodeEnum.Physical, manifestations)) {
-    const pids = getAllPids(manifestations);
-    if (materialIsReservableFromAnotherLibrary) {
-      return (
-        <MaterialAvailabilityTextParagraph>
-          {t("reservableFromAnotherLibraryText")}
-        </MaterialAvailabilityTextParagraph>
-      );
-    }
-    return <MaterialAvailabilityTextPhysical pids={pids} />;
-  }
-
-  if (
-    hasCorrectAccessType(AccessTypeCodeEnum.Online, manifestations) &&
-    materialType
-  ) {
+  if (action.kind === "loan-digital") {
     // Text and buttons ask about the same manifestation and share one request.
-    // Nothing to lend means no text: the buttons cannot lend it either.
-    if (!loanableManifestation) {
-      return null;
-    }
     return (
       <MaterialAvailabilityTextOnline
-        loanableManifestation={loanableManifestation}
+        loanableManifestation={action.loanableManifestation}
       />
     );
   }
 
-  return null;
+  if (action.kind !== "reserve-physical" || action.issues !== "none") {
+    return null;
+  }
+
+  const { reservation } = action;
+
+  if (reservation.kind === "interlibrary") {
+    return (
+      <MaterialAvailabilityTextParagraph>
+        {t("reservableFromAnotherLibraryText")}
+      </MaterialAvailabilityTextParagraph>
+    );
+  }
+
+  if (
+    reservation.kind !== "local" ||
+    reservation.holdings.status !== "loaded"
+  ) {
+    return null;
+  }
+
+  const { stockCount, reservationCount } = getStockAndReservationCounts(
+    reservation.holdings.data
+  );
+
+  return (
+    <MaterialAvailabilityTextParagraph>
+      <StockAndReservationInfo
+        stockCount={stockCount}
+        reservationCount={reservationCount}
+      />
+    </MaterialAvailabilityTextParagraph>
+  );
 };
 
 export default MaterialAvailabilityText;

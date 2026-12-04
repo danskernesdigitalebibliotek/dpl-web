@@ -1,73 +1,90 @@
 import React from "react";
-import { useDeepCompareEffect } from "react-use";
+import { AvailabilityV3 } from "../../core/fbs/model";
+import { AvailabilitySource } from "../../core/utils/helpers/availability-source";
+import { Loadable } from "../../core/utils/helpers/loadable";
 import { useText } from "../../core/utils/text";
+import { AvailabilityStatus } from "../../core/utils/types/availability-status";
 import LinkNoStyle from "../atoms/links/LinkNoStyle";
-import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
-import { statistics } from "../../core/statistics/statistics";
 import { getParentAvailabilityLabelClass } from "./helper";
 import AvailabilityLabelInside from "./availability-label-inside";
-import { FaustId, PublizonIdentifier } from "../../core/utils/types/ids";
-import useAvailabilityData from "./useAvailabilityData";
-import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
+import { useAvailabilityStatus } from "./useAvailabilityStatus";
 
-export interface AvailabilityLabelProps {
+export type AvailabilityLabelProps = Omit<
+  AvailabilityLabelViewProps,
+  "status"
+> & {
+  /** Who knows whether the material is available. */
+  source: AvailabilitySource;
+  /**
+   * The FBS availability of the material, when the caller has already asked
+   * for it. Without it a physical label asks on its own.
+   */
+  physicalAvailability?: Loadable<AvailabilityV3[]>;
+};
+
+/** A material type label that finds out the availability it shows. */
+export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
+  source,
+  physicalAvailability,
+  manifestText,
+  selected,
+  url,
+  handleSelectManifestation,
+  cursorPointer,
+  dataCy,
+  isVisualOnly
+}) => {
+  const status = useAvailabilityStatus({ source, physicalAvailability });
+
+  return (
+    <AvailabilityLabelView
+      manifestText={manifestText}
+      status={status}
+      selected={selected}
+      url={url}
+      handleSelectManifestation={handleSelectManifestation}
+      cursorPointer={cursorPointer}
+      dataCy={dataCy}
+      isVisualOnly={isVisualOnly}
+    />
+  );
+};
+
+type AvailabilityLabelViewProps = {
   manifestText: string;
-  accessTypes: AccessTypeCodeEnum[];
+  status: AvailabilityStatus;
   selected?: boolean;
   url?: URL;
-  faustIds: FaustId[];
-  handleSelectManifestation?: () => void | undefined;
+  handleSelectManifestation?: () => void;
   cursorPointer?: boolean;
   dataCy?: string;
-  // The same identifier the loan buttons use, so both ask about the same
-  // edition and share one request.
-  identifier: PublizonIdentifier | null;
   isVisualOnly?: boolean;
-}
+};
 
-export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
+/** A material type label showing an availability that is already known. */
+const AvailabilityLabelView: React.FC<AvailabilityLabelViewProps> = ({
   manifestText,
-  accessTypes,
+  status,
   selected = false,
   url,
-  faustIds,
   handleSelectManifestation,
   cursorPointer = false,
   dataCy = "availability-label",
-  identifier,
   isVisualOnly
 }) => {
-  const { collectPageStatistics } = useCollectPageStatistics();
   const t = useText();
-
-  const { isLoading, isAvailable } = useAvailabilityData({
-    accessTypes,
-    faustIds,
-    identifier,
-    manifestText
-  });
+  const isLoading = status === "loading";
+  const isAvailable = status === "available";
 
   const availabilityText = isAvailable
     ? t("availabilityAvailableText")
     : t("availabilityUnavailableText");
 
-  useDeepCompareEffect(() => {
-    // Track material availability (status) if the button is active - also meaning
-    // it is displayed on the material page and represent the active manifestation
-    // material type
-    if (selected && !isLoading) {
-      collectPageStatistics({
-        ...statistics.materialStatus,
-        trackedData: availabilityText
-      });
-    }
-  }, [availabilityText, collectPageStatistics, faustIds, isLoading, selected]);
-
   const availabilityLabel = (
     <AvailabilityLabelInside
       selected={selected}
-      isLoading={!!isLoading}
-      isAvailable={!!isAvailable}
+      isLoading={isLoading}
+      isAvailable={isAvailable}
       manifestText={manifestText}
       availabilityText={availabilityText}
     />
