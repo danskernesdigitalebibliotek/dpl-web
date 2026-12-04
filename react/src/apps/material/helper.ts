@@ -464,12 +464,13 @@ export type MaterialSelection = {
 /**
  * Resolves which manifestations the material page shows, from the work and
  * the selection requested in the URL. Falls back to the work's best material
- * type when the requested type is missing or not present in the work.
+ * type when the requested type is missing or not present in the work, and
+ * returns null when no manifestation has that type as its first type.
  */
 export const resolveMaterialSelection = (
   work: Work,
   requestedMaterialType: string | null
-): MaterialSelection => {
+): MaterialSelection | null => {
   const manifestationsByMaterialType = divideManifestationsByMaterialType(
     work.manifestations.all
   );
@@ -479,11 +480,16 @@ export const resolveMaterialSelection = (
   const materialType = isRequestedMaterialTypeInWork
     ? requestedMaterialType
     : getBestMaterialTypeForWork(work);
+  // The best type can come from any of a manifestation's types, while the
+  // grouping only uses the first one, so it can name a type with no group.
+  const manifestations: Manifestation[] | undefined =
+    manifestationsByMaterialType[materialType];
 
-  return {
-    materialType,
-    manifestations: manifestationsByMaterialType[materialType]
-  };
+  if (!manifestations) {
+    return null;
+  }
+
+  return { materialType, manifestations };
 };
 
 export const reservationModalId = (faustIds: FaustId[]) => {
@@ -759,6 +765,24 @@ if (import.meta.vitest) {
         materialType: "bog",
         manifestations: [book]
       });
+    });
+
+    it("returns null when the best material type has no manifestations of its own", () => {
+      const audioBookWithBookType = {
+        pid: "audiobook-1",
+        materialTypes: [
+          { materialTypeSpecific: { display: "lydbog (cd)" } },
+          { materialTypeSpecific: { display: "bog" } }
+        ]
+      } as unknown as Manifestation;
+      const workWithoutBookGroup = {
+        manifestations: {
+          all: [audioBookWithBookType],
+          bestRepresentation: audioBookWithBookType
+        }
+      } as unknown as Work;
+
+      expect(resolveMaterialSelection(workWithoutBookGroup, null)).toBeNull();
     });
   });
 
