@@ -3,6 +3,12 @@
 A set of React components and applications providing self-service features for
 Danish public libraries.
 
+## Gotchas worth knowing up front
+
+- **Error boundary uses a portal** whose container id comes from
+  `errorMessagesConfig`. If the host hasn't supplied that config, errors
+  fail silently — by design. Storybook default args provide one.
+
 ## Development
 
 ### Requirements
@@ -56,19 +62,7 @@ Workflow:
 
 ### Standard and style
 
-#### JavaScript + JSX
-
-For static code analysis, we use the recommended ESLint rules included in the
-ESLint package, and for formatting we make use of
-[Prettier](https://github.com/prettier/prettier) with the default configuration.
-The above choices have been influenced by a multitude of factors:
-
-- Historically Drupal core have been making use of the Airbnb JavaScript Style Guide.
-- We previously used Airbnb for linting. This change is documented in
-  [ADR-009: Remove Airbnb Lint Rules](./architecture/adr-009-remove-airbnb-lint-rules.md).
-
-This makes future adoption easier for onboarding contributors and support is to
-be expected for a long time.
+See [the code guidelines](./code-guidelines.md).
 
 ### Create a new application
 

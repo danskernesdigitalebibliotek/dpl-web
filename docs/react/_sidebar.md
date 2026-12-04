@@ -2,7 +2,7 @@
 
 - React
   - [Overview](/react/README.md)
-  - [Code guidelines](/react/code_guidelines.md)
+  - [Code guidelines](/react/code-guidelines.md)
   - [Campaigns](/react/campaigns.md)
   - [Error handling](/react/error_handling.md)
   - [FBS adapter client](/react/fbs-adapter-client.md)
