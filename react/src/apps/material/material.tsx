@@ -30,7 +30,7 @@ import {
   isParallelReservation,
   getDisclosureOpenStatesFromUrl
 } from "./helper";
-import { useMaterialTypeSelection } from "./useMaterialTypeSelection";
+import { useMaterialTypeSelectionFromUrl } from "./useMaterialTypeSelectionFromUrl";
 import MaterialDisclosure from "./MaterialDisclosure";
 import ArticleModals from "./ArticleModals";
 import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
@@ -54,7 +54,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
   const { data, isLoading, workType } = useGetWork(wid);
 
   const { materialTypeSelection, selectMaterialType } =
-    useMaterialTypeSelection(data?.work ? (data.work as Work) : null);
+    useMaterialTypeSelectionFromUrl(data?.work ? (data.work as Work) : null);
 
   const { data: userData } = usePatronData();
   const { updatePageStatistics } = usePageStatistics();

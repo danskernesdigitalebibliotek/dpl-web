@@ -8,7 +8,7 @@ import { resolveMaterialTypeSelection } from "./helper";
  * `?type` query parameter holds the requested type, and a missing or unknown
  * type is replaced in the URL by the fallback that is shown.
  */
-export const useMaterialTypeSelection = (work: Work | null) => {
+export const useMaterialTypeSelectionFromUrl = (work: Work | null) => {
   // For reading and writing the `?type` query parameter in the URL
   const [requestedMaterialType, setRequestedMaterialType] = useQueryState(
     "type",
