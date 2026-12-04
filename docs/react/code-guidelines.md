@@ -47,11 +47,11 @@ own named function. Named functions are easier to debug in stack traces.
 
 ### State
 
-- **Redux Toolkit** holds app and UI state: text, config, URLs, the modal
-  stack and filters.
+- **Redux Toolkit** holds app and UI state: text, config, URLs and the modal
+  stack.
 - **TanStack Query** holds all server data, GraphQL as well as REST.
-- **`nuqs`** holds URL-synced state. Do not use the legacy `url` Redux slice
-  for new URL state.
+- **`nuqs`** holds URL-synced state, such as search filters. Do not use the
+  legacy `url` Redux slice for new URL state.
 
 Server data never goes into Redux, and app config never goes into TanStack
 Query.
@@ -74,14 +74,15 @@ values. Never add `encodeURI`, `encodeURIComponent` or `decodeURI` on top. See
 
 ### CSS
 
-- Components must use and/or provide a default style sheet which at least
-  provides a minimum of styling showing the purpose of the component.
+Components are styled in the design system, following
+[its code guidelines](../design-system/code-guidelines.md). Do not add
+styling in React. In React:
+
 - Elements must be provided with meaningful classes even though they are not
   targeted by the default style sheet. This helps host systems provide
   additional styling of the components. Consider how the component consists of
   blocks and elements with modifiers and how these can be nested within each
   other.
-- Components must use SCSS for styling.
 - Classes used for styling are not used as selectors in JavaScript or tests.
   Use `data-cy` or a `js-` prefixed class for behaviour.
 
@@ -102,12 +103,9 @@ the extensions defined here.
 - Components (React applications)
     - apps/[component-name]/[component-name].tsx
         - Core TSX component.
-    - components/[component-name]/[component-name].scss
-        - Stylesheet for the component.
     - apps/[component-name]/[component-name].entry.tsx
         - Main application entrypoint.
         - This will usually also be where state management is implemented.
-        - This must _not_ include the default stylesheet.
     - apps/[component-name]/[component-name].stories.tsx
         - Storybook entry for the component.
     - apps/[component-name]/[component-name].mount.ts
@@ -118,7 +116,6 @@ the extensions defined here.
 - Reusable elements (React components)
     - components/[component-name]/[component-name].stories.tsx
     - components/[component-name]/[component-name].tsx
-    - components/[component-name]/[component-name].scss
 - Reusable functions and classes
     - core/[function].ts
     - core/[Class].ts

@@ -5,10 +5,6 @@ Danish public libraries.
 
 ## Gotchas worth knowing up front
 
-- **App SCSS lives next to the app** and is found by a PostCSS glob.
-  **Shared component SCSS must be `@use`-d in `components/components.scss`**
-  — that aggregator is the only file PostCSS processes for components. A
-  new component SCSS missing from there will silently not ship to `dist/`.
 - **Error boundary uses a portal** whose container id comes from
   `errorMessagesConfig`. If the host hasn't supplied that config, errors
   fail silently — by design. Storybook default args provide one.
