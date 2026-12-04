@@ -128,6 +128,14 @@ with a type and an optional scope, e.g.
 
 ### Pull requests
 
+The title of a pull request starts with the Jira ticket key, followed by a
+short summary of the change in English:
+`DDF-410: Sort same-year editions by edition number`.
+
+- Describe the change, not the file.
+- Write the summary in the imperative, with an upper-case first letter after
+  the colon and no trailing period.
+
 The description follows
 [the pull request template](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/PULL_REQUEST_TEMPLATE.md).
 
