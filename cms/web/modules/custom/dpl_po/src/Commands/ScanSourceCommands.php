@@ -97,7 +97,7 @@ class ScanSourceCommands extends DrushCommands {
     description: 'Scan the source code and write Danish strings and translations to da.po.'
   )]
   public function scanSource(string $langcode, string $destination): void {
-    if ($this->potx === NULL) {
+    if (!$this->potx) {
       throw new \RuntimeException('The potx module is required for scanning but is not enabled.');
     }
 
