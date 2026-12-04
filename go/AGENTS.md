@@ -87,6 +87,9 @@ If you are doing anything with authentication, make sure to see ADR-005, ADR-012
 
 - **The middleware file is `proxy.ts`, not `middleware.ts`** — extend it,
   don't create a parallel file.
+- **`console.*` on the server becomes one JSON line via Pino in production**;
+  pass the `Error` object, not its message. Browser-side `console` calls never
+  reach Grafana. See [`../docs/go/logging.md`](../docs/go/logging.md).
 - **`UNLILOGIN_*` is a typo carried through the codebase** (missing an `I`).
   It's load-bearing in production envs — don't "fix" it without a
   coordinated rename across env files, Lagoon, and the Zod schema.
