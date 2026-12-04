@@ -61,8 +61,6 @@
   flex-direction: column;
   gap: $s-sm;
   min-width: 0;
-  padding-bottom: $s-md;
-  border-bottom: 1px solid $color__global-tertiary-1;
   // Long series names must not widen the text column; they are truncated
   // below instead.
   contain: inline-size;
