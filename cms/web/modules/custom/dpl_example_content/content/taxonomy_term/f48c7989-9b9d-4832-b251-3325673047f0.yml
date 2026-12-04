@@ -1,0 +1,27 @@
+_meta:
+  version: '1.0'
+  entity_type: taxonomy_term
+  uuid: f48c7989-9b9d-4832-b251-3325673047f0
+  bundle: breadcrumb_structure
+  default_langcode: da
+default:
+  status:
+    -
+      value: true
+  name:
+    -
+      value: 'Eksempel: tre sidebørn'
+  weight:
+    -
+      value: 0
+  parent:
+    -
+      target_id: 0
+  path:
+    -
+      alias: ''
+      langcode: da
+      pathauto: 1
+  field_show_children:
+    -
+      value: true

@@ -6,6 +6,7 @@ dependencies:
     - field.field.taxonomy_term.breadcrumb_structure.field_children_title
     - field.field.taxonomy_term.breadcrumb_structure.field_content
     - field.field.taxonomy_term.breadcrumb_structure.field_show_children
+    - field.field.taxonomy_term.breadcrumb_structure.field_show_children_images
     - field.field.taxonomy_term.breadcrumb_structure.field_show_children_subtitles
     - taxonomy.vocabulary.breadcrumb_structure
   module:
@@ -17,6 +18,7 @@ third_party_settings:
         - field_show_children
         - field_children_title
         - field_show_children_subtitles
+        - field_show_children_images
       label: 'Related children'
       region: content
       parent_name: ''
@@ -55,6 +57,13 @@ content:
   field_show_children:
     type: boolean_checkbox
     weight: 3
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_show_children_images:
+    type: boolean_checkbox
+    weight: 6
     region: content
     settings:
       display_label: true

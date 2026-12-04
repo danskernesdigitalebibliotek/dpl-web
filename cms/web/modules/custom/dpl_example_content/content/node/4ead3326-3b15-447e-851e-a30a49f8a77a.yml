@@ -69,3 +69,6 @@ default:
   field_publication_date:
     -
       value: '2024-06-27'
+  field_subtitle:
+    -
+      value: 'Strik, hækling og syning i hyggeligt selskab.'
