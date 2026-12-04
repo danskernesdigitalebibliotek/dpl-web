@@ -9,7 +9,7 @@ import { MaterialGridItemProps } from "../material-grid/MaterialGrid";
 
 // `recommend` cannot filter by material type, so more are fetched than the
 // success message shows.
-const FETCH_LIMIT = 100;
+const FETCH_LIMIT = 30;
 
 type RecommendedWork =
   GetDigitalReservationRecommendationsQuery["recommend"]["result"][number]["work"];
