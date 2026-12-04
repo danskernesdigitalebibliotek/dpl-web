@@ -100,10 +100,23 @@ Dependabot configuration is unified at `.github/dependabot.yml` and manages all 
 See [the code guidelines](./code-guidelines.md). They link to the guidelines of
 each project.
 
+### Documentation
+
+Docs only link to other docs and to files in this repository. Do not link to
+other sites: agents read the docs and may follow a link, and nobody here
+reviews what the page behind it says. Name the standard or the tool in the
+text instead.
+
+Older docs still link to other sites. Do not add new links.
+
 ### Commit messages
 
 Commit messages help all developers understand the current state of the code
 base, how it has evolved and the context of each change.
+
+Commit messages follow the Conventional Commits format. The subject starts
+with a type and an optional scope, e.g.
+`fix(go): remove video iframe fade-in`.
 
 1. Each line must not be more than 72 characters long.
 2. The first line (the subject) must contain a short summary of the change,

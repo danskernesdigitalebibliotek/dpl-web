@@ -39,6 +39,8 @@ docs first.
   doc to the `_sidebar.md` of its project folder (or the root one for
   cross-project docs). Sidebar links are absolute from `docs/`
   (`/cms/caching.md`); links inside docs stay relative.
+- Docs do not link to other sites. See
+  [Documentation](./README.md#documentation) in the README.
 - Code style goes in `code-guidelines.md` — one in each subproject folder,
   and [a shared one](./code-guidelines.md) at the docs root for what applies
   across the projects. Do not document what a lint rule enforces.
