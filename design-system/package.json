@@ -79,7 +79,7 @@
     "keen-slider": "6.8.6",
     "knip": "^6.51.1",
     "markdownlint-cli2": "^0.24.2",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "postcss": "^8.5.34",
     "prettier": "^3.10.1",
     "react": "^18.3.1",
