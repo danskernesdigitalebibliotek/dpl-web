@@ -181,9 +181,6 @@ msgctxt "dpl_service_message"
 msgid "%label is now unpublished."
 msgstr ""
 
-msgid "%name is connected to an external authentication system."
-msgstr "%name er forbundet til et eksternt autentifikationssystem"
-
 msgid "%name is using the following invalid tokens: @invalid-tokens."
 msgstr "%name bruger følgende ikke-tilladte tokens: @invalid-tokens."
 
@@ -14759,6 +14756,9 @@ msgstr "Breddegrad"
 msgid "Leave blank for no date."
 msgstr "Lad være tom for ingen dato."
 
+msgid "Leave empty to use %default."
+msgstr ""
+
 msgid "Leave the date blank for no scheduled publishing."
 msgstr "Lad datoen være tom for ingen planlagt publicering."
 
@@ -16425,7 +16425,8 @@ msgid ""
 "'Replace' option is selected, only the OpenID buttons will be displayed. In "
 "this case, pass the 'showcore' URL parameter to return to a password-based "
 "login form. The 'Force replace' option behaves like the 'Replace' option but "
-"cannot be overridden with the 'showcore' URL parameter."
+"cannot be overridden with the 'showcore' URL parameter. It also denies "
+"core's JSON login endpoint (/user/login?_format=json)."
 msgstr ""
 
 msgid "Module containing unilogin configuration"
@@ -19128,6 +19129,11 @@ msgstr ""
 
 msgid ""
 "Prevent saving if the recurrence schedule does not yield at least one date"
+msgstr ""
+
+msgid ""
+"Prevented sending password reset instructions to %name, which is connected "
+"to an external authentication system."
 msgstr ""
 
 msgid ""
@@ -24985,11 +24991,6 @@ msgstr "Arrangementsserien associeret med en deltager"
 msgid "The eventseries type."
 msgstr "Typen af arrangementsserie."
 
-msgid ""
-"The exact \"iss\" value the id_token must declare, e.g. https://"
-"accounts.example.com. Required for strict verification."
-msgstr ""
-
 msgid "The explanation of the most recent changes made to the node."
 msgstr "Forklaringen på den seneste ændring af indholdselementet."
 
@@ -25278,6 +25279,12 @@ msgstr ""
 
 msgid "The issuer URL @url appears to be invalid."
 msgstr "Issuer-URL @url ser ud til at være ugyldig."
+
+msgid ""
+"The issuer URL of the provider, e.g. https://accounts.example.com. The "
+"\"iss\" claim of the id_token must match it exactly. Required for strict "
+"verification."
+msgstr ""
 
 msgid ""
 "The issuer of the following clients differs from their issuer URL: @clients. "
