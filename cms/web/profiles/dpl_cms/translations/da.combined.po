@@ -1574,10 +1574,6 @@ msgctxt "Work Page"
 msgid "@title is borrowed to you"
 msgstr "@title er udlånt til dig. "
 
-msgctxt "Work Page"
-msgid "@title is reserved for you"
-msgstr "@title er reserveret til dig,"
-
 msgctxt "Dashboard"
 msgid "@total"
 msgstr "@total"
@@ -25448,10 +25444,6 @@ msgid ""
 msgstr ""
 "Materialet kan ikke reserveres. Du kan bestille den digitale kopi ved at "
 "kontakte biblioteket."
-
-msgctxt "Work Page"
-msgid "The material is now reserved for you!"
-msgstr "Materialet er nu reserveret til dig!"
 
 msgid "The material or physical carrier of the resource."
 msgstr "Den materielle eller fysiske bærer af ressourcen."
