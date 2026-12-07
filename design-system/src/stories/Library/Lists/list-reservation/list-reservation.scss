@@ -200,7 +200,7 @@ $list-reservation-space-desktop: 24px;
 
 .list-reservation__deadline {
   display: inline-grid;
-  grid-row-gap: $s-sm;
+  row-gap: $s-sm;
   margin-left: 2px;
 
   @include media-query__small {
