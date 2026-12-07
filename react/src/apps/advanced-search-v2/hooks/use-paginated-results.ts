@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { isEqual } from "lodash";
 import { useQueryState, parseAsInteger } from "nuqs";
 import { useQueries } from "@tanstack/react-query";
@@ -56,17 +56,6 @@ export const usePaginatedResults = ({
 }: UsePaginatedResultsProps): UsePaginatedResultsReturn => {
   const cleanBranches = useGetSearchBranches();
   const physicalHoldingsFilters = useGetPhysicalHoldingsFilters();
-  const [hitcount, setHitCount] = useState(0);
-
-  // Tracks when we're transitioning between different queries.
-  // React Query's isFetching doesn't distinguish between "loading more pages"
-  // and "loading fresh results after query change", so we track this separately.
-  const [isRefetching, setIsRefetching] = useState(false);
-
-  // Guards against showing "zero results" prematurely during query transitions.
-  // Without this, there's a brief moment where hitcount=0 (from reset) and
-  // isLoading=false (before React Query starts), which would flash the zero state.
-  const [canShowZeroResults, setCanShowZeroResults] = useState(false);
 
   // Track query parameters to detect when we need to reset accumulated results.
   // Using usePrevious + isEqual provides cleaner change detection than manual state.
@@ -83,16 +72,15 @@ export const usePaginatedResults = ({
     "page",
     parseAsInteger.withDefault(0).withOptions({ history: "replace" })
   );
-  const { PagerComponent, page, pages, resetPage } = usePager({
-    hitcount,
-    pageSize,
-    pageState
-  });
+  const [page] = pageState;
 
   // Each loaded page is fetched separately. When the query has just changed
   // only the first page is fetched, as the pager is about to be reset.
+  const pages = hasQueryChanged
+    ? [0]
+    : Array.from({ length: page + 1 }, (_, i) => i);
   const pageQueries = useQueries({
-    queries: (hasQueryChanged ? [0] : pages).map((p) => {
+    queries: pages.map((p) => {
       const variables: ComplexSearchWithPaginationQueryVariables = {
         cql,
         offset: p * pageSize,
@@ -127,12 +115,14 @@ export const usePaginatedResults = ({
   });
   const isLoading = pageQueries.some((query) => query.isLoading);
   const isFetching = pageQueries.some((query) => query.isFetching);
-  const firstPageData = pageQueries[0]?.data;
-  useEffect(() => {
-    if (firstPageData) {
-      setHitCount(firstPageData.complexSearch.hitcount);
-    }
-  }, [firstPageData]);
+  // Taken from the current query's first page, so it is 0 while a new query
+  // loads.
+  const hitcount = pageQueries[0]?.data?.complexSearch.hitcount ?? 0;
+  const { PagerComponent, resetPage } = usePager({
+    hitcount,
+    pageSize,
+    pageState
+  });
 
   // Pages are shown in order, up to the first page which has not loaded yet.
   const loadedPages = pageQueries.findIndex((query) => !query.data);
@@ -140,35 +130,20 @@ export const usePaginatedResults = ({
     .slice(0, loadedPages === -1 ? undefined : loadedPages)
     .flatMap((query) => (query.data?.complexSearch.works ?? []) as Work[]);
 
-  // Reset accumulated results when query parameters change.
-  // This ensures users see fresh results when toggling facets or changing sort.
+  // Start over from the first page when the query parameters change, so users
+  // see fresh results when toggling facets or changing sort.
   useEffect(() => {
     if (hasQueryChanged) {
-      setHitCount(0);
-      setIsRefetching(true);
-      setCanShowZeroResults(false);
       resetPage();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasQueryChanged]);
+  }, [hasQueryChanged, resetPage]);
 
-  // Mark refetching complete once data arrives.
-  // This enables showing "zero results" only after we've actually fetched.
-  useEffect(() => {
-    if (!isFetching && !isLoading) {
-      if (isRefetching) {
-        setIsRefetching(false);
-      }
-      // Allow zero results to show after any completed fetch (initial or refetch)
-      setCanShowZeroResults(true);
-    }
-  }, [isFetching, isLoading, isRefetching]);
-
-  const isLoadingOrRefetching = isLoading || isFetching || isRefetching;
+  // A new query is loading from its first render, so the zero results state
+  // does not flash while switching between queries.
+  const isLoadingOrRefetching = isLoading || isFetching;
   const shouldShowSearchResults =
     isLoadingOrRefetching || resultItems.length > 0;
-  const shouldShowZeroResults =
-    !isLoadingOrRefetching && hitcount === 0 && canShowZeroResults;
+  const shouldShowZeroResults = !isLoadingOrRefetching && hitcount === 0;
 
   return {
     resultItems,
