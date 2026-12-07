@@ -80,7 +80,10 @@ const AdvancedSearchResult: React.FC<AdvancedSearchResultProps> = ({
     hitcount,
     pageSize
   });
-  const [cql, setCql] = useState<string>(q);
+  // A q parameter in the URL overrides the initial query, until q changes.
+  const [cql, setCql] = useState<string>(
+    () => new URLSearchParams(window.location.search).get("q") || q
+  );
   const [, copy] = useCopyToClipboard();
 
   const currentFilters: FilterState = useMemo(
@@ -99,25 +102,18 @@ const AdvancedSearchResult: React.FC<AdvancedSearchResultProps> = ({
   );
   const prevFilters = usePrevious(currentFilters);
 
-  useEffect(() => {
-    setCql(q);
-  }, [q]);
-
-  // On every render we take the url parameter and set it as sql search query.
-  useEffect(() => {
-    const searchParams = new URLSearchParams(window.location.search);
-    if (searchParams.get("q")) {
-      setCql((prev) => {
-        return searchParams.get("q") || prev;
-      });
-    }
-  }, []);
-
   // If q changes (eg. in Storybook context)
   // then make sure that we reset the entire result set.
-  useEffect(() => {
+  const [prevQ, setPrevQ] = useState(q);
+  const [prevPageSize, setPrevPageSize] = useState(pageSize);
+  if (q !== prevQ || pageSize !== prevPageSize) {
+    if (q !== prevQ) {
+      setCql(q);
+    }
+    setPrevQ(q);
+    setPrevPageSize(pageSize);
     setResultItems([]);
-  }, [q, pageSize]);
+  }
 
   const { data, isLoading } = useComplexSearchWithPaginationQuery({
     cql,
@@ -148,26 +144,26 @@ const AdvancedSearchResult: React.FC<AdvancedSearchResultProps> = ({
     ...(sort ? { sort: advancedSortMap[sort as AdvancedSortMapStrings] } : {})
   });
 
-  useEffect(() => {
-    if (!data) {
-      return;
-    }
-    const {
-      complexSearch: { works: resultWorks, hitcount: resultCount }
-    } = data as {
-      complexSearch: {
-        works: Work[];
-        hitcount: ComplexSearchWithPaginationQuery["complexSearch"]["hitcount"];
+  // The hitcount and the loaded works are kept while the next page loads.
+  const [prevData, setPrevData] = useState<typeof data>(undefined);
+  if (data !== prevData) {
+    setPrevData(data);
+    if (data) {
+      const {
+        complexSearch: { works: resultWorks, hitcount: resultCount }
+      } = data as {
+        complexSearch: {
+          works: Work[];
+          hitcount: ComplexSearchWithPaginationQuery["complexSearch"]["hitcount"];
+        };
       };
-    };
-    setHitCount(resultCount);
-    // If page has changed then append the new result to the existing result.
-    if (page > 0) {
-      setResultItems((prev) => [...prev, ...resultWorks]);
-      return;
+      setHitCount(resultCount);
+      // If page has changed then append the new result to the existing result.
+      setResultItems((prev) =>
+        page > 0 ? [...prev, ...resultWorks] : resultWorks
+      );
     }
-    setResultItems(resultWorks);
-  }, [data, locationFilter, page]);
+  }
 
   const shouldShowSearchResults = isLoading || (!isLoading && hitcount > 0);
   const shouldShowResultHeadline = !!(hitcount && !isLoading);
