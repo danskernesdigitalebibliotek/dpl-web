@@ -1,4 +1,4 @@
-import React, { useState, FC, useEffect } from "react";
+import React, { FC } from "react";
 import ReservationsIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Reservations.svg";
 import { useModalButtonHandler } from "../../../core/utils/modal";
 import { useText } from "../../../core/utils/text";
@@ -17,21 +17,14 @@ const ReservationPauseToggler: FC<ReservationPauseTogglerProps> = ({
   const t = useText();
   const { open } = useModalButtonHandler();
   const { pauseReservation } = getModalIds();
-  const [onHoldDates, setOnHoldDates] = useState<string>();
+  const onHoldDates =
+    user?.onHold?.from && user?.onHold?.to
+      ? `${formatDate(user.onHold.from)} - ${formatDate(user.onHold.to)}`
+      : "";
 
   const openPauseReservationModal = () => {
     open(pauseReservation as string);
   };
-
-  useEffect(() => {
-    if (user && user.onHold && user.onHold.from && user.onHold.to) {
-      setOnHoldDates(
-        `${formatDate(user.onHold.from)} - ${formatDate(user.onHold.to)}`
-      );
-    } else if (user && user.onHold === null) {
-      setOnHoldDates("");
-    }
-  }, [user]);
 
   return (
     <div className="dpl-pause-reservation-component m-32">
