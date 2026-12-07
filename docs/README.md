@@ -129,9 +129,7 @@ with a type and an optional scope, e.g.
 ### Pull requests
 
 The title of a pull request is a short summary of the change in English, e.g.
-`Sort same-year editions by edition number`. The Jira ticket goes in the
-description under "Link to issue", not in the title, so every title looks the
-same with or without a ticket.
+`Sort same-year editions by edition number`.
 
 - Describe the change, not the file.
 - Write the title in the imperative, with an upper-case first letter and no

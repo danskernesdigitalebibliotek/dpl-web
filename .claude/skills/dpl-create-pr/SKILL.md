@@ -1,6 +1,6 @@
 ---
 name: dpl-create-pr
-description: "Create the GitHub pull request for the current dpl-web branch, or update the title and description of one that already exists, following dpl-web conventions — a short title without the ticket key, the Jira link in the description, and the sections of .github/PULL_REQUEST_TEMPLATE.md filled in English, grounded in the actual diff, with environment links built from the PR number. Does NOT touch code, commits or pushes. Use when the user says 'lav en PR', 'opret PR', 'create a PR', 'renskriv PR', 'omskriv PR', 'clean up the PR', or 'rewrite the PR title/description'."
+description: "Create the GitHub pull request for the current dpl-web branch, or update the title and description of one that already exists, following dpl-web conventions — a short English title, and the sections of .github/PULL_REQUEST_TEMPLATE.md filled in English, grounded in the actual diff, with environment links built from the PR number. Does NOT touch code, commits or pushes. Use when the user says 'lav en PR', 'opret PR', 'create a PR', 'renskriv PR', 'omskriv PR', 'clean up the PR', or 'rewrite the PR title/description'."
 argument-hint: "[<pr-number> | <pr-url>]"
 ---
 
@@ -19,8 +19,7 @@ produce are always **English**.
 
 **Title** — the convention is in
 [Pull requests](../../../docs/README.md#pull-requests) in the docs README. Read
-it before writing the title. The ticket key never goes in the title; when
-rewriting an existing title that starts with one, drop it.
+it before writing the title.
 
 **Ticket key** — needed for the "Link to issue" section:
 - Derive the ticket key primarily from the **branch name**: the leading
