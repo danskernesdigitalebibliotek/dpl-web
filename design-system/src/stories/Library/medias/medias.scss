@@ -21,7 +21,7 @@ $_max-width-multiple-medias: $block-max-width__x-large;
 @include media-query($_medias-breakpoint) {
   .medias--multiple {
     display: grid;
-    grid-gap: 8%;
+    gap: 8%;
     grid-template-columns: auto 40%;
   }
 

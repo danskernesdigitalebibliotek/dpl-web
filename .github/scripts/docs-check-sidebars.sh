@@ -57,7 +57,7 @@ while read -r file; do
   if ! sidebar=$(sidebar_for "$file"); then
     echo "$docs_dir/$file: no _sidebar.md in its folder or any parent folder"
     status=1
-  elif ! sidebar_links "$sidebar" | grep -qxF "$file"; then
+  elif ! sidebar_links "$sidebar" | grep -xF "$file" >/dev/null; then
     echo "$docs_dir/$file: not linked from $docs_dir/$sidebar"
     status=1
   fi
