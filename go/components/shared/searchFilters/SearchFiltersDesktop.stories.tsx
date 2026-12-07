@@ -21,7 +21,12 @@ const withQueryClient = (Story: React.ComponentType): React.ReactElement => (
 const meta = {
   title: "components/SearchFilters",
   component: SearchFiltersDesktop,
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    // The search page shows these columns on desktop only, and
+    // SearchFiltersMobile below that, so they are not screenshotted on mobile.
+    argos: { modes: { mobile: { disabled: true } } },
+  },
   args: {
     facets: searchFilterFacetsMock,
   },

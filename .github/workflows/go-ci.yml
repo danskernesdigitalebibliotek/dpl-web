@@ -1,8 +1,9 @@
 name: Go / CI
 
-# The Storybook static build is produced ONCE in the `storybook` job and shared
-# with the accessibility and argos jobs via an artifact. The Next.js
-# build has a single consumer (e2e) so it stays inline there — nothing to share.
+# The Storybook static build is produced in the `storybook` job, and the argos
+# job deploys it as its preview. The accessibility and argos jobs render the
+# stories themselves through Vitest. The Next.js build has a single consumer
+# (e2e) so it stays inline there — nothing to share.
 # Lint/typecheck/unit/codegen only need node_modules (pnpm cache) and committed
 # generated code, so they have no `needs:` and start in parallel immediately.
 
@@ -147,8 +148,8 @@ jobs:
         run: git diff --exit-code
 
   # ---------------------------------------------------------------------------
-  # Build Storybook once; accessibility and argos consume the artifact.
-  # Runs on every trigger so whichever consumer is active has its input ready.
+  # Build Storybook; argos deploys it as the preview linked from its comment.
+  # Also checks that the Storybook builds on every trigger.
   # ---------------------------------------------------------------------------
   storybook:
     name: Go / Build Storybook
@@ -170,7 +171,6 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           wedobooks-token: ${{ secrets.WEDOBOOKS_NPM_TOKEN }}
-          build-wedobooks: 'true'
       - name: Build Storybook
         run: pnpm run build-storybook --quiet
       # The argos job's image must match the installed Playwright.
@@ -186,9 +186,9 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  # Vitest renders the stories itself, so this needs no Storybook build.
   accessibility:
     name: Go / Accessibility tests
-    needs: storybook
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     defaults:
@@ -209,17 +209,10 @@ jobs:
       - name: Install Playwright
         run: pnpm exec playwright install --with-deps chromium
         timeout-minutes: 5
-      - name: Download Storybook build
-        uses: actions/download-artifact@v6
-        with:
-          name: go-storybook-static
-          path: go/storybook-static
-      - name: Serve Storybook and run tests
-        run: |
-          export FORCE_COLOR=1
-          pnpm exec http-server storybook-static --port 6006 --silent &
-          pnpm exec wait-on tcp:6006
-          pnpm run test:storybook
+      - name: Run accessibility tests
+        run: pnpm run test:storybook
+        env:
+          FORCE_COLOR: 1
 
   argos:
     name: Go / Argos
@@ -255,6 +248,12 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           wedobooks-token: ${{ secrets.WEDOBOOKS_NPM_TOKEN }}
+      - name: Load environment variables
+        uses: cardinalby/export-env-action@v2
+        with:
+          envFile: 'go/.env.test'
+      # Only deployed as the preview: the screenshots come from Vitest, which
+      # renders the stories itself.
       - name: Download Storybook build
         uses: actions/download-artifact@v6
         with:
@@ -266,10 +265,7 @@ jobs:
       - name: Let git read the checkout
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Take screenshots
-        run: |
-          pnpm exec http-server storybook-static -a 127.0.0.1 -p 6006 --silent &
-          pnpm exec wait-on --timeout 60000 http-get://127.0.0.1:6006/index.json
-          NODE_OPTIONS=--experimental-vm-modules pnpm run test:storybook:visual --url http://127.0.0.1:6006
+        run: pnpm run test:storybook:visual
       - name: Upload screenshots to Argos
         run: pnpm exec argos upload --build-name go ./screenshots
         env:

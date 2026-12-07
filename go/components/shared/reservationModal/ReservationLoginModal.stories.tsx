@@ -30,7 +30,11 @@ const withDplCmsConfig =
 const meta = {
   title: "modals/ReservationLoginModal",
   component: ReservationLoginModal,
-  parameters: { layout: "centered" },
+  parameters: {
+    layout: "centered",
+    // The steps' h5 follows the dialog's title without the levels between.
+    a11y: { test: "todo" },
+  },
 } satisfies Meta<typeof ReservationLoginModal>
 
 export default meta

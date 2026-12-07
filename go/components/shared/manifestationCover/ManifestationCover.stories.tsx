@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import React from "react"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
-import { ShowcaseItem } from "@/.storybook/showcase"
+import { ShowcaseItem, ShowcaseRow } from "@/.storybook/showcase"
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
 import { coverFactory } from "@/cypress/factories/fbi/factory-parts/cover"
 import { placeholderImageUrl } from "@/cypress/factories/placeholder-image"
@@ -50,7 +50,7 @@ export const Default: Story = {
 // The icon-edge behaviour across the ratios covers actually come in.
 export const AspectRatios: Story = {
   render: args => (
-    <div className="flex items-end gap-10 p-10">
+    <ShowcaseRow>
       {(Object.keys(covers) as Array<keyof typeof covers>).map(ratio => (
         <ShowcaseItem key={ratio} title={ratio}>
           <div className="w-40">
@@ -58,7 +58,7 @@ export const AspectRatios: Story = {
           </div>
         </ShowcaseItem>
       ))}
-    </div>
+    </ShowcaseRow>
   ),
 }
 

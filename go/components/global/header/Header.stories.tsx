@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import React from "react"
+import { spyOn } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import { themeStore } from "@/store/theme.store"
@@ -30,6 +31,16 @@ const meta = {
   component: Header,
   parameters: { layout: "fullscreen" },
   decorators: [withQueryClient],
+  // The profile button asks the Go server for the session, which Storybook
+  // does not run. Answer as for an anonymous visitor.
+  beforeEach: () => {
+    const fetch = globalThis.fetch
+    spyOn(globalThis, "fetch").mockImplementation((input, init) =>
+      String(input).endsWith("/auth/session")
+        ? Promise.resolve(Response.json({ isLoggedIn: false, type: "anonymous" }))
+        : fetch(input, init)
+    )
+  },
 } satisfies Meta<typeof Header>
 
 export default meta
