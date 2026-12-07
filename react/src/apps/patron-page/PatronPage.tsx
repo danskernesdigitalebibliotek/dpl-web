@@ -1,4 +1,4 @@
-import React, { useEffect, useState, FC, FormEvent } from "react";
+import React, { useState, FC, FormEvent } from "react";
 import { set } from "lodash";
 import { useText } from "../../core/utils/text";
 import Link from "../../components/atoms/links/Link";
@@ -37,7 +37,17 @@ const PatronPage: FC = () => {
   const supportIdentifier = viaBiblioAdapter
     ? digitalSupportId
     : (patronCardNumber as FriendlyCardResult)?.friendlyCardNumber;
-  const [patron, setPatron] = useState<Patron | null>(null);
+  // The form edits a copy of the patron, replaced whenever the patron is fetched.
+  const [patron, setPatron] = useState<Patron | null>(
+    patronData?.patron ?? null
+  );
+  const [prevPatronData, setPrevPatronData] = useState(patronData);
+  if (patronData !== prevPatronData) {
+    setPrevPatronData(patronData);
+    if (patronData?.patron) {
+      setPatron(patronData.patron);
+    }
+  }
   const [pin, setPin] = useState<string | null>(null);
   const [isPinChangeValid, setIsPinChangeValid] = useState<boolean>(true);
   const [disableSubmitButton, setDisableSubmitButton] = useState(false);
@@ -74,12 +84,6 @@ const PatronPage: FC = () => {
       }
     }
   });
-
-  useEffect(() => {
-    if (patronData && patronData.patron) {
-      setPatron(patronData.patron);
-    }
-  }, [patronData]);
 
   if (isLoading || !patron) {
     return <PatronPageSkeleton />;
