@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import {
   useCollectPageStatistics,
   useEventStatistics
@@ -17,7 +17,7 @@ const useSearchResultTracking = ({
   hitcount: number;
 }) => {
   const { collectPageStatistics } = useCollectPageStatistics();
-  const [canTrackHitcount, setCanTrackHitcount] = useState(false);
+  const hasTrackedHitcount = useRef(false);
 
   // Track search query when it changes.
   useEffect(() => {
@@ -31,10 +31,10 @@ const useSearchResultTracking = ({
   // Track search result count when it changes.
   // Skip the initial 0 which is our default state, not a real result count.
   useEffect(() => {
-    if (!canTrackHitcount) {
-      setCanTrackHitcount(true);
+    if (!hasTrackedHitcount.current && hitcount === 0) {
       return;
     }
+    hasTrackedHitcount.current = true;
     collectPageStatistics({
       ...statistics.searchResultCount,
       trackedData: hitcount ? hitcount.toString() : "0"
