@@ -42,6 +42,19 @@ English: identifiers, ids, constants and test names.
   [ADR-011](./architecture/adr-011-modal-flow.md).
 - Storybook stories are only written for components that render UI. Focus on
   small, atomic components that do not depend on generated code.
+- Keep components as dumb as possible: plain props in, markup out. Shaping data
+  (picking a manifestation, building a url, ranking results) goes in a
+  `helper.ts` next to the component, and the caller passes the result down as
+  props. A dumb component is easy to write stories for and to test, because it
+  only needs props, not data fetching or providers.
+- When a component needs data or state, put the hooks in a container next to it
+  (e.g. `FooContainer` around `Foo`) that renders the dumb component.
+- Prefer pure functions for logic whenever possible. They are easy to read and
+  can be unit tested without React. Use a hook only when the logic needs React,
+  i.e. state, effects, context or data fetching.
+- Avoid deep hook nesting, where a hook calls a hook that calls a hook. It hides
+  where data comes from and when it re-renders. Keep hooks flat and move the
+  logic inside them into pure functions.
 
 ## Configuration
 
