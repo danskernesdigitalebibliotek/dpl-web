@@ -37,7 +37,7 @@ if (InstallerKernel::installationAttempted()) {
   // During the installation we can end up in situations where both JSONLog ond
   // Drupal will output messages. Squash any messages coming from JSONLog by
   // setting a low (meaning high) threshold.
-  $config['jsonlog.settings']['jsonlog_stdout'] = TRUE;
+  $config['jsonlog.settings']['jsonlog_stderr'] = TRUE;
   $config['jsonlog.settings']['jsonlog_severity_threshold'] = 0;
 }
 
