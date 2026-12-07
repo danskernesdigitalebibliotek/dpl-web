@@ -37,8 +37,6 @@ const useGetSelectedWork = ({
   const [selectedMaterialType, setSelectedMaterialType] =
     useState<ManifestationMaterialType | null>(null);
 
-  const [errorState, setErrorState] = useState<ErrorState>(ErrorState.NoError);
-
   const variables: GetMaterialQueryVariables = { wid: selectedWorkId };
 
   const queryFn = fetcher<GetMaterialQuery, GetMaterialQueryVariables>(
@@ -63,42 +61,23 @@ const useGetSelectedWork = ({
     }
   }, [selectedWorkId, selectedMaterialType, refetch]);
 
-  // Validate the fetched work against the material type the user selected.
-  useEffect(() => {
-    if (!data) {
-      return;
-    }
-
-    const fetchedWork = data.work as Work | null | undefined;
-
-    if (!fetchedWork) {
-      setErrorState(ErrorState.WorkError);
-      return;
-    }
-
-    if (selectedMaterialType) {
-      const fetchedMaterialTypes = getMaterialTypes(
-        fetchedWork.manifestations.all,
-        false
-      );
-
-      if (
-        fetchedMaterialTypes &&
-        !fetchedMaterialTypes.includes(selectedMaterialType)
-      ) {
-        setErrorState(ErrorState.MaterialTypeError);
-        return;
-      }
-    }
-
-    setErrorState(ErrorState.NoError);
-  }, [data, selectedMaterialType]);
-
   const work = (data?.work as Work) ?? null;
 
   const availableMaterialTypes = work
     ? getMaterialTypes(work.manifestations.all, false)
     : null;
+
+  // Validate the fetched work against the material type the user selected.
+  let errorState = ErrorState.NoError;
+  if (data && !work) {
+    errorState = ErrorState.WorkError;
+  } else if (
+    selectedMaterialType &&
+    availableMaterialTypes &&
+    !availableMaterialTypes.includes(selectedMaterialType)
+  ) {
+    errorState = ErrorState.MaterialTypeError;
+  }
 
   return {
     work,
