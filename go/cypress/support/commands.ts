@@ -45,13 +45,15 @@ export type TMockSoapResponseParams = {
 
 declare global {
   namespace Cypress {
-    interface TChainable {
+    // Augments Cypress' Chainable type, so it must keep its name.
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    interface Chainable {
       /**
        * Custom command to select DOM element by data-cy attribute.
        * @param value - The data-cy attribute value to select
        * @example cy.dataCy('work-card')
        */
-      dataCy(value: TCyKey): TChainable<JQuery<HTMLElement>>
+      dataCy(value: TCyKey): Chainable<JQuery<HTMLElement>>
 
       /**
        * Expects and ignores specific uncaught exceptions during test execution
@@ -112,13 +114,13 @@ declare global {
        * @example
        * cy.createGoSession({ type: "unilogin" })
        */
-      createGoSession({ type }: { type: TSessionType }): TChainable<void>
+      createGoSession({ type }: { type: TSessionType }): Chainable<void>
 
       /**
        * Checks if the current viewport is mobile
        * @example cy.isViewport("mobile")
        */
-      isViewport(viewport: TViewportType): TChainable<boolean>
+      isViewport(viewport: TViewportType): Chainable<boolean>
 
       /**
        * Sets the viewport to a specific size
