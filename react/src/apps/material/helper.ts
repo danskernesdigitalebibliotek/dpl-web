@@ -2,10 +2,8 @@ import { compact, first, groupBy, head, uniq, uniqBy } from "lodash";
 import { UseQueryOptions } from "@tanstack/react-query";
 import { ManifestationHoldings } from "../../components/find-on-shelf/types";
 import { ListData } from "../../components/material/MaterialDetailsList";
-import {
-  hasCorrectAccessType,
-  isArticle
-} from "../../components/material/material-buttons/helper";
+import { isArticle } from "../../components/material/article";
+import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
 import {
   AccessTypeCodeEnum,
   GeneralMaterialTypeCodeEnum,
