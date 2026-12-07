@@ -1,4 +1,5 @@
 import getAdgangsplatformenUserToken from "../factories/dpl-cms/getAdgangsplatformenUserToken"
+import { viewports } from "../support/constants"
 import {
   mockAPProfilePage,
   mockConfig,
@@ -10,7 +11,7 @@ import {
 // On desktop the login UI renders as a side-anchored Sheet; on mobile it
 // renders as a bottom Drawer. Desktop has a close button, the mobile drawer
 // is dismissed by clicking the overlay.
-const isMobile = Cypress.env("viewport") === "mobile"
+const isMobile = Cypress.config("viewportWidth") === viewports.mobile.width
 const loginContainerKey = isMobile ? "global-drawer" : "global-sheet"
 const closeLoginContainer = () => {
   if (isMobile) {
@@ -18,6 +19,12 @@ const closeLoginContainer = () => {
   } else {
     cy.dataCy("global-sheet-close-button").click()
   }
+}
+
+// The profile page streams in: until React's reveal script runs, a hidden
+// copy of the page (and its logout button) sits next to the hydrated one.
+const clickLogoutButton = () => {
+  cy.dataCy("logout-button").should("have.length", 1).and("be.visible").click()
 }
 
 describe("Login / Logout UI Tests", () => {
@@ -138,7 +145,7 @@ describe("Unilogin: Login / Logout API Tests", () => {
     performLoginCallback()
     mockUniloginProfilePage()
 
-    cy.dataCy("logout-button").click()
+    clickLogoutButton()
 
     cy.location("pathname").should("eq", "/")
   })
@@ -189,7 +196,7 @@ describe("Adgangsplatformen: Login / Logout API Tests", () => {
     performLoginCallback()
     mockFrontpage()
 
-    cy.dataCy("logout-button").click()
+    clickLogoutButton()
 
     cy.location("pathname").should("eq", "/")
   })
