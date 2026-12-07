@@ -23,7 +23,6 @@ export type WorkSmall = Omit<WorkSmallFragment, "workId" | "manifestations"> & {
   workId: WorkId;
   manifestations: {
     all: Manifestation[];
-    first: Manifestation;
     latest: Manifestation;
     bestRepresentation: Manifestation;
   };
@@ -36,7 +35,6 @@ export type Work = Omit<
   workId: WorkId;
   manifestations: {
     all: Manifestation[];
-    first: Manifestation;
     latest: Manifestation;
     bestRepresentation: Manifestation;
   };

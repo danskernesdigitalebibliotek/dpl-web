@@ -1,27 +1,26 @@
 import { UseQueryOptions } from "@tanstack/react-query";
 import { getAvailabilityV3, useGetAvailabilityV3 } from "../fbs/fbs";
-import { UseConfigFunction } from "./config";
+import { useConfig } from "./config";
 import { FaustId } from "./types/ids";
-import { getBlacklistedQueryArgs } from "../../apps/material/helper";
+import { getBlacklistedQueryArgs } from "./helpers/holdings";
 
 const useGetAvailability = ({
   faustIds,
-  config,
   options
 }: {
   faustIds: FaustId[];
-  config: UseConfigFunction;
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getAvailabilityV3>>>
     >;
   };
 }) => {
-  const response = useGetAvailabilityV3(
+  const config = useConfig();
+
+  return useGetAvailabilityV3(
     getBlacklistedQueryArgs(faustIds, config, "availability"),
     options
   );
-  return response;
 };
 
 export default useGetAvailability;

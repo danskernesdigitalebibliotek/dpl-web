@@ -24,7 +24,7 @@ const MenuUniloginPatronLogin: FC = () => {
     }
     setAskStudentBeforePatronLogin((proceed) => {
       proceedRef.current = proceed;
-      open(uniloginPatronLoginModalId, { updateUrl: false });
+      open(uniloginPatronLoginModalId);
     });
     return () => setAskStudentBeforePatronLogin(null);
   }, [isUniloginUser, open]);

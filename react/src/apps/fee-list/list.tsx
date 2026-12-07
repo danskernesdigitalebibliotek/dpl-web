@@ -2,7 +2,7 @@ import React, { FC, ReactNode } from "react";
 import ListHeader from "../../components/list-header/list-header";
 import { FeeV2 } from "../../core/fbs/model";
 import StackableFees from "./stackable-fees/stackable-fees";
-import { FaustId } from "../../core/utils/types/ids";
+import { faustIdFromFbsRecordId } from "../../core/utils/helpers/general";
 
 interface ListProps {
   openDetailsModalClickEvent: (feeId: number) => void;
@@ -30,7 +30,9 @@ const List: FC<ListProps> = ({
           {fees.map((itemData) => (
             <StackableFees
               amountOfMaterialsWithDueDate={itemData.materials.length}
-              item={{ faust: itemData.materials[0].recordId as FaustId }}
+              item={{
+                faust: faustIdFromFbsRecordId(itemData.materials[0].recordId)
+              }}
               materialItemNumber={itemData.materials[0].materialItemNumber}
               feeData={itemData}
               openDetailsModalClickEvent={openDetailsModalClickEvent}

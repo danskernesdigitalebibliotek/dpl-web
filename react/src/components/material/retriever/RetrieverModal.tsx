@@ -1,71 +1,31 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useGetRetrieverQuery } from "../../../core/dbc-gateway/generated/graphql";
-import Modal, { useIsModalOpen } from "../../../core/utils/modal";
+import Modal from "../../../core/utils/modal";
 import { useText } from "../../../core/utils/text";
-import { useConfig } from "../../../core/utils/config";
-import { Pid } from "../../../core/utils/types/ids";
 import RetrieverModalBody from "./RetrieverModalBody";
 import { Manifestation } from "../../../core/utils/types/entities";
 import RetrieverSkeleton from "./RetrieverSkeleton";
-import { isResident } from "../../../core/utils/helpers/userInfo";
-import useUserInfo from "../../../core/adgangsplatformen/useUserInfo";
 import {
   getManifestationAuthors,
   getManifestationTitle
-} from "../../../apps/material/helper";
-import { isAnonymous } from "../../../core/utils/helpers/user";
+} from "../../../core/utils/helpers/manifestation-fields";
+import { Residency } from "../../../core/utils/helpers/patron-session";
 
-export const retrieverModalId = (pid: Pid) => `retriever-modal-${pid}`;
-
-interface RetrieverModalProps {
+type RetrieverModalProps = {
+  modalId: string;
   manifestation: Manifestation;
   retrieverId: string;
-}
+  residency: Residency;
+};
 
-const RetrieverModal: React.FunctionComponent<RetrieverModalProps> = ({
+/** An article from the Retriever archive, shown to patrons who live here. */
+const RetrieverModal: React.FC<RetrieverModalProps> = ({
+  modalId,
   manifestation,
-  retrieverId
+  retrieverId,
+  residency
 }) => {
   const t = useText();
-  const config = useConfig();
-  const [shouldFetchData, setShouldFetchData] = useState(false);
-  const { data: userInfo, isLoading: isLoadingUserInfo } = useUserInfo({
-    enabled: !isAnonymous()
-  });
-  const siteAgencyId = config("agencyIdConfig");
-
-  useEffect(() => {
-    if (userInfo && siteAgencyId) {
-      const userIsResident = isResident(userInfo, siteAgencyId);
-      setShouldFetchData(userIsResident);
-    }
-  }, [userInfo, siteAgencyId]);
-
-  const modalId = retrieverModalId(manifestation.pid);
-  const isModalOpen = useIsModalOpen(modalId);
-
-  // The article body is only worth fetching once the reader asks for it: a
-  // modal is rendered for every edition of the work, and each fetch returns a
-  // whole article.
-  const {
-    data,
-    error,
-    isLoading: isLoadingRetriever
-  } = useGetRetrieverQuery(
-    {
-      id: retrieverId
-    },
-    {
-      enabled: shouldFetchData && isModalOpen
-    }
-  );
-
-  if (error) {
-    return null;
-  }
-
-  const author = getManifestationAuthors(manifestation);
-  const title = getManifestationTitle(manifestation);
 
   return (
     <Modal
@@ -76,18 +36,49 @@ const RetrieverModal: React.FunctionComponent<RetrieverModalProps> = ({
       closeModalAriaLabelText={t("retrieverModalCloseModalAriaLabelText")}
       dataCy="retriever-modal"
     >
-      {(isLoadingUserInfo || isLoadingRetriever) && <RetrieverSkeleton />}
-      {data?.retriever?.article && data.retriever.article.fullTextHtml && (
-        <RetrieverModalBody
-          headline={title}
-          subHeadline={data.retriever.article.subHeadline ?? ""}
-          sourceName={data.retriever.article.sourceName ?? ""}
-          byLine={author}
-          publishingDate={data.retriever.article.publishingDate ?? ""}
-          textHtml={data.retriever.article.fullTextHtml ?? ""}
-        />
-      )}
+      <RetrieverArticle
+        manifestation={manifestation}
+        retrieverId={retrieverId}
+        residency={residency}
+      />
     </Modal>
+  );
+};
+
+type RetrieverArticleProps = Omit<RetrieverModalProps, "modalId">;
+
+/**
+ * The article itself. One that cannot be shown leaves the modal empty, but
+ * there to close: without the modal the page would stay locked behind nothing.
+ */
+const RetrieverArticle: React.FC<RetrieverArticleProps> = ({
+  manifestation,
+  retrieverId,
+  residency
+}) => {
+  const { data, isLoading } = useGetRetrieverQuery(
+    { id: retrieverId },
+    { enabled: residency === "resident" }
+  );
+  const article = data?.retriever?.article;
+
+  if (isLoading) {
+    return <RetrieverSkeleton />;
+  }
+
+  if (!article?.fullTextHtml) {
+    return null;
+  }
+
+  return (
+    <RetrieverModalBody
+      headline={getManifestationTitle(manifestation)}
+      subHeadline={article.subHeadline ?? ""}
+      sourceName={article.sourceName ?? ""}
+      byLine={getManifestationAuthors(manifestation)}
+      publishingDate={article.publishingDate ?? ""}
+      textHtml={article.fullTextHtml}
+    />
   );
 };
 

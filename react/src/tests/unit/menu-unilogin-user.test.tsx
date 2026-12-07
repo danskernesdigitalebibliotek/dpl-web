@@ -84,9 +84,7 @@ describe("the header menu", () => {
 
     fireEvent.mouseUp(button);
     // The logout-only menu, as for an unregistered patron.
-    expect(open).toHaveBeenCalledWith("menu-unregistered", {
-      updateUrl: false
-    });
+    expect(open).toHaveBeenCalledWith("menu-unregistered");
   });
 
   // Guards against the test above passing for the wrong reason.
@@ -103,6 +101,6 @@ describe("the header menu", () => {
     );
 
     fireEvent.mouseUp(button);
-    expect(open).toHaveBeenCalledWith("menu-anonymous", { updateUrl: false });
+    expect(open).toHaveBeenCalledWith("menu-anonymous");
   });
 });

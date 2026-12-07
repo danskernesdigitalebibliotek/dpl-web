@@ -1,148 +1,90 @@
 import React, { useId, FC, useState } from "react";
 import clsx from "clsx";
 import ExpandIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/ExpandMore.svg";
+import { AvailabilityV3 } from "../../core/fbs/model";
 import { AvailabilityLabel } from "../availability-label/availability-label";
 import { Cover } from "../cover/cover";
 import {
-  convertPostIdToFaustId,
   creatorsToString,
   flattenCreators
 } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
-import MaterialDetailsList, { ListData } from "./MaterialDetailsList";
+import MaterialDetailsList from "./MaterialDetailsList";
+import { editionDetailsRows } from "./details-list-rows";
 import MaterialButtons from "./material-buttons/MaterialButtons";
-import { resolveMaterialButtonsType } from "./material-buttons/resolveMaterialButtonsType";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
 import CopyLink from "../copy-link/CopyLink";
 import MaterialContents from "./MaterialContents/MaterialContents";
 import { Manifestation } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import {
-  getManifestationAudience,
-  getManifestationAuthors,
-  getManifestationContributors,
-  getManifestationEdition,
-  getManifestationGenreAndForm,
-  getManifestationIsbn,
   getManifestationLanguageCode,
-  getManifestationLanguages,
-  getManifestationMaterialTypes,
-  getManifestationNotes,
-  getManifestationNumberOfPages,
-  getManifestationOriginalTitle,
-  getManifestationPhysicalDescription,
-  getManifestationPublisher,
-  getManifestationSource,
   getManifestationTitle
-} from "../../apps/material/helper";
+} from "../../core/utils/helpers/manifestation-fields";
 import {
   getCurrentUrlWithHash,
   createUrlHash,
-  getIdFromUrlHash,
   HashPrefix
 } from "../../core/utils/helpers/url";
-import { getPublizonIdentifier } from "../../core/utils/helpers/digital-loanable-manifestation";
+import { getPrimaryMaterialType } from "../../core/utils/helpers/manifestation-material-type";
+import { resolveAvailabilitySource } from "../../core/utils/helpers/availability-source";
+import { Loadable } from "../../core/utils/helpers/loadable";
+import {
+  PatronSession,
+  Residency
+} from "../../core/utils/helpers/patron-session";
+import { PreparedMaterialAction } from "../../core/utils/helpers/prepared-material-action";
+import {
+  MaterialButtonsPlacement,
+  placementSettings
+} from "./material-buttons/placement";
 
-export interface MaterialMainfestationItemProps {
+export type MaterialMainfestationItemProps = {
   manifestation: Manifestation;
+  action: PreparedMaterialAction;
+  placement: Exclude<MaterialButtonsPlacement, "header">;
+  physicalAvailability: Loadable<AvailabilityV3[]>;
+  session: PatronSession;
+  residency: Residency;
   workId: WorkId;
-  isEditionPicker?: boolean;
-}
+  isInitiallyOpen: boolean;
+};
 
+/** One edition of a work: what it is, its details, and what can be done with it. */
 const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
-  manifestation: { materialTypes, pid, creators, edition },
+  manifestation: { pid, creators, edition },
   manifestation,
+  action,
+  placement,
+  physicalAvailability,
+  session,
+  residency,
   workId,
-  isEditionPicker = false
+  isInitiallyOpen
 }) => {
   const mainfestationTitleId = useId();
   const t = useText();
-  const buttonsType = resolveMaterialButtonsType([manifestation]);
-  const shouldOpenDetails = getIdFromUrlHash(HashPrefix.MANIFESTATION) === pid;
-  const [isOpen, setIsOpen] = useState(shouldOpenDetails);
-  const faustId = convertPostIdToFaustId(pid);
+  const [isOpen, setIsOpen] = useState(isInitiallyOpen);
   const author = creatorsToString(flattenCreators(creators), t);
-
   const languageCode = getManifestationLanguageCode([manifestation]);
-
-  const detailsListData: ListData = [
-    {
-      label: t("detailsListTypeText"),
-      value: getManifestationMaterialTypes(manifestation)
-    },
-    {
-      label: t("detailsListLanguageText"),
-      value: getManifestationLanguages(manifestation)
-    },
-    {
-      label: t("detailsListGenreAndFormText"),
-      value: getManifestationGenreAndForm(manifestation)
-    },
-    {
-      label: t("detailsListContributorsText"),
-      value: getManifestationContributors(manifestation)
-    },
-    {
-      label: t("detailsListOriginalTitleText"),
-      value: getManifestationOriginalTitle(manifestation)
-    },
-    {
-      label: t("detailsListIsbnText"),
-      value: getManifestationIsbn(manifestation)
-    },
-    {
-      label: t("detailsListEditionText"),
-      value: getManifestationEdition(manifestation)
-    },
-    {
-      label: t("detailsListScopeText"),
-      value: getManifestationNumberOfPages(manifestation)
-    },
-    {
-      label: t("detailsListPublisherText"),
-      value: getManifestationPublisher(manifestation)
-    },
-    {
-      label: t("detailsListAudienceText"),
-      value: getManifestationAudience(manifestation, t)
-    },
-    {
-      label: t("detailsListAuthorsText"),
-      value: getManifestationAuthors(manifestation)
-    },
-    {
-      label: t("detailsListPhysicalDescriptionText"),
-      value: getManifestationPhysicalDescription(manifestation)
-    },
-    {
-      label: t("detailsListNotesText"),
-      value: getManifestationNotes(manifestation)
-    },
-    {
-      label: t("detailsListSourceText"),
-      value: getManifestationSource(manifestation)
-    }
-  ];
-
-  const accessTypesCodes = manifestation.accessTypes.map((item) => item.code);
+  const materialType = getPrimaryMaterialType(manifestation) ?? "";
   const detailsId = `material-details-${pid}`;
   const manifestationId = createUrlHash(HashPrefix.MANIFESTATION, pid);
 
   return (
     <div
       className={clsx("material-manifestation-item", {
-        "material-manifestation-item--no-side-margins": isEditionPicker
+        "material-manifestation-item--no-side-margins":
+          !placementSettings[placement].hasSideMargins
       })}
       id={manifestationId}
       data-scroll-target={manifestationId}
     >
       <div className="material-manifestation-item__availability">
         <AvailabilityLabel
-          key={`${faustId}-material-manifestation-item`}
-          manifestText={materialTypes[0]?.materialTypeSpecific.display}
-          faustIds={[faustId]}
-          identifier={getPublizonIdentifier(manifestation)}
-          accessTypes={accessTypesCodes}
+          manifestText={materialType}
+          source={resolveAvailabilitySource([manifestation])}
+          physicalAvailability={physicalAvailability}
           isVisualOnly
         />
       </div>
@@ -188,7 +130,8 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
             <MaterialDetailsList
               id={detailsId}
               className="mt-24"
-              data={detailsListData}
+              rowNames={editionDetailsRows}
+              manifestation={manifestation}
             />
             {manifestation.contents && (
               <div className="mt-24">
@@ -204,18 +147,17 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
         )}
       </div>
       <div className="material-manifestation-item__buttons">
-        {buttonsType ? (
+        {action.kind === "unavailable" ? (
+          <MaterialUnavailableNotice variant="compact" />
+        ) : (
           <MaterialButtons
-            type={buttonsType}
-            isSpecificManifestation
-            manifestations={[manifestation]}
-            size="small"
+            action={action}
+            placement={placement}
+            session={session}
+            residency={residency}
             workId={workId}
             materialTitleId={mainfestationTitleId}
-            isEditionPicker={isEditionPicker}
           />
-        ) : (
-          <MaterialUnavailableNotice variant="compact" />
         )}
       </div>
     </div>

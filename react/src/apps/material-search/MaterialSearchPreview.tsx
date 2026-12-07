@@ -7,10 +7,8 @@ import {
 import { useText } from "../../core/utils/text";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
-import {
-  getManifestationBasedOnType,
-  getManifestationTitle
-} from "../material/helper";
+import { getManifestationBasedOnType } from "../../core/utils/helpers/manifestation-material-type";
+import { getManifestationTitle } from "../../core/utils/helpers/manifestation-fields";
 import MaterialTypeNotFoundError from "./Errors/MaterialTypeNotFoundError";
 import WorkNotFoundError from "./Errors/WorkNotFoundError";
 import ErrorState from "./Errors/errorState";

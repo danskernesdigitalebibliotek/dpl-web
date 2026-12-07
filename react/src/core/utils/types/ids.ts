@@ -1,6 +1,12 @@
-export type FaustId = `${string}`;
-export type Pid = `${number}-${string}:${FaustId}`;
-export type WorkId = `work-of:${number}-${string}:${FaustId}`;
+/**
+ * The id FBS knows a bibliographic record by: the last part of a pid. Branded
+ * so another string cannot stand in for it. The brand is put on in two places:
+ * convertPostIdToFaustId for a pid and faustIdFromFbsRecordId for an FBS
+ * record id.
+ */
+export type FaustId = string & { readonly __brand: "FaustId" };
+export type Pid = `${number}-${string}:${string}`;
+export type WorkId = `work-of:${number}-${string}:${string}`;
 export type GuardedAppId =
   | "material"
   | "search-result"

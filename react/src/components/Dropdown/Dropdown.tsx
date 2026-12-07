@@ -23,6 +23,8 @@ type DropdownProps<TValueType extends FormSelectValue> = {
   placeholder?: Option;
   cyData?: string;
   defaultValue?: TValueType;
+  /** Makes the dropdown controlled: it shows this value and no other. */
+  value?: TValueType;
 };
 
 const Dropdown = <TValueType extends FormSelectValue>({
@@ -38,7 +40,8 @@ const Dropdown = <TValueType extends FormSelectValue>({
   labelClassName,
   id,
   labelledBy,
-  defaultValue
+  defaultValue,
+  value: controlledValue
 }: DropdownProps<TValueType>) => {
   const classes = {
     root: clsx("dropdown", classNames),
@@ -71,6 +74,7 @@ const Dropdown = <TValueType extends FormSelectValue>({
           aria-labelledby={labelledBy}
           aria-label={ariaLabel}
           onChange={checkHandleOnChange}
+          value={controlledValue}
         >
           {optionsList.map(({ label: optionsLabel, value, disabled }) => (
             <option
@@ -78,7 +82,11 @@ const Dropdown = <TValueType extends FormSelectValue>({
               value={value}
               className={classes.option}
               disabled={disabled}
-              selected={value.toString() === defaultValue?.toString()}
+              selected={
+                controlledValue === undefined
+                  ? value.toString() === defaultValue?.toString()
+                  : undefined
+              }
             >
               {optionsLabel}
             </option>

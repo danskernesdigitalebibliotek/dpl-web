@@ -1,33 +1,38 @@
 import React from "react";
+import { AvailabilityV3 } from "../../core/fbs/model";
+import { resolveAvailabilitySource } from "../../core/utils/helpers/availability-source";
+import { Loadable } from "../../core/utils/helpers/loadable";
 import {
-  getAllFaustIds,
-  getMaterialType,
-  getMaterialTypes
-} from "../../core/utils/helpers/general";
-import {
-  constructMaterialUrl,
-  setQueryParametersInUrl
-} from "../../core/utils/helpers/url";
+  getMaterialTypes,
+  divideManifestationsByMaterialType
+} from "../../core/utils/helpers/manifestation-material-type";
+import { constructMaterialUrl } from "../../core/utils/helpers/url";
 import { WorkId } from "../../core/utils/types/ids";
 import { useUrls } from "../../core/utils/url";
 import { AvailabilityLabel } from "./availability-label";
 import { Manifestation } from "../../core/utils/types/entities";
-import { divideManifestationsByMaterialType } from "../../apps/material/helper";
-import { getPublizonManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
-export interface AvailabilityLabelsProps {
+export type AvailabilityLabelsProps = {
   manifestations: Manifestation[];
   workId: WorkId;
-  selectedManifestations?: Manifestation[];
-  setSelectedManifestations?: (manifestations: Manifestation[]) => void;
+  selectedMaterialType?: string;
+  onSelectMaterialType?: (materialType: string) => void;
   cursorPointer?: boolean;
-}
+  /**
+   * The FBS availability of the manifestations, when the caller has already
+   * asked for it. Without it each physical label asks on its own.
+   */
+  physicalAvailability?: Loadable<AvailabilityV3[]>;
+};
+
+/** One availability label per material type of the given manifestations. */
 export const AvailabilityLabels: React.FC<AvailabilityLabelsProps> = ({
   manifestations,
   workId,
-  selectedManifestations,
-  setSelectedManifestations,
-  cursorPointer = false
+  selectedMaterialType,
+  onSelectMaterialType,
+  cursorPointer = false,
+  physicalAvailability
 }) => {
   const u = useUrls();
   const materialUrl = u("materialUrl");
@@ -35,53 +40,27 @@ export const AvailabilityLabels: React.FC<AvailabilityLabelsProps> = ({
   const manifestationsByMaterialType =
     divideManifestationsByMaterialType(manifestations);
 
-  // Map over the distinct material types and assign manifestations of that type to each label
   return (
     <>
-      {allMaterialTypes.map((materialType) => {
-        const isTheOnlyLabel = allMaterialTypes.length === 1;
-        const manifestationsOfMaterialType =
-          manifestationsByMaterialType[materialType];
-        const faustIds = getAllFaustIds(manifestationsOfMaterialType).sort();
-        // The provider's answer about the lent edition, whether or not our
-        // reader or player can open its type.
-        const identifier =
-          getPublizonManifestation(manifestationsOfMaterialType)?.identifier ??
-          null;
-        const url = constructMaterialUrl(materialUrl, workId, materialType);
-        const accessTypesCodes = manifestationsOfMaterialType
-          .map((manifest) =>
-            manifest.accessTypes.map((accessType) => accessType.code)
-          )
-          .flat();
-
-        return (
-          <AvailabilityLabel
-            key={faustIds.join("-")}
-            url={url}
-            cursorPointer={cursorPointer}
-            faustIds={faustIds}
-            manifestText={materialType}
-            accessTypes={accessTypesCodes}
-            selected={
-              selectedManifestations &&
-              materialType === getMaterialType(selectedManifestations)
-            }
-            handleSelectManifestation={
-              setSelectedManifestations
-                ? () => {
-                    setSelectedManifestations(manifestationsOfMaterialType);
-                    setQueryParametersInUrl({
-                      type: materialType
-                    });
-                  }
-                : undefined
-            }
-            identifier={identifier}
-            isVisualOnly={isTheOnlyLabel}
-          />
-        );
-      })}
+      {allMaterialTypes.map((materialType) => (
+        <AvailabilityLabel
+          key={materialType}
+          manifestText={materialType}
+          source={resolveAvailabilitySource(
+            manifestationsByMaterialType[materialType]
+          )}
+          physicalAvailability={physicalAvailability}
+          url={constructMaterialUrl(materialUrl, workId, materialType)}
+          cursorPointer={cursorPointer}
+          selected={materialType === selectedMaterialType}
+          handleSelectManifestation={
+            onSelectMaterialType
+              ? () => onSelectMaterialType(materialType)
+              : undefined
+          }
+          isVisualOnly={allMaterialTypes.length === 1}
+        />
+      ))}
     </>
   );
 };

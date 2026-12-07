@@ -11,7 +11,7 @@ import {
   flattenCreators,
   getReleaseYearSearchResult,
   materialIsFiction,
-  getManifestationsPids
+  getAllPids
 } from "../../../core/utils/helpers/general";
 import CardListItemCover from "./card-list-item-cover";
 import { useUrls } from "../../../core/utils/url";
@@ -23,11 +23,9 @@ import { Work } from "../../../core/utils/types/entities";
 import { useEventStatistics } from "../../../core/statistics/useStatistics";
 import { statistics } from "../../../core/statistics/statistics";
 import { useItemHasBeenVisible } from "../../../core/utils/helpers/lazy-load";
-import {
-  getFirstBookManifestation,
-  getManifestationLanguageCode,
-  getWorkTitle
-} from "../../../apps/material/helper";
+import { getWorkTitle } from "../../../core/utils/helpers/work";
+import { getFirstBookManifestation } from "../../../core/utils/helpers/manifestation-material-type";
+import { getManifestationLanguageCode } from "../../../core/utils/helpers/manifestation-fields";
 import useFilterHandler from "../../../apps/search-result/useFilterHandler";
 import { getFirstMaterialTypeFromFilters } from "../../../apps/search-result/helper";
 import SubjectNumber from "../../subject-number/SubjectNumber";
@@ -72,7 +70,7 @@ const CardListItem: React.FC<CardListItemProps> = ({
 
   const title = getWorkTitle(item);
   const author = creatorsToString(flattenCreators(creators), t);
-  const manifestationPids = getManifestationsPids(manifestations);
+  const manifestationPids = getAllPids(manifestations);
   const materialFullUrl = constructMaterialUrl(
     materialUrl,
     workId as WorkId,

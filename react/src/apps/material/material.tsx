@@ -1,283 +1,57 @@
-import CreateIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Create.svg";
-import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Receipt.svg";
-import VariousIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
-import React, { useEffect, useState } from "react";
-import { useDeepCompareEffect, useUpdateEffect } from "react-use";
-import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
-import MaterialDescription from "../../components/material/MaterialDescription";
-import MaterialDetailsList from "../../components/material/MaterialDetailsList";
-import MaterialHeader from "../../components/material/MaterialHeader";
-import MaterialMainfestationItem from "../../components/material/MaterialMainfestationItem";
-import { MaterialReviews } from "../../components/material/MaterialReviews";
+import React, { FC } from "react";
 import MaterialSkeleton from "../../components/material/MaterialSkeleton";
-import { PeriodicalEdition } from "../../components/material/periodical/helper";
-import { statistics } from "../../core/statistics/statistics";
-import {
-  useCollectPageStatistics,
-  usePageStatistics
-} from "../../core/statistics/useStatistics";
-import { getAllFaustIds, getWorkPid } from "../../core/utils/helpers/general";
-import {
-  getUrlQueryParam,
-  setQueryParametersInUrl
-} from "../../core/utils/helpers/url";
-import { usePatronData } from "../../core/utils/helpers/usePatronData";
-import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
+import { Work } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { useGetWork } from "../../core/utils/useGetWork";
-import { useEditionSwitch } from "../../core/utils/useEditionSwitch";
-import {
-  divideManifestationsByMaterialType,
-  getBestMaterialTypeForWork,
-  getDetailsListData,
-  getManifestationChildrenOrAdults,
-  getManifestationsOrderByTypeAndYear,
-  isParallelReservation,
-  getDisclosureOpenStatesFromUrl
-} from "./helper";
-import MaterialDisclosure from "./MaterialDisclosure";
-import ArticleModals from "./ArticleModals";
-import ReservationFindOnShelfModals from "./ReservationFindOnShelfModals";
-import OnlineInternalModal from "../../components/reservation/OnlineInternalModal";
-import MaterialGridRelated from "../../components/material-grid-related/MaterialGridRelated";
-import useAvailabilityData from "../../components/availability-label/useAvailabilityData";
-import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
-import { useScrollToLocation } from "../../core/utils/UseScrollToLocation";
-import EditionSwitchModal from "../../components/reservation/EditionSwitchModal";
+import GlobalMaterialPage from "./GlobalMaterialPage";
+import MaterialPage from "./MaterialPage";
+import { useMaterialUrlState } from "./useMaterialUrlState";
+import { useSelectedManifestations } from "./useSelectedManifestations";
 
-export interface MaterialProps {
+export type MaterialProps = {
   wid: WorkId;
-}
+};
 
-const Material: React.FC<MaterialProps> = ({ wid }) => {
-  const t = useText();
-  const [selectedManifestations, setSelectedManifestations] = useState<
-    Manifestation[] | null
-  >(null);
-  const [selectedPeriodical, setSelectedPeriodical] =
-    useState<PeriodicalEdition | null>(null);
-  const { data, isLoading, workType } = useGetWork(wid);
-  const { data: userData } = usePatronData();
-  const { updatePageStatistics } = usePageStatistics();
-  const { collectPageStatistics } = useCollectPageStatistics();
-  const disclosureOpenStates = getDisclosureOpenStatesFromUrl();
-  const { handleReserveFirstAvailable } = useEditionSwitch(
-    selectedManifestations
-  );
+/** The material page app: loads the work and shows its page. */
+const Material: FC<MaterialProps> = ({ wid }) => {
+  const loadedWork = useGetWork(wid);
 
-  useUpdateEffect(() => {
-    updatePageStatistics({ waitTime: 2500 });
-  }, [selectedManifestations, selectedPeriodical]);
-
-  useDeepCompareEffect(() => {
-    if (data?.work?.genreAndForm) {
-      collectPageStatistics({
-        ...statistics.materialGenre,
-        trackedData: data.work.genreAndForm.join(", ")
-      });
-    }
-    if (data?.work?.mainLanguages) {
-      collectPageStatistics({
-        ...statistics.materialLanguage,
-        trackedData: data.work.mainLanguages
-          .map((language) => language.display)
-          .join(", ")
-      });
-    }
-    if (data?.work?.dk5MainEntry) {
-      collectPageStatistics({
-        ...statistics.materialTopicNumber,
-        trackedData: data.work.dk5MainEntry.display
-      });
-    }
-    if (data?.work?.manifestations.bestRepresentation) {
-      collectPageStatistics({
-        ...statistics.materialAudience,
-        trackedData: getManifestationChildrenOrAdults(
-          data.work.manifestations.bestRepresentation as Manifestation
-        )
-      });
-    }
-    if (data?.work?.fictionNonfiction) {
-      collectPageStatistics({
-        ...statistics.materialFictionNonFiction,
-        trackedData: data.work.fictionNonfiction.display
-      });
-    }
-    // In this case we only want to track once - on work data load
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
-
-  useEffect(() => {
-    if (!data?.work) return;
-    const { work } = data as { work: Work };
-
-    const urlType = getUrlQueryParam("type");
-    const manifestationsByMaterialType = divideManifestationsByMaterialType(
-      work.manifestations.all
-    );
-
-    const urlTypeIsPresentInManifestations =
-      urlType && manifestationsByMaterialType[urlType]?.length > 0;
-
-    if (urlTypeIsPresentInManifestations) {
-      // Use the type from the URL if it's present in the manifestations
-      setSelectedManifestations(manifestationsByMaterialType[urlType]);
-    } else {
-      // Otherwise, fallback to the best material type for the work
-      const bestMaterialType = getBestMaterialTypeForWork(work);
-      setSelectedManifestations(manifestationsByMaterialType[bestMaterialType]);
-      setQueryParametersInUrl({ type: bestMaterialType });
-    }
-  }, [data]);
-
-  // We need availability in order to show availability text under action buttons
-  const { isAvailable, isLoading: isAvailabilityLoading } = useAvailabilityData(
-    {
-      accessTypes: [AccessTypeCodeEnum.Physical, AccessTypeCodeEnum.Online],
-      faustIds: selectedManifestations
-        ? getAllFaustIds(selectedManifestations)
-        : [],
-      identifier: null, // Not needed.
-      // "manifestText" is used inside the availability hook to check whether the material is an article
-      // which we check inside shouldShowMaterialAvailabilityText() helper here.
-      manifestText: "NOT AN ARTICLE",
-      enabled: !!selectedManifestations
-    }
-  );
-
-  useScrollToLocation([data?.work, isAvailabilityLoading]);
-
-  if (isLoading || !data?.work || !selectedManifestations) {
+  if (loadedWork.status === "loading") {
     return <MaterialSkeleton />;
   }
 
-  const {
-    work,
-    work: {
-      manifestations: { all: manifestations },
-      relations: { hasReview }
-    }
-  } = data as { work: Work };
-
-  const pid = getWorkPid(work);
-  const detailsListData = getDetailsListData({
-    manifestation: selectedManifestations[0],
-    work,
-    t
-  });
+  if (loadedWork.status === "not-found") {
+    return null;
+  }
 
   return (
-    <>
-      <section className="material-page">
-        <MaterialHeader
-          wid={wid}
-          work={work}
-          selectedManifestations={selectedManifestations}
-          setSelectedManifestations={setSelectedManifestations}
-          selectedPeriodical={selectedPeriodical}
-          selectPeriodicalHandler={setSelectedPeriodical}
-          isGlobalMaterial={workType === "global"}
-          isAvailable={isAvailable}
-        >
-          {manifestations.map((manifestation) => (
-            <React.Fragment key={manifestation.pid}>
-              {hasCorrectAccessType(AccessTypeCodeEnum.Online, [
-                manifestation
-              ]) ? (
-                <OnlineInternalModal
-                  workId={wid}
-                  manifestation={manifestation}
-                />
-              ) : (
-                <ReservationFindOnShelfModals
-                  patron={userData?.patron}
-                  manifestations={[manifestation]}
-                  selectedPeriodical={selectedPeriodical}
-                  work={work}
-                  setSelectedPeriodical={setSelectedPeriodical}
-                />
-              )}
-              <ArticleModals
-                patron={userData?.patron}
-                manifestation={manifestation}
-                workId={wid}
-              />
-            </React.Fragment>
-          ))}
-          {/* Only create a main version of "reservation" & "find on shelf" modal for physical materials with multiple editions.
-        Online materials lead to external links, or to same modals as are created for singular editions. */}
-          {isParallelReservation(selectedManifestations) && (
-            <ReservationFindOnShelfModals
-              patron={userData?.patron}
-              manifestations={selectedManifestations}
-              selectedPeriodical={selectedPeriodical}
-              work={work}
-              setSelectedPeriodical={setSelectedPeriodical}
-            />
-          )}
-          <EditionSwitchModal
-            work={work}
-            workId={wid}
-            handleReserveFirstAvailable={handleReserveFirstAvailable}
-          />
-        </MaterialHeader>
-        <MaterialDescription pid={pid} work={work} />
-        <div className="disclosure-section">
-          {/* Since we cannot trust the editions for global manifestations */}
-          {/* we limit them to only occur if the loaded work is global */}
-          {workType === "local" && (
-            <MaterialDisclosure
-              title={`${t("editionsText")} (${manifestations.length})`}
-              icon={VariousIcon}
-              dataCy="material-editions-disclosure"
-              open={disclosureOpenStates.editions}
-            >
-              <>
-                {getManifestationsOrderByTypeAndYear(manifestations).map(
-                  (manifestation: Manifestation) => {
-                    return (
-                      <MaterialMainfestationItem
-                        key={manifestation.pid}
-                        manifestation={manifestation}
-                        workId={wid}
-                      />
-                    );
-                  }
-                )}
-              </>
-            </MaterialDisclosure>
-          )}
-          <MaterialDisclosure
-            dataCy="material-details-disclosure"
-            title={t("detailsText")}
-            icon={Receipt}
-            open={disclosureOpenStates.details}
-          >
-            <MaterialDetailsList
-              id={`material-details-${wid}`}
-              className="pl-80 pb-48"
-              data={detailsListData}
-            />
-          </MaterialDisclosure>
-          {hasReview && hasReview.length > 0 && (
-            <MaterialDisclosure
-              dataCy="material-reviews-disclosure"
-              title={t("reviewsText")}
-              icon={CreateIcon}
-            >
-              <MaterialReviews pids={hasReview.map((review) => review.pid)} />
-            </MaterialDisclosure>
-          )}
-        </div>
-      </section>
-      {work && (
-        <section>
-          <MaterialGridRelated work={work} />
-        </section>
-      )}
-    </>
+    <LoadedMaterial work={loadedWork.work} workType={loadedWork.workType} />
+  );
+};
+
+type LoadedMaterialProps = {
+  work: Work;
+  workType: "local" | "global";
+};
+
+/** Reads from the URL which material type of a loaded work to show. */
+const LoadedMaterial: FC<LoadedMaterialProps> = ({ work, workType }) => {
+  const urlState = useMaterialUrlState();
+  const selection = useSelectedManifestations({
+    work,
+    materialType: urlState.materialType,
+    setMaterialType: urlState.setMaterialType
+  });
+
+  // A work none of whose manifestations has a material type cannot be shown.
+  if (!selection) {
+    return null;
+  }
+
+  return workType === "local" ? (
+    <MaterialPage work={work} selection={selection} urlState={urlState} />
+  ) : (
+    <GlobalMaterialPage work={work} selection={selection} urlState={urlState} />
   );
 };
 

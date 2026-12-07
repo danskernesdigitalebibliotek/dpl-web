@@ -7,10 +7,10 @@ import { Cover } from "../cover/cover";
 import {
   creatorsToString,
   flattenCreators,
-  getManifestationsPids
+  getAllPids
 } from "../../core/utils/helpers/general";
 import { WorkMediumFragment } from "../../core/dbc-gateway/generated/graphql";
-import { getManifestationLanguageCode } from "../../apps/material/helper";
+import { getManifestationLanguageCode } from "../../core/utils/helpers/manifestation-fields";
 import { Manifestation } from "../../core/utils/types/entities";
 
 export interface AutosuggestMaterialProps {
@@ -54,7 +54,7 @@ const AutosuggestMaterial: React.FC<AutosuggestMaterialProps> = ({
         const manifestationLanguageCode =
           bestRepresentation &&
           getManifestationLanguageCode([bestRepresentation]);
-        const coverPids = getManifestationsPids(
+        const coverPids = getAllPids(
           (allManifestations ?? []) as Manifestation[]
         );
 

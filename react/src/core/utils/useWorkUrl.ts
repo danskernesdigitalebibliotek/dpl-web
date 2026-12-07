@@ -3,7 +3,7 @@ import { useComplexSearchWithPaginationQuery } from "../dbc-gateway/generated/gr
 import { useUrls } from "./url";
 import { constructMaterialUrl } from "./helpers/url";
 import { Pid, WorkId } from "./types/ids";
-import { getMaterialTypes } from "./helpers/general";
+import { getMaterialTypes } from "./helpers/manifestation-material-type";
 import { Manifestation } from "./types/entities";
 
 type UseWorkUrlParams = {

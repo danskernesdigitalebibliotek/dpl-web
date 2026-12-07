@@ -1,5 +1,5 @@
 import { head, mapValues } from "lodash";
-import { getMaterialTypes } from "../../core/utils/helpers/general";
+import { getMaterialTypes } from "../../core/utils/helpers/manifestation-material-type";
 import { Manifestation } from "../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { FacetFieldEnum } from "../../core/dbc-gateway/generated/graphql";

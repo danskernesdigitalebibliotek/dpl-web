@@ -1,59 +1,69 @@
-import { UseQueryResult } from "@tanstack/react-query";
+import { useMemo } from "react";
 import {
-  GetMaterialGloballyQuery,
-  GetMaterialQuery,
   useGetMaterialGloballyQuery,
-  useGetMaterialQuery
+  useGetMaterialQuery,
+  WorkMediumFragment
 } from "../dbc-gateway/generated/graphql";
+import { orderManifestationsByYear } from "./helpers/general";
+import { Work } from "./types/entities";
 import { WorkId } from "./types/ids";
 
-export type WorkType = "local" | "global" | "unknown";
+type LoadedWork =
+  | { status: "loading" }
+  | { status: "not-found" }
+  | { status: "found"; work: Work; workType: "local" | "global" };
 
-type DataResponse = (
-  | UseQueryResult<GetMaterialQuery, unknown>
-  | UseQueryResult<GetMaterialGloballyQuery, unknown>
-) & { workType: WorkType };
+/**
+ * Turns a fetched work into the one the page works with. Its manifestations
+ * are put newest first, which is the order the page lists material types and
+ * picks an edition in.
+ */
+const toWork = (fetchedWork: WorkMediumFragment): Work => {
+  // The generated type has plain strings where Work has pid and work id types.
+  const work = fetchedWork as Work;
 
-const getData = (
-  response:
-    | UseQueryResult<GetMaterialQuery, unknown>
-    | UseQueryResult<GetMaterialGloballyQuery, unknown>,
-  type: WorkType
-): DataResponse | null => {
-  if (!response.isLoading && response.data?.work) {
-    return { ...response, workType: type };
-  }
-
-  return null;
+  return {
+    ...work,
+    manifestations: {
+      ...work.manifestations,
+      all: orderManifestationsByYear(work.manifestations.all)
+    }
+  };
 };
 
-export const useGetWork = (
-  wid: WorkId
-):
-  | ((
-      | UseQueryResult<GetMaterialQuery, unknown>
-      | UseQueryResult<GetMaterialGloballyQuery, unknown>
-    ) & { workType: WorkType })
-  | { data: null; isLoading: true; error: null; workType: WorkType } => {
-  const localWork = useGetMaterialQuery({
-    wid
-  });
+/**
+ * Loads a work from the library's own catalogue, falling back to the global
+ * catalogue when the library does not have it.
+ */
+export const useGetWork = (wid: WorkId): LoadedWork => {
+  const localWork = useGetMaterialQuery({ wid });
+  const localWorkIsMissing = localWork.isSuccess && !localWork.data.work;
   const globalWork = useGetMaterialGloballyQuery(
-    {
-      wid
-    },
-    { enabled: localWork.isSuccess && !localWork.data.work }
+    { wid },
+    { enabled: localWorkIsMissing }
   );
 
-  const localWorkData = getData(localWork, "local");
-  if (localWorkData) {
-    return localWorkData;
+  const fetchedLocalWork = localWork.data?.work;
+  const fetchedGlobalWork = globalWork.data?.work;
+  const fetchedWork = fetchedLocalWork ?? fetchedGlobalWork;
+  // Memoised so the page gets the same work for as long as the answer is the
+  // same, which the components that only depend on the work rely on.
+  const work = useMemo(
+    () => (fetchedWork ? toWork(fetchedWork) : null),
+    [fetchedWork]
+  );
+
+  if (work) {
+    return {
+      status: "found",
+      work,
+      workType: fetchedLocalWork ? "local" : "global"
+    };
   }
 
-  const globalWorkData = getData(globalWork, "global");
-  if (globalWorkData) {
-    return globalWorkData;
+  if (localWorkIsMissing && globalWork.isSuccess) {
+    return { status: "not-found" };
   }
 
-  return { data: null, isLoading: true, error: null, workType: "unknown" };
+  return { status: "loading" };
 };

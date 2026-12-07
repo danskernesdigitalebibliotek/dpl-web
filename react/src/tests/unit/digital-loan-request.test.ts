@@ -10,7 +10,6 @@ import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
 const PUBLIZON_ID = publizonIdentifier("material-1");
 
 const material = {
-  openModal: false,
   canBeLoaned: false,
   canBeReserved: false,
   identifier: PUBLIZON_ID,
@@ -18,18 +17,6 @@ const material = {
 };
 
 describe("resolveLoanReservationRequest", () => {
-  it("only opens the modal when that is what the button is for", () => {
-    // Even a material that could be borrowed right away: the press belongs to
-    // the material page's button, which confirms before it acts.
-    expect(
-      resolveLoanReservationRequest({
-        ...material,
-        openModal: true,
-        canBeLoaned: true
-      })
-    ).toEqual({ kind: "open-modal" });
-  });
-
   it("borrows a material that can be borrowed", () => {
     expect(
       resolveLoanReservationRequest({ ...material, canBeLoaned: true })

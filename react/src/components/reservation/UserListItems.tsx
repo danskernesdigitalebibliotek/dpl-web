@@ -1,25 +1,17 @@
 import React, { FC } from "react";
 import LocationIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Location.svg";
-import SubtitlesIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Subtitles.svg";
-import MessageIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Message.svg";
 import LoanHistoryIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/LoanHistory.svg";
 import { useText } from "../../core/utils/text";
 import ReservationFormListItem from "./ReservationFormListItem";
 import { AgencyBranch, PatronV5 } from "../../core/fbs/model";
 import { useModalButtonHandler } from "../../core/utils/modal";
-import EmailModal from "./forms/EmailModal";
 import {
   modalReservationFormId,
   ModalReservationFormTextType
 } from "./forms/helper";
-import SmsModal from "./forms/SmsModal";
-import { stringifyValue } from "../../core/utils/helpers/general";
+import NotificationListItems from "./NotificationListItems";
 import { useConfig } from "../../core/utils/config";
-import {
-  isConfigValueOne,
-  getPreferredBranch,
-  getNoInterestAfter
-} from "./helper";
+import { getPreferredBranch, getNoInterestAfter } from "./helper";
 import PickupModal from "./forms/PickupModal";
 import NoInterestAfterModal from "./forms/NoInterestAfterModal";
 import { Periods } from "./types";
@@ -30,7 +22,8 @@ export interface UserListItemsProps {
   branches: AgencyBranch[];
   selectedBranch: string | null;
   selectBranchHandler: (value: string) => void;
-  selectedInterest: number | null;
+  /** The interest period that applies: the picked one, or the default. */
+  interestDays: number;
   setSelectedInterest: (value: number) => void;
   whitelistBranches: AgencyBranch[];
   reservationStatus: RequestStatus;
@@ -38,11 +31,11 @@ export interface UserListItemsProps {
 
 const UserListItems: FC<UserListItemsProps> = ({
   patron,
-  patron: { preferredPickupBranch, phoneNumber, emailAddress },
+  patron: { preferredPickupBranch },
   branches,
   selectedBranch,
   selectBranchHandler,
-  selectedInterest,
+  interestDays,
   setSelectedInterest,
   whitelistBranches,
   reservationStatus
@@ -58,13 +51,7 @@ const UserListItems: FC<UserListItemsProps> = ({
     open(modalReservationFormId(type));
   };
 
-  const interestPeriod = selectedInterest
-    ? getNoInterestAfter(selectedInterest, interestPeriods, t)
-    : getNoInterestAfter(
-        Number(interestPeriods.defaultInterestPeriod.value),
-        interestPeriods,
-        t
-      );
+  const interestPeriod = getNoInterestAfter(interestDays, interestPeriods, t);
 
   const pickupBranch = selectedBranch
     ? getPreferredBranch(selectedBranch, branches)
@@ -82,9 +69,7 @@ const UserListItems: FC<UserListItemsProps> = ({
             buttonAriaLabel={t("changeInterestPeriodText")}
           />
           <NoInterestAfterModal
-            selectedInterest={
-              selectedInterest ?? interestPeriods.defaultInterestPeriod.value
-            }
+            selectedInterest={interestDays}
             setSelectedInterest={setSelectedInterest}
             reservationStatus={reservationStatus}
           />
@@ -107,30 +92,7 @@ const UserListItems: FC<UserListItemsProps> = ({
           />
         </>
       )}
-      <>
-        {isConfigValueOne(
-          config("smsNotificationsForReservationsEnabledConfig")
-        ) && (
-          <>
-            <ReservationFormListItem
-              icon={SubtitlesIcon}
-              title={t("receiveSmsWhenMaterialReadyText")}
-              text={stringifyValue(phoneNumber)}
-              changeHandler={openModal("sms")}
-              buttonAriaLabel={t("changeSmsNumberText")}
-            />
-            <SmsModal patron={patron} />
-          </>
-        )}
-        <ReservationFormListItem
-          icon={MessageIcon}
-          title={t("receiveEmailWhenMaterialReadyText")}
-          text={stringifyValue(emailAddress)}
-          changeHandler={openModal("email")}
-          buttonAriaLabel={t("changeEmailText")}
-        />
-        <EmailModal patron={patron} />
-      </>
+      <NotificationListItems patron={patron} />
     </>
   );
 };

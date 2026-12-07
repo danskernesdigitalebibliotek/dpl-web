@@ -1,106 +1,63 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useText } from "../../../core/utils/text";
-import {
-  filterAndSortPeriodicalEditions,
-  getLatestEditionFromYear,
-  GroupList,
-  handleSelectEdition,
-  handleSelectYear,
-  PeriodicalEdition
-} from "./helper";
+import { getIssuePicker, GroupList, PeriodicalEdition } from "./helper";
 
-interface MaterialPeriodicalSelectProps {
-  groupList: GroupList;
-  selectedPeriodical: PeriodicalEdition | null;
-  selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void;
-  isReleasedYearly?: boolean;
-}
+export type MaterialPeriodicalSelectProps = {
+  issuesByYear: GroupList;
+  selectedIssue: PeriodicalEdition;
+  onSelectIssue: (issue: PeriodicalEdition) => void;
+  isReleasedYearly: boolean;
+};
 
+/** Lets a patron pick which issue of a periodical to reserve. */
 const MaterialPeriodicalSelect: React.FC<MaterialPeriodicalSelectProps> = ({
-  groupList,
-  selectedPeriodical,
-  selectPeriodicalHandler,
-  isReleasedYearly = false
+  issuesByYear,
+  selectedIssue,
+  onSelectIssue,
+  isReleasedYearly
 }) => {
   const t = useText();
-  const lastYear = Object.keys(groupList).sort().pop() || "";
-  const [year, setYear] = useState<string>(lastYear);
-  const periodicalEditions = filterAndSortPeriodicalEditions(groupList);
-
-  // Sets selectedPeriodical to the last edition
-  useEffect(() => {
-    if (selectedPeriodical) return;
-    const firstEdition = getLatestEditionFromYear(year, periodicalEditions);
-    const firstFullPeriodicalEdition = groupList[year].find((edition) => {
-      return edition.volumeNumber === firstEdition;
-    });
-    if (firstFullPeriodicalEdition) {
-      selectPeriodicalHandler(firstFullPeriodicalEdition);
-    }
-    if (isReleasedYearly) {
-      selectPeriodicalHandler(groupList[year][0]);
-    }
-  }, [
-    selectPeriodicalHandler,
-    selectedPeriodical,
-    year,
-    periodicalEditions,
-    groupList,
-    isReleasedYearly
-  ]);
-
-  const handleYearSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    handleSelectYear(
-      event.target.value,
-      setYear,
-      selectPeriodicalHandler,
-      periodicalEditions,
-      groupList
-    );
-  };
-
-  const handleEditionSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    handleSelectEdition(
-      groupList,
-      year,
-      event.target.value,
-      selectPeriodicalHandler
-    );
-  };
+  const {
+    years,
+    selectedYear,
+    volumesOfSelectedYear,
+    selectYear,
+    selectVolume
+  } = getIssuePicker({ issuesByYear, selectedIssue, onSelectIssue });
 
   return (
     <div className="text-small-caption material-periodical">
       <div className="material-periodical-select">
         <label htmlFor="year">{t("periodicalSelectYearText")}</label>
         <div className="material-periodical-select__border-container">
-          <select id="year" defaultValue={year} onChange={handleYearSelect}>
-            {Object.keys(periodicalEditions)
-              .sort()
-              .map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
+          <select
+            id="year"
+            value={selectedYear}
+            onChange={(event) => selectYear(event.target.value)}
+          >
+            {years.map((year) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
           </select>
         </div>
       </div>
 
-      {year && !isReleasedYearly && (
+      {!isReleasedYearly && (
         <div className="material-periodical-select">
           <label htmlFor="editions">{t("periodicalSelectEditionText")}</label>
           <div className="material-periodical-select__border-container">
             <select
               id="editions"
-              value={selectedPeriodical?.volumeNumber}
-              onChange={handleEditionSelect}
+              value={selectedIssue.volumeNumber}
+              onChange={(event) => selectVolume(event.target.value)}
             >
-              {periodicalEditions[year].map((item) => {
-                return (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                );
-              })}
+              {volumesOfSelectedYear.map((volumeNumber) => (
+                <option key={volumeNumber} value={volumeNumber}>
+                  {volumeNumber}
+                </option>
+              ))}
             </select>
           </div>
         </div>

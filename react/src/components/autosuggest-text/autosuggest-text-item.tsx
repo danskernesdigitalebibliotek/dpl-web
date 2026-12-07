@@ -3,7 +3,7 @@ import React from "react";
 import { useText } from "../../core/utils/text";
 import { SuggestionTypeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { Suggestion } from "../../core/utils/types/autosuggest";
-import { getManifestationLanguageCode } from "../../apps/material/helper";
+import { getManifestationLanguageCode } from "../../core/utils/helpers/manifestation-fields";
 
 export interface AutosuggestTextItemProps {
   classes: {

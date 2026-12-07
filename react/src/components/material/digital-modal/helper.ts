@@ -3,11 +3,8 @@ import {
   PlaceCopyMutation
 } from "../../../core/dbc-gateway/generated/graphql";
 import { UseTextFunction } from "../../../core/utils/text";
-import { Pid } from "../../../core/utils/types/ids";
 
-export const createDigitalModalId = (id: Pid) => `digital-modal-${id}`;
-
-export const constantCaseToTitleCase = (string: string) => {
+const constantCaseToTitleCase = (string: string) => {
   return string
     .toLowerCase()
     .split("_")

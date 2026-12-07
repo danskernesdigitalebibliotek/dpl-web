@@ -141,51 +141,34 @@ const MaterialAvailabilityTextOnline: React.FC<
     return null;
   }
 
-  if (opensInPlayer(loanableManifestation)) {
-    if (!hasValue(audioQuota.current) || !hasValue(audioQuota.limit)) {
-      return null;
-    }
+  // The quota that applies is the one the material's reader or player draws on.
+  const format = opensInPlayer(loanableManifestation)
+    ? ({
+        quota: audioQuota,
+        textKey: "onlineLimitMonthAudiobookInfoText",
+        materialType: MATERIAL_TYPE_AUDIOBOOKS
+      } as const)
+    : ({
+        quota: ebookQuota,
+        textKey: "onlineLimitMonthEbookInfoText",
+        materialType: MATERIAL_TYPE_EBOOKS
+      } as const);
+  const { current, limit } = format.quota;
 
-    return (
-      <MaterialAvailabilityTextParagraph>
-        {t("onlineLimitMonthAudiobookInfoText", {
-          placeholders: {
-            "@count": audioQuota.current,
-            "@limit": audioQuota.limit
-          }
-        })}
-        {audioQuota.current >= audioQuota.limit && (
-          <>
-            {". "}
-            <Link
-              href={getAlwaysLoanableDigitalTitlesUrl(MATERIAL_TYPE_AUDIOBOOKS)}
-              dataCy="material-always-loanable-link"
-            >
-              {t("onlineLimitMonthAlwaysLoanableLinkText")}
-            </Link>
-          </>
-        )}
-      </MaterialAvailabilityTextParagraph>
-    );
-  }
-
-  if (!hasValue(ebookQuota.current) || !hasValue(ebookQuota.limit)) {
+  if (!hasValue(current) || !hasValue(limit)) {
     return null;
   }
 
   return (
     <MaterialAvailabilityTextParagraph>
-      {t("onlineLimitMonthEbookInfoText", {
-        placeholders: {
-          "@count": ebookQuota.current,
-          "@limit": ebookQuota.limit
-        }
+      {t(format.textKey, {
+        placeholders: { "@count": current, "@limit": limit }
       })}
-      {ebookQuota.current >= ebookQuota.limit && (
+      {current >= limit && (
         <>
           {". "}
           <Link
-            href={getAlwaysLoanableDigitalTitlesUrl(MATERIAL_TYPE_EBOOKS)}
+            href={getAlwaysLoanableDigitalTitlesUrl(format.materialType)}
             dataCy="material-always-loanable-link"
           >
             {t("onlineLimitMonthAlwaysLoanableLinkText")}

@@ -14,10 +14,8 @@ import DeleteReservationModal, {
   deleteReservationModalId
 } from "../modal/delete-reservation/delete-reservation-modal";
 import DisplayedReservations from "./DisplayedReservations";
-import {
-  useModalButtonHandler,
-  ModalIdsProps
-} from "../../../core/utils/modal";
+import { useModalButtonHandler } from "../../../core/utils/modal";
+import { selectOpenModalIds } from "../../../core/modal.slice";
 import MaterialDetailsModal, {
   reservationDetailsModalId
 } from "../../loan-list/modal/material-details-modal";
@@ -55,7 +53,7 @@ export const findReservationByModalParam = (
 
 const ReservationList: FC<ReservationListProps> = ({ pageSize }) => {
   const t = useText();
-  const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
+  const modalIds = useSelector(selectOpenModalIds);
   const { open } = useModalButtonHandler();
   const { pauseReservation, deleteReservation, reservationDetails } =
     getModalIds();

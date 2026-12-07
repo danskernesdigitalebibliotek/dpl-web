@@ -2,9 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import { getReservationsToDelete } from "../../apps/reservation-list/modal/delete-reservation/helper";
 import { deleteReservationModalId } from "../../apps/reservation-list/modal/delete-reservation/delete-reservation-modal";
 import { ReservationType } from "../../core/utils/types/reservation-type";
+import { FaustId } from "../../core/utils/types/ids";
 
 const physicalReservation: ReservationType = {
-  faust: "12345678",
+  faust: "12345678" as FaustId,
   reservationIds: [111, 222],
   identifier: null
 };

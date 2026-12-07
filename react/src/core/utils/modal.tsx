@@ -6,8 +6,9 @@ import { FocusTrap } from "focus-trap-react";
 import {
   closeAllModals,
   closeModal,
+  ModalId,
   openModal,
-  ModalOptions
+  selectModalStackIndex
 } from "../modal.slice";
 import { isAnonymous } from "./helpers/user";
 import {
@@ -16,7 +17,10 @@ import {
 } from "./helpers/url";
 import { isEnterOrSpacePressed } from "./helpers/general";
 
-type ModalId = string;
+type ModalOptions = {
+  /** Closes every open modal first, so the new one takes their place. */
+  replaceOpenModals?: boolean;
+};
 
 type ModalProps = {
   children: ReactNode;
@@ -31,13 +35,26 @@ type ModalProps = {
   };
 };
 
-export interface ModalIdsProps {
-  modal: {
-    modalIds: ModalId[];
-  };
-}
-
 const MODAL_Z_INDEX = 400;
+
+/**
+ * Opens the modals named in the URL, so a link - or the return from a login -
+ * can land on an open modal. Rendered once per app, inside the store.
+ */
+export const ModalsFromUrl = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const modalIdsInUrl = searchParams.getAll("modal");
+
+    modalIdsInUrl.forEach((modalId) => {
+      dispatch(openModal({ modalId }));
+    });
+  }, [dispatch]);
+
+  return null;
+};
 
 function Modal({
   modalId,
@@ -50,20 +67,11 @@ function Modal({
   eventCallbacks
 }: ModalProps) {
   const dispatch = useDispatch();
-  const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
+  // Its place among the open modals, the newest last. Selected alone, so a
+  // modal only re-renders when its own place changes.
+  const stackIndex = useSelector(selectModalStackIndex(modalId));
 
-  useEffect(() => {
-    const searchParams = new URLSearchParams(window.location.search);
-
-    const modalIdsInUrl = searchParams.getAll("modal");
-
-    modalIdsInUrl.forEach((id) => {
-      dispatch(openModal({ modalId: id }));
-    });
-  }, [modalId, dispatch]);
-
-  // Check if the modal should be open
-  if (modalIds && !modalIds.includes(modalId)) {
+  if (stackIndex === -1) {
     return null;
   }
 
@@ -96,7 +104,7 @@ function Modal({
             // so we add 20 to the z-index of the modal (20 is the highest z-index - header).
             // The index of the modalid is used, so the newest modal is always on top of
             // the remaining modals
-            zIndex: modalIds.indexOf(modalId) + MODAL_Z_INDEX
+            zIndex: stackIndex + MODAL_Z_INDEX
           }}
           onMouseUp={() => {
             close();
@@ -104,19 +112,13 @@ function Modal({
           onKeyUp={handleCloseKeyUp}
         />
         <div
-          className={clsx(
-            "modal",
-            {
-              "modal-show": modalIds.includes(modalId)
-            },
-            classNames
-          )}
+          className={clsx("modal", "modal-show", classNames)}
           role="dialog"
           aria-labelledby={`modal-${modalId}-description`}
           data-cy={dataCy}
           style={{
             // same as comment above
-            zIndex: modalIds.indexOf(modalId) + MODAL_Z_INDEX + 1
+            zIndex: stackIndex + MODAL_Z_INDEX + 1
           }}
         >
           <div
@@ -132,7 +134,7 @@ function Modal({
             }`}
             style={{
               // same as comment above
-              zIndex: modalIds.indexOf(modalId) + MODAL_Z_INDEX
+              zIndex: stackIndex + MODAL_Z_INDEX
             }}
             aria-label={closeModalAriaLabelText}
             onMouseUp={() => {
@@ -158,39 +160,19 @@ export type GuardedOpenModalProps = {
   options?: ModalOptions;
 };
 
-// Whether the modal with this id is the one currently shown, for work that is
-// only worth doing while the reader is looking at it.
-export const useIsModalOpen = (modalId: string) => {
-  const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
-
-  return !!modalIds?.includes(modalId);
-};
-
 export const useModalButtonHandler = () => {
   const dispatch = useDispatch();
-  const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
 
-  const closeModals = (modalsToClose: string[]) => {
-    modalsToClose.forEach((id) => {
-      if (modalIds.includes(id)) {
-        dispatch(closeModal({ modalId: id }));
-      }
-    });
+  const openModalWithOptions = (modalId: ModalId, options?: ModalOptions) => {
+    if (options?.replaceOpenModals) {
+      dispatch(closeAllModals());
+    }
+
+    return dispatch(openModal({ modalId }));
   };
 
   return {
-    open: (modalId: ModalId, options?: ModalOptions) => {
-      if (options?.modalsToClose) {
-        closeModals(options.modalsToClose);
-      }
-
-      return dispatch(
-        openModal({
-          modalId,
-          updateUrl: options?.updateUrl
-        })
-      );
-    },
+    open: openModalWithOptions,
     close: (modalId: ModalId) => {
       return dispatch(closeModal({ modalId }));
     },
@@ -217,20 +199,11 @@ export const useModalButtonHandler = () => {
         return;
       }
 
-      if (options?.modalsToClose) {
-        closeModals(options.modalsToClose);
-      }
-
       if (trackOnlineView) {
         trackOnlineView();
       }
 
-      dispatch(
-        openModal({
-          modalId,
-          updateUrl: options?.updateUrl
-        })
-      );
+      openModalWithOptions(modalId, options);
     }
   };
 };

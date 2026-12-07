@@ -1,43 +1,42 @@
 import React from "react";
-import { onlineInternalModalId } from "../../apps/material/helper";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
-import { Manifestation } from "../../core/utils/types/entities";
 import OnlineInternalModalBody from "./OnlineInternalModalBody";
+import { Patron } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
-import { getDigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
+import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
 export type OnlineInternalModalProps = {
-  manifestation: Manifestation;
+  modalId: string;
+  loanableManifestation: DigitalLoanableManifestation;
   workId: WorkId;
-  dataCy?: string;
+  /** Who is notified about a reservation, when their record is known. */
+  patron: Patron | null;
 };
 
 const OnlineInternalModal = ({
-  manifestation,
+  modalId,
+  loanableManifestation,
   workId,
-  dataCy
+  patron
 }: OnlineInternalModalProps) => {
   const t = useText();
-  // Nothing opens a loan modal for a manifestation we cannot lend.
-  const loanableManifestation = getDigitalLoanableManifestation([
-    manifestation
-  ]);
-  if (!loanableManifestation) return null;
 
   return (
     <Modal
-      modalId={onlineInternalModalId(loanableManifestation)}
+      modalId={modalId}
       screenReaderModalDescriptionText={t(
         "onlineInternalModalScreenReaderDescriptionText"
       )}
       closeModalAriaLabelText={t("onlineInternalModalCloseAriaLabelText")}
-      dataCy={dataCy || "online-internal-modal"}
+      dataCy="online-internal-modal"
       classNames="modal-cta"
     >
       <OnlineInternalModalBody
+        modalId={modalId}
         loanableManifestation={loanableManifestation}
         workId={workId}
+        patron={patron}
       />
     </Modal>
   );

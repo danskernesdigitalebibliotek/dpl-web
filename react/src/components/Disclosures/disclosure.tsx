@@ -7,6 +7,7 @@ export interface DisclosureProps {
   open?: boolean;
   dataCy?: string;
   className?: string;
+  onToggle?: (isOpen: boolean) => void;
   summary: ReactElement<DisclosureSummaryProps>;
 }
 
@@ -15,6 +16,7 @@ const Disclosure: FC<DisclosureProps> = ({
   open,
   dataCy = "disclosure",
   className,
+  onToggle,
   summary
 }) => {
   return (
@@ -22,6 +24,7 @@ const Disclosure: FC<DisclosureProps> = ({
       className={clsx("disclosure text-body-large", className)}
       open={open}
       data-cy={dataCy}
+      onToggle={(event) => onToggle?.(event.currentTarget.open)}
     >
       {summary}
       {children}

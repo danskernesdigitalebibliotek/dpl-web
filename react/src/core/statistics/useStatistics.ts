@@ -106,18 +106,16 @@ export function usePageStatistics() {
   };
 }
 
-export const useEventStatistics = () => {
-  // If the global wts object doesn't exist, it means we are in dev environment.
-  // Here instead of actually tracking we just log the data to the console.
-  if (!window.wts) {
-    window.wts = {
-      push([action, type, data]: [EventAction, EventType, EventData]) {
-        // eslint-disable-next-line no-console
-        console.log(`Tracking: ${action}, ${type}, ${JSON.stringify(data)}`);
-      }
-    };
+// Stands in for the tracker where none is loaded, which is in development:
+// the event is logged to the console instead of being sent.
+const consoleTracker: Window["wts"] = {
+  push([action, type, data]: [EventAction, EventType, EventData]) {
+    // eslint-disable-next-line no-console
+    console.log(`Tracking: ${action}, ${type}, ${JSON.stringify(data)}`);
   }
+};
 
+export const useEventStatistics = () => {
   const track = (eventType: EventType, trackParameters: TrackParameters) => {
     const eventData: EventDataWithCustomClickParameter = {
       linkId: trackParameters.name,
@@ -125,7 +123,8 @@ export const useEventStatistics = () => {
     };
     eventData.customClickParameter[trackParameters.id] =
       trackParameters.trackedData;
-    window.wts.push(["send", eventType, eventData]);
+    const tracker = window.wts ?? consoleTracker;
+    tracker.push(["send", eventType, eventData]);
 
     return new Promise((resolve) => {
       setTimeout(() => {
