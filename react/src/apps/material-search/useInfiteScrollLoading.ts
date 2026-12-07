@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
-import { useKeyPressEvent, useIntersection } from "react-use";
+import { useKeyPressEvent } from "react-use";
 import { WorkId } from "../../core/utils/types/ids";
 import { SearchWithPaginationQuery } from "../../core/dbc-gateway/generated/graphql";
 
@@ -47,23 +47,24 @@ const useInfiniteScrollLoading = ({
     };
   }, [handleScroll]);
 
-  // @ts-expect-error: react-use does not yet support React 19, and TS will throw an error until it has been fixed
-  // Handle intersection to load more items when the last item becomes visible using useIntersection
-  const intersection = useIntersection(lastItemRef, {
-    root: containerRef.current,
-    rootMargin: "0px",
-    threshold: 1.0
-  });
-
+  // Load more items when the last item becomes fully visible in the list
   useEffect(() => {
-    if (
-      intersection &&
-      intersection.intersectionRatio === 1 &&
-      data.length < hitCount
-    ) {
-      loadMore();
+    const container = containerRef.current;
+    const lastItem = lastItemRef.current;
+    if (!container || !lastItem) {
+      return undefined;
     }
-  }, [intersection, loadMore, data.length, hitCount]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio === 1 && data.length < hitCount) {
+          loadMore();
+        }
+      },
+      { root: container, rootMargin: "0px", threshold: 1.0 }
+    );
+    observer.observe(lastItem);
+    return () => observer.disconnect();
+  }, [data, loadMore, hitCount]);
 
   // Common handler for Enter and Space key events
   const handleKeySelect = useCallback(
