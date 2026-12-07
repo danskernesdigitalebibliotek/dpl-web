@@ -1,8 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "../../components/atoms/links/Link";
 import { Cover } from "../../components/cover/cover";
 import usePager from "../../components/result-pager/use-pager";
-import { useGetSeriesQuery } from "../../core/dbc-gateway/generated/graphql";
+import {
+  GetSeriesQuery,
+  useGetSeriesQuery
+} from "../../core/dbc-gateway/generated/graphql";
 import {
   creatorsToString,
   flattenCreators,
@@ -61,10 +64,14 @@ const Series: React.FC<SeriesProps> = ({ seriesId }) => {
   const materialUrl = u("materialUrl");
   const searchUrl = u("searchUrl");
 
-  const [series, setSeries] = useState<LoadedSeries | null>(null);
-  const [hitcount, setHitcount] = useState(0);
-  const { PagerComponent, page, resetPage } = usePager({
-    hitcount,
+  const [loaded, setLoaded] = useState<{
+    data?: GetSeriesQuery;
+    series: LoadedSeries | null;
+    hitcount: number;
+  }>({ series: null, hitcount: 0 });
+  const { series } = loaded;
+  const { PagerComponent, page } = usePager({
+    hitcount: loaded.hitcount,
     pageSize: memberPageSize
   });
 
@@ -76,34 +83,21 @@ const Series: React.FC<SeriesProps> = ({ seriesId }) => {
     limit: memberPageSize
   });
 
-  // A new series id (only possible via a Storybook control) starts the
-  // accumulation over.
-  useEffect(() => {
-    setSeries(null);
-    setHitcount(0);
-    resetPage();
-    // resetPage is not stable between renders; only a series id change
-    // matters here.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seriesId]);
-
   // Append each loaded page to the members shown so far, as the search result
   // list does.
-  useEffect(() => {
-    if (!data?.series) {
-      return;
-    }
-
+  if (data?.series && data !== loaded.data) {
     const { title, description, mainLanguages } = data.series;
     const pageMembers = data.series.members as SeriesMember[];
 
-    setHitcount(data.series.hitcount);
-    setSeries((previous) =>
-      page > 0 && previous
-        ? { ...previous, members: [...previous.members, ...pageMembers] }
-        : { title, description, mainLanguages, members: pageMembers }
-    );
-  }, [data, page]);
+    setLoaded({
+      data,
+      hitcount: data.series.hitcount,
+      series:
+        page > 0 && series
+          ? { ...series, members: [...series.members, ...pageMembers] }
+          : { title, description, mainLanguages, members: pageMembers }
+    });
+  }
 
   const addToListRequest = useAddFavorite({ app: "series" });
 
@@ -113,8 +107,7 @@ const Series: React.FC<SeriesProps> = ({ seriesId }) => {
     return null;
   }
 
-  // Covers the initial fetch, and the render between the first page arriving
-  // and the effect above copying it into state.
+  // Covers the initial fetch.
   if (!series) {
     return <SeriesSkeleton />;
   }
