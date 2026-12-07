@@ -5,6 +5,16 @@ The documentation in this folder describes how to develop DPL CMS.
 The focus of the documentation is to inform developers of how to develop the
 CMS, and give some background behind the various architectural choices.
 
+## Gotchas worth knowing up front
+
+* **Check `cms/patches/` before debugging a quirk in a contrib module** — it
+  may already be known.
+* **Multi-site BNF.** A secondary site lives behind `docker-compose.bnf.yml`
+  with `:bnf` variants of many Task targets. If something works in default
+  but breaks in BNF, start there.
+* **`cms/docker-compose.yml` is *not* production.** Production compose lives
+  in the `dpl-platform` repo. Don't expect parity.
+
 ## Layout
 
 The documentation falls into two categories:
