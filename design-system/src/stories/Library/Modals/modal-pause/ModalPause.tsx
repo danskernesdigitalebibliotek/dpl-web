@@ -69,12 +69,14 @@ export const ModalPause: React.FC<ModalPauseProps> = ({
               <label htmlFor="date-range" className="text-body-medium-regular">
                 Pause period
               </label>
+              {/* flatpickr hides this input behind its altInput. Render it
+                  hidden ourselves, as React 19 reapplies type on re-render. */}
               <input
                 id="date-range"
                 ref={calendar}
                 title="Hidden field"
                 aria-label="Hidden field"
-                type="text"
+                type="hidden"
               />
             </div>
           </div>

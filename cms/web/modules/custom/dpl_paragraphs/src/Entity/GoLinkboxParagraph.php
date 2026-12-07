@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\dpl_paragraphs\Entity;
 
+use Drupal\Core\Entity\Attribute\Bundle;
 use Drupal\Core\Field\EntityReferenceFieldItemList;
 use Drupal\dpl_media\Entity\ImageMedia;
 use Drupal\file\Entity\File;
@@ -13,6 +14,10 @@ use Drupal\paragraphs\Entity\Paragraph;
 /**
  * Bundle class for go_linkbox paragraphs.
  */
+#[Bundle(
+  entityType: 'paragraph',
+  bundle: 'go_linkbox',
+)]
 class GoLinkboxParagraph extends Paragraph {
 
   /**
@@ -48,6 +53,20 @@ class GoLinkboxParagraph extends Paragraph {
     $linkParagraph = $linkParagraphs[0] ?? NULL;
 
     return $linkParagraph instanceof GoLinkParagraph ? $linkParagraph->getNode() : NULL;
+  }
+
+  /**
+   * Get the URL of the link if it points to an external site.
+   */
+  public function getExternalUrl(): ?string {
+    if (!$this->hasField('field_go_link_paragraph') || $this->get('field_go_link_paragraph')->isEmpty()) {
+      return NULL;
+    }
+
+    $linkParagraphs = $this->get('field_go_link_paragraph')->referencedEntities();
+    $linkParagraph = $linkParagraphs[0] ?? NULL;
+
+    return $linkParagraph instanceof GoLinkParagraph ? $linkParagraph->getExternalUrl() : NULL;
   }
 
   /**

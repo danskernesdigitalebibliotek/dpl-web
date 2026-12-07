@@ -149,7 +149,11 @@ msgid_plural ""
 "%archive_file contains versions of modules or themes that are not compatible "
 "with Drupal @version: %names"
 msgstr[0] ""
+"%archive_file indeholder en version af %names, som ikke er kompatibel med "
+"Drupal @version."
 msgstr[1] ""
+"%archive_file indeholder versioner af moduler eller temaer, som ikke er "
+"kompatible med Drupal @version: %names"
 
 msgid "%archive_file does not contain any .info.yml files."
 msgstr "%archive_file indeholder ikke nogen .info.yml-filer."
@@ -177,21 +181,18 @@ msgctxt "dpl_service_message"
 msgid "%label is now unpublished."
 msgstr ""
 
-msgid "%name is connected to an external authentication system."
-msgstr "%name er forbundet til et eksternt autentifikationssystem"
-
 msgid "%name is using the following invalid tokens: @invalid-tokens."
 msgstr "%name bruger følgende ikke-tilladte tokens: @invalid-tokens."
 
 msgid "%name must contain at least one token."
 msgid_plural "%name must contain at least @count tokens."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%name skal indeholde mindst en token."
+msgstr[1] "%name må indeholde mindst @count tokens."
 
 msgid "%name must contain at most one token."
 msgid_plural "%name must contain at most @count tokens."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%name må indeholde højst en token."
+msgstr[1] "%name må indeholde højst @count tokens."
 
 msgid "%project sucessfully uploaded. You can now enable it below."
 msgstr "%project blev uploadet. Du kan nu aktivere det nedenfor."
@@ -219,7 +220,11 @@ msgid_plural ""
 "%type is used by @count pieces of content on your site. You may not remove "
 "%type until you have removed all of the %type content."
 msgstr[0] ""
+"%type bruges af 1 indholdstype på dit site. Du kan ikke fjerne denne "
+"indholdstype, før du har fjernet alt %type indhold."
 msgstr[1] ""
+"%type bruges af @count indholdstyper på dit site. Du må ikke fjerne %type "
+"før du har fjernet alt %type indhold."
 
 msgid "%type_name: View any unpublished content"
 msgstr "%type_name: Vis alt upubliceret indhold"
@@ -252,6 +257,9 @@ msgid ""
 "inheritance."
 msgstr ""
 "(Valgfrit) Vælg feltet på destinationsenheden, der skal bruges under arv."
+
+msgid "(active tab)"
+msgstr ""
 
 msgctxt "Loan list"
 msgid "+ 1 other material"
@@ -520,8 +528,8 @@ msgstr ""
 msgctxt "dpl_service_message"
 msgid "1 branch"
 msgid_plural "@count branches"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 bibliotek"
+msgstr[1] "@count biblioteker"
 
 msgctxt "Work Page"
 msgid "1 copy has been reserved"
@@ -544,8 +552,8 @@ msgstr ""
 
 msgid "1 reaction rule updated with entity context"
 msgid_plural "@count reaction rules updated with entity context"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 reaktionsregel opdateret med enhedskontekst"
+msgstr[1] "@count reaktionsregel opdateret med enhedskontekst"
 
 msgid "1 year"
 msgstr "1 år"
@@ -1158,7 +1166,7 @@ msgstr ""
 
 msgctxt "Metatag URL"
 msgid "<none>"
-msgstr ""
+msgstr "- ingen -"
 
 msgid ""
 "<p class=\"fieldgroup-help\">Fields can be dragged into groups with "
@@ -1247,6 +1255,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"<strong>Note:</strong> \"Warn\" and \"Disabled\" do not protect against "
+"forged id_tokens."
+msgstr ""
+
+msgid ""
 "<strong>Note:</strong> In 'Entity Reference' displays, all fields will be "
 "displayed inline unless an explicit selection of inline fields is made here."
 msgstr ""
@@ -1280,8 +1293,8 @@ msgstr ""
 
 msgid "@action, @count item"
 msgid_plural "@action, @count items, @pages"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "@action, @count element"
+msgstr[1] "@action, @count element, @pages"
 
 msgctxt "advanced search 2"
 msgid "@age year olds"
@@ -1315,6 +1328,9 @@ msgstr "@count i køen"
 msgctxt "Global"
 msgid "@count reservations were deleted"
 msgstr "@count reserveringer blev slettet"
+
+msgid "@description @note"
+msgstr ""
 
 msgid "@entity using @field_name"
 msgstr "@entity som bruger @field_name"
@@ -1557,10 +1573,6 @@ msgstr "@title kan ikke udlånes eller reserveres."
 msgctxt "Work Page"
 msgid "@title is borrowed to you"
 msgstr "@title er udlånt til dig. "
-
-msgctxt "Work Page"
-msgid "@title is reserved for you"
-msgstr "@title er reserveret til dig,"
 
 msgctxt "Dashboard"
 msgid "@total"
@@ -3016,21 +3028,21 @@ msgstr "Adresselinje 1"
 
 msgctxt "Address label"
 msgid "Address line 1"
-msgstr "Adresselinje 1"
+msgstr "Adresse linje 1"
 
 msgid "Address line 2"
 msgstr "Adresselinje 2"
 
 msgctxt "Address label"
 msgid "Address line 2"
-msgstr "Adresselinje 2"
+msgstr "Adresse linje 2"
 
 msgid "Address line 3"
 msgstr "Adresselinje 3"
 
 msgctxt "Address label"
 msgid "Address line 3"
-msgstr "Adresselinje 3"
+msgstr "Adresselinie 3 "
 
 msgid "Address requires the commerceguys/addressing library."
 msgstr "Adresser kræver commerceguys/adressering biblioteket."
@@ -3372,7 +3384,7 @@ msgstr "Efter opdatering af en @entity_type, der er planlagt til afpublicering"
 
 msgctxt "Search Result"
 msgid "Age"
-msgstr "Aldersgruppe"
+msgstr "Alder"
 
 msgctxt "advanced search 2"
 msgid "Age"
@@ -3449,7 +3461,7 @@ msgstr ""
 
 msgctxt "DPL admin UX"
 msgid "All caches cleared."
-msgstr "Alle cacher tømt."
+msgstr "Alle cacher ryddet."
 
 msgctxt "dpl_event"
 msgid "All dates"
@@ -3596,8 +3608,14 @@ msgctxt "media_twentythree"
 msgid "Allowed host names"
 msgstr "Tilladte værtsnavne"
 
+msgid "Allowed id_token signing algorithms"
+msgstr ""
+
 msgid "Allowed if bnf_server is enabled."
 msgstr "Tilladt hvis bnf_server er aktiveret."
+
+msgid "Allowed signing algorithms"
+msgstr ""
 
 msgid ""
 "Allows assigning meta tags to be used on custom routes, equivalent to custom "
@@ -4537,13 +4555,17 @@ msgstr "Attributter: @attributes"
 msgid "Audience"
 msgstr "Publikum"
 
+msgctxt "Audience"
+msgid "Audience"
+msgstr ""
+
 msgctxt "Work Page"
 msgid "Audience"
-msgstr "Publikum"
+msgstr "Målgruppe"
 
 msgctxt "advanced search 2"
 msgid "Audience"
-msgstr "Publikum"
+msgstr "Målgruppe"
 
 msgctxt "facets.facet.audience:name"
 msgid "Audience"
@@ -4590,6 +4612,10 @@ msgctxt "Patron page"
 msgid "Audiobooks"
 msgstr "Lydbøger"
 
+msgctxt "Dashboard"
+msgid "Audiobooks you can always borrow"
+msgstr ""
+
 msgid "August"
 msgstr "August"
 
@@ -4617,11 +4643,11 @@ msgstr "Forfatter"
 
 msgctxt "advanced search"
 msgid "Author"
-msgstr "Forfatter"
+msgstr "Forfatter / ophav"
 
 msgctxt "advanced search 2"
 msgid "Author"
-msgstr "Forfatter"
+msgstr "Forfatter / ophav"
 
 msgctxt "views.view.content:display:default:display_options:fields:name:label"
 msgid "Author"
@@ -4706,7 +4732,7 @@ msgstr "Autorisationsendpoint"
 
 msgctxt "Dpl Login"
 msgid "Authorization endpoint"
-msgstr "Autorisationsendpoint"
+msgstr "Autorisations endpoint"
 
 msgctxt "Work Page"
 msgid "Authors"
@@ -4909,8 +4935,9 @@ msgctxt "BNF"
 msgid "BNF State"
 msgstr "BNF State"
 
+msgctxt "BNF"
 msgid "BNF cannot send you to your library"
-msgstr "Delingstjenesten kan ikke sende dig til dit bibliotek"
+msgstr ""
 
 msgid "BNF client configuration"
 msgstr ""
@@ -5000,7 +5027,7 @@ msgstr "Grundlæggende indstillinger"
 
 msgctxt "Fees list settings form"
 msgid "Basic settings"
-msgstr "Grundlæggende indstillinger"
+msgstr "Basisindstillinger"
 
 msgctxt "Patron page settings form"
 msgid "Basic settings"
@@ -5039,6 +5066,14 @@ msgstr "Fordi du har lånt @title kan du måske også lide"
 msgctxt "Recommender"
 msgid "Because you have reserved @title you may also like"
 msgstr "Fordi du har lånt @title kan du måske også lide"
+
+msgctxt "Dashboard"
+msgid "Because you have used up your audiobook quota"
+msgstr ""
+
+msgctxt "Dashboard"
+msgid "Because you have used up your e-book quota"
+msgstr ""
 
 msgctxt "Dashboard"
 msgid "Because you reserved"
@@ -5134,7 +5169,7 @@ msgstr "Blokeret"
 
 msgctxt "Work Page"
 msgid "Blocked"
-msgstr "Blokeret"
+msgstr "Din låner er blokeret"
 
 msgctxt "views.view.administerusersbyrole_people:display:default:display_options:fields:status:settings:format_custom_false"
 msgid "Blocked"
@@ -5651,7 +5686,7 @@ msgstr "CQL søgning"
 
 msgctxt "advanced search 2"
 msgid "CQL search"
-msgstr "CQL søgning"
+msgstr "CQL-søgning"
 
 msgctxt "views.view.firstaccessiondate_content_admin:display:default:display_options:filters:field_cql_search_value:expose:label"
 msgid "CQL search"
@@ -5666,7 +5701,7 @@ msgstr "CQL Søgestreng"
 
 msgctxt "advanced search"
 msgid "CQL search string"
-msgstr "CQL Søgestreng"
+msgstr "CQL søgestreng"
 
 msgid "Cache control"
 msgstr "Cache kontrol"
@@ -5742,15 +5777,15 @@ msgstr "Annullér"
 
 msgctxt "Create patron"
 msgid "Cancel"
-msgstr "Annullér"
+msgstr "Fortryd"
 
 msgctxt "DPL Opening Hours Editor"
 msgid "Cancel"
-msgstr "Annullér"
+msgstr "Fortryd"
 
 msgctxt "Global"
 msgid "Cancel"
-msgstr "Annullér"
+msgstr "OK"
 
 msgid "Cancel Event Registration"
 msgstr "Annuller registrering til arrangementet"
@@ -5859,7 +5894,7 @@ msgstr ""
 
 msgctxt "Patron page"
 msgid "Card number"
-msgstr "Support-ID til eReolen"
+msgstr "Support-ID"
 
 msgid "Casual name"
 msgstr "Kaldenavn"
@@ -6390,6 +6425,10 @@ msgstr "Luk pop-up til at skifte interesseperiode"
 msgctxt "Global"
 msgid "Close material details modal"
 msgstr "Luk pop-up med detaljevisning af materiale"
+
+msgctxt "Header"
+msgid "Close menu"
+msgstr ""
 
 msgctxt "Global"
 msgid "Close modal aria-label sms"
@@ -7048,7 +7087,7 @@ msgstr "Bidragyder"
 
 msgctxt "advanced search 2"
 msgid "Contributor"
-msgstr "Bidragyder"
+msgstr "Oplæser / oversætter / bidrag"
 
 msgctxt "Work Page"
 msgid "Contributors"
@@ -7128,7 +7167,7 @@ msgstr "Kopier link"
 
 msgctxt "Work Page"
 msgid "Copy link"
-msgstr "Kopier link"
+msgstr "Kopiér link"
 
 msgctxt "Work Page"
 msgid "Copy link to edition"
@@ -7159,6 +7198,9 @@ msgstr ""
 
 msgid "Could not authenticate with @provider."
 msgstr "Kunne ikke godkende med @provider."
+
+msgid "Could not connect user @uid to @client: @message"
+msgstr ""
 
 msgctxt "translation handling"
 msgid "Could not create PO file: @destination due to error \"%error\""
@@ -7253,6 +7295,9 @@ msgstr ""
 
 msgctxt "dpl_go"
 msgid "Could not reach Go to clear its cache. See the logs for details."
+msgstr ""
+
+msgid "Could not register an account for @email with @client: @message"
 msgstr ""
 
 msgid "Could not render related content list. Exception: @exception"
@@ -7414,7 +7459,7 @@ msgstr "Oprettet"
 
 msgctxt "BNF"
 msgid "Created"
-msgstr "Oprettet"
+msgstr "Skrevet af"
 
 msgctxt "views.view.redirect:display:default:display_options:fields:created:label"
 msgid "Created"
@@ -7483,7 +7528,7 @@ msgstr "Skaber"
 
 msgctxt "advanced search 2"
 msgid "Creator"
-msgstr "Skaber"
+msgstr "Forfatter / ophav"
 
 msgid "Creator's Twitter account"
 msgstr "Formidlers Twitter"
@@ -7505,7 +7550,7 @@ msgstr "Ophav mangler"
 
 msgctxt "dpl_service_message"
 msgid "Critical"
-msgstr ""
+msgstr "Kritisk"
 
 msgid "Cron access key now stored in state."
 msgstr "Cron-adgangsnøgle nu gemt i state."
@@ -9012,6 +9057,12 @@ msgstr "Deaktiveret"
 msgid "Disabled / denylist / allowlist mode per entity type"
 msgstr ""
 
+msgid "Disabled: do not verify (insecure)"
+msgstr ""
+
+msgid "Discarding malformed JWKS fetched from %uri: %error"
+msgstr ""
+
 msgid "Disconnect OpenID connected accounts"
 msgstr ""
 
@@ -9592,6 +9643,10 @@ msgctxt "Patron page"
 msgid "E-books"
 msgstr "E-bøger"
 
+msgctxt "Dashboard"
+msgid "E-books you can always borrow"
+msgstr ""
+
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -9799,7 +9854,7 @@ msgstr "Udgave"
 
 msgctxt "Work Page - periodical"
 msgid "Edition"
-msgstr "Udgave"
+msgstr "Nr."
 
 msgctxt "Work Page"
 msgid "Edition switch modal"
@@ -10181,7 +10236,7 @@ msgstr "Aktiveret"
 
 msgctxt "dpl_instant_loan"
 msgid "Enabled"
-msgstr "Aktiveret"
+msgstr "Tilvælg"
 
 msgid "Enabled Recur Field Types"
 msgstr "Aktiverede tilbagevendende felttyper"
@@ -10244,9 +10299,6 @@ msgstr ""
 
 msgid "End of the word trimming"
 msgstr ""
-
-msgid "End session"
-msgstr "Afslut session"
 
 msgctxt "DPL Opening Hours Editor"
 msgid "End time"
@@ -10555,9 +10607,6 @@ msgstr ""
 msgid "Entity Reference Revisions list"
 msgstr "Entity Reference Revisions list"
 
-msgid "Entity Reference inline fields"
-msgstr "Entity Reference inline-felter"
-
 msgid "Entity Revision"
 msgstr "Entity Revision"
 
@@ -10678,8 +10727,9 @@ msgstr "Fejl ved hentning af gemte data. Intet indhold fundet."
 msgid "Error saving @view_id"
 msgstr ""
 
+msgctxt "Global error handling"
 msgid "Error warning icon"
-msgstr "Fejl advarsel ikon"
+msgstr ""
 
 msgid "Error when trying to delete OpenID Connect client %label."
 msgstr "Fejl under forsøg på at slette OpenID Connect client %label."
@@ -10969,7 +11019,7 @@ msgstr "Arrangementserie"
 
 msgctxt "DPL admin UX"
 msgid "Event series"
-msgstr "Arrangementserie"
+msgstr "Arrangement(er)"
 
 msgctxt "views.view.event_series_admin:display:page_1:display_options:menu:title"
 msgid "Event series"
@@ -11038,7 +11088,7 @@ msgstr "Begivenheder"
 
 msgctxt "DPL Breadcrumbs"
 msgid "Events"
-msgstr "Begivenheder"
+msgstr "Arrangementer"
 
 msgctxt "field.field.paragraph.manual_event_list.field_events:label"
 msgid "Events"
@@ -11155,6 +11205,18 @@ msgid "Expand only when a scheduled date exists or when a date is required"
 msgstr ""
 "Udvider kun, når der findes en planlagt dato eller når en dato er nødvendig"
 
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr ""
+
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr ""
+
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:label"
+msgid "Expansion"
+msgstr ""
+
 msgid "Expected an array but got null or other type for group: @group_name"
 msgstr ""
 
@@ -11163,6 +11225,9 @@ msgstr "Expected charset"
 
 msgid "Expected collation"
 msgstr "Forventet kollation"
+
+msgid "Expected issuer (iss claim)"
+msgstr ""
 
 msgid "Experimental"
 msgstr "Eksperimentel"
@@ -11174,13 +11239,17 @@ msgstr "Advarsel om at afleveringsdato nærmer sig"
 msgid "Expired"
 msgstr "Udløbet"
 
+msgctxt "DPL event"
+msgid "Expired"
+msgstr ""
+
 msgctxt "Global"
 msgid "Expired"
 msgstr "Udløbet"
 
 msgctxt "Loan list"
 msgid "Expired"
-msgstr "Udløbet"
+msgstr "Overskredet"
 
 msgctxt "field.field.user.user.field_password_expiration:settings:on_label"
 msgid "Expired Password"
@@ -11191,7 +11260,7 @@ msgstr "Udløber"
 
 msgctxt "Global"
 msgid "Expires"
-msgstr "Udløber"
+msgstr "Udløber automatisk"
 
 msgctxt "Global"
 msgid "Expires @date"
@@ -11339,6 +11408,9 @@ msgid ""
 "@client: @message"
 msgstr ""
 
+msgid "Failed to fetch JWKS from %uri: %error"
+msgstr ""
+
 msgctxt "translation handling"
 msgid "Failed to fetch file due to error \"%error\""
 msgstr "Kunne ikke hente fil pga fejl \"%error\""
@@ -11438,7 +11510,7 @@ msgstr "Gebyrer"
 
 msgctxt "Dashboard"
 msgid "Fees"
-msgstr "Gebyrer"
+msgstr "Gebyrer & erstatninger"
 
 msgctxt "Patron menu"
 msgid "Fees & Replacement costs"
@@ -11840,7 +11912,7 @@ msgstr "Flere filtre"
 
 msgctxt "Search Result"
 msgid "Filter materials (@hitcount)"
-msgstr "Filtrer resultater (@hitcount)"
+msgstr "Filtrer materialer (@hitcount)"
 
 msgctxt "advanced search 2"
 msgid "Filter materials (@hitcount)"
@@ -11938,8 +12010,9 @@ msgstr ""
 msgid "Find and manage scheduled taxonomy terms."
 msgstr ""
 
+msgctxt "BNF"
 msgid "Find content for @name"
-msgstr "Find indhold til @name"
+msgstr ""
 
 msgctxt "Work Page"
 msgid "Find it on shelf"
@@ -12546,7 +12619,7 @@ msgstr "Geolokation understøttes ikke af din browser."
 
 msgctxt "Create patron"
 msgid "Geolocation is not supported by your browser."
-msgstr "Geolokation understøttes ikke af din browser."
+msgstr "Geolokation er ikke understøttet af din browser."
 
 msgid "Get campaign matching search result facets"
 msgstr "Hent kampagne som matcher facetter fra søgeresultatet"
@@ -12613,14 +12686,14 @@ msgctxt "paragraphs.paragraphs_type.go_video_bundle_vertical_auto:label"
 msgid "Go Video Bundle Vertical Automatic"
 msgstr ""
 
+msgctxt "BNF"
 msgid ""
 "Go back to your library site, and choose \"log in to BNF\", and try again"
 msgstr ""
-"Prøv igen: Gå tilbage til dit site og vælg \"Login i Delingstjenesten\" i "
-"dropdown-menu \"Indhold\"."
 
+msgctxt "BNF"
 msgid "Go back to your library site, and press import at:"
-msgstr "Gå tilbage til dit site og tryk på hent:"
+msgstr ""
 
 msgid "Go cache cleared manually."
 msgstr ""
@@ -13028,7 +13101,7 @@ msgstr ""
 
 msgctxt "Work Page"
 msgid "Home"
-msgstr "Hjem"
+msgstr "Hjemme"
 
 msgid "Horizontal"
 msgstr "Horisontal"
@@ -13038,7 +13111,7 @@ msgstr "Horisontale faner"
 
 msgctxt "Work Page"
 msgid "Host Publication"
-msgstr "Værtspublikation"
+msgstr "Findes i"
 
 msgctxt "advanced search 2"
 msgid "Host Publication"
@@ -13063,7 +13136,7 @@ msgstr "Værtsnavn"
 
 msgctxt "Url Proxy"
 msgid "Hostname"
-msgstr "Værtsnavn"
+msgstr "Hostname / Værtsnavn"
 
 msgctxt "Url Proxy"
 msgid "Hostnames"
@@ -13131,6 +13204,28 @@ msgstr ""
 msgid "ID of entity crop belongs to."
 msgstr "ID for enhed, hvis beskæring tilhører."
 
+msgid "ID token issuer differs from the issuer URL"
+msgstr ""
+
+msgid "ID token validation"
+msgstr ""
+
+msgid ""
+"ID token verification is enabled for at least one client, but the firebase/"
+"php-jwt library is not installed, so tokens cannot be verified: logins are "
+"denied for clients with the \"strict\" policy and proceed unverified "
+"otherwise. Install the library with Composer."
+msgstr ""
+
+msgid "ID token verification is not enforced"
+msgstr ""
+
+msgid "ID token verification is not fully configured"
+msgstr ""
+
+msgid "ID token verification policy"
+msgstr ""
+
 msgid "IP address"
 msgstr "IP-adresse"
 
@@ -13185,7 +13280,7 @@ msgstr "Id"
 
 msgctxt "Dpl Mapp"
 msgid "Id"
-msgstr "Id"
+msgstr "Tag Integration ID"
 
 msgid "Id: @id"
 msgstr "Id: @id"
@@ -13702,8 +13797,9 @@ msgctxt "views.view.importable_content:label"
 msgid "Importable content"
 msgstr ""
 
+msgctxt "dpl_service_message"
 msgid "Important service message"
-msgstr "Vigtig servicebesked"
+msgstr ""
 
 msgid ""
 "Importing entities from files serialized with hal_json is deprecated in "
@@ -14019,7 +14115,7 @@ msgstr "Installerede moduler: %modules_list"
 
 msgid "Installed theme"
 msgid_plural "Installed themes"
-msgstr[0] ""
+msgstr[0] "Installeret tema"
 msgstr[1] "Installerede temaer"
 
 msgid "Instance"
@@ -14216,6 +14312,9 @@ msgctxt "Address label"
 msgid "Island"
 msgstr "Ø"
 
+msgid "Issuer"
+msgstr ""
+
 msgid "Issuer URL"
 msgstr "Issuer-URL"
 
@@ -14226,12 +14325,11 @@ msgstr ""
 "Det giver også en \"Opret nye brugere\" tilladelse og detaljerede "
 "tilladelser til at se brugere."
 
+msgctxt "BNF"
 msgid ""
 "It would appear that you have not logged in to BNF through your origin "
 "library."
 msgstr ""
-"Det ser ud til, at du ikke er logget ind på Delingstjenesten via dit "
-"bibliotek"
 
 msgctxt "Open order"
 msgid "Item available but medium type not accepted"
@@ -14347,6 +14445,15 @@ msgctxt "views.view.webform_submissions:display:default:display_options:pager:op
 msgid "Items per page"
 msgstr ""
 
+msgid "JWKS URI"
+msgstr ""
+
+msgid "JWKS endpoint %uri returned no keys."
+msgstr ""
+
+msgid "JWKS endpoint URL"
+msgstr ""
+
 msgid "January"
 msgstr "Januar"
 
@@ -14438,7 +14545,7 @@ msgstr "Etiket"
 
 msgctxt "BNF"
 msgid "Label"
-msgstr "Etiket"
+msgstr "Mærkat"
 
 msgid "Label / Description"
 msgstr "Label / Beskrivelse"
@@ -14645,6 +14752,9 @@ msgstr "Breddegrad"
 msgid "Leave blank for no date."
 msgstr "Lad være tom for ingen dato."
 
+msgid "Leave empty to use %default."
+msgstr ""
+
 msgid "Leave the date blank for no scheduled publishing."
 msgstr "Lad datoen være tom for ingen planlagt publicering."
 
@@ -14724,9 +14834,6 @@ msgstr ""
 msgid "Lightweight cron settings"
 msgstr "Letvægtscron indstillinger"
 
-msgid "Liked"
-msgstr "Husk"
-
 msgctxt "Global"
 msgid "Liked"
 msgstr "Husk"
@@ -14805,7 +14912,7 @@ msgstr "Link er kopieret"
 
 msgctxt "Work Page"
 msgid "Link copied"
-msgstr "Link er kopieret"
+msgstr "Link kopieret"
 
 msgctxt "advanced search"
 msgid "Link copied to clipboard"
@@ -14813,7 +14920,7 @@ msgstr "Link kopieret til udklipsholder"
 
 msgctxt "advanced search 2"
 msgid "Link copied to clipboard"
-msgstr "Link kopieret til udklipsholder"
+msgstr "Linket er kopieret til udklipsholder"
 
 msgid "Link date to the referenced entity"
 msgstr "Link dato til den refererede enhed"
@@ -14830,7 +14937,7 @@ msgstr "Linktekst til iCalendar linkfeltet for arrangementet."
 
 msgctxt "DPL admin UX"
 msgid "Link title"
-msgstr "Linktitel"
+msgstr "Link titel"
 
 msgctxt "field.field.paragraph.language_selector.field_link_language:label"
 msgid "Link to a different language"
@@ -14960,7 +15067,7 @@ msgstr "Vis"
 
 msgctxt "Paragraphs Editor Enhancements"
 msgid "List"
-msgstr "Vis"
+msgstr "Liste"
 
 msgctxt "core.entity_view_mode.eventinstance.list:label"
 msgid "List"
@@ -15002,9 +15109,6 @@ msgstr "Liste af @type værdier"
 
 msgid "List of available formats"
 msgstr "Liste over tilgængelige formater"
-
-msgid "List of bookmarks"
-msgstr "Bogmærkeliste"
 
 msgctxt "taxonomy.vocabulary.webform_email_categories:description"
 msgid ""
@@ -15089,7 +15193,7 @@ msgstr "Indlæser"
 
 msgctxt "Global"
 msgid "Loading"
-msgstr "Indlæser"
+msgstr "Indlæser..."
 
 msgctxt "advanced search"
 msgid "Loading results..."
@@ -15105,11 +15209,11 @@ msgstr "Gemmer..."
 
 msgctxt "Material search"
 msgid "Loading..."
-msgstr "Indlæser..."
+msgstr "Indlæser ..."
 
 msgctxt "Patron page"
 msgid "Loading..."
-msgstr "Indlæser..."
+msgstr "Henter..."
 
 msgctxt "advanced search 2"
 msgid "Loading..."
@@ -15173,7 +15277,7 @@ msgstr "Lokation"
 
 msgctxt "dpl_fbi"
 msgid "Location"
-msgstr "Lokation"
+msgstr "Opstilling"
 
 msgid "Location filter"
 msgstr ""
@@ -15319,9 +15423,27 @@ msgstr "Login"
 
 msgctxt "Global"
 msgid "Login"
-msgstr "Login"
+msgstr "Log ind"
+
+msgid "Login denied for @client: id_token validation failed: @message"
+msgstr ""
+
+msgid ""
+"Login denied for @client: strict id_token verification is enabled but "
+"issuer, jwks_uri or client_id is not configured."
+msgstr ""
+
+msgid ""
+"Login denied for @client: strict id_token verification is enabled but the "
+"token response carried no raw id_token."
+msgstr ""
 
 msgid "Login denied for @email via pre-authorize hook."
+msgstr ""
+
+msgid ""
+"Login denied for @provider: the userinfo \"sub\" does not match the id_token "
+"\"sub\"."
 msgstr ""
 
 msgid "Login to BNF"
@@ -15502,8 +15624,9 @@ msgstr "Administrér abonnementer"
 msgid "Manage Linkit profiles."
 msgstr "Administrer Linkit-profiler."
 
+msgctxt "Cookie Placeholder"
 msgid "Manage consent"
-msgstr "Administrer samtykke"
+msgstr ""
 
 msgid "Manage crop types."
 msgstr "Administrer beskæringsformer."
@@ -15970,6 +16093,10 @@ msgstr "Medlemssekretær - skal kunne se og redigere medlemsinformation"
 msgid "Menu"
 msgstr "Menu"
 
+msgctxt "Header"
+msgid "Menu"
+msgstr "Menu"
+
 msgid "Menu link"
 msgstr "Menu-link"
 
@@ -16294,7 +16421,8 @@ msgid ""
 "'Replace' option is selected, only the OpenID buttons will be displayed. In "
 "this case, pass the 'showcore' URL parameter to return to a password-based "
 "login form. The 'Force replace' option behaves like the 'Replace' option but "
-"cannot be overridden with the 'showcore' URL parameter."
+"cannot be overridden with the 'showcore' URL parameter. It also denies "
+"core's JSON login endpoint (/user/login?_format=json)."
 msgstr ""
 
 msgid "Module containing unilogin configuration"
@@ -17320,7 +17448,7 @@ msgstr "Ok"
 
 msgctxt "Work Page"
 msgid "Ok"
-msgstr "Ok"
+msgstr "OK"
 
 msgid "Okta"
 msgstr "Okta"
@@ -17879,8 +18007,9 @@ msgstr ""
 msgid "Optional suffix to add"
 msgstr "Valgfrit suffiks, der tilføjes"
 
+msgctxt "BNF"
 msgid "Or:"
-msgstr "Eller: "
+msgstr ""
 
 msgctxt "Work Page"
 msgid "Order digital copy"
@@ -18621,7 +18750,7 @@ msgstr "Telefon"
 
 msgctxt "Work Page"
 msgid "Phone"
-msgstr "Telefon"
+msgstr "Mobilnummer"
 
 msgctxt "field.field.node.branch.field_phone:label"
 msgid "Phone"
@@ -18632,7 +18761,7 @@ msgstr "Telefonnummer"
 
 msgctxt "Global"
 msgid "Phone number"
-msgstr "Telefonnummer"
+msgstr "Mobilnummer"
 
 msgid "Phone number verified"
 msgstr "Verificeret telefonnummer"
@@ -18875,12 +19004,11 @@ msgid ""
 "source."
 msgstr ""
 
+msgctxt "BNF"
 msgid ""
 "Please return to your library site, and choose \"log in to BNF\", and try "
 "again"
 msgstr ""
-"Gå tilbage til dit bibliotekssite og vælg \"Login i Delingstjenesten\" i "
-"dropdown-menuen \"Indhold\", og prøv igen"
 
 msgid "Please select a buffer units value from the list"
 msgstr "Vælg en tidsenhed fra listen"
@@ -18946,10 +19074,15 @@ msgstr "Postnummer"
 
 msgctxt "Address label"
 msgid "Postal code"
-msgstr "Postnummer"
+msgstr "Postnr."
 
 msgid "Postal/ZIP code"
 msgstr "Postnummer"
+
+msgid ""
+"Potential open relay detected. External destination @destination is not "
+"local to this site."
+msgstr ""
 
 msgid "Pragma"
 msgstr "Pragma"
@@ -18992,6 +19125,11 @@ msgstr ""
 
 msgid ""
 "Prevent saving if the recurrence schedule does not yield at least one date"
+msgstr ""
+
+msgid ""
+"Prevented sending password reset instructions to %name, which is connected "
+"to an external authentication system."
 msgstr ""
 
 msgid ""
@@ -19056,6 +19194,10 @@ msgstr ""
 
 msgid "Primary attribute (Required)"
 msgstr "Primær attribut (Påkrævet)"
+
+msgctxt "Header"
+msgid "Primary site navigation"
+msgstr "Primær navigation"
 
 msgctxt "block.block.claro_primary_local_tasks:settings:label"
 msgid "Primary tabs"
@@ -19669,11 +19811,11 @@ msgstr "Udgiver"
 
 msgctxt "Work Page"
 msgid "Publisher"
-msgstr "Udgiver"
+msgstr "Forlag"
 
 msgctxt "advanced search 2"
 msgid "Publisher"
-msgstr "Udgiver"
+msgstr "Udgiver / forlag"
 
 msgctxt "dpl_service_message"
 msgid "Publishes or unpublishes a service message from the overview."
@@ -20068,7 +20210,7 @@ msgstr "Region"
 
 msgctxt "Address label"
 msgid "Region"
-msgstr "Region"
+msgstr "Region (anvendes ikke i DK)"
 
 msgid "Register"
 msgstr "Opret konto"
@@ -20217,7 +20359,7 @@ msgstr "Tilmeldinger til serier: %name"
 
 msgctxt "Url Proxy"
 msgid "Regular expression"
-msgstr "Regulært udtryk"
+msgstr "Regular expression / Regulært udtryk"
 
 msgid "Relate each @entity with a @field_name set to the @label."
 msgstr "Knyt hver @entity hvor @field_name er sat til @label."
@@ -20259,11 +20401,11 @@ msgstr ""
 
 msgctxt "advanced search"
 msgid "Relevance"
-msgstr "Relevans"
+msgstr "Bedste match"
 
 msgctxt "advanced search 2"
 msgid "Relevance"
-msgstr "Relevans"
+msgstr "Bedste match"
 
 msgctxt "field.field.eventseries.default.field_relevant_ticket_manager:label"
 msgid "Relevant for ticket manager"
@@ -20504,7 +20646,7 @@ msgstr "Reserveringer"
 
 msgctxt "Library Agency Configuration"
 msgid "Reservations"
-msgstr "Reserveringer"
+msgstr "Afhentningsfilialer"
 
 msgctxt "Patron menu"
 msgid "Reservations"
@@ -20563,7 +20705,7 @@ msgstr "Gendan"
 
 msgctxt "advanced search 2"
 msgid "Reset"
-msgstr "Gendan"
+msgstr "Nulstil"
 
 msgctxt "views.view.administerusersbyrole_people:display:default:display_options:exposed_form:options:reset_button_label"
 msgid "Reset"
@@ -20664,10 +20806,6 @@ msgstr ""
 msgctxt "views.view.webform_submissions:display:default:display_options:exposed_form:options:reset_button_label"
 msgid "Reset"
 msgstr ""
-
-msgctxt "DPL admin"
-msgid "Reset password"
-msgstr "Gendan adgangskode"
 
 msgid "Reset role mappings if no groups are passed."
 msgstr ""
@@ -21206,7 +21344,7 @@ msgstr "Skema"
 
 msgctxt "Work Page"
 msgid "Scope"
-msgstr "Dækning"
+msgstr "Sidetal"
 
 msgid "Scopes"
 msgstr "Scopes"
@@ -21274,7 +21412,7 @@ msgstr "Søg"
 
 msgctxt "Library Agency Configuration"
 msgid "Search"
-msgstr "Søg"
+msgstr "Søgning"
 
 msgctxt "Paragraphs Editor Enhancements"
 msgid "Search"
@@ -21917,8 +22055,9 @@ msgctxt "dpl_service_message"
 msgid "Service message publish toggle"
 msgstr ""
 
+msgctxt "dpl_service_message"
 msgid "Service messages"
-msgstr "Servicebeskeder"
+msgstr ""
 
 msgctxt "views.view.service_messages:display:default:display_options:title"
 msgid "Service messages"
@@ -21934,6 +22073,9 @@ msgstr ""
 
 msgctxt "Open order"
 msgid "Service requester is missing"
+msgstr ""
+
+msgid "Serving stale JWKS for %uri after a failed refresh."
 msgstr ""
 
 msgid "Set @theme as default theme"
@@ -22246,6 +22388,18 @@ msgctxt "Paragraphs Editor Enhancements"
 msgid "Show all @title_plural"
 msgstr "Vis alle @title_plural"
 
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr ""
+
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr ""
+
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:off_label"
+msgid "Show all at once"
+msgstr ""
+
 msgctxt "views.view.event_instance_list:display:default:display_options:filters:date__value:group_info:group_items:1:title"
 msgid "Show all events"
 msgstr ""
@@ -22294,15 +22448,15 @@ msgstr "Vis mindre"
 
 msgctxt "Search Result"
 msgid "Show less"
-msgstr "Vis mindre"
+msgstr "Vis færre"
 
 msgctxt "Work Page"
 msgid "Show less"
-msgstr "Vis mindre"
+msgstr "Vis færre"
 
 msgctxt "advanced search 2"
 msgid "Show less"
-msgstr "Vis mindre"
+msgstr "Vis færre"
 
 msgid "Show less label"
 msgstr ""
@@ -22318,7 +22472,7 @@ msgstr "Vis flere"
 
 msgctxt "advanced search 2"
 msgid "Show more"
-msgstr "Vis flere"
+msgstr "Vis mere"
 
 msgid "Show more label"
 msgstr ""
@@ -22446,9 +22600,21 @@ msgctxt "Library Agency Configuration"
 msgid "Side til 0-hits søgninger"
 msgstr "Side til 0-hits søgninger"
 
+msgctxt "Header"
+msgid "Sidebar site navigation"
+msgstr ""
+
 msgctxt "Patron menu"
 msgid "Sign up"
 msgstr "Opret bruger"
+
+msgid "Signing algorithm"
+msgstr ""
+
+msgid ""
+"Signing algorithms accepted from this provider. \"none\" and HMAC (HS*) are "
+"intentionally not offered."
+msgstr ""
 
 msgid ""
 "Similar to Drupal's cron key this acts as a security token to prevent "
@@ -22674,11 +22840,11 @@ msgstr "Sortér efter"
 
 msgctxt "advanced search"
 msgid "Sort by"
-msgstr "Sortér efter"
+msgstr "Sorter efter"
 
 msgctxt "advanced search 2"
 msgid "Sort by"
-msgstr "Sortér efter"
+msgstr "Sorter efter"
 
 msgctxt "views.view.administerusersbyrole_people:display:default:display_options:exposed_form:options:exposed_sorts_label"
 msgid "Sort by"
@@ -22816,7 +22982,7 @@ msgstr "Sorting code"
 
 msgctxt "Address label"
 msgid "Sorting code"
-msgstr "Sorting code"
+msgstr "Postnummer"
 
 msgid "Sorting options"
 msgstr ""
@@ -23003,7 +23169,7 @@ msgstr "Begynd med denne"
 
 msgctxt "Address label"
 msgid "State"
-msgstr "Status"
+msgstr "Stat"
 
 msgctxt "field.field.eventinstance.default.field_event_state:label"
 msgid "State"
@@ -23081,8 +23247,9 @@ msgctxt "views.view.redirect:display:default:display_options:filters:status_code
 msgid "Status code"
 msgstr ""
 
+msgctxt "Status message handling"
 msgid "Status message icon"
-msgstr "Statusmeddelelsesikon"
+msgstr ""
 
 msgctxt "block.block.claro_messages:settings:label"
 msgid "Status messages"
@@ -23172,7 +23339,7 @@ msgstr "Adresse"
 
 msgctxt "Address label"
 msgid "Street address"
-msgstr "Adresse"
+msgstr "Gadenavn"
 
 msgctxt "Address label"
 msgid "Street address line 2"
@@ -23187,6 +23354,15 @@ msgstr "Streng oprindelse"
 
 msgid "Strict Origin When Cross-Origin"
 msgstr "Strict Origin When Cross-Origin"
+
+msgid "Strict id_token verification requires a JWKS URI."
+msgstr ""
+
+msgid "Strict id_token verification requires an issuer."
+msgstr ""
+
+msgid "Strict: deny login if the id_token cannot be verified (recommended)"
+msgstr ""
 
 msgid ""
 "String value, should be the numeric representation of your iPad app's ID in "
@@ -23246,7 +23422,7 @@ msgstr "Indsend"
 
 msgctxt "Url Proxy"
 msgid "Submit"
-msgstr "Indsend"
+msgstr "Gem"
 
 msgid "Submitted by %author on %date"
 msgstr "Indsendt af %author den %date"
@@ -23476,6 +23652,10 @@ msgstr "Tags"
 msgctxt "BNF"
 msgid "Tags"
 msgstr "Tags"
+
+msgctxt "Tags"
+msgid "Tags"
+msgstr ""
 
 msgctxt "field.field.eventinstance.default.field_tags:label"
 msgid "Tags"
@@ -23775,6 +23955,9 @@ msgstr ""
 
 msgid "The \"jquery_ui_accordion\" module has been installed."
 msgstr "\"jquery_ui_accordion\" modulet er installeret."
+
+msgid "The %field must be an https:// URL."
+msgstr ""
 
 msgid "The %label Paragraphs category was not saved."
 msgstr "%label paragrapher kategorien var ikke gemt."
@@ -24152,6 +24335,10 @@ msgstr "URLen på menuens redigeringsside."
 msgid "The URL of the one-time login page for the user account."
 msgstr "URLen på brugerkontoens engangs-login-side."
 
+msgid ""
+"The URL of the provider's JSON Web Key Set. Required for strict verification."
+msgstr ""
+
 msgid "The URL of the taxonomy term's edit page."
 msgstr "URLen på taksonomitermens redigeringsside."
 
@@ -24355,6 +24542,11 @@ msgstr "Bogen er desværre ikke tilgængelig for udlån"
 msgid "The book page associated with the node."
 msgstr "Bogsiden knyttet til indholdselementet."
 
+msgid ""
+"The cached JWKS for %uri was fetched %age seconds ago, which exceeds its "
+"stale limit. It is no longer used."
+msgstr ""
+
 msgctxt "Work Page"
 msgid ""
 "The card is temporarily blocked due to too many failed login attempts. Try "
@@ -24388,6 +24580,11 @@ msgid ""
 msgstr ""
 "Klientkonfigurationen mangler. Du kan bestille den digitale kopi ved at "
 "kontakte biblioteket."
+
+msgid ""
+"The client used for the login is unknown. Drupal session was expired, but "
+"the session at the identity provider remains."
+msgstr ""
 
 msgid "The color value in #HEX format."
 msgstr "The color value in #HEX format."
@@ -24696,8 +24893,8 @@ msgid ""
 "The digital copy has been ordered. You will receive an email when the "
 "digital copy is ready."
 msgstr ""
-"Den digitale kopi er bestilt. Du vil modtage en email, når den digitale kopi "
-"er klar."
+"Du har bestilt en digital kopi. Du modtager en e-mail når den er klar til "
+"dig."
 
 msgid "The document status, e.g. \"draft\"."
 msgstr ""
@@ -24846,6 +25043,14 @@ msgstr ""
 msgid "The file size of the image."
 msgstr "Billedets filstørrelse."
 
+msgid "The firebase/php-jwt library is not installed"
+msgstr ""
+
+msgid ""
+"The firebase/php-jwt library is required to verify id_tokens but is not "
+"installed; @action for @client."
+msgstr ""
+
 msgid "The first element of the array."
 msgstr "Det første element i arrayet."
 
@@ -24858,6 +25063,23 @@ msgid ""
 msgstr ""
 "Følgende %count tabeller har ikke korrekt database kollation og/eller "
 "tegnsæt:"
+
+msgid ""
+"The following clients have ID token verification enabled, but no issuer, "
+"JWKS URI or client ID configured, so their id_tokens cannot be verified: "
+"@clients. Logins are denied for clients with the \"strict\" policy and "
+"proceed unverified with the \"warn\" policy."
+msgstr ""
+
+msgid ""
+"The following clients use the \"warn\" or \"disabled\" ID token verification "
+"policy: @clients. They accept logins with an id_token that was not verified. "
+"If the token response can be tampered with, for example over plain HTTP, a "
+"forged id_token can log in as any user of the client. It is <strong>highly "
+"recommended</strong> to set the policy to \"strict\" once the issuer and "
+"JWKS URI are configured. Use \"warn\" or \"disabled\" only with trusted "
+"providers."
+msgstr ""
 
 msgid "The following file extensions are supported: %extensions."
 msgstr "Følgende filendelser understøttes: %extensions."
@@ -24887,10 +25109,9 @@ msgid ""
 "”MONTHS” can also be used. For example ”NOW - 90 DAYS”. Remember to add a "
 "space on both sides of the plus and minus symbols."
 msgstr ""
-"Datoformatet for \"firstAccessionDate\" skal være YYYY-MM-DD, f.eks. "
-"2024-12-24. Termerne \"NOW\", \"DAYS\" og \"MONTHS\" kan også bruges til at "
-"angive interval, f.eks. \"NOW - 90 DAYS\". HUSK at lave mellemrum på begge "
-"sider af plus- og minussymboler."
+"Datoformatet skal være YYYY-MM-DD, f.eks. 2024-12-24. Termerne \"NOW\", "
+"\"DAYS\" og \"MONTHS\" kan også bruges til at angive interval, f.eks. \"NOW "
+"- 90 DAYS\". HUSK at lave mellemrum på begge sider af plus- og minussymboler."
 
 msgid "The formatted description"
 msgstr ""
@@ -25055,6 +25276,18 @@ msgstr ""
 msgid "The issuer URL @url appears to be invalid."
 msgstr "Issuer-URL @url ser ud til at være ugyldig."
 
+msgid ""
+"The issuer URL of the provider, e.g. https://accounts.example.com. The "
+"\"iss\" claim of the id_token must match it exactly. Required for strict "
+"verification."
+msgstr ""
+
+msgid ""
+"The issuer of the following clients differs from their issuer URL: @clients. "
+"OpenID Connect Discovery requires the two to be identical. Check the issuer "
+"of each client."
+msgstr ""
+
 msgid "The items per page to show on event instance listing"
 msgstr ""
 
@@ -25211,10 +25444,6 @@ msgid ""
 msgstr ""
 "Materialet kan ikke reserveres. Du kan bestille den digitale kopi ved at "
 "kontakte biblioteket."
-
-msgctxt "Work Page"
-msgid "The material is now reserved for you!"
-msgstr "Materialet er nu reserveret til dig!"
 
 msgid "The material or physical carrier of the resource."
 msgstr "Den materielle eller fysiske bærer af ressourcen."
@@ -25686,6 +25915,11 @@ msgctxt "Library Agency Configuration"
 msgid "The profile to use when searching for materials."
 msgstr "Profil som anvendes til søgning efter materialer"
 
+msgid ""
+"The provider metadata declares the issuer %issuer, which differs from the "
+"issuer URL %url, so it is not used. Enter the issuer."
+msgstr ""
+
 msgid "The provider slug %slug can not be used in a URL."
 msgstr ""
 
@@ -25761,7 +25995,7 @@ msgstr "Anmodningen om din lokation timede ud. Prøv venligst igen."
 
 msgctxt "Create patron"
 msgid "The request for your location timed out. Please try again."
-msgstr "Anmodningen om din lokation timede ud. Prøv venligst igen."
+msgstr "Forsøget på at hente din lokation timede ud. Prøv igen."
 
 msgctxt "Work Page"
 msgid "The review is not accessible"
@@ -25772,6 +26006,12 @@ msgstr "The roles of the actor(s)."
 
 msgid "The root term of the taxonomy term."
 msgstr "Roden for en taksonomiterm."
+
+msgid "The row has been moved down. Do not forget to save your changes."
+msgstr ""
+
+msgid "The row has been moved up. Do not forget to save your changes."
+msgstr ""
 
 msgid "The scheduled node"
 msgstr "Den planlagte node"
@@ -26242,9 +26482,6 @@ msgstr "Brugermodal til at logge ind eller oprette bruger"
 
 msgid "The user roles associated with the user account."
 msgstr "Brugerrollerne forbundet til brugerkontoen."
-
-msgid "The user's time zone."
-msgstr "Brugerens tidszone."
 
 msgid "The username %name has not been activated or is blocked."
 msgstr "Brugernavnet %name er blokeret eller ikke aktiveret."
@@ -26989,7 +27226,7 @@ msgstr "Denne pop-up gør det muligt at forny materialer"
 
 msgctxt "Global"
 msgid "This modal makes it possible to renew materials"
-msgstr "Denne pop-up gør det muligt at forny materialer"
+msgstr "Denne pop-up gør det muligt at forny dine lån"
 
 msgctxt "Global"
 msgid ""
@@ -27222,7 +27459,7 @@ msgstr "Tærskelværdi"
 
 msgctxt "dpl_instant_loan"
 msgid "Threshold"
-msgstr "Tærskelværdi"
+msgstr "Varsel"
 
 msgid "Thumbnail"
 msgstr "Thumbnail"
@@ -27526,8 +27763,9 @@ msgstr ""
 "For at aktivere scrolling indtast en værdi og dets enheder, f.eks. 500px, "
 "8rem osv. Hvis du fjerner denne værdi, fjernes scrollingen."
 
+msgctxt "BNF"
 msgid "To import this content, you can either:"
-msgstr "For at hente dette indhold kan du enten:"
+msgstr ""
 
 msgid ""
 "To override the meta tags for individual entities, e.g. for individual "
@@ -27576,10 +27814,9 @@ msgstr ""
 "meta tags, fjernes den specifikke konfiguration og falder tilbage til "
 "standardindstillinger."
 
+msgctxt "Cookie Placeholder"
 msgid "To view this content, we need your consent to use marketing cookies."
 msgstr ""
-"For at se dette indhold, har vi brug for dit samtykke til at bruge marketing-"
-"cookies."
 
 msgctxt "Opening Hours sidebar"
 msgid "Today's opening hours"
@@ -28137,7 +28374,7 @@ msgstr "URL uden alias"
 
 msgctxt "Global"
 msgid "Unavailable"
-msgstr "Ikke tilgængelig"
+msgstr "Udlånt"
 
 msgid "Unavailable after date"
 msgstr "Utilgængelig efter dato"
@@ -28236,8 +28473,8 @@ msgstr "Ikke-installerede moduler: %modules_list"
 
 msgid "Uninstalled theme"
 msgid_plural "Uninstalled themes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Afinstalleret tema"
+msgstr[1] "Afinstallerede temaer"
 
 msgid "Unknown"
 msgstr "Ukendt"
@@ -28262,7 +28499,12 @@ msgstr "Ukendt fejl."
 
 msgctxt "Work Page"
 msgid "Unknown error."
-msgstr "Ukendt fejl."
+msgstr "Der er sket en uventet fejl"
+
+msgid ""
+"Unknown id_token verification policy \"@policy\" for @plugin; falling back "
+"to \"warn\"."
+msgstr ""
 
 msgctxt "Global"
 msgid "Unknown user"
@@ -28718,6 +28960,18 @@ msgstr "Brug erstatnings-tokens fra den første række"
 msgid "Use scrollable container"
 msgstr ""
 
+msgctxt "field.field.paragraph.material_grid_automatic.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr ""
+
+msgctxt "field.field.paragraph.material_grid_link_automatic.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr ""
+
+msgctxt "field.field.paragraph.material_grid_manual.field_use_show_all_button:settings:on_label"
+msgid "Use show all button"
+msgstr ""
+
 msgid "Use sidebar: No"
 msgstr "Brug sidebjælke: Nej"
 
@@ -28981,7 +29235,7 @@ msgstr "UserInfo slutpunkt"
 
 msgctxt "Dpl Login"
 msgid "UserInfo endpoint"
-msgstr "UserInfo slutpunkt"
+msgstr "UserInfo endpoint"
 
 msgid "Userinfo endpoint"
 msgstr ""
@@ -29092,6 +29346,9 @@ msgstr "Varnish zero-configuration purger"
 msgid "Verbose"
 msgstr "Udførlig rapport"
 
+msgid "Verification policy"
+msgstr ""
+
 msgid "Verifies ownership of a site for search engines and other services."
 msgstr ""
 "Verificerer ejerskabet af en hjemmeside for søgemaskiner og andre tjenester."
@@ -29101,6 +29358,11 @@ msgstr "Verificerer, at kun fuldt konfigurerede Varnish-purgere indlæses."
 
 msgid "Verify SSL certificate"
 msgstr "Verificér SSL certifikat"
+
+msgid ""
+"Verify the id_token signature and standard claims before its identity is "
+"trusted."
+msgstr ""
 
 msgid "Version file in libraries/dpl-react is missing!"
 msgstr ""
@@ -29338,6 +29600,9 @@ msgstr "Venteliste notifikation"
 
 msgid "Waitlisted Users"
 msgstr "Brugere på venteliste"
+
+msgid "Warn: log a warning but allow login (for staged rollout)"
+msgstr ""
 
 msgctxt "Material search"
 msgid "Warning"
@@ -29755,6 +30020,12 @@ msgstr "Windows app URL skema"
 msgid "Windows app name"
 msgstr "Windows app navn"
 
+msgid ""
+"With \"Auto discover endpoints\" enabled, leave empty to fill it "
+"automatically from the provider metadata (clear it and save again to re-"
+"discover)."
+msgstr ""
+
 msgctxt "views.view.redirect:display:default:display_options:fields:redirect_bulk_form:action_title"
 msgid "With selection"
 msgstr ""
@@ -29870,7 +30141,7 @@ msgstr "Yandex"
 
 msgctxt "Search Result"
 msgid "Year"
-msgstr "År"
+msgstr "Udgivelsesår"
 
 msgctxt "Work Page"
 msgid "Year"
@@ -29878,7 +30149,7 @@ msgstr "År"
 
 msgctxt "advanced search 2"
 msgid "Year"
-msgstr "År"
+msgstr "Udgivelsesår"
 
 msgid "Year Interval"
 msgstr "Årsinterval"
@@ -30062,6 +30333,12 @@ msgid ""
 msgstr ""
 "Du kan ikke nedarve, hvis kilde- og destinationsenhederne og bundterne er de "
 "samme."
+
+msgid "You cannot move this row down because it is already the last."
+msgstr ""
+
+msgid "You cannot move this row up because it is already the first."
+msgstr ""
 
 msgctxt "Global"
 msgid "You cannot regret this action"
@@ -31166,6 +31443,11 @@ msgstr "iPhone apps brugerdefinerede URL-skema"
 
 msgid "iTunes App details"
 msgstr "iTunes app detaljer"
+
+msgid ""
+"id_token validation failed for @client (login allowed, policy is \"warn\"): "
+"@message"
+msgstr ""
 
 msgctxt "advanced search"
 msgid "identifier"

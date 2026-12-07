@@ -8,6 +8,13 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\dpl_po\DplPoHeader;
 use Drupal\dpl_po\PoFileBuilder;
+use Drupal\potx\ApiVersion;
+use Drupal\potx\Diagnostic\Diagnostic;
+use Drupal\potx\Diagnostic\DiagnosticCollector;
+use Drupal\potx\Extraction\Catalog;
+use Drupal\potx\Extraction\ExtractionOptions;
+use Drupal\potx\Extraction\ExtractionRun;
+use Drupal\potx\Potx;
 use Drush\Attributes\Argument;
 use Drush\Attributes\Command;
 use Drush\Attributes\Help;
@@ -20,11 +27,11 @@ use function Safe\file_put_contents;
  * Drush command for scanning our source code for translatable strings.
  *
  * The extraction is done by the potx module, driven through its API rather
- * than its own `drush potx` command. That command writes general.pot and
- * installer.pot to whichever directory Drush ends up in, filled with potx' own
- * header, its "#:" source references and a listing of every file it scanned.
- * We want one file, in a given place, without any of that, so the command
- * would leave the same post-processing to do and two files to clean up.
+ * than its own `drush potx` command. That command writes general.pot to
+ * whichever directory Drush ends up in, filled with potx' own header, its "#:"
+ * source references and a listing of every file it scanned. We want one file,
+ * in a given place, without any of that, so the command would leave the same
+ * post-processing to do and a file to clean up.
  */
 class ScanSourceCommands extends DrushCommands {
 
@@ -45,21 +52,26 @@ class ScanSourceCommands extends DrushCommands {
   protected const CONTRIB_PROJECTS_FILE = 'scanned_modules.txt';
 
   /**
-   * The name potx files its strings under while we build the output.
-   *
-   * Potx groups strings into one or more output files. We want a single file,
-   * so everything is collected under one name.
-   */
-  protected const POTX_FILE_NAME = 'general';
-
-  /**
    * Class constructor.
+   *
+   * @param string $appRoot
+   *   The Drupal root.
+   * @param \Drupal\Core\Language\LanguageManagerInterface $languageManager
+   *   The language manager.
+   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
+   *   The module handler.
+   * @param \Drupal\dpl_po\PoFileBuilder $poFileBuilder
+   *   Turns what potx extracted into our .po file.
+   * @param \Drupal\potx\Potx|null $potx
+   *   The potx extractor. Potx is only enabled when scanning, so this is NULL
+   *   the rest of the time.
    */
   public function __construct(
     protected string $appRoot,
     protected LanguageManagerInterface $languageManager,
     protected ModuleHandlerInterface $moduleHandler,
     protected PoFileBuilder $poFileBuilder,
+    protected ?Potx $potx = NULL,
   ) {
     parent::__construct();
   }
@@ -85,11 +97,9 @@ class ScanSourceCommands extends DrushCommands {
     description: 'Scan the source code and write Danish strings and translations to da.po.'
   )]
   public function scanSource(string $langcode, string $destination): void {
-    if (!$this->moduleHandler->moduleExists('potx')) {
+    if (!$this->potx) {
       throw new \RuntimeException('The potx module is required for scanning but is not enabled.');
     }
-    $this->moduleHandler->loadInclude('potx', 'inc');
-    $this->moduleHandler->loadInclude('potx', 'inc', 'potx.local');
 
     // Potx validates the language against the installed languages and silently
     // ignores it when it does not match. That produces an untranslated
@@ -103,13 +113,20 @@ class ScanSourceCommands extends DrushCommands {
       throw new \RuntimeException(sprintf('The directory of "%s" is not writable.', $destination));
     }
 
-    $files = $this->findFiles();
+    // The root is what lets potx find the modules and config schemas of the
+    // installation it is scanning, and what the file names it reports are
+    // relative to.
+    $run = $this->potx->startRun(new ExtractionOptions(
+      api: ApiVersion::Modern,
+      root: $this->appRoot,
+    ));
+
+    $files = $this->findFiles($run);
     if (empty($files)) {
       throw new \RuntimeException('Found no files to scan. Refusing to write an empty file.');
     }
 
-    $strings = $this->extractStrings($files, $langcode);
-    $this->reportProblems();
+    $strings = $this->extractStrings($this->potx, $run, $files, $langcode);
 
     if (empty($strings)) {
       throw new \RuntimeException('The scan produced no strings. Refusing to write an empty file.');
@@ -173,10 +190,13 @@ class ScanSourceCommands extends DrushCommands {
   /**
    * Find the files to scan across all the directories we cover.
    *
+   * @param \Drupal\potx\Extraction\ExtractionRun $run
+   *   The extraction run the files are for.
+   *
    * @return string[]
    *   Absolute paths of the files to scan.
    */
-  protected function findFiles(): array {
+  protected function findFiles(ExtractionRun $run): array {
     $files = [];
     foreach ($this->scanDirectories() as $directory) {
       $path = $this->appRoot . '/' . $directory;
@@ -187,7 +207,7 @@ class ScanSourceCommands extends DrushCommands {
 
       // Potx expects a trailing slash and returns the files it knows how to
       // scan, recursively.
-      $found = _potx_explore_dir($path . '/', '*', POTX_API_CURRENT, TRUE);
+      $found = $run->sourceFiles($path . '/');
       $this->logger()?->info(sprintf('Found %d files in %s.', count($found), $directory));
       $files = array_merge($files, $found);
     }
@@ -198,6 +218,10 @@ class ScanSourceCommands extends DrushCommands {
   /**
    * Run the files through potx and return the contents of the .po file.
    *
+   * @param \Drupal\potx\Potx $potx
+   *   The potx extractor.
+   * @param \Drupal\potx\Extraction\ExtractionRun $run
+   *   The extraction run to use.
    * @param string[] $files
    *   Absolute paths of the files to scan.
    * @param string $langcode
@@ -207,54 +231,64 @@ class ScanSourceCommands extends DrushCommands {
    *   The contents of the .po file. Writing it is left to the caller. Empty if
    *   potx found nothing at all.
    */
-  protected function extractStrings(array $files, string $langcode): string {
-    // Potx collects the strings it has built into this global, keyed by output
-    // file name.
-    global $_potx_store;
-    $_potx_store = [];
-
-    // Collect problems rather than printing them as they are found, and keep
-    // the file and line separate from the message so we can tell ours from
-    // contrib's afterwards.
-    potx_status('set', POTX_STATUS_STRUCTURED);
-
-    // Lets potx find the modules and config schemas of the installation it is
-    // scanning. Any path within the Drupal root will do.
-    potx_local_init($this->appRoot . '/modules/');
-
+  protected function extractStrings(Potx $potx, ExtractionRun $run, array $files, string $langcode): string {
     foreach ($files as $file) {
-      // Potx types $strip_prefix as a string in its doc comment, but describes
-      // it as, and uses it as, a number of characters to cut off the file path.
-      // Its own drush command passes 0 here as well.
-      // @phpstan-ignore argument.type
-      _potx_process_file($file, 0, '_potx_save_string', '_potx_save_version', POTX_API_CURRENT);
+      $run->extract($file);
     }
-    potx_finish_processing('_potx_save_string', POTX_API_CURRENT);
+    // Finishing the run is what extracts the strings of shipped configuration.
+    $result = $run->finish();
+    $this->reportProblems($result->diagnostics);
 
-    // Potx' collected runtime strings, which _potx_build_files() reads back
-    // out of the global below.
-    global $_potx_strings;
-    $_potx_strings = $this->poFileBuilder->removeShadowedPlurals($_potx_strings);
-
-    // Potx keeps runtime strings and installer strings apart. We want both, so
-    // both are built under the same name and end up in the same file.
-    // Passing the langcode as the last two arguments is what makes potx write
-    // a Danish file and fill in the translations from the database. Without the
-    // second one we would get an empty template.
-    foreach ([POTX_STRING_RUNTIME, POTX_STRING_INSTALLER] as $string_mode) {
-      _potx_build_files($string_mode, POTX_BUILD_SINGLE, self::POTX_FILE_NAME, '_potx_save_string', '_potx_save_version', '_potx_get_header', $langcode, $langcode, POTX_API_CURRENT);
-    }
-
-    // Potx fills the store through the callbacks above rather than by
-    // returning anything, so what it holds now has to be stated here.
-    /** @var array<string, array{header: string, strings: string}> $store */
-    $store = $_potx_store;
-
-    if (!isset($store[self::POTX_FILE_NAME])) {
+    if ($result->catalog === NULL) {
       return '';
     }
 
-    return $this->poFileBuilder->render($store[self::POTX_FILE_NAME], new DplPoHeader($langcode));
+    $catalog = $this->removeShadowedPlurals($result->catalog);
+
+    // Passing the langcode as the last two arguments is what makes potx write
+    // a Danish file and fill in the translations from the database. Without the
+    // second one we would get an empty template.
+    $template = $potx->buildTemplate($catalog, 'general', $langcode, $langcode);
+    if ($template === NULL) {
+      return '';
+    }
+
+    return $this->poFileBuilder->render($template->content(), new DplPoHeader($langcode));
+  }
+
+  /**
+   * A copy of a catalog without the plain strings a plural string defines.
+   *
+   * See PoFileBuilder::removeShadowedPlurals(). The catalog cannot have strings
+   * removed, so the strings that are kept are added to a new one.
+   *
+   * @param \Drupal\potx\Extraction\Catalog $catalog
+   *   The catalog of the extraction run.
+   *
+   * @return \Drupal\potx\Extraction\Catalog
+   *   A new catalog with the strings to keep.
+   */
+  protected function removeShadowedPlurals(Catalog $catalog): Catalog {
+    $strings = [];
+    foreach ($catalog->strings() as $string) {
+      $strings[$string->value][$string->context] = $string->occurrences;
+    }
+    $strings = $this->poFileBuilder->removeShadowedPlurals($strings);
+
+    // The diagnostics of this catalog are only of empty strings, and those
+    // were left out of the catalog of the run already.
+    $filtered = new Catalog(new DiagnosticCollector());
+    foreach ($strings as $value => $contexts) {
+      foreach ($contexts as $context => $occurrences) {
+        foreach ($occurrences as $file => $lines) {
+          foreach ($lines as $line) {
+            $filtered->addString((string) $value, (string) $context, (string) $file, $line);
+          }
+        }
+      }
+    }
+
+    return $filtered;
   }
 
   /**
@@ -264,18 +298,20 @@ class ScanSourceCommands extends DrushCommands {
    * of. Contrib is full of those and they are not ours to fix, so they are
    * only counted - pass -v to see them. Problems in our own code mean a string
    * is not going to reach POEditor, so those are named.
+   *
+   * @param \Drupal\potx\Diagnostic\Diagnostic[] $diagnostics
+   *   The problems potx reported.
    */
-  protected function reportProblems(): void {
-    $problems = potx_status('get');
-    if (empty($problems)) {
+  protected function reportProblems(array $diagnostics): void {
+    if (empty($diagnostics)) {
       return;
     }
 
     $ours = 0;
-    foreach ($problems as [$message, $file, $line]) {
-      $text = sprintf('%s In %s on line %s.', strip_tags((string) $message), $file ?? 'an unknown file', $line ?? '?');
+    foreach ($diagnostics as $diagnostic) {
+      $text = sprintf('%s In %s on line %s.', strip_tags((string) $diagnostic->message), $diagnostic->file ?? 'an unknown file', $diagnostic->line ?? '?');
 
-      if ($this->isOwnCode((string) $file)) {
+      if ($this->isOwnCode($diagnostic)) {
         $ours++;
         $this->logger()?->warning($text);
       }
@@ -284,15 +320,17 @@ class ScanSourceCommands extends DrushCommands {
       }
     }
 
-    $this->io()->note(sprintf('Potx reported %d problems while scanning, %d of them in our own code.', count($problems), $ours));
+    $this->io()->note(sprintf('Potx reported %d problems while scanning, %d of them in our own code.', count($diagnostics), $ours));
   }
 
   /**
-   * Whether a scanned file is part of our own code rather than contrib.
+   * Whether a problem potx reported is in our own code rather than contrib.
+   *
+   * Potx names files relative to the root of the run, the Drupal root.
    */
-  protected function isOwnCode(string $file): bool {
+  protected function isOwnCode(Diagnostic $diagnostic): bool {
     foreach (self::OWN_CODE_DIRECTORIES as $directory) {
-      if (str_starts_with($file, $this->appRoot . '/' . $directory . '/')) {
+      if (str_starts_with((string) $diagnostic->file, $directory . '/')) {
         return TRUE;
       }
     }

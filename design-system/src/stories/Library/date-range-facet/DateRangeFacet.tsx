@@ -73,9 +73,11 @@ const DateRangeFacet: FC<DateRangeFacetProps> = ({
 
   return (
     <div className={className}>
+      {/* flatpickr hides this input behind its altInput. Render it hidden
+          ourselves, as React 19 reapplies type on every re-render. */}
       <input
         ref={pickerRef}
-        type="text"
+        type="hidden"
         readOnly
         className="date-range-facet__input"
         placeholder={placeholder}

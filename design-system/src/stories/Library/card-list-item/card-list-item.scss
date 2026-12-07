@@ -16,10 +16,17 @@
     gap: 0;
     column-gap: $s-lg;
     padding: $s-lg;
+    // Fixed widths, so the availability labels line up from card to card.
     grid-template-columns:
-      min-content minmax(min-content, 407px)
+      min-content minmax(min-content, 460px)
       1fr max-content;
   }
+}
+
+// Give the text column more room. The arrow stretches ~30px to the right on
+// hover; this margin plus the card's padding keeps a small gap after it.
+.card-list-item > svg {
+  margin-right: $s-md + $s-xs;
 }
 
 .card-list-item__cover {
@@ -45,6 +52,38 @@
 .card-list-item__meta {
   display: flex;
   gap: 10px;
+}
+
+// A material can be part of several series: list them under each other.
+.card-list-item__series {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $s-sm;
+  min-width: 0;
+  // Long series names must not widen the text column; they are truncated
+  // below instead.
+  contain: inline-size;
+}
+
+// Keep each series on one line and truncate long series names.
+.card-list-item__series .horizontal-term-line {
+  flex-wrap: nowrap;
+  min-width: 0;
+
+  h3 {
+    flex-shrink: 0;
+  }
+
+  > span {
+    min-width: 0;
+  }
+
+  .link-tag {
+    @extend %text-truncate;
+
+    display: block;
+  }
 }
 
 .card-list-item__title {

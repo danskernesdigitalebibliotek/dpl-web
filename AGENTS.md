@@ -28,7 +28,8 @@ The repo is a mono-repo of four projects that together form the platform:
   Aimed at young audiences. Reads content and configuration from
   the CMS over GraphQL.
 - **`design-system/`** — The shared visual language for non-GO functionality.
-  Ships **HTML markup + CSS classes** (not React components) to consumers.
+  Ships **CSS, JavaScript, icons and fonts** (not React components or
+  markup) to consumers.
   GO does NOT use the design-system - it has its own visual identity, contained
   within its project subfolder.
 
@@ -50,9 +51,8 @@ The repo is a mono-repo of four projects that together form the platform:
 
 ## Conventions
 
-- **Never run tooling with `pnpm dlx`** — in CI, Taskfiles, or
-  package scripts. `pnpm dlx` downloads and runs the _latest_ version from the
-  registry at run time, bypassing the lockfile: it defeats version pinning and
-  is a supply-chain risk (an unreviewed release executes with repo/secret
-  access). Instead add the tool as a pinned `devDependency` and run it via
-  `pnpm run <script>`, `pnpm exec <tool>`, or `node_modules/.bin/<tool>`.
+Code style and conventions live in
+[`docs/code-guidelines.md`](./docs/code-guidelines.md), which links to the
+guidelines of each project. Read the relevant ones before writing code. The
+shared file also covers third party code, including the rule against
+`pnpm dlx`.
