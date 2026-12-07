@@ -1,4 +1,4 @@
-import React, { useEffect, FC, useState } from "react";
+import React, { FC } from "react";
 import { useText } from "../../core/utils/text";
 import { useGetList } from "../../core/material-list-api/material-list";
 import { Pid } from "../../core/utils/types/ids";
@@ -8,20 +8,16 @@ import { useUrls } from "../../core/utils/url";
 
 const FavoritesListMaterialComponent: FC = () => {
   const t = useText();
-  const [materials, setMaterials] = useState<Pid[]>([]);
   const u = useUrls();
   const favoritesListMaterialComponentGoToListUrl = u(
     "favoritesListMaterialComponentGoToListUrl"
   );
 
   const { data } = useGetList("default");
-  const { collections } = (data as { collections: Pid[] }) || [];
-
-  useEffect(() => {
-    if (data && data.collections) {
-      setMaterials(collections.slice(0, 4));
-    }
-  }, [collections, data]);
+  const materials = ((data?.collections as Pid[] | undefined) ?? []).slice(
+    0,
+    4
+  );
 
   if (materials.length === 0) return null;
 
