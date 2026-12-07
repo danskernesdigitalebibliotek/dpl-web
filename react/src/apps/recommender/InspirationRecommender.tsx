@@ -1,8 +1,5 @@
-import React, { useEffect, FC, useState } from "react";
-import {
-  useSearchWithPaginationQuery,
-  SearchWithPaginationQuery
-} from "../../core/dbc-gateway/generated/graphql";
+import React, { FC } from "react";
+import { useSearchWithPaginationQuery } from "../../core/dbc-gateway/generated/graphql";
 import { useConfig } from "../../core/utils/config";
 import { getRecommenderMaterialLimits } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
@@ -15,8 +12,6 @@ const InspirationRecommender: FC = () => {
 
   const defaultSearchFromConfig = config("emptyRecommenderSearchConfig");
   const { inspiration: inspirationLimit } = getRecommenderMaterialLimits();
-  const [recommendedMaterials, setRecommendedMaterials] =
-    useState<SearchWithPaginationQuery | null>(null);
   const { data } = useSearchWithPaginationQuery({
     limit: inspirationLimit as number,
     q: {
@@ -25,13 +20,7 @@ const InspirationRecommender: FC = () => {
     offset: 0
   });
 
-  useEffect(() => {
-    if (data) {
-      setRecommendedMaterials(data);
-    }
-  }, [data]);
-
-  if (recommendedMaterials === null) return null;
+  if (!data) return null;
 
   return (
     <>
@@ -39,14 +28,13 @@ const InspirationRecommender: FC = () => {
         {t("recommenderTitleInspirationText")}
       </h2>
       <ul className="recommender__grid">
-        {recommendedMaterials &&
-          recommendedMaterials.search.works.map((work) => (
-            <RecommendMaterial
-              key={work.workId}
-              app="inspiration-recommender"
-              work={work as Work}
-            />
-          ))}
+        {data.search.works.map((work) => (
+          <RecommendMaterial
+            key={work.workId}
+            app="inspiration-recommender"
+            work={work as Work}
+          />
+        ))}
       </ul>
     </>
   );
