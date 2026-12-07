@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - 'cms/**'
+      # The CMS embeds the React apps, built from source in these jobs.
+      - 'react/**'
       - '.github/workflows/cms-*.yml'
 
 env:
@@ -134,9 +136,6 @@ jobs:
 
   LightHouse:
     name: CMS / Test site performance using Lighthouse
-    # Temporarily skipped — re-enable in a follow-up ticket, by setting the repo
-    # variable RUN_LIGHTHOUSE=true or by removing this `if`.
-    if: ${{ vars.RUN_LIGHTHOUSE == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -164,10 +163,12 @@ jobs:
         run: task ci:lighthouse
         working-directory: cms
       - name: Archive logs
+        if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse-results
           path: cms/.lighthouseci
+          include-hidden-files: true
 
   Pa11y:
     name: CMS / Test accessibility using Pa11y
