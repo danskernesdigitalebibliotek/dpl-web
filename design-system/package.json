@@ -45,7 +45,7 @@
     ]
   },
   "devDependencies": {
-    "@argos-ci/cli": "^6.16.0",
+    "@argos-ci/cli": "^7.1.0",
     "@argos-ci/storybook": "^7.1.1",
     "@babel/preset-env": "7.29.14",
     "@chanzuckerberg/axe-storybook-testing": "^9.0.0",
