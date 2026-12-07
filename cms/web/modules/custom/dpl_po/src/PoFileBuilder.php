@@ -79,25 +79,27 @@ class PoFileBuilder {
   }
 
   /**
-   * Turn what potx built into the contents of a .po file.
+   * Turn the template potx built into the contents of a .po file.
    *
-   * This is potx' own _potx_write_files(), which we cannot use as it writes to
-   * a hardcoded file name in the current directory, plus the adjustments we
-   * need for the file we hand to POEditor.
-   *
-   * @param array{header: string, strings: string} $built
-   *   One entry of the potx output store.
+   * @param string $template
+   *   The contents of the template potx built: its header, which is everything
+   *   up to the first blank line, followed by the strings.
    * @param \Drupal\Component\Gettext\PoHeader $header
-   *   The header to give the file.
+   *   The header to give the file instead of potx' own.
    *
    * @return string
    *   The contents of the .po file. Writing it is left to the caller.
    */
-  public function render(array $built, PoHeader $header): string {
+  public function render(string $template, PoHeader $header): string {
+    // Potx' header is a template header, with placeholders and the time of the
+    // run, which would make every scan a change.
+    $parts = explode("\n\n", $template, 2);
+    $strings = $parts[1] ?? '';
+
     // Drop the "#:" source references. They would add thousands of lines to the
     // committed file and churn whenever code moves, and POEditor does not need
     // them - it identifies a string by its context and source text.
-    $strings = preg_replace('/^#:[^\n]*\n/m', '', $built['strings']);
+    $strings = preg_replace('/^#:[^\n]*\n/m', '', $strings);
 
     return (string) $header . $strings;
   }

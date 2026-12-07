@@ -306,7 +306,7 @@ export const tallyUpFees = (fees: FeeV2[]) => {
 };
 
 export const getMaterialTypes = (
-  manifestations: Manifestation[],
+  manifestations: Pick<Manifestation, "materialTypes">[],
   onlyFirstType = true
 ) => {
   // If the manifestation has several types we only are interested in the first one.

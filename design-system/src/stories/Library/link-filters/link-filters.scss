@@ -1,6 +1,6 @@
 .link-filters {
   display: flex;
-  grid-column-gap: $s-lg;
+  column-gap: $s-lg;
 }
 
 .link-filters__tag-wrapper:last-child {
