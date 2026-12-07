@@ -92,9 +92,11 @@ export const getManifestationPublisher = (manifestation: Manifestation) => {
   return manifestation.publisher.join(" / ") ?? "";
 };
 
-export const getManifestationMaterialTypes = (manifestation: Manifestation) => {
-  return manifestation.materialTypes?.[0].materialTypeSpecific?.display ?? "";
-};
+const getFirstMaterialType = (manifestation: Manifestation) =>
+  manifestation.materialTypes.at(0)?.materialTypeSpecific?.display ?? null;
+
+export const getManifestationMaterialTypes = (manifestation: Manifestation) =>
+  getFirstMaterialType(manifestation) ?? "";
 
 export const getManifestationNumberOfPages = (manifestation: Manifestation) => {
   return manifestation.physicalDescription?.numberOfPages
