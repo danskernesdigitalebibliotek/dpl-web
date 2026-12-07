@@ -440,16 +440,19 @@ class ElementsProducer extends AutowiredDataProducerPluginBase {
    *   The field context for adding cache metadata.
    *
    * @return array<mixed>|null
-   *   GraphQL data, or NULL if external link.
+   *   GraphQL data, or NULL if it links to neither a node nor an external URL.
    */
   protected function handleGoLinkbox(GoLinkboxParagraph $paragraph, FieldContext $field_context): ?array {
     $node = $paragraph->getLinkedNode();
+    $externalUrl = $node ? NULL : $paragraph->getExternalUrl();
 
-    if (!$node) {
+    if (!$node && !$externalUrl) {
       return NULL;
     }
 
-    $field_context->addCacheableDependency($node);
+    if ($node) {
+      $field_context->addCacheableDependency($node);
+    }
 
     $file = $paragraph->getImageFile();
     $imageUrl = NULL;
@@ -466,7 +469,8 @@ class ElementsProducer extends AutowiredDataProducerPluginBase {
       'color' => $paragraph->getColor(),
       'description' => $paragraph->getDescription(),
       'image' => $imageUrl,
-      'contentId' => $node->uuid(),
+      'contentId' => $node?->uuid(),
+      'linkUrl' => $externalUrl,
       'linkTitle' => $paragraph->getLinkTitle(),
     ];
   }

@@ -8,8 +8,7 @@ export type CollapsibleProps = {
 
 const Collapsible: FC<CollapsibleProps> = ({ isOpen, children }) => (
   <div className={clsx("collapsible", { "collapsible--closed": !isOpen })}>
-    {/* React 18 doesn't know inert yet, so it's set as a plain attribute */}
-    <div className="collapsible__content" {...(!isOpen && { inert: "" })}>
+    <div className="collapsible__content" inert={!isOpen}>
       {children}
     </div>
   </div>
