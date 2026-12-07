@@ -1,4 +1,4 @@
-![GO logo](../public/icons/logo-white-readme.svg)
+![GO logo](https://raw.githubusercontent.com/danskernesdigitalebibliotek/dpl-web/develop/go/public/icons/logo-white-readme.svg)
 
 <p>
   <br/>
@@ -150,9 +150,9 @@ In the project, you'll see the following folders and files:
 
 ### UI components from shadcn/ui
 
-We use [shadcn/ui][shadcn] to speed up the development of UI components. Imported components are located in [/components/shadcn](./components/shadcn/).
+We use [shadcn/ui][shadcn] to speed up the development of UI components. Imported components are located in `/components/shadcn`.
 
-If you're developing a component that requires additional logic beyond the initially installed component styles or logic, copy the imported code into a new component in the [/components/shared](./components/shared/) folder. This ensures that components imported by shadcn do not replace previously installed components.
+If you're developing a component that requires additional logic beyond the initially installed component styles or logic, copy the imported code into a new component in the [/components/shared](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/go/components/shared) folder. This ensures that components imported by shadcn do not replace previously installed components.
 
 ### Tailwind
 
@@ -162,7 +162,7 @@ When introducing new classes, make sure to reuse existing ones and maintain cons
 
 ### Codegen
 
-In this project, we use codegen to generate REST clients (via `orval`) and GraphQL types and queries (via `graphql-codegen`) from API contracts. The contracts are **vendored** in the repo-root [`/schemas`](../../schemas/) directory — codegen never live-introspects a running service. See [`/schemas/README.md`](../../schemas/README.md) for the design rules and the `task schemas:refresh:*` flow that keeps the vendored contracts up to date.
+In this project, we use codegen to generate REST clients (via `orval`) and GraphQL types and queries (via `graphql-codegen`) from API contracts. The contracts are **vendored** in the repo-root [`/schemas`](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/schemas) directory — codegen never live-introspects a running service. See [`/schemas/README.md`](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/schemas/README.md) for the design rules and the `task schemas:refresh:*` flow that keeps the vendored contracts up to date.
 
 Run all generators via `task codegen` (or any of the per-generator subtasks listed by `task --list`):
 

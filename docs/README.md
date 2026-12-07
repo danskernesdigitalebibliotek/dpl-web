@@ -41,7 +41,7 @@ React component library for self-service features.
 For developing across CMS, React, and Design System together (building, linking assets, watch mode), see **[Cross-Project Development](./development.md)**.
 
 Shared API contracts (OpenAPI YAML and vendored GraphQL SDL) live at
-the repo root in **[`/schemas`](../schemas/)** — see that directory's
+the repo root in **[`/schemas`](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/schemas)** — see that directory's
 README for the design rules and the refresh flow.
 
 ---
@@ -91,7 +91,7 @@ GitHub Actions workflows are located in `.github/workflows/` and prefixed by pro
 
 ### Dependencies
 
-Dependabot configuration is unified at `.github/dependabot.yml` and manages all projects.
+Dependabot configuration is unified at `.github/dependabot.yml` and manages all projects. See **[Dependabot triage](./guides/dependabot-triage.md)** for the weekly triage.
 
 ---
 
