@@ -333,7 +333,7 @@
                 "3426366: Callables as worker callbacks": "patches/vendor/job_scheduler-da200da280c4c95e6e91f2416581ad3797ab1428.patch"
             },
             "drupal/jsonlog": {
-                "3251587: Change logging from stdout to stderr": "patches/vendor/jsonlog-change-stdout-to-stderr-3251587-3.patch"
+                "3251587: Change logging from stdout to stderr": "patches/vendor/jsonlog-change-stdout-to-stderr-3251587-4.2.0-reroll.patch"
             },
             "drupal/next": {
                 "3616052: next_update_9107() installs a base field on a config entity type (MR !9)": "patches/3616052-next-9107-no-base-field-on-config-entity.patch"
