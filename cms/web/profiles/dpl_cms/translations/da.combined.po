@@ -11352,9 +11352,6 @@ msgstr "Ekstra CSS-klasser: @classes"
 msgid "Extra settings for image files in the result."
 msgstr "Ekstra indstillinger for billedfiler i resultatet."
 
-msgid "FBI"
-msgstr "FBI"
-
 msgid "FBI integration"
 msgstr "FBI integration"
 
