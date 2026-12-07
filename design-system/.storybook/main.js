@@ -29,4 +29,20 @@ module.exports = {
   core: {
     allowedHosts: ["localhost", ".local"],
   },
+
+  // Storybook 9 configures @babel/preset-env with `bugfixes`, an option
+  // Babel 8 removed because it is now always on.
+  babel: async (options) => ({
+    ...options,
+    overrides: options.overrides?.map((override) => ({
+      ...override,
+      presets: override.presets?.map((preset) => {
+        if (!Array.isArray(preset) || preset[0] !== "@babel/preset-env") {
+          return preset;
+        }
+        const { bugfixes, ...presetOptions } = preset[1] ?? {};
+        return [preset[0], presetOptions];
+      }),
+    })),
+  }),
 };
