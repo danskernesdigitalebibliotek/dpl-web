@@ -50,6 +50,9 @@ English: identifiers, ids, constants and test names.
   providers.
 - When a component needs data or state, put the hooks in a container next to it
   (e.g. `FooContainer` around `Foo`) that renders the presentational component.
+  The container calls the helpers that shape data. A presentational component
+  can still call a small pure function, e.g. to format a date, as long as it
+  has no hooks and no data fetching.
 - Prefer pure functions for logic whenever possible. They are easy to read and
   can be unit tested without React. Use a hook only when the logic needs React,
   i.e. state, effects, context or data fetching.
