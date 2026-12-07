@@ -1,4 +1,4 @@
-import { Decorator } from "@storybook/nextjs"
+import { Decorator } from "@storybook/nextjs-vite"
 import React from "react"
 
 export const darkModeDecorator: Decorator = (Story, context) => {

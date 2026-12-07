@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import { screen, userEvent } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import { daysFromNow } from "@/components/shared/digitalLoansModal/digitalLoansStoryFixtures"
@@ -131,7 +132,6 @@ const renewalStory = (renewalStatus: string[]): Story => ({
   play: async () => {
     // The modal renders to a portal, so query against document.body via
     // screen instead of canvasElement.
-    const { screen, userEvent } = await import("@storybook/test")
     const button = await screen.findByRole("button", { name: /forlæng lån/i })
     await userEvent.click(button)
   },

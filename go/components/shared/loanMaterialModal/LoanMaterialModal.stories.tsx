@@ -1,7 +1,8 @@
 import { ServiceLayerProvider } from "@danskernesdigitalebibliotek/dpl-service-layer"
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import React from "react"
+import { screen, userEvent } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import LoanMaterialModal from "@/components/shared/loanMaterialModal/LoanMaterialModal"
@@ -148,7 +149,6 @@ const errorStory = (code: number): Story => ({
     }
   },
   play: async () => {
-    const { screen, userEvent } = await import("@storybook/test")
     const button = await screen.findByRole("button", { name: /^ja$/i })
     await userEvent.click(button)
   },

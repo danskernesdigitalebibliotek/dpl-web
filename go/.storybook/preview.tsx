@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/nextjs"
+import type { Preview } from "@storybook/nextjs-vite"
 import { MotionGlobalConfig } from "framer-motion"
 import MockDate from "mockdate"
 import { DM_Sans } from "next/font/google"

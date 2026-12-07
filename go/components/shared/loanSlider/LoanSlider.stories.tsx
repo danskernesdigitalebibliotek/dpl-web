@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import { screen, userEvent } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import {
@@ -73,7 +74,6 @@ export const ViewAllModal: Story = {
   decorators: [withQueryClient(seedClient())],
   play: async () => {
     // The modal renders to a portal, so query document.body via screen.
-    const { screen, userEvent } = await import("@storybook/test")
     const button = await screen.findByRole("button", { name: /vis alle/i })
     await userEvent.click(button)
     await screen.findByRole("dialog")

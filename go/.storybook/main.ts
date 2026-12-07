@@ -1,7 +1,9 @@
 /* eslint-disable no-restricted-properties */
-import type { StorybookConfig } from "@storybook/nextjs"
+import type { StorybookConfig } from "@storybook/nextjs-vite"
 import path from "path"
 import { fileURLToPath } from "url"
+
+import { svgrPlugin } from "./svgr.mjs"
 
 // main.ts is loaded as ESM, where __dirname is not defined.
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -16,8 +18,9 @@ const config: StorybookConfig = {
   ],
   addons: ["@storybook/addon-links", "@storybook/addon-a11y", "@storybook/addon-docs"],
   framework: {
-    name: "@storybook/nextjs",
-    options: {},
+    name: "@storybook/nextjs-vite",
+    // SVG files are React components through SVGR, as in the app.
+    options: { image: { excludeFiles: ["**/*.svg"] } },
   },
   env: config => ({
     ...config,
@@ -27,25 +30,23 @@ const config: StorybookConfig = {
       .reduce((state, nextKey) => ({ ...state, [nextKey]: process.env[nextKey] }), {}),
   }),
   staticDirs: ["../public", { from: "./fonts", to: "/storybook-fonts" }],
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  webpackFinal: async (config: any) => {
-    // This modifies the existing image rule to exclude `.svg` files
-    // since we handle those with `@svgr/webpack`.
-    const imageRule = config.module.rules.find(rule => {
-      if (typeof rule !== "string" && rule.test instanceof RegExp) {
-        return rule.test.test(".svg")
-      }
+  // Next.js gives the browser a process object, which Next.js code that
+  // stories reach reads as it loads, like next/constants. Vite does not, so
+  // the preview defines one before any module runs. Vitest has its own.
+  previewHead: head => `${head}<script>window.process ??= { env: {} }</script>`,
+  viteFinal: async config => {
+    const { mergeConfig } = await import("vite")
+    return mergeConfig(config, {
+      plugins: [svgrPlugin()],
+      // The generated GraphQL clients are outside tsconfig's include, so its
+      // paths do not reach their imports.
+      resolve: {
+        alias: [{ find: /^@\//, replacement: `${path.resolve(dirname, "..")}/` }],
+        // One copy of each across the workspace packages, as next.config's
+        // aliases make for the app.
+        dedupe: ["react", "react-dom", "@tanstack/react-query"],
+      },
     })
-    if (typeof imageRule !== "string") {
-      imageRule.exclude = /\.svg$/
-    }
-
-    config.module.rules.push({
-      test: /\.svg$/,
-      use: ["@svgr/webpack"],
-    })
-
-    return config
   },
 }
 export default config

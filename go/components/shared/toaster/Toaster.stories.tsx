@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import React, { useEffect } from "react"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
