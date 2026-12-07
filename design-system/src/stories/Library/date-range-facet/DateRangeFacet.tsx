@@ -5,7 +5,7 @@ import { english } from "flatpickr/dist/l10n/default";
 import { Danish } from "flatpickr/dist/l10n/da";
 import { Instance } from "flatpickr/dist/types/instance";
 import { BaseOptions } from "flatpickr/dist/types/options";
-import { FC, useCallback, useMemo, useRef, useState } from "react";
+import { FC, useCallback, useRef, useState } from "react";
 
 export type DateRangeFacetProps = {
   placeholder?: string;
@@ -67,28 +67,21 @@ const DateRangeFacet: FC<DateRangeFacetProps> = ({
     setIsActive(false);
   };
 
-  // React 19 reapplies an input's props on every re-render, which would undo
-  // flatpickr switching it to type="hidden", so keep the element stable.
-  const input = useMemo(
-    () => (
-      <input
-        ref={pickerRef}
-        type="text"
-        readOnly
-        className="date-range-facet__input"
-        placeholder={placeholder}
-      />
-    ),
-    [pickerRef, placeholder],
-  );
-
   const className = isActive
     ? "date-range-facet date-range-facet--active"
     : "date-range-facet";
 
   return (
     <div className={className}>
-      {input}
+      {/* flatpickr hides this input behind its altInput. Render it hidden
+          ourselves, as React 19 reapplies type on every re-render. */}
+      <input
+        ref={pickerRef}
+        type="hidden"
+        readOnly
+        className="date-range-facet__input"
+        placeholder={placeholder}
+      />
       <span className="date-range-facet__icon" aria-hidden="true" />
       <button
         type="button"
