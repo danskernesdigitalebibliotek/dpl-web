@@ -5,7 +5,7 @@ import VideoEmbed from "@/components/shared/videoEmbed/VideoEmbed"
 import type { ParagraphGoVideoBundleVerticalManual as VideoBundleVerticalManualType } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 
-export type VideoBundleVerticalProps = {
+export type TVideoBundleVerticalProps = {
   works?: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"]
   title: VideoBundleVerticalManualType["goVideoTitle"]
   videoUrl: string
@@ -17,7 +17,7 @@ const VideoBundleVertical = ({
   title,
   videoUrl,
   thumbnailUrl,
-}: VideoBundleVerticalProps) => {
+}: TVideoBundleVerticalProps) => {
   return (
     <div className="bg-background-overlay">
       <div className="content-container">

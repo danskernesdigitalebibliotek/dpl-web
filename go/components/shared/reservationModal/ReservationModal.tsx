@@ -40,14 +40,14 @@ const getQueueText = (edition: RecordAvailability): string => {
   return `Der er ${edition.reservationCount} ${borrowers} i kø foran dig.`
 }
 
-type ReservationModalProps = {
+type TReservationModalProps = {
   open: boolean
   onClose: () => void
   wid: string
   pid: string
 }
 
-const ReservationModal = ({ open, onClose, wid, pid }: ReservationModalProps) => {
+const ReservationModal = ({ open, onClose, wid, pid }: TReservationModalProps) => {
   const { data } = useGetMaterialQuery({ wid }, { enabled: !!wid })
   const work = data?.work
   const manifestation = findManifestationByPid(work, pid)

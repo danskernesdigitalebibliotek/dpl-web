@@ -14,9 +14,9 @@ const meta = {
 } satisfies Meta<typeof PhysicalLoanSlider>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withServiceLayer()],
   args: {
     items: fixtureItems,
@@ -24,7 +24,7 @@ export const Default: Story = {
   },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withServiceLayer(), darkModeDecorator],
   args: {
     items: fixtureItems,
@@ -32,7 +32,7 @@ export const DefaultDarkMode: Story = {
   },
 }
 
-export const OneLoan: Story = {
+export const OneLoan: TStory = {
   decorators: [withServiceLayer()],
   args: {
     items: fixtureItems.slice(1, 2),
@@ -40,7 +40,7 @@ export const OneLoan: Story = {
   },
 }
 
-export const Empty: Story = {
+export const Empty: TStory = {
   decorators: [withServiceLayer()],
   args: {
     items: [],
@@ -49,7 +49,7 @@ export const Empty: Story = {
 }
 
 // Clicking "Forlæng lån" on a card opens the loan details modal.
-export const OpensLoanDetails: Story = {
+export const OpensLoanDetails: TStory = {
   decorators: [withServiceLayer()],
   play: async () => {
     // The modal renders to a portal, so query against document.body via

@@ -9,14 +9,14 @@ import { cyKeys } from "@/cypress/support/constants"
 import { useBiblioAdapter } from "@/hooks/useBiblioAdapter"
 import useGetV1LibraryProfile from "@/lib/rest/publizon/useGetV1LibraryProfile"
 
-export type QuotasSectionProps = {
+export type TQuotasSectionProps = {
   audioLoans: string[]
   ebookLoans: string[]
   blueLoans: string[]
   onViewAll: () => void
 }
 
-const QuotasSection = ({ audioLoans, ebookLoans, blueLoans, onViewAll }: QuotasSectionProps) => {
+const QuotasSection = ({ audioLoans, ebookLoans, blueLoans, onViewAll }: TQuotasSectionProps) => {
   const viaBiblioAdapter = useBiblioAdapter()
   // TODO(publizon-sunset): remove when the Publizon API is phased out — the
   // library profile fetch and the fallback numbers below go; the adapter's

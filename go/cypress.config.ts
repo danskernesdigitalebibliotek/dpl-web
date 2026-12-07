@@ -1,7 +1,7 @@
 import { loadEnvConfig } from "@next/env"
 import { defineConfig } from "cypress"
 
-import { ViewportType, viewports } from "./cypress/support/constants"
+import { TViewportType, viewports } from "./cypress/support/constants"
 import { e2eNodeEvents } from "./cypress/support/setupNodeEvents/index"
 
 // Load environment variables from .env.test
@@ -21,7 +21,7 @@ export default defineConfig({
       }
 
       // Get the viewport from the command line or default to mobile
-      const viewport = (config.env.viewport as ViewportType) || "desktop"
+      const viewport = (config.env.viewport as TViewportType) || "desktop"
       const viewportConfig = viewports[viewport]
 
       // Set the viewport for this run

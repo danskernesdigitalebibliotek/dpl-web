@@ -3,12 +3,12 @@ import React, { useEffect, useRef, useState } from "react"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
-interface AnimateChangeInHeightProps {
+interface TAnimateChangeInHeightProps {
   children: React.ReactNode
   className?: string
 }
 
-export const AnimateChangeInHeight: React.FC<AnimateChangeInHeightProps> = ({
+export const AnimateChangeInHeight: React.FC<TAnimateChangeInHeightProps> = ({
   children,
   className,
 }) => {

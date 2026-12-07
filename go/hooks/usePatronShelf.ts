@@ -5,19 +5,19 @@ import { useLoans, useReservations } from "@danskernesdigitalebibliotek/dpl-serv
 import useSession from "@/hooks/useSession"
 import { useGetManifestationsByFaustQuery } from "@/lib/graphql/generated/fbi/graphql"
 import {
-  type PhysicalLoanItem,
-  type ReservationItem,
+  type TPhysicalLoanItem,
+  type TReservationItem,
   buildPhysicalLoanItems,
   buildReservationItems,
   shelfRecordIds,
 } from "@/lib/helpers/helper.patron"
 import { type TSessionData } from "@/lib/session/session"
 
-type PatronShelf = {
+type TPatronShelf = {
   // Paired with FBI works — resolves records and filters out adult-only
   // materials, which the raw FBS data cannot distinguish.
-  loanItems: PhysicalLoanItem[]
-  reservationItems: ReservationItem[]
+  loanItems: TPhysicalLoanItem[]
+  reservationItems: TReservationItem[]
   // Exposed so consumers don't fetch the session a second time.
   session: TSessionData | null
   // FBS requires a library login; false for Unilogin and anonymous sessions.
@@ -31,7 +31,7 @@ type PatronShelf = {
 // is part of the react-query cache key, so copies that drift would cause
 // silent cache misses. The queries wait for the session, so sessions
 // without FBS access never fire doomed requests.
-const usePatronShelf = (): PatronShelf => {
+const usePatronShelf = (): TPatronShelf => {
   const { session, isLoading: isLoadingSession } = useSession()
   const isLibraryLogin = session?.type === "adgangsplatformen"
   const {

@@ -9,7 +9,7 @@ import { playLoan } from "@/store/player.store"
 
 import DigitalReader from "./DigitalReader"
 
-type DigitalReaderPlayerProps = {
+type TDigitalReaderPlayerProps = {
   /** The loan to open, which is also the SDK's checkout id. */
   loanId: string
   onClose: () => void
@@ -31,7 +31,7 @@ type DigitalReaderPlayerProps = {
  * mounted again. `onClose` is only called for a close the patron chose,
  * including closing that dialog.
  */
-function DigitalReaderPlayer({ loanId, onClose }: DigitalReaderPlayerProps) {
+function DigitalReaderPlayer({ loanId, onClose }: TDigitalReaderPlayerProps) {
   const { sdk, checkout } = useReaderCheckout(loanId)
   // Why the SDK is not showing the loan, while it is not. Clearing it mounts
   // the reader anew.

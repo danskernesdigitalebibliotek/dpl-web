@@ -8,7 +8,7 @@ import Icon from "@/components/shared/icon/Icon"
 import { Cover } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
-type CoverPictureProps = {
+type TCoverPictureProps = {
   covers: Cover
   className?: string
   alt: string
@@ -21,7 +21,7 @@ export const CoverPicture = ({
   withTilt = false,
   className,
   sizes = "(max-width: 500px) 110px, (max-width: 1024px) 230px, 320px",
-}: CoverPictureProps) => {
+}: TCoverPictureProps) => {
   const { width, height } = covers.large ?? {}
 
   // Contain-fit in pure CSS: the wrapper takes the image's aspect ratio and

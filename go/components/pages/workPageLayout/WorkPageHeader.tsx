@@ -14,7 +14,7 @@ import { useIsBlueTitle } from "@/components/shared/badge/BlueTitleBadge"
 import { CoverPicture } from "@/components/shared/coverPicture/CoverPicture"
 import Icon from "@/components/shared/icon/Icon"
 import MaterialTypeSelect, {
-  MaterialTypeSelectOption,
+  TMaterialTypeSelectOption,
 } from "@/components/shared/materialTypeSelect/MaterialTypeSelect"
 import PillButton from "@/components/shared/pillButton/PillButton"
 import { useRestoreFocusAfterDialog } from "@/hooks/useRestoreFocusAfterDialog"
@@ -39,7 +39,7 @@ const MotionPillButton = motion.create(PillButton)
 // description.
 const EDITION_LINE_ID = "work-page-edition"
 
-type WorkPageHeaderProps = {
+type TWorkPageHeaderProps = {
   work: WorkFullWorkPageFragment
   selectedManifestation: ManifestationWorkPageFragment
   manifestations: ManifestationWorkPageFragment[]
@@ -49,7 +49,7 @@ type WorkPageHeaderProps = {
 const getEditionLabel = (selectedManifestation: ManifestationWorkPageFragment): string =>
   selectedManifestation.edition?.publicationYear?.year?.toString() ?? "Valgt udgave"
 
-const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPageHeaderProps) => {
+const WorkPageHeader = ({ manifestations, work, selectedManifestation }: TWorkPageHeaderProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const languageCode = getManifestationLanguageCode(selectedManifestation)
@@ -65,7 +65,7 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
 
   const covers = selectedManifestation.cover
 
-  const onOptionSelect = (optionSelected: MaterialTypeSelectOption) => {
+  const onOptionSelect = (optionSelected: TMaterialTypeSelectOption) => {
     const url = resolveUrl({
       routeParams: { work: "work", wid: work.workId },
       queryParams: { type: optionSelected.code },

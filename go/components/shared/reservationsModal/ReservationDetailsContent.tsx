@@ -20,7 +20,7 @@ import { useBranchTitle } from "@/hooks/useBranchTitle"
 import { useShowSmsNotice } from "@/hooks/useShowSmsNotice"
 import { adultSiteUrl } from "@/lib/helpers/helper.adult-site"
 import { displayCreators } from "@/lib/helpers/helper.creators"
-import { type ReservationItem } from "@/lib/helpers/helper.patron"
+import { type TReservationItem } from "@/lib/helpers/helper.patron"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
 
@@ -92,7 +92,7 @@ const ExpiredPickup = () => (
 )
 
 // Picks the matching status presentation for a reservation.
-export const ReservationStatus = ({ item }: { item: ReservationItem }) => {
+export const ReservationStatus = ({ item }: { item: TReservationItem }) => {
   const { reservation, work } = item
   if (isPickupExpired(reservation)) return <ExpiredPickup />
   if (isReadyForPickup(reservation)) return <PickupInfo reservation={reservation} />
@@ -106,7 +106,7 @@ const InfoCardSkeleton = () => (
 // The "Din reservering" view: pickup place and notification details. Shared
 // by the profile reservations modal and the work page details modal; the
 // delete action is supplied by the parent through the modal footer.
-const ReservationDetailsContent = ({ item }: { item: ReservationItem }) => {
+const ReservationDetailsContent = ({ item }: { item: TReservationItem }) => {
   const { reservation, work, manifestation } = item
   const title = work.titles.full[0]
   const creators = displayCreators(work.creators, 1)

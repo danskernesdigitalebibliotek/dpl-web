@@ -8,7 +8,7 @@ import {
 import { useComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"
 
-export type VideoBundleManualProps = {
+export type TVideoBundleManualProps = {
   goVideoTitle: ParagraphGoVideoBundleManual["goVideoTitle"]
   embedVideo: {
     mediaVideotool: MediaVideotool["mediaVideotool"]
@@ -22,7 +22,7 @@ const VideoBundleManual = ({
   goVideoTitle,
   embedVideo,
   videoBundleWorkIds,
-}: VideoBundleManualProps) => {
+}: TVideoBundleManualProps) => {
   const { paragraphRef, paragraphIsInView } = useParagraphDataLazyLoading()
   const { data, isLoading } = useComplexSearchForWorkTeaserQuery(
     {

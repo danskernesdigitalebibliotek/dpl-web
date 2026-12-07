@@ -4,11 +4,11 @@ import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/gra
 
 import { CombinedWorkFactory } from "./factory-parts/works"
 
-type Params = {
+type TParams = {
   hitcount: number
 }
 
-export default Factory.define<ComplexSearchForWorkTeaserQuery, Params>(({ transientParams }) => {
+export default Factory.define<ComplexSearchForWorkTeaserQuery, TParams>(({ transientParams }) => {
   const { hitcount = 6 } = transientParams
 
   return {

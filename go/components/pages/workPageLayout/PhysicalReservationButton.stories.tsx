@@ -103,17 +103,17 @@ const meta = {
 } satisfies Meta<typeof PhysicalReservationButton>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // The dead end described in ADR-012: a shared link pinned an edition the
 // kommune cannot supply, so the pin wins over the default pick and the reader
 // is told to choose another edition rather than having their choice swapped.
-export const Unobtainable: Story = {
+export const Unobtainable: TStory = {
   decorators: [withServiceLayer(seed(buildAvailability({})))],
 }
 
 // The ordinary case, for contrast: the kommune holds it and it is on the shelf.
-export const Obtainable: Story = {
+export const Obtainable: TStory = {
   decorators: [
     withServiceLayer(
       seed(buildAvailability({ totalCopies: 3, availableCopies: 2, reservable: true }))
@@ -123,7 +123,7 @@ export const Obtainable: Story = {
 
 // Held but every copy is out. Still reservable, so the button stays a normal
 // reserve action — being lent out is not a dead end.
-export const LentOut: Story = {
+export const LentOut: TStory = {
   decorators: [
     withServiceLayer(
       seed(buildAvailability({ totalCopies: 2, reservationCount: 4, reservable: true }))

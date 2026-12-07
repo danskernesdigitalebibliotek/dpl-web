@@ -16,15 +16,15 @@ const meta = {
 } satisfies Meta<typeof LoginSheet>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => {
     return <LoginSheet {...args} />
   },
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => <LoginSheet {...args} />,
 }

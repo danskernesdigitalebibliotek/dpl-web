@@ -4,9 +4,9 @@ import goConfig from "@/lib/config/goConfig"
 
 // How urgent a loan is, derived from its due date. The single home for the
 // day-math and threshold rules; components only map `state` to presentation.
-export type DueState = "overdue" | "due-today" | "due-soon" | "neutral"
+export type TDueState = "overdue" | "due-today" | "due-soon" | "neutral"
 
-export type DueThresholds = {
+export type TDueThresholds = {
   // Days before due date where the loan warns.
   warning: number
   // Days before due date where the loan is due now / overdue.
@@ -15,8 +15,8 @@ export type DueThresholds = {
   renewalWindow: number
 }
 
-export type DueStatus = {
-  state: DueState
+export type TDueStatus = {
+  state: TDueState
   // Calendar days until due (midnight boundaries, so a loan due tomorrow is
   // 1 all day); negative once overdue, 0 = due today.
   daysUntil: number
@@ -27,7 +27,7 @@ export type DueStatus = {
 // Mirrors dpl-react's thresholds so status styling matches across platforms.
 // Reads the sync resolver values; if a resolver ever goes async, this is the
 // one place the compiler flags.
-export const getLoanThresholds = (): DueThresholds => ({
+export const getLoanThresholds = (): TDueThresholds => ({
   warning: goConfig("loans.threshold.warning"),
   danger: goConfig("loans.threshold.danger"),
   renewalWindow: goConfig("loans.renewal-window"),
@@ -44,10 +44,10 @@ export const getBiblioDueDate = (end: string) => {
 // Unparseable due dates yield NaN day counts and degrade to "neutral".
 export const dueStatus = (
   dueDate: string,
-  thresholds: DueThresholds = getLoanThresholds()
-): DueStatus => {
+  thresholds: TDueThresholds = getLoanThresholds()
+): TDueStatus => {
   const daysUntil = differenceInCalendarDays(new Date(dueDate), new Date())
-  const state: DueState =
+  const state: TDueState =
     daysUntil < thresholds.danger
       ? "overdue"
       : daysUntil === 0

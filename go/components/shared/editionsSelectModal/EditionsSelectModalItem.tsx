@@ -13,7 +13,7 @@ import Icon from "@/components/shared/icon/Icon"
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
 import { ManifestationWorkPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 
-type EditionsSelectModalItemProps = {
+type TEditionsSelectModalItemProps = {
   manifestation: ManifestationWorkPageFragment
   name: string
   checked: boolean
@@ -33,7 +33,7 @@ const EditionsSelectModalItem = ({
   onSelect,
   unavailableLabel,
   unavailableText,
-}: EditionsSelectModalItemProps) => {
+}: TEditionsSelectModalItemProps) => {
   const year = manifestation.edition?.publicationYear?.year
   // The main title the work page's heading shows, without the subtitles `full`
   // carries. `main` is empty for some records, hence the fallback.

@@ -3,11 +3,11 @@ import { Factory } from "fishery"
 import { placeholderImageUrl } from "@/cypress/factories/placeholder-image"
 import { GetMaterialQuery } from "@/lib/graphql/generated/fbi/graphql"
 
-type Params = {
+type TParams = {
   hitcount: number
 }
 
-export default Factory.define<GetMaterialQuery, Params>(() => {
+export default Factory.define<GetMaterialQuery, TParams>(() => {
   return {
     work: {
       workId: "work-of:870970-basis:136817027",

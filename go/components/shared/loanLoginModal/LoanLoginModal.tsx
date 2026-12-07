@@ -13,14 +13,14 @@ import { setLoginRedirectCookie } from "@/lib/helpers/login-redirect"
 import { createModalUrl } from "@/lib/helpers/modal-url"
 import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
 
-type LoanLoginModalProps = {
+type TLoanLoginModalProps = {
   open: boolean
   onClose: () => void
   wid: string
   pid: string
 }
 
-const LoanLoginModal = ({ open, onClose, wid, pid }: LoanLoginModalProps) => {
+const LoanLoginModal = ({ open, onClose, wid, pid }: TLoanLoginModalProps) => {
   const dplCmsConfig = useContext(DplCmsConfigContext)
   const loginUrlAdgangsplatformen = dplCmsConfig?.loginUrls?.adgangsplatformen
   const loginUrlUnilogin = dplCmsConfig?.loginUrls?.unilogin

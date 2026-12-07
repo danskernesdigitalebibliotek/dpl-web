@@ -19,13 +19,13 @@ const meta = {
 } satisfies Meta<typeof Video>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => <Video {...args}>Video</Video>,
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => <Video {...args}>Video</Video>,
 }

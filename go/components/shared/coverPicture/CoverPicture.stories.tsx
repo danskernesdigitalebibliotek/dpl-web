@@ -26,9 +26,9 @@ const meta = {
 } satisfies Meta<typeof CoverPicture>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   args: defaultArgs,
   render: args => (
     <div
@@ -39,7 +39,7 @@ export const Default: Story = {
   ),
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   args: defaultArgs,
   decorators: [darkModeDecorator],
   render: args => (
@@ -51,7 +51,7 @@ export const DarkMode: Story = {
   ),
 }
 
-export const WithTilt: Story = {
+export const WithTilt: TStory = {
   args: { ...defaultArgs, withTilt: true },
   render: args => (
     <div
@@ -62,7 +62,7 @@ export const WithTilt: Story = {
   ),
 }
 
-export const WithTiltDarkMode: Story = {
+export const WithTiltDarkMode: TStory = {
   args: { ...defaultArgs, withTilt: true },
   decorators: [darkModeDecorator],
   render: args => (
@@ -74,7 +74,7 @@ export const WithTiltDarkMode: Story = {
   ),
 }
 
-export const WithoutCover: Story = {
+export const WithoutCover: TStory = {
   args: { ...defaultArgs, covers: {} },
   render: args => (
     <div
@@ -85,7 +85,7 @@ export const WithoutCover: Story = {
   ),
 }
 
-export const WithoutCoverDarkMode: Story = {
+export const WithoutCoverDarkMode: TStory = {
   args: { ...defaultArgs, covers: {} },
   decorators: [darkModeDecorator],
   render: args => (

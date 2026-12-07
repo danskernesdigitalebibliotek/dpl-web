@@ -12,7 +12,7 @@ import { cn } from "@/lib/helpers/helper.cn"
 import { dueStatus } from "@/lib/helpers/helper.due-status"
 import { openModal } from "@/store/modal.store"
 
-export type PhysicalLoanCardProps = {
+export type TPhysicalLoanCardProps = {
   loan: Loan
   manifestation: ManifestationSearchPageTeaserFragment
   title: string
@@ -35,7 +35,7 @@ const PhysicalLoanCard = ({
   workId,
   creators,
   className,
-}: PhysicalLoanCardProps) => {
+}: TPhysicalLoanCardProps) => {
   const { state, daysUntil } = dueStatus(loan.dueDate)
   // An unparseable due date degrades to NaN day counts — skip the status
   // rather than render "om NaN dage".

@@ -12,7 +12,7 @@ import { formatAmount } from "@/lib/helpers/helper.fees"
 // Data props — `open`/`onClose` come from the DynamicModal host. Both values
 // cover compensation-type fees only (lost/damaged materials) — overdue fees
 // are explained by FeesModal instead.
-export type CompensationModalProps = {
+export type TCompensationModalProps = {
   // Materials the compensation covers — FBS doesn't say whether they were
   // lost, damaged or billed after long overdue.
   compensationMaterialCount: number
@@ -26,7 +26,7 @@ const CompensationModal = ({
   onClose,
   compensationMaterialCount,
   compensationTotal,
-}: CompensationModalProps & { open: boolean; onClose: () => void }) => (
+}: TCompensationModalProps & { open: boolean; onClose: () => void }) => (
   <ResponsiveDialog open={open} onClose={onClose} title="Erstatning">
     <div data-cy={cyKeys["compensation-modal"]} className="w-full justify-center space-y-8">
       <div className="mx-auto max-w-prose space-y-4 text-center">

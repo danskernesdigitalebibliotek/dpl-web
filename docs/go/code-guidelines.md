@@ -63,7 +63,7 @@ English: identifiers, ids, constants and test names.
 When creating a custom type, please write a `T` before the name of the type,
 e.g. `TWorkCardProps`. The prefix marks the types we define ourselves, so they
 are easy to tell apart from the generated ones (GraphQL codegen, orval) and
-from values. Older code without the prefix is not the rule.
+from values.
 
 To add a custom type, create a new file in the `lib/types` directory and define
 your types using TypeScript's `type` or `interface` keywords.

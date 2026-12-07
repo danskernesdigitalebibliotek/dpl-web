@@ -9,14 +9,14 @@ import type {
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 
-export type VideoBundleProps = {
+export type TVideoBundleProps = {
   works?: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"]
   title: VideoBundleAutomaticType["goVideoTitle"] | VideoBundleManualType["goVideoTitle"]
   videoUrl: string
   thumbnailUrl?: string | null
 }
 
-const VideoBundle = ({ works, title, videoUrl, thumbnailUrl }: VideoBundleProps) => {
+const VideoBundle = ({ works, title, videoUrl, thumbnailUrl }: TVideoBundleProps) => {
   return (
     <div className="bg-background-overlay" data-cy={cyKeys["video-bundle"]}>
       <div className="content-container">

@@ -4,11 +4,11 @@ import React, { Component, ReactNode, createRef } from "react"
 
 import ErrorPageLayout from "@/components/pages/errorPageLayout/ErrorPageLayout"
 
-interface GlobalErrorState {
+interface TGlobalErrorState {
   hasError: boolean
 }
 
-interface GlobalErrorProps {
+interface TGlobalErrorProps {
   children?: ReactNode
 }
 
@@ -17,7 +17,7 @@ interface GlobalErrorProps {
 // - https://nextjs.org/docs/app/api-reference/file-conventions/error#graceful-error-recovery-with-a-custom-error-boundary
 // - https://medium.com/@kaiqueperezz/handling-errors-in-the-frontend-with-next-js-improving-ux-and-avoiding-surprises-3970d3f88821
 
-class GlobalErrorBoundary extends Component<GlobalErrorProps, GlobalErrorState> {
+class GlobalErrorBoundary extends Component<TGlobalErrorProps, TGlobalErrorState> {
   contentRef: React.RefObject<HTMLDivElement>
 
   constructor(props: Record<string, unknown>) {

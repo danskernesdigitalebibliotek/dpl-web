@@ -1,9 +1,9 @@
 import { getIconNameFromMaterialType } from "@/components/pages/workPageLayout/helper"
 import { ManifestationSearchPageTeaserFragment } from "@/lib/graphql/generated/fbi/graphql"
-import { MaterialTypeIconNamesType } from "@/lib/types/icons"
+import { TMaterialTypeIconNamesType } from "@/lib/types/icons"
 
 export type TWorkCardMaterialType = {
-  iconName: MaterialTypeIconNamesType
+  iconName: TMaterialTypeIconNamesType
   isCostFree: boolean
 }
 
@@ -13,7 +13,7 @@ export const getWorkCardMaterialTypes = (
   manifestations: ManifestationSearchPageTeaserFragment[],
   isCostFree: (index: number) => boolean
 ): TWorkCardMaterialType[] => {
-  const materialTypes = new Map<MaterialTypeIconNamesType, boolean>()
+  const materialTypes = new Map<TMaterialTypeIconNamesType, boolean>()
 
   manifestations.forEach((manifestation, index) => {
     const materialType = manifestation.materialTypes.at(0)?.materialTypeSpecific.code

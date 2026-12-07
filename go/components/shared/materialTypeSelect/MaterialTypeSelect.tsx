@@ -11,19 +11,19 @@ import PillButton from "../pillButton/PillButton"
 // Animates the press and the slide between options.
 const MotionPillButton = motion.create(PillButton)
 
-export type MaterialTypeSelectOption = {
+export type TMaterialTypeSelectOption = {
   code: string
   display: string
 }
 
-export type MaterialTypeSelectProps = {
-  options: MaterialTypeSelectOption[]
+export type TMaterialTypeSelectProps = {
+  options: TMaterialTypeSelectOption[]
   selected: string
-  onOptionSelect: (option: MaterialTypeSelectOption) => void
+  onOptionSelect: (option: TMaterialTypeSelectOption) => void
 }
 
 // The caller decides what is selected; the pill follows it.
-const MaterialTypeSelect = ({ options, selected, onOptionSelect }: MaterialTypeSelectProps) => {
+const MaterialTypeSelect = ({ options, selected, onOptionSelect }: TMaterialTypeSelectProps) => {
   return (
     <div className="flex flex-row flex-wrap items-center justify-center gap-2">
       {options.map(option => {

@@ -37,9 +37,9 @@ const meta = {
 } satisfies Meta<typeof ManifestationCover>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => (
     <div className="w-40 p-10">
       <ManifestationCover {...args} />
@@ -48,7 +48,7 @@ export const Default: Story = {
 }
 
 // The icon-edge behaviour across the ratios covers actually come in.
-export const AspectRatios: Story = {
+export const AspectRatios: TStory = {
   render: args => (
     <div className="flex items-end gap-10 p-10">
       {(Object.keys(covers) as Array<keyof typeof covers>).map(ratio => (
@@ -63,7 +63,7 @@ export const AspectRatios: Story = {
 }
 
 // Cost-free digital materials get the "GRATIS" tag on the icon.
-export const CostFree: Story = {
+export const CostFree: TStory = {
   args: { iconName: "ebook", costFree: true },
   render: args => (
     <div className="w-40 p-10">
@@ -72,7 +72,7 @@ export const CostFree: Story = {
   ),
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => (
     <div className="w-40 p-10">

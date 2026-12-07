@@ -1,8 +1,8 @@
 import { Factory } from "fishery"
 
-import { Work } from "./works"
+import { TWork } from "./works"
 
-type TIdentifier = Work["manifestations"]["all"][0]["identifiers"][0]
+type TIdentifier = TWork["manifestations"]["all"][0]["identifiers"][0]
 
 export const identifierFactory = Factory.define<string>(transientParams => {
   const { sequence = 0 } = transientParams

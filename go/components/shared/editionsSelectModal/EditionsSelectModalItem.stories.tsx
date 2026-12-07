@@ -37,7 +37,7 @@ const meta = {
 } satisfies Meta<typeof EditionsSelectModalItem>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // The grid the modal itself renders, showing the cards as a row.
 const Grid = () => {
@@ -59,12 +59,12 @@ const Grid = () => {
   )
 }
 
-export const Default: Story = {
+export const Default: TStory = {
   render: () => <Grid />,
 }
 
 // A single card, for looking at the detail rows on their own.
-export const Single: Story = {
+export const Single: TStory = {
   render: () => (
     <div className="bg-background w-60 p-8">
       <EditionsSelectModalItem
@@ -78,7 +78,7 @@ export const Single: Story = {
 }
 
 // An edition that cannot be borrowed right now still renders its status.
-export const Unavailable: Story = {
+export const Unavailable: TStory = {
   render: () => (
     <div className="bg-background w-60 p-8">
       <EditionsSelectModalItem
@@ -95,7 +95,7 @@ export const Unavailable: Story = {
 
 // Six cards over two rows, the first carrying a long publisher and a status
 // label: each row sizes to its own tallest card.
-export const Rows: Story = {
+export const Rows: TStory = {
   render: () => (
     <div className="bg-background max-w-3xl p-8">
       <div className="grid auto-rows-auto grid-cols-3 gap-x-[2%] gap-y-7">
@@ -135,7 +135,7 @@ export const Rows: Story = {
 }
 
 // The modal's own wrapper classes, for the breakpoint behaviour.
-export const ModalGrid: Story = {
+export const ModalGrid: TStory = {
   render: () => (
     <div className="bg-background px-grid-edge py-6 lg:px-10">
       <div
@@ -157,7 +157,7 @@ export const ModalGrid: Story = {
 
 // Row 1 holds one very tall card (a long publisher plus a status label) and two
 // short ones; row 2 is uniformly short and stays short.
-export const UnevenRows: Story = {
+export const UnevenRows: TStory = {
   render: () => {
     const tall = buildEdition({
       pid: "tall",
@@ -197,7 +197,7 @@ export const UnevenRows: Story = {
 
 // An audiobook row as the data arrives: one edition with a running time, one
 // with none, one with no publisher.
-export const AudiobookRow: Story = {
+export const AudiobookRow: TStory = {
   render: () => {
     const audio = (pid: string, overrides: Partial<ManifestationWorkPageFragment> = {}) =>
       buildEdition({
@@ -244,7 +244,7 @@ export const AudiobookRow: Story = {
   },
 }
 
-export const Skeleton: Story = {
+export const Skeleton: TStory = {
   render: () => (
     <div className="bg-background max-w-3xl p-8">
       <div className="grid auto-rows-auto grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3">
@@ -256,7 +256,7 @@ export const Skeleton: Story = {
   ),
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: () => <Grid />,
 }

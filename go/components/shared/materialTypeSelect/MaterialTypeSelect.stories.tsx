@@ -23,24 +23,24 @@ const meta = {
 } satisfies Meta<typeof MaterialTypeSelect>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: TStory = {}
 
-export const AudioBookSelected: Story = {
+export const AudioBookSelected: TStory = {
   args: {
     selected: "AUDIO_BOOK_ONLINE",
   },
 }
 
-export const SingleOption: Story = {
+export const SingleOption: TStory = {
   args: {
     options: [{ code: "EBOOK", display: "E-bog" }],
     selected: "EBOOK",
   },
 }
 
-export const ManyOptions: Story = {
+export const ManyOptions: TStory = {
   args: {
     options: [
       { code: "EBOOK", display: "E-bog" },
@@ -54,6 +54,6 @@ export const ManyOptions: Story = {
   },
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   decorators: [darkModeDecorator],
 }

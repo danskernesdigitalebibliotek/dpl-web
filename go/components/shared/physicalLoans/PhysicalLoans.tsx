@@ -9,11 +9,11 @@ import PhysicalLoansUniloginTeaser from "@/components/shared/physicalLoans/Physi
 import usePatronShelf from "@/hooks/usePatronShelf"
 import { cn } from "@/lib/helpers/helper.cn"
 
-export type PhysicalLoansProps = {
+export type TPhysicalLoansProps = {
   className?: string
 }
 
-const PhysicalLoans = ({ className }: PhysicalLoansProps) => {
+const PhysicalLoans = ({ className }: TPhysicalLoansProps) => {
   const { session, loanItems, reservationItems, isLibraryLogin, isLoading, isError } =
     usePatronShelf()
 

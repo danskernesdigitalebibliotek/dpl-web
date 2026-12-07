@@ -18,12 +18,12 @@ import {
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 
-type MaterialSliderProps = {
+type TMaterialSliderProps = {
   works?: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"]
   title: ParagraphGoMaterialSliderAutomatic["title"] | ParagraphGoMaterialSliderManual["title"]
 }
 
-const MaterialSlider = ({ works, title }: MaterialSliderProps) => {
+const MaterialSlider = ({ works, title }: TMaterialSliderProps) => {
   const [sliderRef, internalSlider] = useKeenSlider(defaultSliderOptions, [WheelControls])
   const [reachedStart, setReachStart] = useState(true)
   const [reachedEnd, setReachEnd] = useState(true)

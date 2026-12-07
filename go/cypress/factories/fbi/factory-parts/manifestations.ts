@@ -6,11 +6,11 @@ import {
   eBookManifestationIdentifierFactory,
 } from "./identifier"
 import { materialTypeAudioBookFactory, materialTypeEbookFactory } from "./materials"
-import { Work } from "./works"
+import { TWork } from "./works"
 
-type Manifestation = Work["manifestations"]["all"][0]
+type TManifestation = TWork["manifestations"]["all"][0]
 
-export const eBookManifestationFactory = Factory.define<Manifestation>(() => ({
+export const eBookManifestationFactory = Factory.define<TManifestation>(() => ({
   accessTypes: [
     {
       code: "ONLINE",
@@ -49,7 +49,7 @@ export const eBookManifestationFactory = Factory.define<Manifestation>(() => ({
   },
 }))
 
-export const audioBookManifestationFactory = Factory.define<Manifestation>(() => ({
+export const audioBookManifestationFactory = Factory.define<TManifestation>(() => ({
   accessTypes: [
     {
       code: "ONLINE",
@@ -75,6 +75,6 @@ export const audioBookManifestationFactory = Factory.define<Manifestation>(() =>
   },
 }))
 
-export const manifestationContributorFactory = Factory.define<Manifestation["contributors"][0]>(
+export const manifestationContributorFactory = Factory.define<TManifestation["contributors"][0]>(
   ({ sequence }) => ({ display: `Contributor ${sequence}`, roles: [] })
 )

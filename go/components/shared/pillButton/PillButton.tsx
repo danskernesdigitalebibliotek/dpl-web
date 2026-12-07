@@ -2,14 +2,14 @@ import React, { ButtonHTMLAttributes, forwardRef } from "react"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
-export type PillButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type TPillButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: React.ReactNode
   classNames?: string
 }
 
 // The pill shape on its own: no state, no animation. Callers wrap it in
 // motion() to move it and pass selected colours through classNames.
-const PillButton = forwardRef<HTMLButtonElement, PillButtonProps>(
+const PillButton = forwardRef<HTMLButtonElement, TPillButtonProps>(
   ({ children, classNames, type = "button", ...restProps }, ref) => {
     return (
       <button

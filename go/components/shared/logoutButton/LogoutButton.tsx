@@ -6,14 +6,14 @@ import { useState } from "react"
 import { Button } from "@/components/shared/button/Button"
 import { cyKeys } from "@/cypress/support/constants"
 
-type LogoutButtonProps = {
+type TLogoutButtonProps = {
   onClick?: () => void
 }
 
 // Rendered by the profile page, which already resolved the session
 // server-side — no client session lookup needed. The loading state covers
 // the logout round trip and guards against double clicks.
-const LogoutButton = ({ onClick }: LogoutButtonProps) => {
+const LogoutButton = ({ onClick }: TLogoutButtonProps) => {
   const router = useRouter()
   const [isLoggingOut, setIsLoggingOut] = useState(false)
 

@@ -8,12 +8,12 @@ import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"
 
 import MaterialSlider, { MaterialSliderSkeleton } from "./MaterialSlider"
 
-type MaterialSliderManual = {
+type TMaterialSliderManual = {
   titleOptional: ParagraphGoMaterialSliderManual["title"]
   materialSliderWorkIds: ParagraphGoMaterialSliderManual["materialSliderWorkIds"]
 }
 
-const MaterialSliderManual = ({ titleOptional, materialSliderWorkIds }: MaterialSliderManual) => {
+const TMaterialSliderManual = ({ titleOptional, materialSliderWorkIds }: TMaterialSliderManual) => {
   const { paragraphRef, paragraphIsInView } = useParagraphDataLazyLoading()
   const { data, isLoading } = useComplexSearchForWorkTeaserQuery(
     {
@@ -34,4 +34,4 @@ const MaterialSliderManual = ({ titleOptional, materialSliderWorkIds }: Material
   )
 }
 
-export default MaterialSliderManual
+export default TMaterialSliderManual

@@ -6,7 +6,7 @@ import { Button } from "@/components/shared/button/Button"
 import Icon from "@/components/shared/icon/Icon"
 import { cn } from "@/lib/helpers/helper.cn"
 
-type LoginPanelProps = {
+type TLoginPanelProps = {
   heading: string
   ariaLabel: string
   onLogin: () => void
@@ -26,7 +26,7 @@ const LoginPanel = ({
   description,
   className,
   dataCy,
-}: LoginPanelProps) => {
+}: TLoginPanelProps) => {
   return (
     <div
       className={cn(

@@ -2,7 +2,7 @@ import Image from "next/image"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
-export type VideoEmbedProps = {
+export type TVideoEmbedProps = {
   videoUrl: string
   thumbnailUrl?: string | null
   title?: string | null
@@ -20,7 +20,7 @@ const aspectConfig = {
   },
 } as const
 
-const VideoEmbed = ({ videoUrl, thumbnailUrl, title, aspect }: VideoEmbedProps) => {
+const VideoEmbed = ({ videoUrl, thumbnailUrl, title, aspect }: TVideoEmbedProps) => {
   const label = title || "Video"
   const { className, sizes } = aspectConfig[aspect]
 

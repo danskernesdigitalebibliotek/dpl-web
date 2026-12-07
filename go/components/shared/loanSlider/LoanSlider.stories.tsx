@@ -18,9 +18,9 @@ const meta = {
 } satisfies Meta<typeof LoanSlider>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: {
     works: fixtureWorks,
@@ -28,7 +28,7 @@ export const Default: Story = {
   },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withQueryClient(seedClient()), darkModeDecorator],
   args: {
     works: fixtureWorks,
@@ -36,7 +36,7 @@ export const DefaultDarkMode: Story = {
   },
 }
 
-export const OneLoan: Story = {
+export const OneLoan: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: {
     works: fixtureWorks.slice(0, 1),
@@ -46,7 +46,7 @@ export const OneLoan: Story = {
 
 // A cost-free ("BLÅ") title whose loan is running out: the orange warning
 // label and the BLÅ badge render together on the same card.
-export const ExpiringBlueTitle: Story = {
+export const ExpiringBlueTitle: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: {
     works: fixtureWorks.slice(4, 5),
@@ -58,7 +58,7 @@ export const ExpiringBlueTitle: Story = {
 // loans side by side — Publizon loans keep their cards until they expire.
 // TODO(publizon-sunset): remove when the Publizon API is phased out — see
 // the matching story in DigitalLoansModal.stories.tsx.
-export const MergedWithBiblioLoans: Story = {
+export const MergedWithBiblioLoans: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: {
     works: fixtureMergedWorks,
@@ -69,7 +69,7 @@ export const MergedWithBiblioLoans: Story = {
 
 // "Vis alle" in the overview opens the digital loans modal with one row per
 // loan: cover, title, author and expiry status.
-export const ViewAllModal: Story = {
+export const ViewAllModal: TStory = {
   decorators: [withQueryClient(seedClient())],
   play: async () => {
     // The modal renders to a portal, so query document.body via screen.
@@ -84,7 +84,7 @@ export const ViewAllModal: Story = {
   },
 }
 
-export const Empty: Story = {
+export const Empty: TStory = {
   decorators: [withQueryClient(seedClient({ loans: [] }))],
   args: {
     works: [],
