@@ -21,7 +21,6 @@ use Drupal\Core\TypedData\DataDefinition;
  * @FieldType(
  *   id = "dpl_fbi_work_id",
  *   label = @Translation("Work ID"),
- *   category = "general",
  *   default_widget = "string_textfield",
  *   default_formatter = "string",
  * )
