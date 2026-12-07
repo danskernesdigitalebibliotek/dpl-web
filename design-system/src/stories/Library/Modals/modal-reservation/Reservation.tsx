@@ -1,7 +1,7 @@
 import ReservationError from "../../reservation/ReservationError";
 import ReservationForm from "../../reservation/ReservationForm";
 import ReservationHeader from "../../reservation/ReservationHeader";
-import ReservationSucces from "../../reservation/ReservationSucces";
+import ReservationSuccess from "../../reservation/ReservationSuccess";
 import Modal from "../Modal";
 
 interface ReservationProps {
@@ -30,7 +30,7 @@ const Reservation = ({
   if (state === "success")
     return (
       <Modal shownModal classNames="modal--reservation">
-        <ReservationSucces showRecommendations={showRecommendations} />
+        <ReservationSuccess showRecommendations={showRecommendations} />
       </Modal>
     );
   if (state === "error")

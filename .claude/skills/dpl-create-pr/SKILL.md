@@ -17,10 +17,9 @@ produce are always **English**.
 
 ## Rules
 
-**Title** — the convention is in
-[Pull requests](../../../docs/README.md#pull-requests) in the docs README. Read
-it before writing the title. The rule below is about *how* to find the ticket
-key:
+**Title**
+- Start with the Jira ticket key, then a concise English summary of the change:
+  `DDF-410: Sort same-year editions by edition number`.
 - Derive the ticket key primarily from the **branch name**: the leading
   `<PROJECT>-<NUMBER>` token, optionally after a `prefix/`, matched
   case-insensitively and upper-cased —
@@ -30,6 +29,8 @@ key:
   "Link to issue" body if the branch has no such token. **Never invent one.** If no
   key can be found anywhere, write the title without a key and tell the user so
   they can add it.
+- Describe the change, not the file. Imperative, first letter upper-case after
+  the colon, no trailing period. Keep it short.
 
 **Body** — the repo's PR template, `.github/PULL_REQUEST_TEMPLATE.md`, is the
 source of truth for *which* sections the body has and what goes in each. Read
