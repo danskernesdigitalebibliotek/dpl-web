@@ -56,6 +56,20 @@ class GoLinkboxParagraph extends Paragraph {
   }
 
   /**
+   * Get the URL of the link if it points to an external site.
+   */
+  public function getExternalUrl(): ?string {
+    if (!$this->hasField('field_go_link_paragraph') || $this->get('field_go_link_paragraph')->isEmpty()) {
+      return NULL;
+    }
+
+    $linkParagraphs = $this->get('field_go_link_paragraph')->referencedEntities();
+    $linkParagraph = $linkParagraphs[0] ?? NULL;
+
+    return $linkParagraph instanceof GoLinkParagraph ? $linkParagraph->getExternalUrl() : NULL;
+  }
+
+  /**
    * Get the link title.
    */
   public function getLinkTitle(): ?String {

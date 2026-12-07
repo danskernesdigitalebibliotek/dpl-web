@@ -11,6 +11,7 @@ export default {
   getDashboardRecommendationSource: serviceUrlKeys.fbiLocal,
   getDashboardRecommendationSourceByIsbn: serviceUrlKeys.fbiLocal,
   getDashboardRecommendations: serviceUrlKeys.fbiLocal,
+  getDigitalReservationRecommendations: serviceUrlKeys.fbiLocal,
   getMaterial: serviceUrlKeys.fbiLocal,
   getRelatedWorks: serviceUrlKeys.fbiLocal,
   recommendFromFaust: serviceUrlKeys.fbiLocal,

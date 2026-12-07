@@ -2,23 +2,23 @@ import { Button } from "../Buttons/button/Button";
 import { MaterialGrid } from "../material-grid/MaterialGrid";
 import MaterialGridData from "../material-grid/MaterialGridData";
 
-interface ReservationSuccesProps {
+interface ReservationSuccessProps {
   showRecommendations?: boolean;
 }
 
-const ReservationSucces = ({
+const ReservationSuccess = ({
   showRecommendations = true,
-}: ReservationSuccesProps) => {
+}: ReservationSuccessProps) => {
   return (
     <section className="reservation-modal reservation-success">
       <div className="reservation-success__text-section">
-        <h2 className="text-header-h3 pb-32 text-section__title">
+        <h2 className="text-header-h3 text-section__title">
           &quot;Audrey Hepburn&quot; er reserveret til dig
         </h2>
-        <p className="reservation-success__text pb-16">
+        <p className="reservation-success__text">
           Du står nummer 1 i køen. Der er 3 eksemplarer hjemme.
         </p>
-        <p className="reservation-success__text pb-48">
+        <p className="reservation-success__text">
           Materialet er hjemme, og du får besked så snart det ligger klar til
           dig - afhentning på Københavns Hovedbibliotek.
         </p>
@@ -48,4 +48,4 @@ const ReservationSucces = ({
   );
 };
 
-export default ReservationSucces;
+export default ReservationSuccess;

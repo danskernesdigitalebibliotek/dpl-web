@@ -82,7 +82,7 @@ $_menu_animation_delay: 0.2s;
   padding: var(--sidebar-padding);
   display: grid;
   grid-template-columns: max-content 1fr;
-  grid-gap: $s-md;
+  gap: $s-md;
   height: 100%;
   opacity: 0;
   transform: translateX(-100%);
@@ -140,7 +140,7 @@ html:has(.header-sidebar-nav:modal) {
 
   .header-sidebar-nav__menu-wrapper {
     max-width: 375px;
-    grid-gap: $s-lg;
+    gap: $s-lg;
   }
 
   .header-sidebar-nav__menu-items {
