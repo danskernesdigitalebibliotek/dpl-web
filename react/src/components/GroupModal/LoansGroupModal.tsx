@@ -1,4 +1,4 @@
-import React, { ReactNode, useState, useEffect, FC, useCallback } from "react";
+import React, { ReactNode, useState, FC, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
@@ -57,7 +57,15 @@ const LoansGroupModal: FC<LoansGroupModalProps> = ({
   const queryClient = useQueryClient();
   const modalIdUsed = createLoanModalId(dueDate, dueDateModal, allLoansId);
   const renewableMaterials = getAmountOfRenewableLoans(loansModal);
-  const [materialsToRenew, setMaterialsToRenew] = useState<ListType[]>([]);
+  // Every renewable loan is selected again whenever a new list is passed in.
+  const [materialsToRenew, setMaterialsToRenew] = useState<ListType[]>(() =>
+    getRenewableMaterials(loansModal)
+  );
+  const [prevLoansModal, setPrevLoansModal] = useState(loansModal);
+  if (loansModal !== prevLoansModal) {
+    setPrevLoansModal(loansModal);
+    setMaterialsToRenew(getRenewableMaterials(loansModal));
+  }
   const [renewingResponse, setRenewingResponse] = useState<
     RenewedLoanV2[] | null
   >(null);
@@ -111,10 +119,6 @@ const LoansGroupModal: FC<LoansGroupModalProps> = ({
     // We only want to track if the user actually renews any loans.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [renew]);
-
-  useEffect(() => {
-    setMaterialsToRenew(getRenewableMaterials(loansModal));
-  }, [loansModal]);
 
   const selectMaterials = (materialIds: ListType[]) => {
     setMaterialsToRenew(materialIds);

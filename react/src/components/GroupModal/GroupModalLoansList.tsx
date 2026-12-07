@@ -1,4 +1,4 @@
-import React, { FC, useState, useEffect, useMemo } from "react";
+import React, { FC, useMemo } from "react";
 import SelectableMaterial from "../../apps/loan-list/materials/selectable-material/selectable-material";
 import { useText } from "../../core/utils/text";
 import { isLoanType, LoanType } from "../../core/utils/types/loan-type";
@@ -25,22 +25,17 @@ const GroupModalLoansList: FC<GroupModalLoansListProps> = ({
   selectMaterials,
   pageSize
 }) => {
-  // Memoize groupedMaterials to prevent unnecessary re-computations
-  // Because groupedMaterials is a dependency of the useEffect hook
   const groupedMaterials = useMemo(
     () => sortLoansByIsRenewableThenDueDate(materials),
     [materials]
   );
   const t = useText();
-  const [displayedMaterials, setDisplayedMaterials] = useState<LoanType[]>([]);
   const { itemsShown, PagerComponent, firstInNewPage } = usePager({
     hitcount: groupedMaterials.length,
     pageSize
   });
 
-  useEffect(() => {
-    setDisplayedMaterials([...groupedMaterials].splice(0, itemsShown));
-  }, [itemsShown, groupedMaterials]);
+  const displayedMaterials = groupedMaterials.slice(0, itemsShown);
 
   const onMaterialChecked = (item: ListType) => {
     const selectedMaterialsCopy = [...selectedMaterials];

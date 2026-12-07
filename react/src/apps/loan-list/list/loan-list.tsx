@@ -1,4 +1,4 @@
-import React, { useEffect, useState, FC, useCallback } from "react";
+import React, { useState, FC, useCallback } from "react";
 import { useSelector } from "react-redux";
 import {
   getAmountOfRenewableLoans,
@@ -49,14 +49,30 @@ interface LoanListProps {
   pageSize: number;
 }
 
+// Loan details and due date modals can be opened by a link to the page.
+const getModalFromUrl = () => {
+  const modalUrlParam = getUrlQueryParam("modal");
+  const loanDetails = getModalIds().loanDetails as string;
+  return {
+    loanId:
+      modalUrlParam && modalUrlParam.includes(loanDetails)
+        ? getDetailsModalId(modalUrlParam, loanDetails)
+        : "",
+    dueDate:
+      modalUrlParam && containsDueDateModalQueryParam(modalUrlParam)
+        ? dateFromDueDateModalQueryParam(modalUrlParam)
+        : undefined
+  };
+};
+
 const LoanList: FC<LoanListProps> = ({ pageSize }) => {
   const { modalIds } = useSelector((s: ModalIdsProps) => s.modal);
   const { open } = useModalButtonHandler();
-  const { loanDetails, allLoansId, dueDateModal } = getModalIds();
+  const { allLoansId, dueDateModal } = getModalIds();
   const t = useText();
   const [view, setView] = useState<ListView>("list");
-  const [dueDate, setDueDate] = useState<string | null>(null);
-  const [modalLoan, setModalLoan] = useState<LoanType | null>(null);
+  const [selectedDueDate, setSelectedDueDate] = useState<string | null>(null);
+  const [selectedLoan, setSelectedLoan] = useState<LoanType | null>(null);
   const {
     all: { isLoading },
     fbs: { loans: fbsLoans, isLoading: isLoadingFbs },
@@ -65,9 +81,22 @@ const LoanList: FC<LoanListProps> = ({ pageSize }) => {
   const loansPhysical = sortByDueDate(fbsLoans);
   const loansDigital = sortByDueDate(digitalLoans);
   const stackedMaterialsDueDatesFbs = getDueDatesLoan(loansPhysical);
+  // A modal opened from the URL takes precedence over the one last clicked.
+  const modalFromUrl = getModalFromUrl();
+  const loanFromUrl = modalFromUrl.loanId
+    ? [
+        ...getFromListByKey(loansPhysical, "loanId", modalFromUrl.loanId),
+        ...getFromListByKey(loansDigital, "identifier", modalFromUrl.loanId)
+      ]
+        .filter(isLoanType)
+        .at(0)
+    : undefined;
+  const modalLoan = loanFromUrl ?? selectedLoan;
+  const dueDate =
+    modalFromUrl.dueDate !== undefined ? modalFromUrl.dueDate : selectedDueDate;
   const openLoanDetailsModal = useCallback(
     (loan: LoanType) => {
-      setModalLoan(loan);
+      setSelectedLoan(loan);
       open(loanDetailsModalId(loan));
     },
     [open]
@@ -75,44 +104,16 @@ const LoanList: FC<LoanListProps> = ({ pageSize }) => {
 
   const openDueDateModal = useCallback(
     (dueDateInput: string) => {
-      setDueDate(dueDateInput);
+      setSelectedDueDate(dueDateInput);
       open(constructModalId(dueDateModal as string, [dueDateInput]));
     },
     [dueDateModal, open]
   );
 
   const openRenewLoansModal = useCallback(() => {
-    setDueDate(null);
+    setSelectedDueDate(null);
     open(allLoansId as string);
   }, [allLoansId, open]);
-
-  useEffect(() => {
-    const modalUrlParam = getUrlQueryParam("modal");
-    // if there is a loan details query param, loan details modal should be opened
-    const loanDetailsString = loanDetails as string;
-    if (modalUrlParam && modalUrlParam.includes(loanDetails as string)) {
-      const loanIdFromModalId = getDetailsModalId(
-        modalUrlParam,
-        loanDetailsString
-      );
-      if (loanIdFromModalId && loansPhysical) {
-        const loans = [
-          ...getFromListByKey(loansPhysical, "loanId", loanIdFromModalId),
-          ...getFromListByKey(loansDigital, "identifier", loanIdFromModalId)
-        ];
-        const loan = loans.filter(isLoanType).at(0);
-        if (loan) {
-          setModalLoan(loan);
-        }
-      }
-    }
-
-    // If there is a query param with the due date, a modal should be opened
-    if (modalUrlParam && containsDueDateModalQueryParam(modalUrlParam)) {
-      const dateFromQueryParam = dateFromDueDateModalQueryParam(modalUrlParam);
-      setDueDate(dateFromQueryParam);
-    }
-  }, [loansPhysical, loansDigital, loanDetails, openDueDateModal]);
 
   // Coming back to a loan (see DigitalLoanCard) waits for both lists: physical
   // loans render above the digital ones and would push the loan away.

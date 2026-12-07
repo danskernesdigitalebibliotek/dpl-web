@@ -1,4 +1,4 @@
-import React, { FC, useEffect, ReactNode, useState } from "react";
+import React, { FC, ReactNode } from "react";
 import { ListView } from "../../../core/utils/types/list-view";
 import { LoanType } from "../../../core/utils/types/loan-type";
 import EmptyList from "../../../components/empty-list/empty-list";
@@ -28,7 +28,6 @@ const List: FC<ListProps> = ({
   openDueDateModal,
   children
 }) => {
-  const [displayedLoans, setDisplayedLoans] = useState<LoanType[]>([]);
   // So, this is necessary due to the stacked items
   // Where, in the ui it shows 5 stacked items, and
   // those items accumulated is 34 items - which means
@@ -44,14 +43,10 @@ const List: FC<ListProps> = ({
     overrideItemsShown: view === "list" ? undefined : overrideItemsShown
   });
 
-  useEffect(() => {
-    if (view === "list") {
-      setDisplayedLoans(getListItems(loans, itemsShown) as LoanType[]);
-    } else {
-      const stackedLoans = getStackedItems(view, loans, itemsShown, dueDates);
-      setDisplayedLoans([...stackedLoans]);
-    }
-  }, [dueDates, loans, itemsShown, view]);
+  const displayedLoans =
+    view === "list"
+      ? (getListItems(loans, itemsShown) as LoanType[])
+      : getStackedItems(view, loans, itemsShown, dueDates);
 
   return (
     <>
