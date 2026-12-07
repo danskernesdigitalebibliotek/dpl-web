@@ -16,7 +16,6 @@ use Drupal\Core\TypedData\DataDefinition;
  * @FieldType(
  *   id = "dpl_fbi_cql_search",
  *   label = @Translation("CQL Search"),
- *   category = "general",
  *   default_widget = "dpl_fbi_cql_search",
  *   default_formatter = "string",
  * )
