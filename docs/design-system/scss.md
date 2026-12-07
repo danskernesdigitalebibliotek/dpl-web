@@ -25,13 +25,13 @@ exist on an element without also having `.counter__title`.
 
 ## Mixins, placeholder and variables
 
-Shared tooling is saved in [src/styles/scss/tools](../src/styles/scss/tools),
+Shared tooling is saved in [src/styles/scss/tools](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/design-system/src/styles/scss/tools),
 NOT in individual stories.
 
 ### Typography
 
 Typography is defined in
-[src/styles/scss/tools/variables.typography.scss](../src/styles/scss/tools/variables.typography.scss).
+[src/styles/scss/tools/variables.typography.scss](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/design-system/src/styles/scss/tools/variables.typography.scss).
 These variables, all starting with `$typo__`, can be used, using a mixin,
 `@include typography($typo__h2);` in stories.
 Generally speaking, font styling should be avoided directly in stories, rather
@@ -43,6 +43,6 @@ styling in the future.
 
 In the future, we want to apply these rules to old code too. Until then,
 the old classes are supported using the files
-in [src/styles/scss/legacy](../src/styles/scss/legacy).
+in [src/styles/scss/legacy](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/design-system/src/styles/scss/legacy).
 
 These classes should **not be used in new components**

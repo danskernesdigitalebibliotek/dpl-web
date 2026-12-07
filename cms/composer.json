@@ -77,6 +77,7 @@
         "drupal/entity_clone_template": "^2.0",
         "drupal/entity_reference_revisions": "^1.11.0",
         "drupal/enum_field": "^1.0",
+        "drupal/error_page": "^2.1@beta",
         "drupal/evac": "^1.0",
         "drupal/externalauth": "^2.0.13",
         "drupal/facets": "^3.0",
@@ -120,7 +121,7 @@
         "drupal/paragraphs_ee": "^10",
         "drupal/password_policy": "^4.0",
         "drupal/pathauto": "^1.13",
-        "drupal/potx": "^2",
+        "drupal/potx": "^3",
         "drupal/purge": "^3.6",
         "drupal/purge_queues": "^2.1",
         "drupal/queue_ui": "^3.2",
@@ -155,7 +156,7 @@
         "phpdocumentor/reflection-docblock": "^6.0",
         "promphp/prometheus_client_php": "^2.15",
         "spatie/color": "^2.0",
-        "spawnia/sailor": "^1.1.0",
+        "spawnia/sailor": "^2.0.0",
         "symfony/property-access": "^8.1",
         "symfony/property-info": "^8.1",
         "thecodingmachine/safe": "^2.5.0",
@@ -348,12 +349,10 @@
                 "3106254: Sorting paragraph list alphabetically in modal": "patches/vendor/paragraphs_ee_sort.patch"
             },
             "drupal/potx": {
-                "Scan TranslationInterface::translate() calls": "patches/potx-scan-translationinterface-translate.patch",
-                "3615813 and escaping: two fixes to the @Translation annotation extractor": "patches/potx-translation-annotations.patch"
+                "Scan TranslationInterface::translate() calls": "patches/potx-scan-translationinterface-translate.patch"
             },
             "drupal/purge": {
-                "Combat NoCorrespondingEntityClassException": "patches/purge-5340bcf-combat-nocorresponding-entity-exception.patch",
-                "3462078: Disabling late runtime processor when using CLI": "patches/vendor/purge-14c09e0ec4f1f46df0f19876ad6b3e8c93921e00.patch"
+                "3058155: Disable late runtime processor for CLI commands (MR !89)": "patches/vendor/purge-b22edeac13d542e97db84ccd117f339f76267db3.patch"
             },
             "drupal/recurring_events": {
                 "3178696: Make compatible with Scheduler": "patches/vendor/recurring_events-35045cb17c7bbd1184553f83771939047175bc24.patch",
