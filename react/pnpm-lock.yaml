@@ -150,9 +150,6 @@ importers:
       '@namics/stylelint-bem':
         specifier: ^11.2.0
         version: 11.2.0(stylelint@18.2.0)
-      '@storybook/addon-essentials':
-        specifier: ^8.6.19
-        version: 8.6.19(@types/react@19.3.3)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
       '@storybook/addon-queryparams':
         specifier: ^11.0.1
         version: 11.0.1(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
@@ -2162,12 +2159,6 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  '@mdx-js/react@3.1.1':
-    resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
-    peerDependencies:
-      '@types/react': '>=16'
-      react: '>=16'
-
   '@namics/stylelint-bem@11.2.0':
     resolution: {integrity: sha512-lvA/sA6yb9icFOHfA9fnLExI05A7D9Bufqq/y3delCYOdOrpYE8yVg1AL3QnxwBT3DmzJu18haDfudeo7ZZwxg==}
     engines: {node: '>=20.19.0'}
@@ -3179,75 +3170,13 @@ packages:
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
-  '@storybook/addon-actions@8.6.19':
-    resolution: {integrity: sha512-+Xl7wUTeZST3xZMZzHxYbJXuNe/l4hmMHBWZAdjwCeuz1/ABizHx7jzIv5jq2lyVfDNaRSrcGSajMTKcw8r3Ww==}
-    peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-backgrounds@8.6.19':
-    resolution: {integrity: sha512-ydGlVx0DgvUiq8wsUT0eLi194bqA6L2Pzk0qwey8R502T4ISLTKQ3K38KNvN/ok8XlZOFIfluOsTPSQZ5kbaqg==}
-    peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-controls@8.6.19':
-    resolution: {integrity: sha512-/KZkoYar2hrWAN5DtvXEN4sijacfJ0YulKGqRTP55XuZuuE0jbqpgGWWsc0TB1DmgG91hZgGE6oBpSpFw33jPw==}
-    peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-docs@8.6.19':
-    resolution: {integrity: sha512-/s7BOKvj9qPvJW62j17vUQbKPmC8otSuGGnW7V9BHyr9rbGXkpFwBzxLEvGrQG6wAmK9UtDkcikHaGR+LOisCg==}
-    peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-essentials@8.6.19':
-    resolution: {integrity: sha512-CYYspGGodlZUfj675gY1wRU2jFCzZVBvch2fbz/35ELKZKRNyBND7Dzx3Cy6Zozk+rqSmoXfxrsro8XfNobqHQ==}
-    peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-highlight@8.6.19':
-    resolution: {integrity: sha512-azs8MBcRX8vxgV8jE6/q5CGiWkaNmLldSTrb1WrH8pqQVcPnbNlnLuLZQf6DwewaE42uT/Tnf+dOzgxWdQHtCg==}
-    peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-measure@8.6.19':
-    resolution: {integrity: sha512-/NwXWV97kEe90XBHCO49Oo8pcD1H6JN5jPIa650sBZMMN7yGee23IOnOcX+A/w205Pf+M9u4jeXbBS7UqvGu3g==}
-    peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-outline@8.6.19':
-    resolution: {integrity: sha512-1vQ/tA6L0wQcBXJIBDHf+Ejv6Hgwl0E2mo8nQ132499gtq3GblGRE5lB5p9nwaR9SBgmbRC/YJdm8fiVJSy4Pw==}
-    peerDependencies:
-      storybook: ^8.6.19
-
   '@storybook/addon-queryparams@11.0.1':
     resolution: {integrity: sha512-GumJxGojnGGE1O0sFsQRnh4apu2enuXi2sMbtxwLMsu1r1DLaf5KL6/UFsfGb9otQEs383Za7XIZPkh4CkBLVg==}
     peerDependencies:
       storybook: ^11.0.0-0
 
-  '@storybook/addon-toolbars@8.6.19':
-    resolution: {integrity: sha512-8yvMzWV7ojtPrFYSDBGRH9CPrfvSdz1bRbMm3ZCy7vTH9+ZLcJgFPt1iuzVjVHWkYPkFt4XzSZ/4WBq0Okk37Q==}
-    peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-viewport@8.6.19':
-    resolution: {integrity: sha512-D/N+NoDT0ulRcNLw+BPtFD9yNF9GkelvbPzl6vr1StGkciAHVeQFVt13RfZwSPk8txglSESWRtAiuu9XE8g49g==}
-    peerDependencies:
-      storybook: ^8.6.19
-
   '@storybook/addon-webpack5-compiler-babel@4.0.1':
     resolution: {integrity: sha512-1oTh6264hFGl40D5YCPhnpuirXeBSNo+7L8MZ4pKMLRLOsnK8CKC3Yp4L+tGySsJFsem8RXau8eZAQskf2Re/g==}
-
-  '@storybook/blocks@8.6.19':
-    resolution: {integrity: sha512-utWVHteyy84VOYvfr0Mn8f1+3hUqEiVasmJb8ih884MoykVQqbyPNhEQZjS2H41kF29kSPU8tOFeoWCaHGjTYg==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      storybook: ^8.6.19
-    peerDependenciesMeta:
-      react:
-        optional: true
-      react-dom:
-        optional: true
 
   '@storybook/builder-webpack5@11.0.2':
     resolution: {integrity: sha512-Z82XRYB36pJr3kd67bzyLLRaXouEcP2nN1GptVPfW8kZcCfS1SB2INNYGUM4NanS0EbFuNzQxmEmLk0iKeLbXQ==}
@@ -3263,20 +3192,8 @@ packages:
     peerDependencies:
       storybook: ^11.0.2
 
-  '@storybook/csf-plugin@8.6.19':
-    resolution: {integrity: sha512-g/x9KJ/6syVHd3KTpCp/l2Vm5ruiqq9TKHmcUQJq7Xbu83oLZWGL6Hu44IMGC5srBXdKHiMuOju7BfEGFPLa2Q==}
-    peerDependencies:
-      storybook: ^8.6.19
-
   '@storybook/global@5.0.0':
     resolution: {integrity: sha512-FcOqPAXACP0I3oJ/ws6/rrPT9WGhu915Cg8D02a9YxLo0DE9zI+a9A5gRGvmQ09fiWPukqI8ZAEoQEdWUKMQdQ==}
-
-  '@storybook/icons@1.6.0':
-    resolution: {integrity: sha512-hcFZIjW8yQz8O8//2WTIXylm5Xsgc+lW9ISLgUk1xGmptIJQRdlhVIXCpSyLrQaaRiyhQRaVg7l3BD9S216BHw==}
-    engines: {node: '>=14.0.0'}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta
 
   '@storybook/icons@2.2.0':
     resolution: {integrity: sha512-FpUB/xizIrV1ILhCIYFo+TtQNN9YEoLjfcnAW0JtOXL+BcM2aisSysI0B54JMWDnljriXySBHgN6ps4s9lb75A==}
@@ -3306,13 +3223,6 @@ packages:
     peerDependencies:
       typescript: '>= 4.x'
       webpack: '>= 4'
-
-  '@storybook/react-dom-shim@8.6.19':
-    resolution: {integrity: sha512-l2xjn5Sl84bA5FEcSQvV+gWwdIFUHSergXfx7HRFrXb3rx+s61sgpfPv8GX+AHAYWN0ANh24dweUGsITLt4/vA==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta
-      storybook: ^8.6.19
 
   '@storybook/react-webpack5@11.0.2':
     resolution: {integrity: sha512-R7m2oyfbg5pFVmGX6ugraSp1Rcg+h69PcmmxRGko0rwbICvOwuFyvrlpiF0wYLeZatGrvY//nUlISuAZfS6+dQ==}
@@ -3453,9 +3363,6 @@ packages:
   '@types/lodash@4.17.28':
     resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
-  '@types/mdx@2.0.14':
-    resolution: {integrity: sha512-T48PeuJtvLosNTPVhfnIp3i/n3a4g4Bad7YCq5k64D4u7NwDrAotikQ+5+sjtUvBmxCMlbo3dVL+C2dP0rWHzg==}
-
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
 
@@ -3487,9 +3394,6 @@ packages:
 
   '@types/use-sync-external-store@0.0.6':
     resolution: {integrity: sha512-zFDAD+tlpf2r4asuHEj0XH6pY6i0g5NeAHPn+15wk3BV6JA69eERFXC1gyGThDkVa1zCyKr5jox1+2LbV/AMLg==}
-
-  '@types/uuid@9.0.8':
-    resolution: {integrity: sha512-jg+97EGIcY9AGHJJRaaPVgetKDsrTgbRjQ5Msgjh/DQKEFl0DtyRr/VCOyD1T2R1MNeWPK/u7JoGhlDZnKBAfA==}
 
   '@types/whatwg-mimetype@3.0.2':
     resolution: {integrity: sha512-c2AKvDT8ToxLIOUlN51gTiHXflsfIFisS4pO7pDPoKouJCESkhZnEy623gwP9laCy5lnLDAw1vAzu2vM2YLOrA==}
@@ -5928,9 +5832,6 @@ packages:
     resolution: {integrity: sha512-8y/eV9QQZCiyn1SprXSrCmqJN0yNRATe+PO8ztwqrvrbdRLA3eYJF0yaR0YayLWkMbsQSKWS9N2gPcGEc4UsZg==}
     engines: {node: '>=0.10.0'}
 
-  map-or-similar@1.5.0:
-    resolution: {integrity: sha512-0aF7ZmVon1igznGI4VS30yugpduQW3y3GkcgGJOp7d8x8QrizhigUxjI/m2UojsXXto+jLAH3KSz+xOJTiORjg==}
-
   markdown-it@14.3.1:
     resolution: {integrity: sha512-4Ej49aYTDFIQ+uBkfX8GBvJGccoARxxPep+7aWTs55ozbjQJpW9M26Fe53vnGgvLeVzva/amzjQQaQu9w0vMhA==}
     hasBin: true
@@ -5976,9 +5877,6 @@ packages:
 
   memfs@4.80.1:
     resolution: {integrity: sha512-TpBOB/np/5Uw1c9Z+NHhrbVVrnvfGyUMM0imlMaMB8pe3glseKeHDPFViNsg59tnoeAI6ubHCs3tWdzqBq3YdQ==}
-
-  memoizerific@1.11.3:
-    resolution: {integrity: sha512-/EuHYwAPdLtXwAwSZkh/Gutery6pD2KYd44oQLhAvQp/50mpyduZh8Q7PYHXTCJ+wuXxt7oij2LXyIJOOYFPog==}
 
   memory-fs@0.2.0:
     resolution: {integrity: sha512-+y4mDxU4rvXXu5UDSGCGNiesFmwCHuefGMoPCO1WYucNYj7DsLqrFaa2fXVI0H+NNiPTwwzKwspn9yTZqUGqng==}
@@ -6539,10 +6437,6 @@ packages:
   pkg-dir@4.2.0:
     resolution: {integrity: sha512-HRDzbaKjC+AOWVXxAU/x54COGeIv9eb+6CkDSQoNTt4XyWoIJvuPsXizxu/Fr23EiekbtZwmh1IcIG/l/a10GQ==}
     engines: {node: '>=8'}
-
-  polished@4.3.1:
-    resolution: {integrity: sha512-OBatVyC/N7SCW/FaDHrSd+vn0o5cS855TOmYi4OkdWUMSJCET/xip//ch8xGUvtr3i44X9LVyWwQlRMTN3pwSA==}
-    engines: {node: '>=10'}
 
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
@@ -7492,9 +7386,6 @@ packages:
     resolution: {integrity: sha512-YBGpG4bWsHoPvofT6y/5iqulfXIiIErl5B0LdtHT1mGXDFTAhhRrbUpTvBgYbovr+3cKblya2WAOcpoy90XguA==}
     engines: {node: '>=16'}
 
-  tiny-invariant@1.3.3:
-    resolution: {integrity: sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==}
-
   tinybench@6.2.0:
     resolution: {integrity: sha512-78U2TlB2CnVenajOFzf3BKSm0J6oz5L0NV7g32LCPccvYc0lbWvys4d3uUUCS2B1N8PAf2+aekR8i1KbC3HO7Q==}
     engines: {node: '>=20.0.0'}
@@ -7692,10 +7583,6 @@ packages:
     resolution: {integrity: sha512-6bc58dPYhCMHHuwxldQxO3RRNZ4eCogZ/st++0+fcC1nr0jiGUtAdBJ2qzmLQWSxbtz42pWt4QQMiZ9HvZf5cg==}
     engines: {node: '>=0.10.0'}
 
-  unplugin@1.16.1:
-    resolution: {integrity: sha512-4/u/j4FrCKdi17jaxuJA0jClGxB1AvU2hw/IuayPc4ay1XGaJs/rbb4v5WKwAjNifjmXK9PIFyuPiaK8azyR9w==}
-    engines: {node: '>=14.0.0'}
-
   untildify@4.0.0:
     resolution: {integrity: sha512-KK8xQ1mkzZeg9inewmFVDNkg3l5LUhoq9kN6iWYB/CC9YMG8HA+c1Q8HwDe6dEX7kErrEVNVBO3fWsVq5iDgtw==}
     engines: {node: '>=8'}
@@ -7734,11 +7621,6 @@ packages:
 
   utila@0.4.0:
     resolution: {integrity: sha512-Z0DbgELS9/L/75wZbro8xAnT50pBVFQZ+hUEueGDU5FN51YSCYM+jdxsfCiHjwNP/4LCDD0i/graKpeBnOXKRA==}
-
-  uuid@9.0.1:
-    resolution: {integrity: sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==}
-    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-    hasBin: true
 
   verkit@0.5.0:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
@@ -10181,12 +10063,6 @@ snapshots:
       '@jsonjoy.com/codegen': 17.67.0(tslib@2.9.1)
       tslib: 2.9.1
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1)':
-    dependencies:
-      '@types/mdx': 2.0.14
-      '@types/react': 19.3.3
-      react: 19.3.1
-
   '@namics/stylelint-bem@11.2.0(stylelint@18.2.0)':
     dependencies:
       css-selector-parser: 3.3.0
@@ -10874,86 +10750,8 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@storybook/addon-actions@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@storybook/global': 5.0.0
-      '@types/uuid': 9.0.8
-      dequal: 2.0.3
-      polished: 4.3.1
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      uuid: 9.0.1
-
-  '@storybook/addon-backgrounds@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@storybook/global': 5.0.0
-      memoizerific: 1.11.3
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      ts-dedent: 2.3.0
-
-  '@storybook/addon-controls@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@storybook/global': 5.0.0
-      dequal: 2.0.3
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      ts-dedent: 2.3.0
-
-  '@storybook/addon-docs@8.6.19(@types/react@19.3.3)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
-      '@storybook/blocks': 8.6.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/csf-plugin': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/react-dom-shim': 8.6.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      ts-dedent: 2.3.0
-    transitivePeerDependencies:
-      - '@types/react'
-
-  '@storybook/addon-essentials@8.6.19(@types/react@19.3.3)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@storybook/addon-actions': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/addon-backgrounds': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/addon-controls': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/addon-docs': 8.6.19(@types/react@19.3.3)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/addon-highlight': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/addon-measure': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/addon-outline': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/addon-toolbars': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      '@storybook/addon-viewport': 8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      ts-dedent: 2.3.0
-    transitivePeerDependencies:
-      - '@types/react'
-
-  '@storybook/addon-highlight@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@storybook/global': 5.0.0
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-
-  '@storybook/addon-measure@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@storybook/global': 5.0.0
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      tiny-invariant: 1.3.3
-
-  '@storybook/addon-outline@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@storybook/global': 5.0.0
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      ts-dedent: 2.3.0
-
   '@storybook/addon-queryparams@11.0.1(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
     dependencies:
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-
-  '@storybook/addon-toolbars@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-
-  '@storybook/addon-viewport@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      memoizerific: 1.11.3
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
 
   '@storybook/addon-webpack5-compiler-babel@4.0.1(supports-color@8.1.1)(webpack@5.113.0)':
@@ -10964,15 +10762,6 @@ snapshots:
       - '@rspack/core'
       - supports-color
       - webpack
-
-  '@storybook/blocks@8.6.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      '@storybook/icons': 1.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      ts-dedent: 2.3.0
-    optionalDependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@storybook/builder-webpack5@11.0.2(clean-css@5.3.3)(cssnano@10.0.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(svgo@4.1.0)(typescript@6.0.3)(webpack-cli@7.3.1)':
     dependencies:
@@ -11021,17 +10810,7 @@ snapshots:
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       ts-dedent: 2.3.0
 
-  '@storybook/csf-plugin@8.6.19(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      unplugin: 1.16.1
-
   '@storybook/global@5.0.0': {}
-
-  '@storybook/icons@1.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@storybook/icons@2.2.0(react@19.3.1)':
     dependencies:
@@ -11084,12 +10863,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
     optional: true
-
-  '@storybook/react-dom-shim@8.6.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
 
   '@storybook/react-webpack5@11.0.2(@storybook/react-docgen-typescript-plugin@1.0.6--canary.9.0c3f3b7.0(supports-color@8.1.1)(typescript@6.0.3)(webpack@5.113.0))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(clean-css@5.3.3)(cssnano@10.0.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-docgen-typescript@2.4.0(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(svgo@4.1.0)(typescript@6.0.3)(webpack-cli@7.3.1)':
     dependencies:
@@ -11232,8 +11005,6 @@ snapshots:
 
   '@types/lodash@4.17.28': {}
 
-  '@types/mdx@2.0.14': {}
-
   '@types/ms@2.1.0': {}
 
   '@types/node@26.6.11':
@@ -11260,8 +11031,6 @@ snapshots:
     optional: true
 
   '@types/use-sync-external-store@0.0.6': {}
-
-  '@types/uuid@9.0.8': {}
 
   '@types/whatwg-mimetype@3.0.2': {}
 
@@ -14030,8 +13799,6 @@ snapshots:
 
   map-cache@0.2.2: {}
 
-  map-or-similar@1.5.0: {}
-
   markdown-it@14.3.1:
     dependencies:
       argparse: 2.0.1
@@ -14115,10 +13882,6 @@ snapshots:
       thingies: 2.6.1(tslib@2.9.1)
       tree-dump: 1.1.0(tslib@2.9.1)
       tslib: 2.9.1
-
-  memoizerific@1.11.3:
-    dependencies:
-      map-or-similar: 1.5.0
 
   memory-fs@0.2.0: {}
 
@@ -14856,10 +14619,6 @@ snapshots:
   pkg-dir@4.2.0:
     dependencies:
       find-up: 4.1.0
-
-  polished@4.3.1:
-    dependencies:
-      '@babel/runtime': 7.29.7
 
   possible-typed-array-names@1.1.0: {}
 
@@ -15837,8 +15596,6 @@ snapshots:
 
   timeout-signal@2.0.0: {}
 
-  tiny-invariant@1.3.3: {}
-
   tinybench@6.2.0: {}
 
   tinyexec@1.3.1: {}
@@ -16014,11 +15771,6 @@ snapshots:
     dependencies:
       normalize-path: 2.1.1
 
-  unplugin@1.16.1:
-    dependencies:
-      acorn: 8.18.0
-      webpack-virtual-modules: 0.6.2
-
   untildify@4.0.0: {}
 
   update-browserslist-db@1.3.3(browserslist@4.29.3):
@@ -16054,8 +15806,6 @@ snapshots:
   util-deprecate@1.0.2: {}
 
   utila@0.4.0: {}
-
-  uuid@9.0.1: {}
 
   verkit@0.5.0: {}
 

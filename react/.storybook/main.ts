@@ -8,7 +8,6 @@ const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
   addons: [
-    "@storybook/addon-essentials",
     "@storybook/addon-queryparams",
     "@storybook/addon-webpack5-compiler-babel"
   ],
@@ -27,10 +26,6 @@ const config: StorybookConfig = {
   framework: {
     name: "@storybook/react-webpack5",
     options: {}
-  },
-
-  docs: {
-    autodocs: "tag"
   },
 
   webpackFinal: async (config) => {
