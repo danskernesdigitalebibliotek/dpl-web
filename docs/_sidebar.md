@@ -1,5 +1,6 @@
 - [Overview](/README.md)
 - [Cross-project development](/development.md)
+- [Code guidelines](/code-guidelines.md)
 
 - Projects
   - [CMS](/cms/README.md)

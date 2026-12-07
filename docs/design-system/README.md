@@ -7,8 +7,14 @@ with [Storybook](https://storybook.js.org/docs/react/get-started/introduction)
 / [React](https://reactjs.org/) and is output with HTML markup and css-classes
 through an addon in Storybook.
 
-The codebase follows the naming that designers have used in Figma closely
-to ensure consistency.
+## Gotchas worth knowing up front
+
+- **A new component's SCSS won't ship** unless you also `@import` it from
+  `base.scss` (and possibly `wysiwyg.scss` / `admin-base.scss`). There is no
+  glob — this is the most common omission.
+- **The build's `.js` collector is flat and recursive** — every `*.js`
+  under `src/` ends up in `build/js/`. Same-basename files in different
+  folders will collide; name uniquely.
 
 ## Requirements
 
@@ -203,8 +209,8 @@ parts from the Library.
 Each story has a corresponding `.stories` file. View their code in the
 `src/stories` directory to learn how they work.
 The `stories` file is used to add the component to the Storybook interface via
-the title. Start the title with "Library" or "Blocks" and use / to
-divide into folders fx. `Library / Buttons / Button`
+the title. See [the code guidelines](./code-guidelines.md#naming) for how to
+name it.
 
 ### Addons
 
