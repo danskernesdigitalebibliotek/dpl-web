@@ -586,7 +586,7 @@ tasks:
     desc: Run Lighthouse to test performance
     deps: [ci:wiremock:create-mappings]
     cmds:
-      - docker compose {{ .DOCKER_COMPOSE_FILES_CI }} run --rm node-chrome pnpm exec lhci autorun
+      - docker compose {{ .DOCKER_COMPOSE_FILES_CI }} run --rm node-chrome pnpm --config.verify-deps-before-run=false exec lhci autorun
 
   ci:openapi:validate:
     desc: Validate the Drupal OpenAPI specification

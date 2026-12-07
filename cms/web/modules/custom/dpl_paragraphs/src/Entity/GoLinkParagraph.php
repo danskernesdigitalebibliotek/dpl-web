@@ -59,6 +59,29 @@ class GoLinkParagraph extends Paragraph {
   }
 
   /**
+   * Get the URL of the link if it points to an external site.
+   */
+  public function getExternalUrl(): ?string {
+    if ($this->get('field_go_link')->isEmpty()) {
+      return NULL;
+    }
+
+    try {
+      /** @var \Drupal\link\Plugin\Field\FieldType\LinkItem|null $link */
+      $link = $this->get('field_go_link')->first();
+      $url = $link?->getUrl();
+      if ($url && $url->isExternal()) {
+        return $url->toString();
+      }
+    }
+    catch (\Exception $e) {
+      // Ignore invalid or unparseable URIs.
+    }
+
+    return NULL;
+  }
+
+  /**
    * Get the link title.
    */
   public function getTitle(): ?String {

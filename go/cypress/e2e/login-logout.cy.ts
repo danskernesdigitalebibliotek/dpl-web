@@ -21,6 +21,12 @@ const closeLoginContainer = () => {
   }
 }
 
+// The profile page streams in: until React's reveal script runs, a hidden
+// copy of the page (and its logout button) sits next to the hydrated one.
+const clickLogoutButton = () => {
+  cy.dataCy("logout-button").should("have.length", 1).and("be.visible").click()
+}
+
 describe("Login / Logout UI Tests", () => {
   beforeEach(() => {
     mockConfig()
@@ -139,7 +145,7 @@ describe("Unilogin: Login / Logout API Tests", () => {
     performLoginCallback()
     mockUniloginProfilePage()
 
-    cy.dataCy("logout-button").click()
+    clickLogoutButton()
 
     cy.location("pathname").should("eq", "/")
   })
@@ -190,7 +196,7 @@ describe("Adgangsplatformen: Login / Logout API Tests", () => {
     performLoginCallback()
     mockFrontpage()
 
-    cy.dataCy("logout-button").click()
+    clickLogoutButton()
 
     cy.location("pathname").should("eq", "/")
   })

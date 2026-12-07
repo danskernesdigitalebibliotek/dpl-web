@@ -123,7 +123,7 @@ Base URL of the mock server that the Publizon create-loan SOAP call goes to in t
 
 Client ID for Publizon/PubHub SOAP services. Passed as `clientid` in service requests (`publizon.ts`).
 
-> **Note:** The `UNLILOGIN_` prefix (rather than `UNILOGIN_`) is a typo that has been carried through the codebase.
+> **Note:** The `UNLILOGIN_` prefix (rather than `UNILOGIN_`) is a typo that has been carried through the codebase. The name is set in the production environments, so do not correct it without a coordinated rename across the env files, Lagoon and the Zod schema.
 
 ### `UNLILOGIN_PUBHUB_RETAILER_ID`
 
@@ -131,7 +131,7 @@ Client ID for Publizon/PubHub SOAP services. Passed as `clientid` in service req
 
 Retailer ID for Publizon SOAP API calls. Passed as `retailerid` in loan creation and other Publizon requests.
 
-> **Note:** The `UNLILOGIN_` prefix (rather than `UNILOGIN_`) is a typo that has been carried through the codebase.
+> **Note:** The `UNLILOGIN_` prefix (rather than `UNILOGIN_`) is a typo that has been carried through the codebase. The name is set in the production environments, so do not correct it without a coordinated rename across the env files, Lagoon and the Zod schema.
 
 ### `UNLILOGIN_PUBHUB_RETAILER_KEY_CODE`
 
@@ -139,7 +139,7 @@ Retailer ID for Publizon SOAP API calls. Passed as `retailerid` in loan creation
 
 Retailer key code for Publizon. MD5-hashed at runtime before being sent as `retailerkeycode` in SOAP requests (`publizon.ts`). If set as an env var, overrides the DPL CMS private config value.
 
-> **Note:** The `UNLILOGIN_` prefix (rather than `UNILOGIN_`) is a typo that has been carried through the codebase.
+> **Note:** The `UNLILOGIN_` prefix (rather than `UNILOGIN_`) is a typo that has been carried through the codebase. The name is set in the production environments, so do not correct it without a coordinated rename across the env files, Lagoon and the Zod schema.
 
 ## Build / Tooling Variables
 
