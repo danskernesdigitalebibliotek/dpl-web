@@ -1,5 +1,4 @@
 import { Manifestation } from "../../../core/utils/types/entities";
-import articleTypes from "../../../core/utils/types/article-types";
 import { AccessTypeCodeEnum } from "../../../core/dbc-gateway/generated/graphql";
 
 export const hasCorrectAccess = (
@@ -37,10 +36,4 @@ export const hasCorrectMaterialType = (
         desiredMaterialType.toLowerCase()
     );
   });
-};
-
-export const isArticle = (manifestations: Manifestation[]) => {
-  return articleTypes.some((type) =>
-    hasCorrectMaterialType(type, manifestations)
-  );
 };

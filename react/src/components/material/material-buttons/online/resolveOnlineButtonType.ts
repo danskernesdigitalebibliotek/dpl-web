@@ -6,11 +6,11 @@ import {
 import { isUrlValid } from "../../../../core/utils/helpers/url";
 import { Manifestation } from "../../../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../../../core/utils/types/material-type";
+import { isArticle } from "../../article";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
-  hasCorrectMaterialType,
-  isArticle
+  hasCorrectMaterialType
 } from "../helper";
 import {
   DigitalLoanableManifestation,

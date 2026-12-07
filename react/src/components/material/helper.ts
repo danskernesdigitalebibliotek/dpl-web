@@ -1,7 +1,8 @@
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { Manifestation } from "../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
-import { hasCorrectMaterialType, isArticle } from "./material-buttons/helper";
+import { isArticle } from "./article";
+import { hasCorrectMaterialType } from "./material-buttons/helper";
 import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
 export const isPhysical = (manifestations: Manifestation[]) => {
