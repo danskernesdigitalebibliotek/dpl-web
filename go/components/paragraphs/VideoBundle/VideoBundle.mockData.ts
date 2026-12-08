@@ -74,6 +74,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "335 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2021",
@@ -137,6 +138,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "Ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2021",
@@ -195,6 +197,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "335 sider, ill. i farver",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2021",
@@ -281,6 +284,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "414 sider, ill.",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2015",
@@ -334,6 +338,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "414 sider, ill.",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2015",
@@ -441,6 +446,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "202 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2022",
@@ -493,6 +499,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "202 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2022",
@@ -556,6 +563,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "2 t., 8 min.",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2022",
@@ -609,6 +617,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "202 sider, ill. i farver",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2022",
@@ -727,6 +736,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "11 t., 18 min.",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2019",
@@ -849,6 +859,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "389 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2019",
@@ -907,6 +918,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "389 sider",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2019",
@@ -997,6 +1009,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "128 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2013",
@@ -1063,6 +1076,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "128 sider, ill. i farver",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2013",
