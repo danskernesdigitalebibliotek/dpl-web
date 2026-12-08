@@ -5313,6 +5313,11 @@ export type ManifestationAccessUrlFragment = {
   status: LinkStatusEnum;
 };
 
+export type ManifestationShelfmarkFragment = {
+  postfix: string | null;
+  shelfmark: string;
+};
+
 export class TypedDocumentString<TResult, TVariables>
   extends String
   implements DocumentTypeDecoration<TResult, TVariables>
@@ -5735,6 +5740,15 @@ export const ManifestationAccessUrlFragmentDoc = new TypedDocumentString(
     `,
   { fragmentName: "ManifestationAccessUrl" }
 );
+export const ManifestationShelfmarkFragmentDoc = new TypedDocumentString(
+  `
+    fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
+}
+    `,
+  { fragmentName: "ManifestationShelfmark" }
+);
 export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
   `
     fragment ManifestationsSimpleFields on Manifestation {
@@ -5868,8 +5882,7 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -5897,6 +5910,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`,
   { fragmentName: "ManifestationsSimpleFields" }
 );
@@ -6044,8 +6061,7 @@ export const ManifestationsSimpleFragmentDoc = new TypedDocumentString(
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -6073,6 +6089,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`,
   { fragmentName: "ManifestationsSimple" }
 );
@@ -6251,8 +6271,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -6288,6 +6307,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`,
   { fragmentName: "WorkSmall" }
 );
@@ -6483,8 +6506,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -6551,6 +6573,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`,
   { fragmentName: "WorkMedium" }
 );
@@ -7004,8 +7030,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -7072,6 +7097,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`);
 
 export const useGetSmallWorkQuery = <
@@ -7392,8 +7421,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -7508,6 +7536,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`);
 
 export const useGetMaterialQuery = <TData = GetMaterialQuery, TError = unknown>(
@@ -7677,8 +7709,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -7793,6 +7824,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`);
 
 export const useGetMaterialGloballyQuery = <
@@ -8134,8 +8169,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -8202,6 +8236,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`);
 
 export const useRecommendFromFaustQuery = <
@@ -8430,8 +8468,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -8498,6 +8535,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`);
 
 export const useSearchWithPaginationQuery = <
@@ -8751,8 +8792,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -8819,6 +8859,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`);
 
 export const useComplexSearchWithPaginationQuery = <
@@ -9063,8 +9107,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -9131,6 +9174,10 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }`);
 
 export const useGetSeriesQuery = <TData = GetSeriesQuery, TError = unknown>(
@@ -9491,6 +9538,7 @@ export const operationNames = {
     ReviewAccessUrl: "ReviewAccessUrl",
     ReviewRetrieverService: "ReviewRetrieverService",
     ManifestationMaterialType: "ManifestationMaterialType",
-    ManifestationAccessUrl: "ManifestationAccessUrl"
+    ManifestationAccessUrl: "ManifestationAccessUrl",
+    ManifestationShelfmark: "ManifestationShelfmark"
   }
 };
