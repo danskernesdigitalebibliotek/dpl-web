@@ -19,3 +19,6 @@ export const QUIZ_COLOR_CLASSES: Record<TBookQuizColor, string> = {
 // Without answers, apart from the colours of the answers.
 export const QUIZ_EMPTY_COLOR_CLASSES =
   "[--quiz-bg:var(--content-purple-200)] [--quiz-shape:var(--content-purple-300)]"
+
+// The background of a quiz surface, with one of the colour classes above.
+export const QUIZ_SURFACE_CLASSES = "bg-(--quiz-bg) dark:bg-background-overlay-solid"

@@ -25,7 +25,7 @@ import BookQuizLoading from "./BookQuizLoading"
 import BookQuizQuestions from "./BookQuizQuestions"
 import BookQuizWatermark from "./BookQuizWatermark"
 import StepDots from "./StepDots"
-import { QUIZ_COLOR_CLASSES } from "./colors"
+import { QUIZ_COLOR_CLASSES, QUIZ_SURFACE_CLASSES } from "./colors"
 import {
   getBookQuizResultUrl,
   getChosenOptions,
@@ -92,10 +92,10 @@ const BookQuizModal = ({
         aria-describedby={undefined}
         className={cn(
           QUIZ_COLOR_CLASSES[color],
+          QUIZ_SURFACE_CLASSES,
           // Spacing shrinks with the screen height, so it only scrolls when
           // zoomed in. The variables transition, so both colours change together.
-          `dark:bg-background-overlay-solid grid-rows-[auto_1fr] overflow-y-auto bg-(--quiz-bg)
-          transition-[--quiz-bg,--quiz-shape] duration-500`
+          "grid-rows-[auto_1fr] overflow-y-auto transition-[--quiz-bg,--quiz-shape] duration-500"
         )}
         data-cy={cyKeys["book-quiz-modal"]}>
         {/* Runs off the bottom right corner, clear of the centred content. */}

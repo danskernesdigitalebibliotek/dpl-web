@@ -1,6 +1,15 @@
+import {
+  QUIZ_COLOR_CLASSES,
+  QUIZ_EMPTY_COLOR_CLASSES,
+} from "@/components/shared/bookQuizModal/colors"
+import { type TBookQuizGroupOption, getBookQuizColor } from "@/lib/book-quiz/answers"
 import type { TBookQuizOption } from "@/lib/book-quiz/questions"
 
 type THeroTexts = { leadIn?: string; title?: string; text: string }
+
+// Without answers, a colour of its own.
+export const getResultColorClasses = (answers: TBookQuizGroupOption[]) =>
+  answers.length > 0 ? QUIZ_COLOR_CLASSES[getBookQuizColor(answers)] : QUIZ_EMPTY_COLOR_CLASSES
 
 // Without answers, worded so it does not sound like the user did wrong.
 export const getHeroTexts = (hasAnswers: boolean): THeroTexts =>
