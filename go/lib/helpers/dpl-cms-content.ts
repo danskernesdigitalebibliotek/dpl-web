@@ -1,6 +1,9 @@
 import goConfig from "@/lib/config/goConfig"
 
 import {
+  GetArticleByPathQuery,
+  GetCategoryPageByPathQuery,
+  GetPageByPathQuery,
   useGetArticleByPathQuery,
   useGetCategoryPageByPathQuery,
   useGetPageByPathQuery,
@@ -33,10 +36,9 @@ const getContentFetcher = (path: string, type: TDplCmsContentType) => {
   return query.fetcher({ path })
 }
 
-export type TDplCmsPageData = Awaited<ReturnType<typeof loadPageData>>
-
-export const getEntityFromPageData = (data: TDplCmsPageData) =>
-  data.route?.__typename === "RouteInternal" ? data.route.entity : undefined
+export const getEntityFromPageData = (
+  data: GetPageByPathQuery | GetArticleByPathQuery | GetCategoryPageByPathQuery
+) => (data.route?.__typename === "RouteInternal" ? data.route.entity : undefined)
 
 export const loadPageData = async ({
   contentPath,
