@@ -34,8 +34,7 @@ const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
 
   return (
     <div className="content-container space-y-grid-gap-3">
-      {/* The quiz's colour and watermark, with the girl from the quiz and the
-          user's answers bursting out of her book. */}
+      {/* The hero, in the colour of the quiz. */}
       <div
         className={cn(
           colorClasses,
@@ -47,20 +46,13 @@ const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
           className="-right-[25%] -bottom-[22%] w-[125%] lg:-right-[10%] lg:-bottom-[60%]
             lg:w-[60%]"
         />
-        {/* Grouped by distance: the lead-in sits close to the heading it
-            belongs to, the text a little further away, the button furthest.
-            Centred above the girl on small screens, beside her from lg. */}
         <div className="text-center lg:py-8 lg:text-left">
           {texts.leadIn && (
             <p className="text-typo-subtitle-md lg:text-typo-subtitle-lg mb-1 lg:mb-2">
               {texts.leadIn}
             </p>
           )}
-          {/* With answers, the heading is what they stand for: the name of each
-              answer's group followed by its emoji, e.g. "Spænding 💣 Sjov 😂".
-              The emoji sits close to its name and stays on the same line, and
-              is a little smaller than the letters, as emojis look bigger. The
-              names are only parted by space; a screen reader gets commas. */}
+          {/* The names and emojis of the answers. Screen readers get commas. */}
           <h1
             className="text-typo-heading-2 flex flex-wrap justify-center gap-x-[0.45em]
               lg:justify-start">
@@ -77,8 +69,6 @@ const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
                 </span>
               ))}
           </h1>
-          {/* Set like the lead-in, so the two frame the heading and read as one
-              message with it. */}
           <p
             className="text-typo-subtitle-md lg:text-typo-subtitle-lg mx-auto mt-3 max-w-[520px]
               text-balance lg:mx-0 lg:mt-4">
@@ -91,12 +81,9 @@ const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
             </OpenBookQuizButton>
           )}
         </div>
-        {/* Room above for the burst, and below so the book does not sit on the
-            edge. The photo is small, so the hero stays low and the first books
-            show below it without scrolling. */}
+        {/* Room above for the burst. */}
         <div className="flex justify-center self-end pt-16 pb-6 lg:pt-[84px]">
-          {/* Keyed by the searches, so the burst plays again when the quiz is
-              retaken from this page, where only the query changes. */}
+          {/* Keyed, so the burst plays again when the quiz is retaken here. */}
           <BookQuizBurst
             key={searches.map(search => search.cql).join("|")}
             emojis={getHeroEmojis(groupAnswers)}
@@ -105,8 +92,7 @@ const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
         </div>
       </div>
       <BookQuizSections searches={searches} ageRanges={getAgeRanges(answers)} />
-      {/* After the books: the offer to take the quiz again, in the colours of
-          the hero. Side by side from lg. */}
+      {/* The offer to take the quiz again. */}
       <div
         className={cn(
           colorClasses,

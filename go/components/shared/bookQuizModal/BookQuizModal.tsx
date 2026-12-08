@@ -44,8 +44,7 @@ const MIN_LOADING_TIME = 4500
 // The quiz takes no props. `open`/`onClose` come from the DynamicModal host.
 export type BookQuizModalProps = object
 
-// An intro, one view per question, then a loader while the books are fetched
-// into the cache. The result page then shows them without loading.
+// Intro, one view per question, then a loader while the books are fetched.
 const BookQuizModal = ({
   open,
   onClose,
@@ -75,13 +74,12 @@ const BookQuizModal = ({
       new Promise(resolve => setTimeout(resolve, MIN_LOADING_TIME)),
     ])
     router.push(getBookQuizResultUrl(nextAnswers))
-    // The host closes modals on route changes, but not when the quiz is
-    // retaken from the result page, where only the query changes.
+    // Retaking the quiz on the result page only changes the query, which does
+    // not close it.
     onClose()
   }
 
-  // Back along the path taken, or forward through each question in between,
-  // so the back button still retraces the questions one by one.
+  // Through each question in between, so back still goes one at a time.
   const goToStep = (index: number) => {
     if (index < questionIndex) return flow.backTo(QUESTIONS[index].id)
     QUESTIONS.slice(questionIndex + 1, index + 1).forEach(step => flow.goTo(step.id))
@@ -94,34 +92,27 @@ const BookQuizModal = ({
         aria-describedby={undefined}
         className={cn(
           QUIZ_COLOR_CLASSES[color],
-          // The quiz is made to fit: the spacing shrinks with the height of the
-          // screen. It only scrolls when that is not enough, e.g. when zoomed in.
-          // The colours are transitioned here, on the variables, so the background
-          // and the watermark change at the same time.
+          // Spacing shrinks with the screen height, so it only scrolls when
+          // zoomed in. The variables transition, so both colours change together.
           `dark:bg-background-overlay-solid grid-rows-[auto_1fr] overflow-y-auto bg-(--quiz-bg)
           transition-[--quiz-bg,--quiz-shape] duration-500`
         )}
         data-cy={cyKeys["book-quiz-modal"]}>
         {/* Runs off the bottom right corner, clear of the centred content. */}
         <BookQuizWatermark className="-right-[18%] -bottom-[35%] w-[140%] lg:-right-[6%] lg:w-[88%]" />
-        {/* The close and back buttons live inside DialogTitle, so they are made
-            white from here, to stand out on the coloured background. */}
+        {/* White buttons, to stand out on the colour. */}
         <DialogHeader
           className="px-grid-edge pt-grid-edge [&_button]:bg-background pb-3 lg:px-10
             lg:pt-[clamp(16px,4dvh,40px)] lg:pb-[clamp(8px,2.4dvh,24px)]">
-          {/* Hidden: each view has its own heading. The title keeps its space, so
-              the close button stays in the corner, and still names the dialog
-              through aria-labelledby. It is at least as high as the buttons, so
-              they are as far from the top as from the sides. */}
+          {/* Hidden, as each view has its own heading, but keeps its space and
+              names the dialog. */}
           <DialogTitle
             className="invisible min-h-10 px-10"
             onBack={question && flow.canGoBack ? () => flow.back() : undefined}>
             Læsefavoritter
           </DialogTitle>
         </DialogHeader>
-        {/* One panel per phase: the intro, the questions and the loader. The old
-            panel fades out before the new one fades in, so everything in a phase
-            comes and goes together, and nothing moves while it does. */}
+        {/* The old phase fades out before the new one fades in. */}
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={phase}
@@ -160,8 +151,7 @@ const BookQuizModal = ({
                 <div
                   className="mt-[clamp(12px,5dvh,40px)] flex flex-col items-center
                     gap-[clamp(6px,2dvh,16px)]">
-                  {/* The last step stands out: sparkles and a gentle pulse
-                      once an answer is chosen. Reduced motion turns the pulse off. */}
+                  {/* The last step pulses once an answer is chosen. */}
                   <MotionConfig reducedMotion="user">
                     <motion.div
                       animate={isFinalReady ? { scale: [1, 1.06, 1] } : { scale: 1 }}
@@ -200,9 +190,7 @@ const BookQuizModal = ({
                 </div>
               )}
             </DialogBody>
-            {/* A white bar along the bottom for the progress, with the same
-                padding as the actions bar in ResponsiveDialog. Its top corners
-                are rounded, to go with the round dots in it. */}
+            {/* The progress bar along the bottom. */}
             {question && (
               <div
                 className="bg-background px-grid-edge flex justify-center rounded-t-lg

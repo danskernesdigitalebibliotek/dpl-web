@@ -14,8 +14,7 @@ const BookQuizQuestion = ({ question, selectedIds, onSelect }: TBookQuizQuestion
   <div className="flex flex-col items-center gap-[clamp(12px,3dvh,24px)] text-center">
     <h2 className="text-typo-heading-3 lg:text-typo-heading-2">{question.title}</h2>
     {question.multi && <p className="text-typo-body-lg">Vælg en eller flere</p>}
-    {/* Two even columns on small screens, so all the options fit without
-        scrolling. Pills that wrap freely from sm. */}
+    {/* Two columns on small screens, so all options fit. */}
     <ul
       className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center
         sm:gap-x-3 sm:gap-y-[clamp(6px,1.5dvh,12px)]">

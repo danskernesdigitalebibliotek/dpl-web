@@ -4,23 +4,18 @@ import { cn } from "@/lib/helpers/helper.cn"
 
 type TBookQuizFloatingEmojiProps = {
   emoji: string
-  // The tilt of the emoji, in degrees. It keeps it while it moves.
+  // Tilt in degrees.
   r?: number
-  // How far the emoji moves from its place and back, in px. Straight up when
-  // only dy is given.
+  // How far it moves and back, in px.
   dx?: number
   dy?: number
-  // Seconds before the emoji starts, so emojis shown together are out of step.
+  // Seconds, so emojis shown together are out of step.
   delay?: number
   className?: string
 }
 
-// An emoji that slowly moves a little away from its place and back, see the
-// pop animation in theme.css. The movement of the loose emojis of the book
-// quiz: around the girl in the quiz and on the result page, and in the teaser.
-// Not for the emojis inside buttons. Reduced motion keeps it still, with its
-// tilt. The animation is on transform, so the emoji can't be placed with a
-// transform of its own.
+// Floats a little away and back, see the pop animation in theme.css. Not for
+// emojis in buttons. Animates transform, so don't place it with one.
 const BookQuizFloatingEmoji = ({
   emoji,
   r = 0,

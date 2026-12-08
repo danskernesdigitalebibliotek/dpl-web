@@ -14,11 +14,7 @@ type TBookQuizQuestionsProps = {
   onSelect: (question: TBookQuizQuestion, optionId: string) => void
 }
 
-// All the questions lie on top of each other in one cell, and only the current
-// one is shown. The cell is as high as the highest question, and every
-// question starts at its top, so the titles sit at the same place and nothing
-// moves up or down when the question changes. The old question fades out, and
-// the new one fades in with a short slide from the side it comes from.
+// All questions share one cell, so the titles stay in place when it changes.
 const BookQuizQuestions = ({ current, answers, onSelect }: TBookQuizQuestionsProps) => (
   <div className="grid">
     {QUESTIONS.map((question, index) => {

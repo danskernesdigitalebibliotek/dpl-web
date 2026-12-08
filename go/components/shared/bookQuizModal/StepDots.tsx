@@ -3,35 +3,24 @@ import React from "react"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
-// The size of a circle, and the room each further emoji in it takes, in px.
+// In px.
 const CIRCLE_SIZE = 36
 const EMOJI_SLOT = 20
 
 type TStepDotsProps = {
-  // One per question: the emojis of its chosen answers, see getStepEmojis.
+  // One list per question, see getStepEmojis.
   emojis: string[][]
   current: number
-  // The furthest question that can be jumped to, see getFurthestStep.
+  // See getFurthestStep.
   furthest: number
   onSelect: (index: number) => void
 }
 
-// Progress through the quiz, joined by a line. Questions ahead are small dots,
-// which grow into white circles when reached; the current one is the biggest.
-// A circle shows the emoji of its answer once chosen. With several answers it
-// widens into a pill with all of their emojis. Reached questions can be jumped
-// to, back and forward again.
-//
-// Every step keeps its element in all states, and every change is animated: the
-// dots change by scaling, a circle widens with a transition, which moves the
-// other steps along with it, the line fills from the left as its step is
-// reached, and an emoji pops in and slides aside for the next one.
-//
-// What is not reached yet is drawn in the theme's own greys, one for light and
-// one for dark mode, and not in a toned-down text colour.
+// A circle per question with the emojis of its answers, widening with several.
+// Reached questions can be jumped to. Every step keeps its element, so every
+// change animates.
 const StepDots = ({ emojis, current, furthest, onSelect }: TStepDotsProps) => (
-  // As wide as the bar it is in, whatever is in it, so on a narrow screen a
-  // long pill makes the lines shorter, and not the bar wider.
+  // A wide pill shortens the lines instead of widening the bar.
   <ol
     className="flex w-full items-center justify-center contain-inline-size"
     aria-label={`Spørgsmål ${current + 1} af ${emojis.length}`}>
@@ -43,12 +32,8 @@ const StepDots = ({ emojis, current, furthest, onSelect }: TStepDotsProps) => (
       return (
         <React.Fragment key={index}>
           {index > 0 && (
-            // Reaches in under the circles on both sides, so it meets the small
-            // dots at their edge and is covered by the big ones. The lines are
-            // what gives when there is too little room, all of them alike, but
-            // not so far that the circles meet. An item of its own for that,
-            // hidden from screen readers, so the list still has one item per
-            // question.
+            // Reaches in under the circles. Its own item, so it can shrink,
+            // hidden from screen readers.
             <li
               aria-hidden="true"
               className="bg-border dark:bg-background-overlay-solid -mx-3 h-1 w-12 min-w-8
@@ -81,9 +66,7 @@ const StepDots = ({ emojis, current, furthest, onSelect }: TStepDotsProps) => (
                     : "bg-border dark:bg-background-overlay-solid scale-[0.33] border-transparent",
                   isCurrent && "scale-125 border-2"
                 )}>
-                {/* Every emoji is placed from the middle, and moved to its place
-                    in the row, so the others slide aside when one comes or
-                    goes. */}
+                {/* Placed from the middle, so the others slide aside. */}
                 <AnimatePresence initial={false}>
                   {shownEmojis.map((emoji, emojiIndex) => {
                     const x = (emojiIndex - (shownEmojis.length - 1) / 2) * EMOJI_SLOT
@@ -99,7 +82,6 @@ const StepDots = ({ emojis, current, furthest, onSelect }: TStepDotsProps) => (
                           type: "spring",
                           stiffness: 420,
                           damping: 18,
-                          // In step with the circle as it widens.
                           x: { duration: 0.3, ease: "easeOut" },
                         }}>
                         {emoji}

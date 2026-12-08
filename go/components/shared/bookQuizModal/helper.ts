@@ -23,9 +23,7 @@ import {
 export const getSelectedIds = (answers: TBookQuizAnswers, id: TBookQuizQuestionId): string[] =>
   answers[id] ?? []
 
-// Multi questions toggle the option, the others replace the answer. In a multi
-// question the "no answer" option stands alone: it takes the place of the other
-// choices, and they take its place.
+// Multi questions toggle, the others replace. "No answer" stands alone.
 export const selectOption = (
   answers: TBookQuizAnswers,
   question: TBookQuizQuestion,
@@ -43,8 +41,7 @@ export const selectOption = (
   return { ...answers, [question.id]: [...kept, optionId] }
 }
 
-// The emojis of each question's answers for the progress circles, in the order
-// the answers were chosen.
+// For the progress circles, in the order chosen.
 export const getStepEmojis = (answers: TBookQuizAnswers) =>
   QUESTIONS.map(question =>
     getSelectedIds(answers, question.id).flatMap(
@@ -52,8 +49,7 @@ export const getStepEmojis = (answers: TBookQuizAnswers) =>
     )
   )
 
-// The furthest question the progress bar may jump to: the first one that is
-// neither answered nor skipped, as every question before it has been passed.
+// The first question neither answered nor skipped.
 export const getFurthestStep = (answers: TBookQuizAnswers) => {
   const index = QUESTIONS.findIndex(
     question => answers[question.id] !== null && getSelectedIds(answers, question.id).length === 0
@@ -61,8 +57,7 @@ export const getFurthestStep = (answers: TBookQuizAnswers) => {
   return index === -1 ? QUESTIONS.length - 1 : index
 }
 
-// The colour of the chosen option's group. Options without a group, and
-// unselecting, keep the current colour.
+// Options without a group, and unselecting, keep the colour.
 export const getColorAfterSelect = (
   color: TBookQuizColor,
   answers: TBookQuizAnswers,
@@ -73,18 +68,15 @@ export const getColorAfterSelect = (
   return question.options.find(option => option.id === optionId)?.group?.color ?? color
 }
 
-// The content colours, which are the colours of the quiz without green.
 export type TBookQuizContentColor = Exclude<TBookQuizColor, "green">
 
 const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pink"]
 
-// The colours of the shapes in the loader: the content colours without the
-// colour of the quiz, so the shapes stand out from its background and
-// watermark. The first two are for the two big shapes.
+// Without the quiz's own colour, so the shapes stand out.
 export const getLoadingColors = (color: TBookQuizColor) =>
   CONTENT_COLORS.filter(contentColor => contentColor !== color)
 
-// All chosen options in question order, for the loader.
+// For the loader, in question order.
 export const getChosenOptions = (answers: TBookQuizAnswers) =>
   QUESTIONS.flatMap(question =>
     question.options.filter(option => getSelectedIds(answers, question.id).includes(option.id))
@@ -93,8 +85,7 @@ export const getChosenOptions = (answers: TBookQuizAnswers) =>
 export const getBookQuizResultUrl = (answers: TBookQuizAnswers) =>
   serializeBookQuizAnswers(`/${goConfig("routes.book-quiz")}`, answers)
 
-// The query of a search, for the query cache. Shared by the result page and the
-// quiz modal, which fills the cache before navigating, so the keys match.
+// Shared by the result page and the modal, so the cache keys match.
 export const getSearchQueryOptions = (cql: string) => {
   const variables = getSearchQueryVariables(cql)
   return {
@@ -103,8 +94,7 @@ export const getSearchQueryOptions = (cql: string) => {
   }
 }
 
-// The searches shown on the result page, going by their results in the query
-// cache so far, see getShownSearches.
+// Going by the results in the cache so far.
 export const getShownBookQuizSearches = (queryClient: QueryClient, searches: TBookQuizSearch[]) =>
   getShownSearches(searches, ({ cql }) => {
     const { queryKey } = getSearchQueryOptions(cql)
@@ -112,11 +102,8 @@ export const getShownBookQuizSearches = (queryClient: QueryClient, searches: TBo
       .length
   })
 
-// Puts the books for the shown searches in the query cache, so the result page
-// shows them at once. Searches in rounds: each round fetches the shown searches
-// that are not in the cache yet, and those with too few books let more searches in
-// for the next round. A failed search stays in the cache as failed, and is
-// fetched again by the page.
+// Fills the cache before the result page opens. In rounds, as searches with too
+// few books let the next ones in. A failed search is fetched again by the page.
 export const prefetchBookQuizResults = async (
   queryClient: QueryClient,
   answers: TBookQuizAnswers

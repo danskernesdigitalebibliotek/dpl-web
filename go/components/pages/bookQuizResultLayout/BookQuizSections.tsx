@@ -18,10 +18,8 @@ type TBookQuizSectionsProps = {
   ageRanges: TBookQuizRange[]
 }
 
-// Searches for the books and shows one section per search, but no more than the
-// page has room for. The shown searches are worked out again each time a search
-// comes back, as a search with too few books lets the next search in. Coming from
-// the quiz, the modal has already put the books in the query cache.
+// Worked out again as searches come back, as one with too few books lets the
+// next one in.
 const BookQuizSections = ({ searches, ageRanges }: TBookQuizSectionsProps) => {
   const queryClient = useQueryClient()
   const shownSearches = getShownBookQuizSearches(queryClient, searches)
@@ -30,8 +28,7 @@ const BookQuizSections = ({ searches, ageRanges }: TBookQuizSectionsProps) => {
   })
 
   return (
-    // A line between the sections, with the same space on both sides. Drawn
-    // with CSS, as a section without books is not rendered.
+    // With CSS, as a section without books renders nothing.
     <div className="divide-foreground/10 divide-y">
       {shownSearches.map((search, index) => (
         <BookQuizSection

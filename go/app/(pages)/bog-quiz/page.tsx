@@ -9,8 +9,8 @@ export const metadata: Metadata = setPageMetadata("Dine bogforslag")
 
 type TBookQuizPageProps = { searchParams: Promise<SearchParams> }
 
-// The books are fetched on the client by each section. Coming from the quiz,
-// the modal has already put them in the query cache, so they show at once.
+// Each section fetches its books on the client. From the quiz they are already
+// in the cache.
 const BookQuizPage = async ({ searchParams }: TBookQuizPageProps) => {
   const answers = await loadBookQuizAnswers(searchParams)
 

@@ -16,13 +16,11 @@ import { cn } from "@/lib/helpers/helper.cn"
 import { getBatches } from "./helper"
 
 type TBookQuizSectionProps = {
-  // The answers behind the search, or what a fallback search shows books from.
   // Shown as the title.
   answers: TBookQuizOption[]
-  // The search is a fallback, and not built on the user's answers.
   isFallback?: boolean
   cql: string
-  // All the books found for the search, best first.
+  // Best first.
   works: WorkTeaserSearchPageFragment[]
   isLoading: boolean
 }
@@ -34,32 +32,27 @@ const BookQuizSection = ({
   works,
   isLoading,
 }: TBookQuizSectionProps) => {
-  // The books are shown one batch at a time, in the same row. "Show more" swaps
-  // in the next batch, and starts over after the last one. The batch belongs to
-  // the search, so a retaken quiz on the same page starts with the first books
-  // again.
+  // One row at a time. "Vis flere bøger" swaps in the next and starts over after
+  // the last. Tied to the search, so a retaken quiz starts from the first row.
   const batches = getBatches(works, BOOKS_PER_ROW)
   const [shown, setShown] = useState<{ cql: string; batch: number }>()
   const batch = shown?.cql === cql ? shown.batch : 0
   const canShowMore = batches.length > 1
   const showMore = () => setShown({ cql, batch: (batch + 1) % batches.length })
 
-  // A search without books gives no section.
   if (!isLoading && works.length === 0) return null
 
   return (
     <section
       className="py-grid-gap-2 space-y-6 first:pt-0 last:pb-0 lg:space-y-8"
       data-cy={cyKeys["book-quiz-section"]}>
-      {/* The answers look like the quiz's answer buttons, but are not clickable.
-          On small screens they wrap below the title as smaller pills. */}
+      {/* Look like the quiz's answer buttons, but are not clickable. */}
       <h2 className="text-typo-heading-4 flex flex-wrap items-center gap-2 lg:gap-3">
         <span className="w-full lg:w-auto">
           {isFallback ? "Måske kan du lide" : "Fordi du valgte"}
         </span>
         {answers.map((option, index) => (
-          // The plus stays with the answer after it, so a line never ends with
-          // a plus.
+          // Keeps the plus with the next answer, so no line ends with one.
           <span key={option.id} className="flex max-w-full items-center gap-2 lg:gap-3">
             {index > 0 && <span>+</span>}
             <span
@@ -90,7 +83,6 @@ const BookQuizSection = ({
           />
         </AnimatePresence>
       )}
-      {/* After the books: first the suggestions, then the offer to see others. */}
       {canShowMore && (
         <div className="flex justify-center">
           <Button
