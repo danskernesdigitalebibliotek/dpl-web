@@ -2,8 +2,8 @@ import { isAudioMaterialType, isEbookMaterialType } from "@/components/pages/wor
 
 import type { TBookQuizRange } from "./questions"
 
-// Books shown per section at a time.
-export const BOOKS_PER_STEP = 4
+// Books shown per section at a time: one row.
+export const BOOKS_PER_ROW = 4
 
 // The smallest shape rank needs, so it works with any query that includes the
 // material types and audience ages of the manifestations.
@@ -30,7 +30,7 @@ export const getWorkAgeSpans = (work: TRankableWork): TBookQuizRange[] =>
 
 // Years the best fitting edition reaches outside the chosen range it fits
 // best. 0 means fully inside. The search matches per edition and per range
-// too, see ageCql in ladder.ts. Null when the work has no age data.
+// too, see ageCql in searches.ts. Null when the work has no age data.
 export const getAgeSpill = (work: TRankableWork, ranges: TBookQuizRange[]): number | null => {
   const spills = getWorkAgeSpans(work).flatMap(([begin, end]) =>
     ranges.map(([low, high]) => Math.max(0, low - begin) + Math.max(0, end - high))
@@ -68,15 +68,15 @@ export const sortDigitalFirst = <TWork extends TRankableWork>(works: TWork[]): T
   ...works.filter(work => !hasEbookOrAudiobook(work)),
 ]
 
-// All books that fit one ladder step, best first. The two rules are applied
+// All books that fit one search, best first. The two rules are applied
 // one after the other, and the last one weighs the most: digital first, then
 // the age fit among each of the two, then FBI's own order.
 //
 // No works are dropped: the search already leaves out the books that reach too
 // far outside the chosen ages, and the physical books fill up a section with
-// few of the others. Steps are ranked independently, so the same book can
+// few of the others. Searches are ranked independently, so the same book can
 // appear in several sections.
-export const getStepWorkPool = <TWork extends TRankableWork>(
+export const getSearchWorkPool = <TWork extends TRankableWork>(
   works: TWork[],
   ageRanges: TBookQuizRange[]
 ): TWork[] => sortDigitalFirst(sortByAgeFit(works, ageRanges))

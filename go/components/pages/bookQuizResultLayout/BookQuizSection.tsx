@@ -9,20 +9,20 @@ import SearchResults, {
 import { Button, buttonVariants } from "@/components/shared/button/Button"
 import { cyKeys } from "@/cypress/support/constants"
 import type { TBookQuizOption } from "@/lib/book-quiz/questions"
-import { BOOKS_PER_STEP } from "@/lib/book-quiz/rank"
+import { BOOKS_PER_ROW } from "@/lib/book-quiz/rank"
 import type { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
 import { getBatches } from "./helper"
 
 type TBookQuizSectionProps = {
-  // The answers behind the step, or what a fallback step shows books from.
+  // The answers behind the search, or what a fallback search shows books from.
   // Shown as the title.
   answers: TBookQuizOption[]
-  // The step is a fallback, and not built on the user's answers.
+  // The search is a fallback, and not built on the user's answers.
   isFallback?: boolean
   cql: string
-  // All the books found for the step, best first.
+  // All the books found for the search, best first.
   works: WorkTeaserSearchPageFragment[]
   isLoading: boolean
 }
@@ -38,7 +38,7 @@ const BookQuizSection = ({
   // in the next batch, and starts over after the last one. The batch belongs to
   // the search, so a retaken quiz on the same page starts with the first books
   // again.
-  const batches = getBatches(works, BOOKS_PER_STEP)
+  const batches = getBatches(works, BOOKS_PER_ROW)
   const [shown, setShown] = useState<{ cql: string; batch: number }>()
   const batch = shown?.cql === cql ? shown.batch : 0
   const canShowMore = batches.length > 1
@@ -78,14 +78,14 @@ const BookQuizSection = ({
         ))}
       </h2>
       {isLoading ? (
-        <SearchResultsSkeleton count={BOOKS_PER_STEP} columns={BOOKS_PER_STEP} />
+        <SearchResultsSkeleton count={BOOKS_PER_ROW} columns={BOOKS_PER_ROW} />
       ) : (
         // Keyed by the batch, so the books leave before the next ones come in.
         <AnimatePresence mode="wait">
           <SearchResults
             key={`${cql}-${batch}`}
             works={batches[batch] ?? []}
-            columns={BOOKS_PER_STEP}
+            columns={BOOKS_PER_ROW}
             animated
           />
         </AnimatePresence>

@@ -6,13 +6,13 @@ import {
   QUIZ_COLOR_CLASSES,
   QUIZ_EMPTY_COLOR_CLASSES,
 } from "@/components/shared/bookQuizModal/colors"
-import { getLadderSteps } from "@/lib/book-quiz/ladder"
 import {
   type TBookQuizAnswers,
   getBookQuizColor,
   getBookQuizProfile,
   getGroupAnswers,
 } from "@/lib/book-quiz/profile"
+import { getBookQuizSearches } from "@/lib/book-quiz/searches"
 import { cn } from "@/lib/helpers/helper.cn"
 
 import BookQuizSections from "./BookQuizSections"
@@ -25,10 +25,10 @@ type TBookQuizResultLayoutProps = {
 
 const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
   const profile = getBookQuizProfile(answers)
-  const steps = getLadderSteps(answers)
+  const searches = getBookQuizSearches(answers)
   // Without genre, mood or subjects there is nothing to search for, e.g. when
   // every question is answered with its "no answer", or the page is opened from
-  // an old or broken link. The steps are then the fallbacks, and the hero also
+  // an old or broken link. The searches are then the fallbacks, and the hero also
   // holds the way back into the quiz. With answers the hero only points at the
   // books. Either way the way back into the quiz comes after them.
   const groupAnswers = getGroupAnswers(answers)
@@ -104,13 +104,13 @@ const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
           {/* Keyed by the searches, so the burst plays again when the quiz is
               retaken from this page, where only the query changes. */}
           <BookQuizBurst
-            key={steps.map(step => step.cql).join("|")}
+            key={searches.map(search => search.cql).join("|")}
             emojis={getHeroEmojis(groupAnswers)}
             imageClassName="w-32 lg:w-44"
           />
         </div>
       </div>
-      <BookQuizSections steps={steps} ageRanges={profile.ageRanges} />
+      <BookQuizSections searches={searches} ageRanges={profile.ageRanges} />
       {/* After the books: the offer to take the quiz again, in the colours of
           the hero. Side by side from lg. */}
       <div

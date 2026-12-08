@@ -6,19 +6,24 @@ import {
   selectOption,
 } from "@/components/shared/bookQuizModal/helper"
 import { ANIMALS, FANTASY, FUNNY, SPORT } from "@/lib/book-quiz/groups"
-import { DIGITAL_CQL, MAX_SECTIONS, getLadderSteps, getShownSteps } from "@/lib/book-quiz/ladder"
 import { getBookQuizProfile } from "@/lib/book-quiz/profile"
 import { getQuestion } from "@/lib/book-quiz/questions"
 import {
-  BOOKS_PER_STEP,
+  BOOKS_PER_ROW,
   type TRankableWork,
   getAgeSpill,
-  getStepWorkPool,
+  getSearchWorkPool,
   getWorkAgeSpans,
   hasEbookOrAudiobook,
   sortByAgeFit,
   sortDigitalFirst,
 } from "@/lib/book-quiz/rank"
+import {
+  DIGITAL_CQL,
+  MAX_SECTIONS,
+  getBookQuizSearches,
+  getShownSearches,
+} from "@/lib/book-quiz/searches"
 
 // One physical book per age span. Null is an edition without age data.
 const work = (workId: string, ...editions: ([number, number] | null)[]): TRankableWork => ({
@@ -112,7 +117,7 @@ describe("selectOption", () => {
     const genre = { ...getQuestion("genre"), multi: true }
     const answers = selectOption({ genre: ["genre-fantasy"] }, genre, "genre-scifi")
     expect(answers.genre).toEqual(["genre-fantasy", "genre-scifi"])
-    expect(getLadderSteps(answers).map(step => step.id)).toEqual([
+    expect(getBookQuizSearches(answers).map(search => search.id)).toEqual([
       "genre-fantasy+genre-scifi",
       "genre-fantasy",
       "genre-scifi",
@@ -136,14 +141,14 @@ describe("selectOption", () => {
   })
 })
 
-describe("getLadderSteps", () => {
+describe("getBookQuizSearches", () => {
   it("returns every combination of the answers, with most answers first", () => {
-    const steps = getLadderSteps({
+    const searches = getBookQuizSearches({
       genre: ["genre-fantasy"],
       mood: ["mood-funny"],
       subjects: ["subject-animals"],
     })
-    expect(steps.map(step => step.id)).toEqual([
+    expect(searches.map(search => search.id)).toEqual([
       "genre-fantasy+mood-funny+subject-animals",
       "genre-fantasy+mood-funny",
       "genre-fantasy+subject-animals",
@@ -155,11 +160,11 @@ describe("getLadderSteps", () => {
   })
 
   it("counts every subject as its own answer", () => {
-    const steps = getLadderSteps({
+    const searches = getBookQuizSearches({
       genre: ["genre-fantasy"],
       subjects: ["subject-animals", "subject-gaming"],
     })
-    expect(steps.map(step => step.id)).toEqual([
+    expect(searches.map(search => search.id)).toEqual([
       "genre-fantasy+subject-animals+subject-gaming",
       "genre-fantasy+subject-animals",
       "genre-fantasy+subject-gaming",
@@ -168,63 +173,68 @@ describe("getLadderSteps", () => {
       "subject-animals",
       "subject-gaming",
     ])
-    expect(steps[3].cql).toMatch(
+    expect(searches[3].cql).toMatch(
       /^\(phrase\.subject="dyr" OR .*\) AND \(phrase\.subject="gaming" OR .*\) AND \(phrase\.specificmaterialtype=.*\)$/
     )
-    expect(steps[3].answers.map(option => option.label)).toEqual(["Dyr", "Gaming"])
+    expect(searches[3].answers.map(option => option.label)).toEqual(["Dyr", "Gaming"])
   })
 
   it("leaves out skipped questions and answers without a group", () => {
-    const steps = getLadderSteps({
+    const searches = getBookQuizSearches({
       genre: ["genre-fantasy"],
       mood: ["mood-any"],
       subjects: ["subject-other"],
     })
-    expect(steps.map(step => step.id)).toEqual(["genre-fantasy"])
+    expect(searches.map(search => search.id)).toEqual(["genre-fantasy"])
   })
 
   it("falls back to wide groups when no answer can be searched on", () => {
-    const steps = getLadderSteps({
+    const searches = getBookQuizSearches({
       genre: ["genre-any"],
       mood: ["mood-any"],
       subjects: ["subject-other"],
       age: ["age-6-8"],
     })
-    expect(steps.map(step => step.fallback?.label)).toEqual([
+    expect(searches.map(search => search.fallback?.label)).toEqual([
       "Romaner",
       "Fakta",
       "Krea og kultur",
       "Mit liv",
     ])
     // A fallback is not an answer.
-    expect(steps.every(step => step.answers.length === 0)).toBe(true)
+    expect(searches.every(search => search.answers.length === 0)).toBe(true)
     // The age still applies.
-    expect(steps[0].cql).toBe(
+    expect(searches[0].cql).toBe(
       `(phrase.genreandform="romaner") AND (ages within "6 8" NOT ages>=11 NOT ages<=3) AND ${DIGITAL_CQL}`
     )
     // And not when there is an answer to search on.
-    expect(getLadderSteps({ mood: ["mood-horror"] }).some(step => step.fallback)).toBe(false)
+    expect(getBookQuizSearches({ mood: ["mood-horror"] }).some(search => search.fallback)).toBe(
+      false
+    )
   })
 
-  it("ANDs the answers and applies the age to every step", () => {
-    const steps = getLadderSteps({
+  it("ANDs the answers and applies the age to every search", () => {
+    const searches = getBookQuizSearches({
       genre: ["genre-fantasy"],
       mood: ["mood-funny"],
       age: ["age-9-10"],
     })
     // The ages may reach two years outside the chosen 9-10.
-    expect(steps.find(step => step.id === "genre-fantasy+mood-funny")?.cql).toBe(
+    expect(searches.find(search => search.id === "genre-fantasy+mood-funny")?.cql).toBe(
       '(phrase.genreandform="fantasy") AND ' +
         '(phrase.genreandform="sjove bøger" OR phrase.subject="sjov") AND ' +
         '(ages within "9 10" NOT ages>=13 NOT ages<=6) AND ' +
         DIGITAL_CQL
     )
-    expect(steps.find(step => step.id === "mood-funny")?.cql).toContain('ages within "9 10"')
+    expect(searches.find(search => search.id === "mood-funny")?.cql).toContain('ages within "9 10"')
   })
 
   it("searches on either of two chosen ages", () => {
-    const [step] = getLadderSteps({ genre: ["genre-fantasy"], age: ["age-6-8", "age-11-12"] })
-    expect(step.cql).toBe(
+    const [search] = getBookQuizSearches({
+      genre: ["genre-fantasy"],
+      age: ["age-6-8", "age-11-12"],
+    })
+    expect(search.cql).toBe(
       '(phrase.genreandform="fantasy") AND ' +
         '((ages within "6 8" NOT ages>=11 NOT ages<=3) OR ' +
         '(ages within "11 12" NOT ages>=15 NOT ages<=8)) AND ' +
@@ -233,29 +243,29 @@ describe("getLadderSteps", () => {
   })
 
   it("searches on easy-to-read instead of the age when both are chosen", () => {
-    const steps = getLadderSteps({
+    const searches = getBookQuizSearches({
       genre: ["genre-fantasy"],
       age: ["age-9-10"],
       level: ["level-easy"],
     })
-    expect(steps.map(step => step.cql)).toEqual([
+    expect(searches.map(search => search.cql)).toEqual([
       `(phrase.genreandform="fantasy") AND phrase.generalaudience="let at læse" AND ${DIGITAL_CQL}`,
     ])
   })
 
   it("leaves out easy-to-read for a strong reader, and keeps the age", () => {
-    const steps = getLadderSteps({
+    const searches = getBookQuizSearches({
       genre: ["genre-fantasy"],
       age: ["age-9-10"],
       level: ["level-advanced"],
     })
-    expect(steps.map(step => step.cql)).toEqual([
+    expect(searches.map(search => search.cql)).toEqual([
       '(phrase.genreandform="fantasy") AND ' +
         '(ages within "9 10" NOT ages>=13 NOT ages<=6) AND ' +
         `${DIGITAL_CQL} NOT phrase.generalaudience="let at læse"`,
     ])
     // Also in the fallbacks.
-    const [fallback] = getLadderSteps({ level: ["level-advanced"] })
+    const [fallback] = getBookQuizSearches({ level: ["level-advanced"] })
     expect(fallback.cql).toBe(
       `(phrase.genreandform="romaner") AND ${DIGITAL_CQL} NOT phrase.generalaudience="let at læse"`
     )
@@ -265,47 +275,47 @@ describe("getLadderSteps", () => {
     expect(DIGITAL_CQL).toContain('phrase.specificmaterialtype="e-bog"')
     expect(DIGITAL_CQL).toContain('phrase.specificmaterialtype="lydbog (online)"')
     expect(DIGITAL_CQL).not.toContain("podcast")
-    // On every step, and in the fallbacks.
-    const steps = [
-      ...getLadderSteps({ genre: ["genre-fantasy"], mood: ["mood-funny"] }),
-      ...getLadderSteps({}),
+    // On every search, and in the fallbacks.
+    const searches = [
+      ...getBookQuizSearches({ genre: ["genre-fantasy"], mood: ["mood-funny"] }),
+      ...getBookQuizSearches({}),
     ]
-    expect(steps.every(step => step.cql.includes(DIGITAL_CQL))).toBe(true)
+    expect(searches.every(search => search.cql.includes(DIGITAL_CQL))).toBe(true)
   })
 })
 
-describe("getShownSteps", () => {
-  // Five answers give 31 steps.
-  const steps = getLadderSteps({
+describe("getShownSearches", () => {
+  // Five answers give 31 searches.
+  const searches = getBookQuizSearches({
     genre: ["genre-fantasy"],
     mood: ["mood-funny"],
     subjects: ["subject-animals", "subject-gaming", "subject-sport"],
   })
-  const ids = (shown: typeof steps) => shown.map(step => step.id)
+  const ids = (shown: typeof searches) => shown.map(search => search.id)
 
-  it("shows the first steps, up to the most the page has room for, before any search", () => {
-    expect(getShownSteps(steps, () => undefined)).toEqual(steps.slice(0, MAX_SECTIONS))
+  it("shows the first searches, up to the most the page has room for, before any search", () => {
+    expect(getShownSearches(searches, () => undefined)).toEqual(searches.slice(0, MAX_SECTIONS))
   })
 
-  it("lets the next step in for each step with too few books", () => {
-    // The first step found nothing and the fourth less than a row.
+  it("lets the next search in for each search with too few books", () => {
+    // The first search found nothing and the fourth less than a row.
     const counts = new Map([
-      [steps[0].id, 0],
-      [steps[3].id, BOOKS_PER_STEP - 1],
+      [searches[0].id, 0],
+      [searches[3].id, BOOKS_PER_ROW - 1],
     ])
-    const shown = getShownSteps(steps, step => counts.get(step.id))
-    expect(ids(shown)).toEqual([1, 2, 4, 5, 6, 7, 8].map(index => steps[index].id))
+    const shown = getShownSearches(searches, search => counts.get(search.id))
+    expect(ids(shown)).toEqual([1, 2, 4, 5, 6, 7, 8].map(index => searches[index].id))
   })
 
-  it("stops at the first steps with enough books", () => {
-    // Only steps with one or two answers have enough books.
-    const shown = getShownSteps(steps, step => (step.answers.length <= 2 ? 20 : 1))
+  it("stops at the first searches with enough books", () => {
+    // Only searches with one or two answers have enough books.
+    const shown = getShownSearches(searches, search => (search.answers.length <= 2 ? 20 : 1))
     expect(shown).toHaveLength(MAX_SECTIONS)
-    expect(shown.every(step => step.answers.length === 2)).toBe(true)
+    expect(shown.every(search => search.answers.length === 2)).toBe(true)
   })
 
-  it("fills up with the steps with few books when there are not enough others", () => {
-    const [fantasyFunny, fantasy, funny] = getLadderSteps({
+  it("fills up with the searches with few books when there are not enough others", () => {
+    const [fantasyFunny, fantasy, funny] = getBookQuizSearches({
       genre: ["genre-fantasy"],
       mood: ["mood-funny"],
     })
@@ -314,8 +324,8 @@ describe("getShownSteps", () => {
       [fantasy.id, 20],
       [funny.id, 0],
     ])
-    const shown = getShownSteps([fantasyFunny, fantasy, funny], step => counts.get(step.id))
-    // In ladder order, without the step that found nothing.
+    const shown = getShownSearches([fantasyFunny, fantasy, funny], search => counts.get(search.id))
+    // In the order of the searches, without the one that found nothing.
     expect(ids(shown)).toEqual([fantasyFunny.id, fantasy.id])
   })
 })
@@ -380,7 +390,7 @@ describe("rank", () => {
   })
 
   it("puts the works with an e-book or audiobook first, then sorts by spill", () => {
-    const pool = getStepWorkPool(
+    const pool = getSearchWorkPool(
       [
         work("book-exact", [9, 10]),
         withEdition(work("ebook-near", [9, 11]), "EBOOK"),
@@ -396,7 +406,7 @@ describe("rank", () => {
       "book-near",
     ])
     // Also when no age is chosen.
-    const noAge = getStepWorkPool(
+    const noAge = getSearchWorkPool(
       [work("book", null), withEdition(work("ebook", null), "EBOOK")],
       []
     )

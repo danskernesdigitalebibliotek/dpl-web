@@ -1,18 +1,18 @@
 import type { QueryClient } from "@tanstack/react-query"
 
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
-import {
-  type TLadderStep,
-  getLadderSteps,
-  getShownSteps,
-  getStepQueryVariables,
-} from "@/lib/book-quiz/ladder"
 import type { TBookQuizAnswers } from "@/lib/book-quiz/profile"
 import {
   QUESTIONS,
   type TBookQuizQuestion,
   type TBookQuizQuestionId,
 } from "@/lib/book-quiz/questions"
+import {
+  type TBookQuizSearch,
+  getBookQuizSearches,
+  getSearchQueryVariables,
+  getShownSearches,
+} from "@/lib/book-quiz/searches"
 import { serializeBookQuizAnswers } from "@/lib/book-quiz/url"
 import goConfig from "@/lib/config/goConfig"
 import {
@@ -93,40 +93,42 @@ export const getChosenOptions = (answers: TBookQuizAnswers) =>
 export const getBookQuizResultUrl = (answers: TBookQuizAnswers) =>
   serializeBookQuizAnswers(`/${goConfig("routes.book-quiz")}`, answers)
 
-// The search behind a step, for the query cache. Shared by the result page and
-// the quiz modal, which fills the cache before navigating, so the keys match.
-export const getStepQueryOptions = (cql: string) => {
-  const variables = getStepQueryVariables(cql)
+// The query of a search, for the query cache. Shared by the result page and the
+// quiz modal, which fills the cache before navigating, so the keys match.
+export const getSearchQueryOptions = (cql: string) => {
+  const variables = getSearchQueryVariables(cql)
   return {
     queryKey: useComplexSearchForBookQuizQuery.getKey(variables),
     queryFn: useComplexSearchForBookQuizQuery.fetcher(variables),
   }
 }
 
-// The steps shown on the result page, going by the searches in the query cache
-// so far, see getShownSteps.
-export const getShownBookQuizSteps = (queryClient: QueryClient, steps: TLadderStep[]) =>
-  getShownSteps(steps, ({ cql }) => {
-    const { queryKey } = getStepQueryOptions(cql)
+// The searches shown on the result page, going by their results in the query
+// cache so far, see getShownSearches.
+export const getShownBookQuizSearches = (queryClient: QueryClient, searches: TBookQuizSearch[]) =>
+  getShownSearches(searches, ({ cql }) => {
+    const { queryKey } = getSearchQueryOptions(cql)
     return queryClient.getQueryData<ComplexSearchForBookQuizQuery>(queryKey)?.complexSearch.works
       .length
   })
 
-// Puts the books for the shown steps in the query cache, so the result page
-// shows them at once. Searches in rounds: each round fetches the shown steps
-// that are not in the cache yet, and those with too few books let more steps in
-// for the next round. A failed step stays in the cache as failed, and is
+// Puts the books for the shown searches in the query cache, so the result page
+// shows them at once. Searches in rounds: each round fetches the shown searches
+// that are not in the cache yet, and those with too few books let more searches in
+// for the next round. A failed search stays in the cache as failed, and is
 // fetched again by the page.
 export const prefetchBookQuizResults = async (
   queryClient: QueryClient,
   answers: TBookQuizAnswers
 ) => {
-  const steps = getLadderSteps(answers)
+  const searches = getBookQuizSearches(answers)
   for (;;) {
-    const missing = getShownBookQuizSteps(queryClient, steps).filter(
-      ({ cql }) => !queryClient.getQueryState(getStepQueryOptions(cql).queryKey)
+    const missing = getShownBookQuizSearches(queryClient, searches).filter(
+      ({ cql }) => !queryClient.getQueryState(getSearchQueryOptions(cql).queryKey)
     )
     if (missing.length === 0) return
-    await Promise.all(missing.map(({ cql }) => queryClient.prefetchQuery(getStepQueryOptions(cql))))
+    await Promise.all(
+      missing.map(({ cql }) => queryClient.prefetchQuery(getSearchQueryOptions(cql)))
+    )
   }
 }

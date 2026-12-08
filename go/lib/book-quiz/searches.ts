@@ -8,15 +8,15 @@ import {
   getGroupAnswers,
 } from "./profile"
 import type { TBookQuizRange } from "./questions"
-import { BOOKS_PER_STEP } from "./rank"
+import { BOOKS_PER_ROW } from "./rank"
 
 // One search, and one section on the result page.
-export type TLadderStep = {
+export type TBookQuizSearch = {
   id: string
-  // The answers the step searches on. A work has to match all of them. Empty
-  // in a fallback step.
+  // The answers the search is built on. A work has to match all of them. Empty
+  // in a fallback search.
   answers: TBookQuizGroupOption[]
-  // Only on a fallback step, which is not built on the user's answers: what
+  // Only on a fallback search, which is not built on the user's answers: what
   // its books are, see FALLBACKS.
   fallback?: { label: string; emoji: string }
   cql: string
@@ -48,14 +48,14 @@ const FALLBACKS: { id: string; label: string; emoji: string; match: TBookQuizCla
   },
 ]
 
-// Books fetched per step, so the result page has more to show than the first
+// Books fetched per search, so the result page has more to show than the first
 // few, and enough to put the e-books and audiobooks first, see rank.ts. A whole
 // number of rows, so the last row is full too.
-const FETCH_PER_STEP = 8 * BOOKS_PER_STEP
+const FETCH_PER_SEARCH = 8 * BOOKS_PER_ROW
 
-// Query variables for one step. Shared by the result page sections and the
+// Query variables for one search. Shared by the result page sections and the
 // quiz modal, which fills the cache before navigating, so the keys match.
-export const getStepQueryVariables = (cql: string) => ({ cql, limit: FETCH_PER_STEP })
+export const getSearchQueryVariables = (cql: string) => ({ cql, limit: FETCH_PER_SEARCH })
 
 const EASY_TO_READ_CQL = 'phrase.generalaudience="let at læse"'
 
@@ -106,20 +106,20 @@ const getCombinations = <T>(items: T[], size: number): T[][] =>
         getCombinations(items.slice(index + 1), size - 1).map(rest => [item, ...rest])
       )
 
-// The search ladder, from most to least specific: first all the answers
-// together, then every combination with one answer less, down to one answer at
-// a time. All answers weigh the same, so the steps are only sorted by how many
-// answers they hold. Skipped questions and answers without a group ("Det er
-// forskelligt", "Ingen af delene") are not part of the ladder.
+// The searches the answers give, from most to least specific: first all the
+// answers together, then every combination with one answer less, down to one
+// answer at a time. All answers weigh the same, so the searches are only sorted
+// by how many answers they hold. Skipped questions and answers without a group
+// ("Det er forskelligt", "Ingen af delene") are not searched on.
 //
-// Without any answer to search on, the ladder is the fallbacks, one step each.
+// Without any answer to search on, the searches are the fallbacks, one each.
 //
-// Age, reading level and DIGITAL_CQL apply to every step, so every book can be
+// Age, reading level and DIGITAL_CQL apply to every search, so every book can be
 // read or listened to online. The "easy" reading level only gives books marked
 // as easy to read, and then the age is not searched on, as the two together
 // leave too few books. The books are still sorted by the age, see rank.ts. The
 // "advanced" reading level leaves out the books marked as easy to read.
-export const getLadderSteps = (answers: TBookQuizAnswers): TLadderStep[] => {
+export const getBookQuizSearches = (answers: TBookQuizAnswers): TBookQuizSearch[] => {
   const { ageRanges, readingLevel } = getBookQuizProfile(answers)
   const isEasy = readingLevel === "easy"
   const always = filterFalsyValuesFromArray([
@@ -145,10 +145,10 @@ export const getLadderSteps = (answers: TBookQuizAnswers): TLadderStep[] => {
 
   const sizes = groupAnswers.map((_, index) => groupAnswers.length - index)
   return sizes.flatMap(size =>
-    getCombinations(groupAnswers, size).map(stepAnswers => ({
-      id: stepAnswers.map(option => option.id).join("+"),
-      answers: stepAnswers,
-      cql: getCql(stepAnswers.map(option => option.group.match)),
+    getCombinations(groupAnswers, size).map(searchAnswers => ({
+      id: searchAnswers.map(option => option.id).join("+"),
+      answers: searchAnswers,
+      cql: getCql(searchAnswers.map(option => option.group.match)),
     }))
   )
 }
@@ -156,30 +156,32 @@ export const getLadderSteps = (answers: TBookQuizAnswers): TLadderStep[] => {
 // Sections shown on the result page at most.
 export const MAX_SECTIONS = 7
 
-// The steps to search on and show. `getBookCount` tells how many books a
-// step's search gave, or nothing when it has not been searched on yet.
+// The searches to run and show. `getBookCount` tells how many books a search
+// gave, or nothing when it has not been run yet.
 //
-// A step needs enough books to fill a row to get a section, so the page is not
-// made of sections with a single book. The first MAX_SECTIONS such steps are
-// shown, and steps not searched on yet count along until they are. A step that
-// comes back with too few books lets the next step in, so only as many steps
-// are searched on as it takes to fill the page.
+// A search needs enough books to fill a row to get a section, so the page is
+// not made of sections with a single book. The first MAX_SECTIONS such searches
+// are shown, and searches not run yet count along until they are. A search that
+// comes back with too few books lets the next search in, so only as many
+// searches are run as it takes to fill the page.
 //
-// Steps with fewer books only get the places that are left when all steps
-// have been searched on, so the books still show when there is little to find.
-export const getShownSteps = (
-  steps: TLadderStep[],
-  getBookCount: (step: TLadderStep) => number | undefined
-): TLadderStep[] => {
-  const counts = new Map(steps.map(step => [step, getBookCount(step)]))
-  const isCandidate = (count?: number) => count === undefined || count >= BOOKS_PER_STEP
-  const isSparse = (count?: number) => count !== undefined && count > 0 && count < BOOKS_PER_STEP
+// Searches with fewer books only get the places that are left when all searches
+// have been run, so the books still show when there is little to find.
+export const getShownSearches = (
+  searches: TBookQuizSearch[],
+  getBookCount: (search: TBookQuizSearch) => number | undefined
+): TBookQuizSearch[] => {
+  const counts = new Map(searches.map(search => [search, getBookCount(search)]))
+  const isCandidate = (count?: number) => count === undefined || count >= BOOKS_PER_ROW
+  const isSparse = (count?: number) => count !== undefined && count > 0 && count < BOOKS_PER_ROW
 
-  const candidates = steps.filter(step => isCandidate(counts.get(step))).slice(0, MAX_SECTIONS)
-  const sparse = steps
-    .filter(step => isSparse(counts.get(step)))
+  const candidates = searches
+    .filter(search => isCandidate(counts.get(search)))
+    .slice(0, MAX_SECTIONS)
+  const sparse = searches
+    .filter(search => isSparse(counts.get(search)))
     .slice(0, MAX_SECTIONS - candidates.length)
   const shown = new Set([...candidates, ...sparse])
 
-  return steps.filter(step => shown.has(step))
+  return searches.filter(search => shown.has(search))
 }
