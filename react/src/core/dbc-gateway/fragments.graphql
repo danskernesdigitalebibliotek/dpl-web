@@ -174,8 +174,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -371,4 +370,9 @@ fragment ManifestationAccessUrl on AccessUrl {
   url
   loginRequired
   status
+}
+
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
 }
