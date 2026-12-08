@@ -1,0 +1,85 @@
+"use client"
+
+import { AnimatePresence } from "framer-motion"
+import React, { useState } from "react"
+
+import BookQuizAnswer from "@/components/shared/bookQuizAnswer/BookQuizAnswer"
+import { Button } from "@/components/shared/button/Button"
+import { cyKeys } from "@/cypress/support/constants"
+import type { TBookQuizOption } from "@/lib/book-quiz/questions"
+import { BOOKS_PER_ROW } from "@/lib/book-quiz/rank"
+import type { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
+
+import BookQuizWorks, { BookQuizWorksSkeleton } from "./BookQuizWorks"
+
+type TBookQuizSectionProps = {
+  // Shown as the title.
+  options: TBookQuizOption[]
+  isFallback?: boolean
+  // Best first.
+  works: WorkTeaserSearchPageFragment[]
+  isLoading: boolean
+}
+
+const BookQuizSection = ({
+  options,
+  isFallback = false,
+  works,
+  isLoading,
+}: TBookQuizSectionProps) => {
+  // One row at a time. "Vis flere bøger" swaps in the next and starts over after
+  // the last.
+  const rows = Array.from({ length: Math.ceil(works.length / BOOKS_PER_ROW) }, (_, index) =>
+    works.slice(index * BOOKS_PER_ROW, (index + 1) * BOOKS_PER_ROW)
+  )
+  const [row, setRow] = useState(0)
+  const canShowMore = rows.length > 1
+  const showMore = () => setRow((row + 1) % rows.length)
+
+  if (!isLoading && works.length === 0) return null
+
+  return (
+    <section
+      className="py-grid-gap-2 space-y-6 first:pt-0 last:pb-0 lg:space-y-8"
+      data-cy={cyKeys["book-quiz-section"]}>
+      <h2 className="text-typo-heading-4 flex flex-wrap items-center gap-2 lg:gap-3">
+        <span className="w-full lg:w-auto">
+          {isFallback ? "Måske kan du lide" : "Fordi du valgte"}
+        </span>
+        {options.map((option, index) => (
+          // Keeps the plus with the next answer, so no line ends with one.
+          <span key={option.id} className="flex max-w-full items-center gap-2 lg:gap-3">
+            {index > 0 && <span>+</span>}
+            <BookQuizAnswer
+              option={option}
+              className="min-h-10 gap-2 px-4 lg:min-h-[44px] lg:gap-3 lg:px-8"
+            />
+          </span>
+        ))}
+      </h2>
+      {isLoading ? (
+        <BookQuizWorksSkeleton />
+      ) : (
+        // Keyed by the row, so the books leave before the next ones come in.
+        <AnimatePresence mode="wait">
+          <BookQuizWorks key={row} works={rows[row] ?? []} />
+        </AnimatePresence>
+      )}
+      {canShowMore && (
+        <div className="flex justify-center">
+          <Button
+            variant="icon-text"
+            theme="secondary"
+            icon="shuffle"
+            className="bg-background"
+            data-cy={cyKeys["book-quiz-more-button"]}
+            onClick={showMore}>
+            Vis flere bøger
+          </Button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+export default BookQuizSection
