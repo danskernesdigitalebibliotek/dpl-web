@@ -3,8 +3,8 @@ export default {
   staticDirs: ["../public"],
 
   addons: [
+    "@storybook/addon-webpack5-compiler-swc",
     "@storybook/addon-links",
-    "@storybook/preset-create-react-app",
     "@whitespace/storybook-addon-html",
     "@storybook/addon-designs",
     "@storybook/addon-a11y",
@@ -28,5 +28,36 @@ export default {
   },
   core: {
     allowedHosts: ["localhost", ".local"],
+  },
+
+  webpackFinal(config) {
+    // SVGs imported by stories are React components, and other SVGs are
+    // files, as Create React App's config made them.
+    const fromScript = /\.[jt]sx?$/;
+    for (const rule of config.module.rules) {
+      if (rule?.test instanceof RegExp && rule.test.test("icon.svg")) {
+        rule.exclude = /\.svg$/;
+      }
+    }
+    config.module.rules.push(
+      {
+        test: /\.svg$/,
+        issuer: fromScript,
+        use: [
+          {
+            loader: "@svgr/webpack",
+            options: {
+              svgo: false,
+              titleProp: true,
+              ref: true,
+              exportType: "named",
+              namedExport: "ReactComponent",
+            },
+          },
+        ],
+      },
+      { test: /\.svg$/, issuer: { not: [fromScript] }, type: "asset/resource" },
+    );
+    return config;
   },
 };
