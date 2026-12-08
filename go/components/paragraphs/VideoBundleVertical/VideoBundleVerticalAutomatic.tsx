@@ -4,21 +4,21 @@ import VideoBundleVertical, {
   VideoBundleVerticalSkeleton,
 } from "@/components/paragraphs/VideoBundleVertical/VideoBundleVertical"
 import {
-  GoVideoBundleVerticalAutomaticFragment,
-  MediaVideotoolVerticalFragmentFragment,
+  MediaVideotoolVerticalFragmentFragment as MediaVideotoolVertical,
+  GoVideoBundleVerticalAutomaticFragment as ParagraphGoVideoBundleVerticalAuto,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { useComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"
 
 type VideoBundleVerticalAutomaticProps = {
-  goVideoTitle: GoVideoBundleVerticalAutomaticFragment["goVideoTitle"]
+  goVideoTitle: ParagraphGoVideoBundleVerticalAuto["goVideoTitle"]
   embedVideo: {
-    mediaVideotoolVertical: MediaVideotoolVerticalFragmentFragment["mediaVideotoolVertical"]
-    name: MediaVideotoolVerticalFragmentFragment["name"]
+    mediaVideotoolVertical: MediaVideotoolVertical["mediaVideotoolVertical"]
+    name: MediaVideotoolVertical["name"]
     thumbnail?: string | null
   }
-  cqlSearch: GoVideoBundleVerticalAutomaticFragment["cqlSearch"]
-  videoAmountOfMaterials: GoVideoBundleVerticalAutomaticFragment["videoAmountOfMaterials"]
+  cqlSearch: ParagraphGoVideoBundleVerticalAuto["cqlSearch"]
+  videoAmountOfMaterials: ParagraphGoVideoBundleVerticalAuto["videoAmountOfMaterials"]
 }
 
 const VideoBundleVerticalAutomatic = ({

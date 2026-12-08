@@ -4,10 +4,10 @@ import React from "react"
 
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
 import { cyKeys } from "@/cypress/support/constants"
-import type { CoverImagesFragment } from "@/lib/graphql/generated/fbi/graphql"
+import type { CoverImagesFragment as Cover } from "@/lib/graphql/generated/fbi/graphql"
 
 type Props = {
-  cover: CoverImagesFragment
+  cover: Cover
 }
 
 // The "are you sure" step shared by the deletion flows.

@@ -5,15 +5,15 @@ import ParagraphResolver from "@/components/paragraphs/ParagraphResolver"
 import ImageBase from "@/components/shared/image/ImageBase"
 import ImageCaptionWrapper from "@/components/shared/image/ImageCaptionWrapper"
 import {
-  ImageFragmentFragment,
-  NodeGoArticleFragment,
+  ImageFragmentFragment as MediaImage,
+  NodeGoArticleFragment as NodeGoArticle,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { generalGoDateFormat } from "@/lib/helpers/helper.dates"
 
 export type TArticlePageLayoutProps = {
-  goArticleImage?: ImageFragmentFragment | null
+  goArticleImage?: MediaImage | null
   publicationDate: { timestamp: string }
-} & NodeGoArticleFragment
+} & NodeGoArticle
 
 function ArticlePageLayout({ pageData }: { pageData: TArticlePageLayoutProps }) {
   const { paragraphs } = pageData

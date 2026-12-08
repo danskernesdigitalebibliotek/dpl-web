@@ -2,18 +2,18 @@ import React from "react"
 
 import { CoverPicture } from "@/components/shared/coverPicture/CoverPicture"
 import MaterialTypeIconWrapper from "@/components/shared/workCard/MaterialTypeIconWrapper"
-import type { CoverImagesFragment } from "@/lib/graphql/generated/fbi/graphql"
+import type { CoverImagesFragment as Cover } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 import type { MaterialTypeIconNamesType } from "@/lib/types/icons"
 
 // The fallback keeps the box from collapsing when cover dimensions are missing.
-export const getCoverAspectRatio = (cover: CoverImagesFragment) =>
+export const getCoverAspectRatio = (cover: Cover) =>
   cover.large?.width && cover.large?.height
     ? `${cover.large.width} / ${cover.large.height}`
     : "2 / 3"
 
 type ManifestationCoverProps = {
-  cover: CoverImagesFragment
+  cover: Cover
   iconName: MaterialTypeIconNamesType
   alt?: string
   className?: string

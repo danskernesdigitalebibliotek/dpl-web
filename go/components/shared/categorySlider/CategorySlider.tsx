@@ -8,8 +8,8 @@ import React, { startTransition, useEffect, useOptimistic, useState } from "reac
 
 import { WheelControls } from "@/components/paragraphs/MaterialSlider/helper"
 import {
-  CategoryMenuItemFragment,
-  ImageFragmentFragment,
+  ImageFragmentFragment as MediaImage,
+  CategoryMenuItemFragment as NodeGoCategory,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
@@ -39,11 +39,11 @@ export const sliderOptions: KeenSliderOptions = {
 }
 
 export type TNodeGoCategory = {
-  categoryMenuImage: ImageFragmentFragment
+  categoryMenuImage: MediaImage
   changed: {
     timestamp: string
   }
-} & CategoryMenuItemFragment
+} & NodeGoCategory
 
 function CategorySlider() {
   const [sliderRef, categorySlider] = useKeenSlider(sliderOptions, [WheelControls])

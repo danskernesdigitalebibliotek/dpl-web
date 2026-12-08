@@ -7,7 +7,7 @@ import RedirectNotFoundOrRenderPage from "@/components/global/dplCmsPage/Redirec
 import BasicPageLayout from "@/components/pages/basicPageLayout/BasicPageLayout"
 import PageLoading from "@/components/shared/pageLoading/PageLoading"
 import goConfig from "@/lib/config/goConfig"
-import { NodeGoPageFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { NodeGoPageFragment as NodeGoPage } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { getEntityFromPageData, loadPageData } from "@/lib/helpers/dpl-cms-content"
 
 async function getPage(slug: string[]) {
@@ -37,7 +37,7 @@ async function BasicPage(props: { params: Promise<{ slug: string[] }> }) {
 
   return (
     <RedirectNotFoundOrRenderPage data={data} pageType="NodeGoPage">
-      <BasicPageLayout pageData={entity as NodeGoPageFragment} />
+      <BasicPageLayout pageData={entity as NodeGoPage} />
     </RedirectNotFoundOrRenderPage>
   )
 }
