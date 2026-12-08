@@ -322,18 +322,7 @@ fragment WorkMedium on Work {
     code
   }
   relations {
-    hasReview {
-      pid
-    }
-    hasAdaptation {
-      ownerWork {
-        workId
-        workTypes
-        titles {
-          main
-        }
-      }
-    }
+    ...WorkRelations
   }
 }
 
@@ -375,4 +364,19 @@ fragment ManifestationAccessUrl on AccessUrl {
 fragment ManifestationShelfmark on Shelfmark {
   postfix
   shelfmark
+}
+
+fragment WorkRelations on Relations {
+  hasReview {
+    pid
+  }
+  hasAdaptation {
+    ownerWork {
+      workId
+      workTypes
+      titles {
+        main
+      }
+    }
+  }
 }

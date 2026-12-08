@@ -1,6 +1,7 @@
 import {
   ManifestationReviewFieldsFragment,
   ManifestationsSimpleFieldsFragment,
+  WorkRelationsFragment as Relations,
   WorkMediumFragment,
   WorkSmallFragment
 } from "../../dbc-gateway/generated/graphql";
@@ -47,7 +48,7 @@ export type Work = Omit<
       __typename?: "Manifestation" | undefined;
       pid: Pid;
     }[];
-    hasAdaptation: WorkMediumFragment["relations"]["hasAdaptation"];
+    hasAdaptation: Relations["hasAdaptation"];
   };
 };
 

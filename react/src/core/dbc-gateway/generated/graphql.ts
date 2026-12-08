@@ -5318,6 +5318,17 @@ export type ManifestationShelfmarkFragment = {
   shelfmark: string;
 };
 
+export type WorkRelationsFragment = {
+  hasReview: Array<{ pid: string }>;
+  hasAdaptation: Array<{
+    ownerWork: {
+      workId: string;
+      workTypes: Array<WorkTypeEnum>;
+      titles: { main: Array<string> };
+    };
+  }>;
+};
+
 export class TypedDocumentString<TResult, TVariables>
   extends String
   implements DocumentTypeDecoration<TResult, TVariables>
@@ -6314,6 +6325,25 @@ fragment ManifestationShelfmark on Shelfmark {
 }`,
   { fragmentName: "WorkSmall" }
 );
+export const WorkRelationsFragmentDoc = new TypedDocumentString(
+  `
+    fragment WorkRelations on Relations {
+  hasReview {
+    pid
+  }
+  hasAdaptation {
+    ownerWork {
+      workId
+      workTypes
+      titles {
+        main
+      }
+    }
+  }
+}
+    `,
+  { fragmentName: "WorkRelations" }
+);
 export const WorkMediumFragmentDoc = new TypedDocumentString(
   `
     fragment WorkMedium on Work {
@@ -6350,18 +6380,7 @@ export const WorkMediumFragmentDoc = new TypedDocumentString(
     code
   }
   relations {
-    hasReview {
-      pid
-    }
-    hasAdaptation {
-      ownerWork {
-        workId
-        workTypes
-        titles {
-          main
-        }
-      }
-    }
+    ...WorkRelations
   }
 }
     fragment ManifestationsSimple on Manifestations {
@@ -6577,6 +6596,20 @@ fragment ManifestationAccessUrl on AccessUrl {
 fragment ManifestationShelfmark on Shelfmark {
   postfix
   shelfmark
+}
+fragment WorkRelations on Relations {
+  hasReview {
+    pid
+  }
+  hasAdaptation {
+    ownerWork {
+      workId
+      workTypes
+      titles {
+        main
+      }
+    }
+  }
 }`,
   { fragmentName: "WorkMedium" }
 );
@@ -7504,18 +7537,7 @@ fragment WorkMedium on Work {
     code
   }
   relations {
-    hasReview {
-      pid
-    }
-    hasAdaptation {
-      ownerWork {
-        workId
-        workTypes
-        titles {
-          main
-        }
-      }
-    }
+    ...WorkRelations
   }
 }
 fragment WithLanguages on Manifestation {
@@ -7540,6 +7562,20 @@ fragment ManifestationAccessUrl on AccessUrl {
 fragment ManifestationShelfmark on Shelfmark {
   postfix
   shelfmark
+}
+fragment WorkRelations on Relations {
+  hasReview {
+    pid
+  }
+  hasAdaptation {
+    ownerWork {
+      workId
+      workTypes
+      titles {
+        main
+      }
+    }
+  }
 }`);
 
 export const useGetMaterialQuery = <TData = GetMaterialQuery, TError = unknown>(
@@ -7792,18 +7828,7 @@ fragment WorkMedium on Work {
     code
   }
   relations {
-    hasReview {
-      pid
-    }
-    hasAdaptation {
-      ownerWork {
-        workId
-        workTypes
-        titles {
-          main
-        }
-      }
-    }
+    ...WorkRelations
   }
 }
 fragment WithLanguages on Manifestation {
@@ -7828,6 +7853,20 @@ fragment ManifestationAccessUrl on AccessUrl {
 fragment ManifestationShelfmark on Shelfmark {
   postfix
   shelfmark
+}
+fragment WorkRelations on Relations {
+  hasReview {
+    pid
+  }
+  hasAdaptation {
+    ownerWork {
+      workId
+      workTypes
+      titles {
+        main
+      }
+    }
+  }
 }`);
 
 export const useGetMaterialGloballyQuery = <
@@ -9539,6 +9578,7 @@ export const operationNames = {
     ReviewRetrieverService: "ReviewRetrieverService",
     ManifestationMaterialType: "ManifestationMaterialType",
     ManifestationAccessUrl: "ManifestationAccessUrl",
-    ManifestationShelfmark: "ManifestationShelfmark"
+    ManifestationShelfmark: "ManifestationShelfmark",
+    WorkRelations: "WorkRelations"
   }
 };
