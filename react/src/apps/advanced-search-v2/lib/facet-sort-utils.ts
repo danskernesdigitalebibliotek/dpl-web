@@ -1,13 +1,12 @@
 import {
   ComplexSearchFacetsEnum,
-  ComplexSearchFacetValueFieldsFragment,
+  ComplexSearchFacetValueFieldsFragment as ComplexSearchFacetValue,
   FacetFieldEnum,
-  FacetValueFieldsFragment
+  FacetValueFieldsFragment as FacetValue
 } from "../../../core/dbc-gateway/generated/graphql";
 
 // Union type for facet values from both search APIs
-type AnyFacetValue =
-  ComplexSearchFacetValueFieldsFragment | FacetValueFieldsFragment;
+type AnyFacetValue = ComplexSearchFacetValue | FacetValue;
 
 /**
  * Get the sortable key from a facet value.
@@ -155,8 +154,8 @@ const sortGeneralAudienceFacetValues = <T extends AnyFacetValue>(
  */
 export const sortFacetValues = (
   facetField: ComplexSearchFacetsEnum,
-  values: ComplexSearchFacetValueFieldsFragment[]
-): ComplexSearchFacetValueFieldsFragment[] => {
+  values: ComplexSearchFacetValue[]
+): ComplexSearchFacetValue[] => {
   switch (facetField) {
     case ComplexSearchFacetsEnum.Publicationyear:
       return sortYearFacetValues(values);
@@ -182,8 +181,8 @@ export const sortFacetValues = (
  */
 export const sortSimpleSearchFacetValues = (
   facetField: FacetFieldEnum,
-  values: FacetValueFieldsFragment[]
-): FacetValueFieldsFragment[] => {
+  values: FacetValue[]
+): FacetValue[] => {
   switch (facetField) {
     case FacetFieldEnum.Year:
       return sortYearFacetValues(values);
