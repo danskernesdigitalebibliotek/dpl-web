@@ -24,6 +24,7 @@ import {
   getBookQuizSearches,
   getShownSearches,
 } from "@/lib/book-quiz/searches"
+import { loadBookQuizAnswers, serializeBookQuizAnswers } from "@/lib/book-quiz/url"
 
 // One edition per age span. Null is an edition without age data.
 const work = (workId: string, ...editions: ([number, number] | null)[]): TRankableWork => ({
@@ -89,6 +90,23 @@ describe("the answers", () => {
       getBookQuizColor(getGroupAnswers({ genre: ["genre-fantasy"], subjects: ["subject-sport"] }))
     ).toBe(SPORT.color)
     expect(getBookQuizColor([])).toBe("green")
+  })
+})
+
+describe("the URL", () => {
+  it("only reads known option ids, each in its own question", () => {
+    const answers = loadBookQuizAnswers(
+      "?genre=genre-fantasy,unknown&mood=genre-scifi&subjects=subject-sport,subject-animals"
+    )
+    expect(answers.genre).toEqual(["genre-fantasy"])
+    // An answer to another question does not count.
+    expect(answers.mood).toEqual([])
+    expect(answers.subjects).toEqual(["subject-sport", "subject-animals"])
+  })
+
+  it("reads back the answers it writes", () => {
+    const answers = { genre: ["genre-fantasy"], subjects: ["subject-sport", "subject-animals"] }
+    expect(loadBookQuizAnswers(serializeBookQuizAnswers("", answers))).toMatchObject(answers)
   })
 })
 
