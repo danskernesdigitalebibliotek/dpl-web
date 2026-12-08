@@ -1,15 +1,15 @@
 import { createStore } from "@xstate/store"
 
-import type { CompensationModalProps } from "@/components/shared/compensationModal/CompensationModal"
-import type { DigitalLoansModalProps } from "@/components/shared/digitalLoansModal/DigitalLoansModal"
-import type { EditionsSelectModalProps } from "@/components/shared/editionsSelectModal/EditionsSelectModal"
-import type { FeesModalProps } from "@/components/shared/feesModal/FeesModal"
-import type { LoanDetailsModalProps } from "@/components/shared/loanDetailsModal/LoanDetailsModal"
-import type { PhysicalLoansModalProps } from "@/components/shared/physicalLoansModal/PhysicalLoansModal"
-import type { PlayerModalProps } from "@/components/shared/playerModal/playerModal"
-import type { PlayerPreviewModalProps } from "@/components/shared/playerPreviewModal/playerPreviewModal"
-import type { ReservationDetailsModalProps } from "@/components/shared/reservationDetailsModal/ReservationDetailsModal"
-import type { ReservationsModalProps } from "@/components/shared/reservationsModal/ReservationsModal"
+import type { TCompensationModalProps } from "@/components/shared/compensationModal/CompensationModal"
+import type { TDigitalLoansModalProps } from "@/components/shared/digitalLoansModal/DigitalLoansModal"
+import type { TEditionsSelectModalProps } from "@/components/shared/editionsSelectModal/EditionsSelectModal"
+import type { TFeesModalProps } from "@/components/shared/feesModal/FeesModal"
+import type { TLoanDetailsModalProps } from "@/components/shared/loanDetailsModal/LoanDetailsModal"
+import type { TPhysicalLoansModalProps } from "@/components/shared/physicalLoansModal/PhysicalLoansModal"
+import type { TPlayerModalProps } from "@/components/shared/playerModal/playerModal"
+import type { TPlayerPreviewModalProps } from "@/components/shared/playerPreviewModal/playerPreviewModal"
+import type { TReservationDetailsModalProps } from "@/components/shared/reservationDetailsModal/ReservationDetailsModal"
+import type { TReservationsModalProps } from "@/components/shared/reservationsModal/ReservationsModal"
 import type { TModalUrlParams } from "@/lib/helpers/modal-url"
 
 // Props per modal type — `open`/`onClose` are supplied by the DynamicModal
@@ -17,16 +17,16 @@ import type { TModalUrlParams } from "@/lib/helpers/modal-url"
 // in-page modals, `{wid, pid}` for the login-flow modals that must also be
 // openable from the URL inbox after a redirect (they fetch internally).
 export type TModalRegistry = {
-  PlayerModal: PlayerModalProps
-  PlayerPreviewModal: PlayerPreviewModalProps
-  CompensationModal: CompensationModalProps
-  DigitalLoansModal: DigitalLoansModalProps
-  EditionsSelectModal: EditionsSelectModalProps
-  FeesModal: FeesModalProps
-  LoanDetailsModal: LoanDetailsModalProps
-  PhysicalLoansModal: PhysicalLoansModalProps
-  ReservationsModal: ReservationsModalProps
-  ReservationDetailsModal: ReservationDetailsModalProps
+  PlayerModal: TPlayerModalProps
+  PlayerPreviewModal: TPlayerPreviewModalProps
+  CompensationModal: TCompensationModalProps
+  DigitalLoansModal: TDigitalLoansModalProps
+  EditionsSelectModal: TEditionsSelectModalProps
+  FeesModal: TFeesModalProps
+  LoanDetailsModal: TLoanDetailsModalProps
+  PhysicalLoansModal: TPhysicalLoansModalProps
+  ReservationsModal: TReservationsModalProps
+  ReservationDetailsModal: TReservationDetailsModalProps
 } & TModalUrlParams
 
 export type TModalStoreType = keyof TModalRegistry

@@ -12,11 +12,11 @@ import { sheetStore } from "@/store/sheet.store"
 
 import { Button } from "../button/Button"
 
-type SearchFiltersMobileProps = {
+type TSearchFiltersMobileProps = {
   facets: SearchFacetFragment[]
 }
 
-const SearchFiltersMobile = ({ facets }: SearchFiltersMobileProps) => {
+const SearchFiltersMobile = ({ facets }: TSearchFiltersMobileProps) => {
   const { selectedFilters } = useSearchDataAndLoadingStates()
   const actor = useSearchMachineActor()
   const toggleFilter = createToggleFilterCallback(actor)

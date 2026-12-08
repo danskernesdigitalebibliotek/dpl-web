@@ -1,13 +1,13 @@
 import { filter, head, uniqBy } from "lodash"
 
-import { SlideSelectOption } from "@/components/shared/slideSelect/SlideSelect"
+import { TSlideSelectOption } from "@/components/shared/slideSelect/SlideSelect"
 import goConfig from "@/lib/config/goConfig"
 import {
   ManifestationSearchPageTeaserFragment,
   ManifestationWorkPageFragment,
 } from "@/lib/graphql/generated/fbi/graphql"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
-import { MaterialTypeIconNamesType } from "@/lib/types/icons"
+import { TMaterialTypeIconNamesType } from "@/lib/types/icons"
 
 export const getManifestationMaterialType = (
   manifestation: ManifestationWorkPageFragment | ManifestationSearchPageTeaserFragment
@@ -234,11 +234,11 @@ export const getDigitalReadUrl = (workId: string, loanId: string) =>
 export const getReadUrlForLoan = (workId: string, loan: { orderId?: string; loanId?: string }) =>
   loan.loanId ? getDigitalReadUrl(workId, loan.loanId) : getEbookReadUrl(workId, loan.orderId ?? "")
 
-export type ManifestationLabelForm = "indefinite" | "definite"
+export type TManifestationLabelForm = "indefinite" | "definite"
 
 export const getManifestationLabel = (
   manifestation: ManifestationWorkPageFragment | ManifestationSearchPageTeaserFragment,
-  form: ManifestationLabelForm = "indefinite"
+  form: TManifestationLabelForm = "indefinite"
 ): string => {
   const code = manifestation.materialTypes[0]?.materialTypeSpecific.code
   const label = translateMaterialTypesStringForRender(code)?.toLowerCase() || ""
@@ -271,7 +271,7 @@ export const translateMaterialTypesStringForRender = (code: string): string => {
   return goConfig("materialtypes.translations")[code]
 }
 
-const iconNameToIconIdentifier: Record<string, MaterialTypeIconNamesType> = {
+const iconNameToIconIdentifier: Record<string, TMaterialTypeIconNamesType> = {
   book: "book",
   ebook: "ebook",
   comic: "comic",
@@ -285,7 +285,7 @@ const iconNameToIconIdentifier: Record<string, MaterialTypeIconNamesType> = {
 
 export const getIconNameFromMaterialType = (
   materialType: string
-): MaterialTypeIconNamesType | undefined => {
+): TMaterialTypeIconNamesType | undefined => {
   const icons = goConfig("materialtypes.icons")
 
   // Find the icon name that includes this material type
@@ -306,12 +306,12 @@ export const slideSelectOptionsFromMaterialTypes = (
       code: materialType.code,
       display: translateMaterialTypesStringForRender(materialType.code),
     }
-  }) as SlideSelectOption[]
+  }) as TSlideSelectOption[]
 }
 
 export const getManifestationMaterialTypeIcon = (
   manifestation: ManifestationWorkPageFragment | ManifestationSearchPageTeaserFragment
-): MaterialTypeIconNamesType | undefined => {
+): TMaterialTypeIconNamesType | undefined => {
   const materialType = getManifestationMaterialType(manifestation)
   return getIconNameFromMaterialType(materialType.code)
 }

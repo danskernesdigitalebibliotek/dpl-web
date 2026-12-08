@@ -37,10 +37,10 @@ const meta = {
 } satisfies Meta<typeof VideoBundleVertical>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: TStory = {}
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   decorators: [darkModeDecorator],
 }

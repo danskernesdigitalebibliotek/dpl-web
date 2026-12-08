@@ -16,7 +16,7 @@ import { cn } from "@/lib/helpers/helper.cn"
 import { getPublizonIdentifierFromManifestation } from "@/lib/helpers/ids"
 
 // Both the search teaser and work page manifestation fragments carry these.
-type BlueTitleManifestation = Pick<
+type TBlueTitleManifestation = Pick<
   ManifestationSearchPageTeaserFragment,
   "identifiers" | "materialTypes"
 >
@@ -26,7 +26,7 @@ type BlueTitleManifestation = Pick<
 // patron-scoped, so a reader without a borrowing session is answered false
 // and the badge stays hidden until they sign in.
 export const useIsBlueTitle = (
-  manifestation: BlueTitleManifestation | undefined,
+  manifestation: TBlueTitleManifestation | undefined,
   enabled = true
 ): boolean => {
   const materialId = getPublizonIdentifierFromManifestation(manifestation)

@@ -16,14 +16,14 @@ import PhysicalQuotasSection from "@/components/shared/physicalQuotasSection/Phy
 import { cyKeys } from "@/cypress/support/constants"
 import { cn } from "@/lib/helpers/helper.cn"
 import { displayCreators } from "@/lib/helpers/helper.creators"
-import { type PhysicalLoanItem, type ReservationItem } from "@/lib/helpers/helper.patron"
+import { type TPhysicalLoanItem, type TReservationItem } from "@/lib/helpers/helper.patron"
 
-type PhysicalLoanSliderProps = {
-  items: PhysicalLoanItem[]
-  reservationItems: ReservationItem[]
+type TPhysicalLoanSliderProps = {
+  items: TPhysicalLoanItem[]
+  reservationItems: TReservationItem[]
 }
 
-const PhysicalLoanSlider = ({ items, reservationItems }: PhysicalLoanSliderProps) => {
+const PhysicalLoanSlider = ({ items, reservationItems }: TPhysicalLoanSliderProps) => {
   const router = useRouter()
   const [sliderRef, internalSlider] = useKeenSlider(loanSliderOptions, [WheelControls])
   const [reachedStart, setReachStart] = useState(true)

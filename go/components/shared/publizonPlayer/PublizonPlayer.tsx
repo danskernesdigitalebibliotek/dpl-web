@@ -7,7 +7,7 @@ import { appendAsset, removeAsset } from "@/lib/helpers/helper.scripts"
 import { assets } from "./helper"
 
 // Define mutually exclusive types for identifier and orderId
-type ReaderType =
+type TReaderType =
   | {
       type: "preview"
       identifier: string
@@ -19,7 +19,7 @@ type ReaderType =
       identifier?: never
     }
 
-const Player = ({ type, orderId, identifier }: ReaderType) => {
+const Player = ({ type, orderId, identifier }: TReaderType) => {
   useEffect(() => {
     assets.forEach(appendAsset)
 

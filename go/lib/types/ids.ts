@@ -1,2 +1,2 @@
-export type FaustId = `${string}`
-export type WorkId = `work-of:${number}-${string}:${FaustId}`
+export type TFaustId = `${string}`
+export type TWorkId = `work-of:${number}-${string}:${TFaustId}`

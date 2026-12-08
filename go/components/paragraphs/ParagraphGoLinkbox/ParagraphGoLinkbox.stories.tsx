@@ -33,25 +33,25 @@ const meta = {
 } satisfies Meta<typeof ParagraphGoLinkbox>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => <ParagraphGoLinkbox {...args} />,
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => <ParagraphGoLinkbox {...args} />,
 }
 
 // Without a background color from the CMS the box renders plain.
-export const WithoutBackground: Story = {
+export const WithoutBackground: TStory = {
   args: { goColor: undefined },
   render: args => <ParagraphGoLinkbox {...args} />,
 }
 
 // Every background color the CMS can pick.
-export const AllBackgrounds: Story = {
+export const AllBackgrounds: TStory = {
   parameters: { layout: "fullscreen" },
   render: args => (
     <div className="flex flex-col gap-10 p-10">
@@ -70,7 +70,7 @@ export const AllBackgrounds: Story = {
   ),
 }
 
-export const AllBackgroundsDarkMode: Story = {
+export const AllBackgroundsDarkMode: TStory = {
   parameters: { layout: "fullscreen" },
   decorators: [darkModeDecorator],
   render: args => (
@@ -84,7 +84,7 @@ export const AllBackgroundsDarkMode: Story = {
   ),
 }
 
-export const WithoutBackgroundDarkMode: Story = {
+export const WithoutBackgroundDarkMode: TStory = {
   decorators: [darkModeDecorator],
   args: { goColor: undefined },
   render: args => <ParagraphGoLinkbox {...args} />,

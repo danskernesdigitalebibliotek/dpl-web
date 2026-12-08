@@ -1,6 +1,6 @@
 import { type MockInstance, vi, test as vitestTest } from "vitest"
 
-type ConsoleSpy = {
+type TConsoleSpy = {
   error: MockInstance<typeof console.error>
   info: MockInstance<typeof console.info>
 }
@@ -17,7 +17,7 @@ type ConsoleSpy = {
  * ```
  */
 export function withSilencedConsole() {
-  const consoleSpy: ConsoleSpy = {
+  const consoleSpy: TConsoleSpy = {
     error: vi.spyOn(console, "error").mockImplementation(() => {}),
     info: vi.spyOn(console, "info").mockImplementation(() => {}),
   }

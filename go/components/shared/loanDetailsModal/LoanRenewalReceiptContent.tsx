@@ -14,7 +14,7 @@ import ReceiptStat from "@/components/shared/receiptStat/ReceiptStat"
 import { cyKeys } from "@/cypress/support/constants"
 import { ManifestationSearchPageTeaserFragment } from "@/lib/graphql/generated/fbi/graphql"
 
-type LoanRenewalReceiptProps = {
+type TLoanRenewalReceiptProps = {
   manifestation: ManifestationSearchPageTeaserFragment
   renewedLoan: RenewedLoan
   title: string
@@ -25,7 +25,7 @@ const LoanRenewalReceiptContent = ({
   manifestation,
   renewedLoan,
   title,
-}: LoanRenewalReceiptProps) => (
+}: TLoanRenewalReceiptProps) => (
   <div
     role="status"
     data-cy={cyKeys["renew-loan-receipt"]}

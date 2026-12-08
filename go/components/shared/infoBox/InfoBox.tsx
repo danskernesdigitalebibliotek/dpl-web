@@ -13,7 +13,7 @@ import { resolveUrl } from "@/lib/helpers/helper.routes"
 
 import { Button } from "../button/Button"
 
-type InfoBoxProps = {
+type TInfoBoxProps = {
   work: WorkFullWorkPageFragment
   // Undefined while the page is still deciding which edition is the
   // default — the description itself comes from the work and renders
@@ -21,7 +21,7 @@ type InfoBoxProps = {
   selectedManifestation: ManifestationWorkPageFragment | undefined
 }
 
-const InfoBox = ({ work, selectedManifestation }: InfoBoxProps) => {
+const InfoBox = ({ work, selectedManifestation }: TInfoBoxProps) => {
   const ageString = selectedManifestation?.audience?.ages.map(age => age.display).join(", ") || "-"
   const subjects = selectedManifestation?.subjects.all.map(subject => subject.display) || []
   // Remove duplicates

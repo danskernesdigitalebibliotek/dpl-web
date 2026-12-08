@@ -6,7 +6,7 @@ import type {
   ParagraphGoVideo as Video,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 
-type VideoProps = {
+type TVideoProps = {
   title: Video["title"]
   embedVideo: {
     mediaVideotool: MediaVideotool["mediaVideotool"]
@@ -15,7 +15,7 @@ type VideoProps = {
   }
 }
 
-const Video = (Video: VideoProps) => {
+const Video = (Video: TVideoProps) => {
   const { title, embedVideo } = Video
 
   return (

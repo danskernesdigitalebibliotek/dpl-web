@@ -33,14 +33,14 @@ const meta = {
 } satisfies Meta<typeof Header>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // The site navigation: parent library banner, logo, dark mode toggle,
 // profile entry and the search field.
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withStoreTheme("light")],
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   decorators: [withStoreTheme("dark"), darkModeDecorator],
 }

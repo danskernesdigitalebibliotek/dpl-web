@@ -38,7 +38,7 @@ const isActionsElement = (child: React.ReactNode): child is React.ReactElement =
   typeof child.type === "function" &&
   (child.type as { displayName?: string }).displayName === Actions.displayName
 
-type ResponsiveDialogProps = {
+type TResponsiveDialogProps = {
   title: React.ReactNode
   // Names the dialog when the visible title isn't available yet (e.g. while
   // its data loads) — the accessible name is announced once, at open. Leave
@@ -64,7 +64,7 @@ function ResponsiveDialog({
   onClose,
   onBack,
   viewDirection = 1,
-}: ResponsiveDialogProps) {
+}: TResponsiveDialogProps) {
   const isDesktop = useMediaQuery("(min-width: 1024px)")
 
   // Navigating away through a link inside the modal should also leave it

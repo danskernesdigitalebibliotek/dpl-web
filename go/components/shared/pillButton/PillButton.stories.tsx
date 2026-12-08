@@ -19,9 +19,9 @@ const meta = {
 } satisfies Meta<typeof PillButton>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   args: { classNames: "bg-background-overlay text-foreground" },
 }
 
@@ -45,11 +45,11 @@ const AllStates = (args: React.ComponentProps<typeof PillButton>) => (
   </div>
 )
 
-export const States: Story = {
+export const States: TStory = {
   render: args => <AllStates {...args} />,
 }
 
-export const StatesDarkMode: Story = {
+export const StatesDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => <AllStates {...args} />,
 }

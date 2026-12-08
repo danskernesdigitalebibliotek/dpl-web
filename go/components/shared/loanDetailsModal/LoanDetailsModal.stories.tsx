@@ -28,7 +28,7 @@ const meta = {
 } satisfies Meta<typeof LoanDetailsModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const defaultArgs = {
   open: true,
@@ -39,19 +39,19 @@ const defaultArgs = {
   creators: "Helena Dahlgren",
 }
 
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withServiceLayer()],
   args: defaultArgs,
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withServiceLayer(), darkModeDecorator],
   args: defaultArgs,
 }
 
 // Whether renewal is possible is FBS' per-loan call; when blocked the button
 // is disabled with the denial reason above it.
-export const NotRenewableReserved: Story = {
+export const NotRenewableReserved: TStory = {
   decorators: [withServiceLayer()],
   args: {
     ...defaultArgs,
@@ -60,7 +60,7 @@ export const NotRenewableReserved: Story = {
 }
 
 // Blocked without a documented reason: the generic fallback copy.
-export const NotRenewableUnknownReason: Story = {
+export const NotRenewableUnknownReason: TStory = {
   decorators: [withServiceLayer()],
   args: {
     ...defaultArgs,
@@ -70,7 +70,7 @@ export const NotRenewableUnknownReason: Story = {
 
 // More than `renewalWindow` days to the due date: Cicero doesn't allow
 // renewal yet, so the button is disabled with a countdown to the renew date.
-export const RenewalWindowNotOpen: Story = {
+export const RenewalWindowNotOpen: TStory = {
   decorators: [withServiceLayer()],
   args: {
     ...defaultArgs,
@@ -80,7 +80,7 @@ export const RenewalWindowNotOpen: Story = {
 
 // Terminal denials (max renewals, blocked account) beat the countdown —
 // waiting changes nothing, so the real reason shows right away.
-export const TerminallyDeniedBeforeWindow: Story = {
+export const TerminallyDeniedBeforeWindow: TStory = {
   decorators: [withServiceLayer()],
   args: {
     ...defaultArgs,
@@ -95,7 +95,7 @@ export const TerminallyDeniedBeforeWindow: Story = {
 
 // Stub the FBS renew endpoint and auto-click "Forlæng lån" so the story renders
 // the requested renewal outcome on load.
-const renewalStory = (renewalStatus: string[]): Story => ({
+const renewalStory = (renewalStatus: string[]): TStory => ({
   decorators: [withServiceLayer()],
   beforeEach: () => {
     const original = window.fetch

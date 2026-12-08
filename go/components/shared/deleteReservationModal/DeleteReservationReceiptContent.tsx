@@ -6,12 +6,12 @@ import ManifestationCover from "@/components/shared/manifestationCover/Manifesta
 import { cyKeys } from "@/cypress/support/constants"
 import type { Cover } from "@/lib/graphql/generated/fbi/graphql"
 
-type Props = {
+type TProps = {
   cover: Cover
 }
 
 // role="status" announces the receipt — the success feedback — when it appears.
-const DeleteReservationReceiptContent = ({ cover }: Props) => (
+const DeleteReservationReceiptContent = ({ cover }: TProps) => (
   <div
     role="status"
     data-cy={cyKeys["delete-reservation-receipt"]}

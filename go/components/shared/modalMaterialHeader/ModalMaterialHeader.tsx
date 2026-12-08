@@ -3,11 +3,11 @@ import React from "react"
 
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
 import type { Cover } from "@/lib/graphql/generated/fbi/graphql"
-import type { MaterialTypeIconNamesType } from "@/lib/types/icons"
+import type { TMaterialTypeIconNamesType } from "@/lib/types/icons"
 
-type ModalMaterialHeaderProps = {
+type TModalMaterialHeaderProps = {
   cover: Cover
-  iconName: MaterialTypeIconNamesType
+  iconName: TMaterialTypeIconNamesType
   // Rendered above the title (e.g. the blue title badge).
   badge?: React.ReactNode
   costFree?: boolean
@@ -31,7 +31,7 @@ const ModalMaterialHeader = ({
   alt,
   status,
   href,
-}: ModalMaterialHeaderProps) => (
+}: TModalMaterialHeaderProps) => (
   <div className="flex items-end gap-8">
     <ManifestationCover
       cover={cover}

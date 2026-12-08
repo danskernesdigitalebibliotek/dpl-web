@@ -4,7 +4,7 @@ import { CoverPicture } from "@/components/shared/coverPicture/CoverPicture"
 import MaterialTypeIconWrapper from "@/components/shared/workCard/MaterialTypeIconWrapper"
 import type { Cover } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
-import type { MaterialTypeIconNamesType } from "@/lib/types/icons"
+import type { TMaterialTypeIconNamesType } from "@/lib/types/icons"
 
 // The fallback keeps the box from collapsing when cover dimensions are missing.
 export const getCoverAspectRatio = (cover: Cover) =>
@@ -12,9 +12,9 @@ export const getCoverAspectRatio = (cover: Cover) =>
     ? `${cover.large.width} / ${cover.large.height}`
     : "2 / 3"
 
-type ManifestationCoverProps = {
+type TManifestationCoverProps = {
   cover: Cover
-  iconName: MaterialTypeIconNamesType
+  iconName: TMaterialTypeIconNamesType
   alt?: string
   className?: string
   iconClassName?: string
@@ -30,7 +30,7 @@ const ManifestationCover = ({
   className,
   iconClassName = "bg-background h-10 w-10",
   costFree,
-}: ManifestationCoverProps) => (
+}: TManifestationCoverProps) => (
   // The cover and the icon share the box's one grid cell. The cover is
   // stretched to fill it; the icon sits centred on its bottom edge.
   <div

@@ -8,17 +8,17 @@ import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"
 
 import MaterialSlider, { MaterialSliderSkeleton } from "./MaterialSlider"
 
-type MaterialSliderAutomatic = {
+type TMaterialSliderAutomatic = {
   titleOptional: ParagraphGoMaterialSliderAutomatic["title"]
   cqlSearch: ParagraphGoMaterialSliderAutomatic["cqlSearch"]
   sliderAmountOfMaterials: ParagraphGoMaterialSliderAutomatic["sliderAmountOfMaterials"]
 }
 
-const MaterialSliderAutomatic = ({
+const TMaterialSliderAutomatic = ({
   titleOptional,
   cqlSearch,
   sliderAmountOfMaterials,
-}: MaterialSliderAutomatic) => {
+}: TMaterialSliderAutomatic) => {
   const { paragraphRef, paragraphIsInView } = useParagraphDataLazyLoading()
   const { data, isLoading } = useComplexSearchForWorkTeaserQuery(
     {
@@ -40,4 +40,4 @@ const MaterialSliderAutomatic = ({
   )
 }
 
-export default MaterialSliderAutomatic
+export default TMaterialSliderAutomatic

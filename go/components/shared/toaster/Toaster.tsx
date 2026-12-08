@@ -47,33 +47,33 @@ const Toaster = ({ toastOptions, style, ...props }: ToasterProps) => (
   />
 )
 
-type ToastType = "info" | "warning" | "error" | "success"
+type TToastType = "info" | "warning" | "error" | "success"
 
-const typeIcons: Record<ToastType, React.ReactNode> = {
+const typeIcons: Record<TToastType, React.ReactNode> = {
   info: <Icon name="alert" className="h-6 w-6" />,
   warning: <Icon name="alert" className="h-6 w-6" />,
   error: <Icon name="alert" className="h-6 w-6" />,
   success: <Icon name="check" className="h-6 w-6" />,
 }
 
-type ToastOptions = ExternalToast & {
+type TToastOptions = ExternalToast & {
   // Toasts render without an icon by default; opt in to the variant's icon.
   withIcon?: boolean
 }
 
 const resolveOptions = (
-  type: ToastType,
-  { withIcon, ...options }: ToastOptions = {}
+  type: TToastType,
+  { withIcon, ...options }: TToastOptions = {}
 ): ExternalToast => (withIcon ? { icon: typeIcons[type], ...options } : options)
 
 const toast = {
-  info: (message: React.ReactNode, options?: ToastOptions) =>
+  info: (message: React.ReactNode, options?: TToastOptions) =>
     sonnerToast.info(message, resolveOptions("info", options)),
-  warning: (message: React.ReactNode, options?: ToastOptions) =>
+  warning: (message: React.ReactNode, options?: TToastOptions) =>
     sonnerToast.warning(message, resolveOptions("warning", options)),
-  error: (message: React.ReactNode, options?: ToastOptions) =>
+  error: (message: React.ReactNode, options?: TToastOptions) =>
     sonnerToast.error(message, resolveOptions("error", options)),
-  success: (message: React.ReactNode, options?: ToastOptions) =>
+  success: (message: React.ReactNode, options?: TToastOptions) =>
     sonnerToast.success(message, resolveOptions("success", options)),
   dismiss: sonnerToast.dismiss,
 }

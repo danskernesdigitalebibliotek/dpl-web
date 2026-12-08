@@ -5,7 +5,7 @@ import { ManifestationWorkPageFragment } from "@/lib/graphql/generated/fbi/graph
 import Player from "../publizonPlayer/PublizonPlayer"
 
 // Data props — the caller holds the loaned manifestation and its order id.
-export type PlayerModalProps = {
+export type TPlayerModalProps = {
   manifestation: ManifestationWorkPageFragment
   orderId?: string
 }
@@ -15,7 +15,7 @@ function PlayerModal({
   onClose,
   manifestation,
   orderId,
-}: PlayerModalProps & { open: boolean; onClose: () => void }) {
+}: TPlayerModalProps & { open: boolean; onClose: () => void }) {
   return (
     <ResponsiveDialog
       open={open}

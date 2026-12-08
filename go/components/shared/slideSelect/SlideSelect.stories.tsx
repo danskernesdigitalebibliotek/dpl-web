@@ -2,14 +2,14 @@ import type { Meta, StoryObj } from "@storybook/nextjs"
 import { fn } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
-import SlideSelect, { SlideSelectOption } from "@/components/shared/slideSelect/SlideSelect"
+import SlideSelect, { TSlideSelectOption } from "@/components/shared/slideSelect/SlideSelect"
 
 const defaultArgs = {
   options: [
     { code: "BOOKS", display: "Book" },
     { code: "EBOOKS", display: "E-book" },
     { code: "AUDIO_BOOKS", display: "Audiobook" },
-  ] as SlideSelectOption[],
+  ] as TSlideSelectOption[],
   selected: "BOOKS",
   onOptionSelect: fn(),
 }
@@ -29,9 +29,9 @@ const meta = {
 } satisfies Meta<typeof SlideSelect>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   args: defaultArgs,
   render: args => (
     <div className="flex w-full max-w-[90vw] justify-center p-1">
@@ -40,7 +40,7 @@ export const Default: Story = {
   ),
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   args: defaultArgs,
   decorators: [darkModeDecorator],
   render: args => (

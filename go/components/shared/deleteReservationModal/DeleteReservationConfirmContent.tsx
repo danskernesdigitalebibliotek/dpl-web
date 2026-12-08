@@ -6,12 +6,12 @@ import ManifestationCover from "@/components/shared/manifestationCover/Manifesta
 import { cyKeys } from "@/cypress/support/constants"
 import type { Cover } from "@/lib/graphql/generated/fbi/graphql"
 
-type Props = {
+type TProps = {
   cover: Cover
 }
 
 // The "are you sure" step shared by the deletion flows.
-const DeleteReservationConfirmContent = ({ cover }: Props) => (
+const DeleteReservationConfirmContent = ({ cover }: TProps) => (
   <div
     data-cy={cyKeys["delete-reservation-modal"]}
     className="flex flex-col items-center gap-y-8 text-center">

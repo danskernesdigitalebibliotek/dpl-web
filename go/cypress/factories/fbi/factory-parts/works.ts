@@ -9,9 +9,9 @@ import {
 import { audioBookManifestationFactory, eBookManifestationFactory } from "./manifestations"
 import { materialTypeAudioBookFactory, materialTypeEbookFactory } from "./materials"
 
-export type Work = WorkTeaserSearchPageFragment
+export type TWork = WorkTeaserSearchPageFragment
 
-export const AudioBookFactory = Factory.define<Work>(({ sequence }) => ({
+export const AudioBookFactory = Factory.define<TWork>(({ sequence }) => ({
   workId: sequence.toString(),
   titles: {
     full: ["Dette er titlen på en lydbog"],
@@ -29,7 +29,7 @@ export const AudioBookFactory = Factory.define<Work>(({ sequence }) => ({
   },
 }))
 
-export const EBookFactory = Factory.define<Work>(({ sequence }) => ({
+export const EBookFactory = Factory.define<TWork>(({ sequence }) => ({
   workId: sequence.toString(),
   titles: {
     full: ["Dette er titlen på en e-bog"],
@@ -51,7 +51,7 @@ export const EBookFactory = Factory.define<Work>(({ sequence }) => ({
   },
 }))
 
-export const worksWithIdentifiersFactory = Factory.define<Work[], { identifiers: string[] }>(
+export const worksWithIdentifiersFactory = Factory.define<TWork[], { identifiers: string[] }>(
   ({ transientParams }) => {
     const { identifiers = [] } = transientParams
 
@@ -87,7 +87,7 @@ export const worksWithIdentifiersFactory = Factory.define<Work[], { identifiers:
   }
 )
 
-export const CombinedWorkFactory = Factory.define<Work>(({ sequence }) => {
+export const CombinedWorkFactory = Factory.define<TWork>(({ sequence }) => {
   const isAudioBook = sequence % 2 === 0
   return isAudioBook
     ? AudioBookFactory.build({ workId: sequence.toString() })

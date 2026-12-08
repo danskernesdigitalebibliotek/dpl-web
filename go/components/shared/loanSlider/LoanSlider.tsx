@@ -26,7 +26,7 @@ import { openModal } from "@/store/modal.store"
 // TODO(publizon-sunset): remove when the Publizon API is phased out —
 // loanData goes and biblioLoans becomes the only loan source (modal props
 // below).
-type LoanSliderProps = {
+type TLoanSliderProps = {
   works: WorkTeaserSearchPageFragment[]
   loanData: LoanListResult
   // Loans made through the Biblio adapter, shown alongside the Publizon ones
@@ -34,7 +34,7 @@ type LoanSliderProps = {
   biblioLoans?: DigitalLoan[]
 }
 
-const LoanSlider = ({ works, loanData, biblioLoans }: LoanSliderProps) => {
+const LoanSlider = ({ works, loanData, biblioLoans }: TLoanSliderProps) => {
   const router = useRouter()
   const [sliderRef, internalSlider] = useKeenSlider(loanSliderOptions, [WheelControls])
   const [reachedStart, setReachStart] = useState(true)

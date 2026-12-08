@@ -66,14 +66,14 @@ const meta = {
 } satisfies Meta<typeof Icon>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const AllIcons: Story = {
+export const AllIcons: TStory = {
   args: { name: "book" },
   render: () => <IconShowcase />,
 }
 
-export const AllIconsDarkMode: Story = {
+export const AllIconsDarkMode: TStory = {
   decorators: [darkModeDecorator],
   args: { name: "book" },
   render: () => <IconShowcase />,

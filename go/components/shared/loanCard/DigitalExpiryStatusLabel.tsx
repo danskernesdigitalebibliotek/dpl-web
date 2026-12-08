@@ -3,11 +3,11 @@
 import React from "react"
 
 import StatusLabel from "@/components/shared/statusLabel/StatusLabel"
-import { type DueStatus, dueStatus } from "@/lib/helpers/helper.due-status"
+import { type TDueStatus, dueStatus } from "@/lib/helpers/helper.due-status"
 
 // Digital loans just run out — no overdue (red) state; at or past the due
 // date reads "Udløber i dag" as a warning.
-export const expiryStatusText = ({ state, daysUntil }: DueStatus) => {
+export const expiryStatusText = ({ state, daysUntil }: TDueStatus) => {
   if (state === "overdue" || state === "due-today") {
     return "Udløber i dag"
   }

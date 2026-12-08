@@ -52,22 +52,22 @@ const meta = {
 } satisfies Meta<typeof Toaster>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: () => <AllVariants />,
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   render: () => <AllVariants />,
   decorators: [darkModeDecorator],
 }
 
 // Icons are opt-in per toast via `withIcon` and use the variant's icon.
-export const WithIcons: Story = {
+export const WithIcons: TStory = {
   render: () => <AllVariants withIcon />,
 }
 
-export const Trigger: Story = {
+export const Trigger: TStory = {
   render: () => <Playground />,
 }

@@ -65,18 +65,18 @@ const EnvServerSchema = z.object({
   UNLILOGIN_PUBHUB_RETAILER_KEY_CODE: z.string().optional(),
 })
 
-type EnvPublicSchemaResult = z.infer<typeof EnvPublicSchema>
-type EnvServerSchemaResult = z.infer<typeof EnvServerSchema>
+type TEnvPublicSchemaResult = z.infer<typeof EnvPublicSchema>
+type TEnvServerSchemaResult = z.infer<typeof EnvServerSchema>
 
 // Memoized copies of the validated values, so we don’t have to re-run
 // validation every time getEnv or getServerEnv is called.
-let memoizedPublicEnvs: EnvPublicSchemaResult
-let memoizedServerEnvs: EnvServerSchemaResult
+let memoizedPublicEnvs: TEnvPublicSchemaResult
+let memoizedServerEnvs: TEnvServerSchemaResult
 
 /**
  * Get a variable from the public schema.
  */
-export function getEnv<T extends keyof EnvPublicSchemaResult>(key: T): EnvPublicSchemaResult[T] {
+export function getEnv<T extends keyof TEnvPublicSchemaResult>(key: T): TEnvPublicSchemaResult[T] {
   if (!memoizedPublicEnvs || skipMemoization()) {
     memoizedPublicEnvs = validateEnv(EnvPublicSchema)
   }
@@ -87,9 +87,9 @@ export function getEnv<T extends keyof EnvPublicSchemaResult>(key: T): EnvPublic
 /**
  * Get a variable from the server schema.
  */
-export function getServerEnv<T extends keyof EnvServerSchemaResult>(
+export function getServerEnv<T extends keyof TEnvServerSchemaResult>(
   key: T
-): EnvServerSchemaResult[T] {
+): TEnvServerSchemaResult[T] {
   if (!memoizedServerEnvs || skipMemoization()) {
     memoizedServerEnvs = validateEnv(EnvServerSchema)
   }
@@ -107,11 +107,11 @@ export function validateAllEnvs() {
   validateEnv(EnvServerSchema)
 }
 
-function validateEnv(schema: typeof EnvPublicSchema): EnvPublicSchemaResult
-function validateEnv(schema: typeof EnvServerSchema): EnvServerSchemaResult
+function validateEnv(schema: typeof EnvPublicSchema): TEnvPublicSchemaResult
+function validateEnv(schema: typeof EnvServerSchema): TEnvServerSchemaResult
 function validateEnv(
   schema: typeof EnvPublicSchema | typeof EnvServerSchema
-): EnvPublicSchemaResult | EnvServerSchemaResult {
+): TEnvPublicSchemaResult | TEnvServerSchemaResult {
   let derivedSchema: ZodObject = schema
 
   if (!enforceRequiredVariables()) {

@@ -34,7 +34,7 @@ const meta = {
 } satisfies Meta<typeof ReservationUniloginModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const args = {
   open: true,
@@ -43,12 +43,12 @@ const args = {
   pid: "870970-basis:12345678",
 }
 
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withDplCmsConfig(dplCmsConfig)],
   args,
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withDplCmsConfig(dplCmsConfig), darkModeDecorator],
   args,
 }

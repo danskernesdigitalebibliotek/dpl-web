@@ -158,6 +158,22 @@ const eslintConfig = [
     },
   },
   {
+    // Hand-written types get a T prefix, so they stand apart from generated
+    // types (GraphQL codegen, orval) and from values.
+    files: ["**/*.tsx", "**/*.ts"],
+    ignores: ["lib/graphql/generated/**"],
+    rules: {
+      "@typescript-eslint/naming-convention": [
+        "error",
+        {
+          selector: ["typeAlias", "interface"],
+          format: ["PascalCase"],
+          prefix: ["T"],
+        },
+      ],
+    },
+  },
+  {
     // graphql-codegen output: the TypedDocumentString wrapper it emits uses
     // `any` and `__meta__`.
     files: ["lib/graphql/generated/**"],

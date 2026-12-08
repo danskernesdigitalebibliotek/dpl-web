@@ -13,7 +13,7 @@ import {
 } from "@/components/shared/physicalLoanSlider/physicalLoanStoryFixtures"
 import ReservationsModal from "@/components/shared/reservationsModal/ReservationsModal"
 import { branchTitleQueryKey } from "@/hooks/useBranchTitle.keys"
-import { ReservationItem } from "@/lib/helpers/helper.patron"
+import { TReservationItem } from "@/lib/helpers/helper.patron"
 
 const fixtureBranch = { isilId: "DK-761500", title: "Hovedbiblioteket" }
 
@@ -41,7 +41,10 @@ const daysFromNow = (days: number) => {
   return date.toISOString()
 }
 
-const buildReservation = (index: number, overrides: Partial<Reservation> = {}): ReservationItem => {
+const buildReservation = (
+  index: number,
+  overrides: Partial<Reservation> = {}
+): TReservationItem => {
   const { work, manifestation } = fixtureItems[index]
   return {
     reservation: {
@@ -87,7 +90,7 @@ const meta = {
 } satisfies Meta<typeof ReservationsModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const baseArgs = {
   open: true,
@@ -97,19 +100,19 @@ const baseArgs = {
 
 // The list view: ready-for-pickup rows show the green pickup box, queued
 // rows their queue position, expired rows the re-reserve notice.
-export const List: Story = {
+export const List: TStory = {
   decorators: [withServiceLayer()],
   args: baseArgs,
 }
 
-export const ListDarkMode: Story = {
+export const ListDarkMode: TStory = {
   decorators: [withServiceLayer(), darkModeDecorator],
   args: baseArgs,
 }
 
 // Clicking a row slides forward to "Din reservering" with pickup and
 // notification details, and the delete action in the footer.
-export const ReservationDetails: Story = {
+export const ReservationDetails: TStory = {
   decorators: [withServiceLayer(seedDetails)],
   args: baseArgs,
   play: async () => {

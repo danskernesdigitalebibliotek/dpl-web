@@ -8,11 +8,11 @@ import {
 import { getAllCreators } from "@/lib/helpers/helper.creators"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 
-type AuthorsProps = {
+type TAuthorsProps = {
   creators: WorkFullWorkPageFragment["creators"] | ManifestationDetailsFragment["contributors"]
 }
 
-const Authors = ({ creators }: AuthorsProps) => {
+const Authors = ({ creators }: TAuthorsProps) => {
   const workCreators = getAllCreators(creators)
 
   return (
