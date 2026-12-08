@@ -1,9 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import { FacetValueFieldsFragment } from "./dbc-gateway/generated/graphql";
+import { FacetValueFieldsFragment as FacetValue } from "./dbc-gateway/generated/graphql";
 
-export type FilterItemTerm = Omit<FacetValueFieldsFragment, "score"> &
-  Partial<Pick<FacetValueFieldsFragment, "score">>;
+export type FilterItemTerm = Omit<FacetValue, "score"> &
+  Partial<Pick<FacetValue, "score">>;
 export type FacetOrigin = "facetLine" | "facetBrowser" | "facetUrl";
 export type FilterItemTermWithOrigin = FilterItemTerm & {
   origin: FacetOrigin;

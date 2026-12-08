@@ -1,7 +1,7 @@
 import { first } from "lodash";
 import type {
   CoverImagesFragment as GraphQLCover,
-  ManifestationCoverFragment as GraphQLCoverData
+  ManifestationCoverFragment as GraphQLManifestation
 } from "../../core/dbc-gateway/generated/graphql";
 import { Manifestation } from "../../core/utils/types/entities";
 import { Pid } from "../../core/utils/types/ids";
@@ -11,6 +11,8 @@ import {
   DisplaySize,
   graphQLKeyToCssSize
 } from "./cover.types";
+
+type GraphQLCoverData = Pick<GraphQLManifestation, "pid" | "cover">;
 
 /**
  * Resolves the final display size for styling.
