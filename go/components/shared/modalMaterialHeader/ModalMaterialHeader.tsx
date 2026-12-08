@@ -2,11 +2,11 @@ import Link from "next/link"
 import React from "react"
 
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
-import type { Cover } from "@/lib/graphql/generated/fbi/graphql"
+import type { CoverImagesFragment } from "@/lib/graphql/generated/fbi/graphql"
 import type { MaterialTypeIconNamesType } from "@/lib/types/icons"
 
 type ModalMaterialHeaderProps = {
-  cover: Cover
+  cover: CoverImagesFragment
   iconName: MaterialTypeIconNamesType
   // Rendered above the title (e.g. the blue title badge).
   badge?: React.ReactNode

@@ -173,6 +173,8 @@ export type SearchFacetFragment = { name: string, values: Array<{ key: string, t
 
 export type ManifestationCoverFragment = { pid: string, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null } };
 
+export type CoverImagesFragment = { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null };
+
 export type ManifestationIdentifiersFragment = { pid: string, identifiers: Array<{ type: IdentifierTypeEnum, value: string }> };
 
 export type ManifestationAccessFragment = { accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
@@ -655,34 +657,61 @@ export const ManifestationIdentifiersFragmentDoc = new TypedDocumentString(`
   }
 }
     `, {"fragmentName":"ManifestationIdentifiers"});
+export const CoverImagesFragmentDoc = new TypedDocumentString(`
+    fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
+  }
+}
+    `, {"fragmentName":"CoverImages"});
 export const ManifestationCoverFragmentDoc = new TypedDocumentString(`
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
   }
 }
-    `, {"fragmentName":"ManifestationCover"});
+    fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
+  }
+}`, {"fragmentName":"ManifestationCover"});
 export const ManifestationDetailsFragmentDoc = new TypedDocumentString(`
     fragment ManifestationDetails on Manifestation {
   physicalDescription {
@@ -724,27 +753,30 @@ export const ManifestationSearchPageTeaserFragmentDoc = new TypedDocumentString(
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
   }
 }
 fragment ManifestationIdentifiers on Manifestation {
@@ -841,27 +873,30 @@ export const WorkTeaserSearchPageFragmentDoc = new TypedDocumentString(`
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
   }
 }
 fragment ManifestationIdentifiers on Manifestation {
@@ -1031,27 +1066,30 @@ export const ManifestationWorkPageFragmentDoc = new TypedDocumentString(`
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
   }
 }
 fragment ManifestationIdentifiers on Manifestation {
@@ -1180,27 +1218,30 @@ export const WorkFullWorkPageFragmentDoc = new TypedDocumentString(`
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
   }
 }
 fragment ManifestationIdentifiers on Manifestation {
@@ -1363,27 +1404,30 @@ export const SearchWithPaginationDocument = new TypedDocumentString(`
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
   }
 }
 fragment ManifestationIdentifiers on Manifestation {
@@ -1620,27 +1664,30 @@ export const ComplexSearchForWorkTeaserDocument = new TypedDocumentString(`
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
   }
 }
 fragment ManifestationIdentifiers on Manifestation {
@@ -1826,27 +1873,30 @@ export const GetManifestationsByFaustDocument = new TypedDocumentString(`
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
   }
 }
 fragment ManifestationIdentifiers on Manifestation {
@@ -2024,27 +2074,30 @@ export const GetMaterialDocument = new TypedDocumentString(`
     fragment ManifestationCover on Manifestation {
   pid
   cover {
-    thumbnail
-    xSmall {
-      url
-      width
-      height
-    }
-    small {
-      url
-      width
-      height
-    }
-    medium {
-      url
-      width
-      height
-    }
-    large {
-      url
-      width
-      height
-    }
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
   }
 }
 fragment ManifestationIdentifiers on Manifestation {
@@ -2262,6 +2315,7 @@ export const operationNames = {
   Fragment: {
     SearchFacet: 'SearchFacet',
     ManifestationCover: 'ManifestationCover',
+    CoverImages: 'CoverImages',
     ManifestationIdentifiers: 'ManifestationIdentifiers',
     ManifestationAccess: 'ManifestationAccess',
     ManifestationTitles: 'ManifestationTitles',

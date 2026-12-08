@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation"
 
-import { GetPageByPathQuery } from "@/lib/graphql/generated/dpl-cms/graphql"
+import type { TDplCmsPageData } from "@/lib/helpers/dpl-cms-content"
 
 export type TRedirectNotFoundOrRenderPageProps = {
   children: React.ReactNode
@@ -11,7 +11,7 @@ export default function RedirectNotFoundOrRenderPage({
   data,
   pageType,
 }: TRedirectNotFoundOrRenderPageProps & {
-  data: GetPageByPathQuery
+  data: TDplCmsPageData
   pageType: "NodeGoPage" | "NodeGoCategory" | "NodeGoArticle"
 }) {
   const routeType = data.route?.__typename

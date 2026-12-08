@@ -2,20 +2,20 @@
 
 import VideoBundle, { VideoBundleSkeleton } from "@/components/paragraphs/VideoBundle/VideoBundle"
 import {
-  MediaVideotool,
-  ParagraphGoVideoBundleManual,
+  GoVideoBundleManualFragment,
+  MediaVideotoolFragmentFragment,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { useComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"
 
 export type VideoBundleManualProps = {
-  goVideoTitle: ParagraphGoVideoBundleManual["goVideoTitle"]
+  goVideoTitle: GoVideoBundleManualFragment["goVideoTitle"]
   embedVideo: {
-    mediaVideotool: MediaVideotool["mediaVideotool"]
-    name: MediaVideotool["name"]
+    mediaVideotool: MediaVideotoolFragmentFragment["mediaVideotool"]
+    name: MediaVideotoolFragmentFragment["name"]
     thumbnail?: string | null
   }
-  videoBundleWorkIds: ParagraphGoVideoBundleManual["videoBundleWorkIds"]
+  videoBundleWorkIds: GoVideoBundleManualFragment["videoBundleWorkIds"]
 }
 
 const VideoBundleManual = ({

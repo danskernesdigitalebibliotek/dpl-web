@@ -2,15 +2,15 @@
 
 import VideoEmbed from "@/components/shared/videoEmbed/VideoEmbed"
 import type {
-  MediaVideotool,
-  ParagraphGoVideo as Video,
+  MediaVideotoolFragmentFragment,
+  GoVideoFragment as Video,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 
 type VideoProps = {
   title: Video["title"]
   embedVideo: {
-    mediaVideotool: MediaVideotool["mediaVideotool"]
-    name: MediaVideotool["name"]
+    mediaVideotool: MediaVideotoolFragmentFragment["mediaVideotool"]
+    name: MediaVideotoolFragmentFragment["name"]
     thumbnail?: string | null
   }
 }
