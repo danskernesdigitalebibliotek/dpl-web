@@ -22,7 +22,11 @@ import {
   type TBookQuizQuestion,
   type TBookQuizQuestionId,
 } from "@/lib/book-quiz/questions"
-import { getBookQuizSearches } from "@/lib/book-quiz/searches"
+import {
+  getBookQuizSearches,
+  getSearchQueryOptions,
+  getShownBookQuizSearches,
+} from "@/lib/book-quiz/searches"
 import { serializeBookQuizAnswers } from "@/lib/book-quiz/url"
 import goConfig from "@/lib/config/goConfig"
 import { cn } from "@/lib/helpers/helper.cn"
@@ -33,15 +37,7 @@ import BookQuizQuestions from "./BookQuizQuestions"
 import BookQuizWatermark from "./BookQuizWatermark"
 import StepDots from "./StepDots"
 import { QUIZ_COLOR_CLASSES, QUIZ_SURFACE_CLASSES } from "./colors"
-import {
-  getFurthestStep,
-  getLoadingColors,
-  getSearchQueryOptions,
-  getSelectedIds,
-  getShownBookQuizSearches,
-  getStepEmojis,
-  selectOption,
-} from "./helper"
+import { getLoadingColors, getSelectedIds, getStepEmojis, selectOption } from "./helper"
 
 // How long the loader shows at least, in ms.
 const MIN_LOADING_TIME = 4500
@@ -85,6 +81,11 @@ const BookQuizModal = ({
   const selectedIds = question ? getSelectedIds(answers, question.id) : []
   const isFinalReady = Boolean(question) && !nextQuestion && selectedIds.length > 0
   const phase = flow.view === "intro" ? "intro" : question ? "questions" : "loading"
+  // Up to the first question neither answered nor skipped, or all of them.
+  const firstOpen = QUESTIONS.findIndex(
+    ({ id }) => answers[id] !== null && getSelectedIds(answers, id).length === 0
+  )
+  const lastReached = firstOpen === -1 ? QUESTIONS.length - 1 : firstOpen
   // For the loader, in question order.
   const chosenOptions = QUESTIONS.flatMap(({ id, options }) =>
     options.filter(option => getSelectedIds(answers, id).includes(option.id))
@@ -222,7 +223,7 @@ const BookQuizModal = ({
                 <StepDots
                   emojis={getStepEmojis(answers)}
                   current={questionIndex}
-                  furthest={getFurthestStep(answers)}
+                  lastReached={lastReached}
                   onSelect={goToStep}
                 />
               </div>

@@ -1,5 +1,3 @@
-import type { QueryClient } from "@tanstack/react-query"
-
 import type { TBookQuizAnswers } from "@/lib/book-quiz/answers"
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
 import {
@@ -7,15 +5,6 @@ import {
   type TBookQuizQuestion,
   type TBookQuizQuestionId,
 } from "@/lib/book-quiz/questions"
-import {
-  type TBookQuizSearch,
-  getSearchQueryVariables,
-  getShownSearches,
-} from "@/lib/book-quiz/searches"
-import {
-  type ComplexSearchForBookQuizQuery,
-  useComplexSearchForBookQuizQuery,
-} from "@/lib/graphql/generated/fbi/graphql"
 
 export const getSelectedIds = (answers: TBookQuizAnswers, id: TBookQuizQuestionId): string[] =>
   answers[id] ?? []
@@ -46,14 +35,6 @@ export const getStepEmojis = (answers: TBookQuizAnswers) =>
     )
   )
 
-// The first question neither answered nor skipped.
-export const getFurthestStep = (answers: TBookQuizAnswers) => {
-  const index = QUESTIONS.findIndex(
-    question => answers[question.id] !== null && getSelectedIds(answers, question.id).length === 0
-  )
-  return index === -1 ? QUESTIONS.length - 1 : index
-}
-
 export type TBookQuizContentColor = Exclude<TBookQuizColor, "green">
 
 const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pink"]
@@ -61,20 +42,3 @@ const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pi
 // Without the quiz's own colour, so the shapes stand out.
 export const getLoadingColors = (color: TBookQuizColor) =>
   CONTENT_COLORS.filter(contentColor => contentColor !== color)
-
-// Shared by the result page and the modal, so the cache keys match.
-export const getSearchQueryOptions = (cql: string) => {
-  const variables = getSearchQueryVariables(cql)
-  return {
-    queryKey: useComplexSearchForBookQuizQuery.getKey(variables),
-    queryFn: useComplexSearchForBookQuizQuery.fetcher(variables),
-  }
-}
-
-// Going by the results in the cache so far.
-export const getShownBookQuizSearches = (queryClient: QueryClient, searches: TBookQuizSearch[]) =>
-  getShownSearches(searches, ({ cql }) => {
-    const { queryKey } = getSearchQueryOptions(cql)
-    return queryClient.getQueryData<ComplexSearchForBookQuizQuery>(queryKey)?.complexSearch.works
-      .length
-  })

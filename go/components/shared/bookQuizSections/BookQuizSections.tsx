@@ -3,13 +3,13 @@
 import { useQueries, useQueryClient } from "@tanstack/react-query"
 import React from "react"
 
-import {
-  getSearchQueryOptions,
-  getShownBookQuizSearches,
-} from "@/components/shared/bookQuizModal/helper"
 import type { TBookQuizRange } from "@/lib/book-quiz/questions"
 import { getSearchWorkPool } from "@/lib/book-quiz/rank"
-import type { TBookQuizSearch } from "@/lib/book-quiz/searches"
+import {
+  type TBookQuizSearch,
+  getSearchQueryOptions,
+  getShownBookQuizSearches,
+} from "@/lib/book-quiz/searches"
 
 import BookQuizSection from "./BookQuizSection"
 

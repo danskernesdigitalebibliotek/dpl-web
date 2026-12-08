@@ -11,21 +11,21 @@ type TStepDotsProps = {
   // One list per question, see getStepEmojis.
   emojis: string[][]
   current: number
-  // See getFurthestStep.
-  furthest: number
+  // The last question that can be jumped to.
+  lastReached: number
   onSelect: (index: number) => void
 }
 
 // A circle per question with the emojis of its answers, widening with several.
 // Reached questions can be jumped to. Every step keeps its element, so every
 // change animates.
-const StepDots = ({ emojis, current, furthest, onSelect }: TStepDotsProps) => (
+const StepDots = ({ emojis, current, lastReached, onSelect }: TStepDotsProps) => (
   // A wide pill shortens the lines instead of widening the bar.
   <ol
     className="flex w-full items-center justify-center contain-inline-size"
     aria-label={`Spørgsmål ${current + 1} af ${emojis.length}`}>
     {emojis.map((stepEmojis, index) => {
-      const isReached = index <= Math.max(current, furthest)
+      const isReached = index <= Math.max(current, lastReached)
       const isCurrent = index === current
       const shownEmojis = isReached ? stepEmojis : []
 

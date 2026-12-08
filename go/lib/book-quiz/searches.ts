@@ -1,3 +1,9 @@
+import type { QueryClient } from "@tanstack/react-query"
+
+import {
+  type ComplexSearchForBookQuizQuery,
+  useComplexSearchForBookQuizQuery,
+} from "@/lib/graphql/generated/fbi/graphql"
 import { filterFalsyValuesFromArray } from "@/lib/helpers/helper.arrays"
 
 import {
@@ -47,8 +53,15 @@ const FALLBACKS: { id: string; label: string; emoji: string; match: TBookQuizCla
 // Whole rows, enough for "Vis flere bøger".
 const FETCH_PER_SEARCH = 8 * BOOKS_PER_ROW
 
-// Shared with the quiz modal, which fills the cache, so the query keys match.
-export const getSearchQueryVariables = (cql: string) => ({ cql, limit: FETCH_PER_SEARCH })
+// Shared by the result page and the quiz modal, which fills the cache, so the
+// query keys match.
+export const getSearchQueryOptions = (cql: string) => {
+  const variables = { cql, limit: FETCH_PER_SEARCH }
+  return {
+    queryKey: useComplexSearchForBookQuizQuery.getKey(variables),
+    queryFn: useComplexSearchForBookQuizQuery.fetcher(variables),
+  }
+}
 
 const EASY_TO_READ_CQL = 'phrase.generalaudience="let at læse"'
 
@@ -155,3 +168,11 @@ export const getShownSearches = (
 
   return searches.filter(search => shown.has(search))
 }
+
+// Going by the results in the cache so far.
+export const getShownBookQuizSearches = (queryClient: QueryClient, searches: TBookQuizSearch[]) =>
+  getShownSearches(searches, ({ cql }) => {
+    const { queryKey } = getSearchQueryOptions(cql)
+    return queryClient.getQueryData<ComplexSearchForBookQuizQuery>(queryKey)?.complexSearch.works
+      .length
+  })
