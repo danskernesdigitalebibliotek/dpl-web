@@ -138,9 +138,6 @@ importers:
       '@graphql-codegen/named-operations-object':
         specifier: ^5.0.0
         version: 5.0.0(graphql-tag@2.12.7(graphql@16.15.0))(graphql@16.15.0)
-      '@graphql-codegen/typescript':
-        specifier: ^7.0.1
-        version: 7.0.1(graphql@16.15.0)
       '@graphql-codegen/typescript-operations':
         specifier: ^7.0.3
         version: 7.0.3(graphql@16.15.0)
