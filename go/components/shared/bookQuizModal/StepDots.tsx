@@ -8,7 +8,7 @@ const CIRCLE_SIZE = 36
 const EMOJI_SLOT = 20
 
 type TStepDotsProps = {
-  // One list per question, see getStepEmojis.
+  // One list per question, in the order chosen.
   emojis: string[][]
   current: number
   // The last question that can be jumped to.

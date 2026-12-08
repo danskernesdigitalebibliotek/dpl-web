@@ -1,16 +1,13 @@
 import { describe, expect, it } from "vitest"
 
 import {
-  getLoadingColors,
-  getStepEmojis,
-  selectOption,
-} from "@/components/shared/bookQuizModal/helper"
-import {
   type TBookQuizAnswers,
   getAgeRanges,
   getBookQuizColor,
   getGroupAnswers,
   getReadingLevel,
+  getSelectedOptions,
+  selectOption,
 } from "@/lib/book-quiz/answers"
 import { ANIMALS, FANTASY, FUNNY, SPORT } from "@/lib/book-quiz/groups"
 import { getQuestion } from "@/lib/book-quiz/questions"
@@ -104,23 +101,18 @@ describe("the answers", () => {
   })
 })
 
-describe("getLoadingColors", () => {
-  it("gives the content colours without the colour of the quiz", () => {
-    expect(getLoadingColors("green")).toEqual(["orange", "blue", "purple", "pink"])
-    expect(getLoadingColors("orange")).toEqual(["blue", "purple", "pink"])
-    expect(getLoadingColors("purple")).toEqual(["orange", "blue", "pink"])
-  })
-})
-
-describe("getStepEmojis", () => {
-  it("gives the emojis of every answer to a question, in the order they were chosen", () => {
-    const emojis = getStepEmojis({
-      genre: ["genre-fantasy"],
+describe("getSelectedOptions", () => {
+  it("gives the chosen options in the order they were chosen, without unknown ids", () => {
+    const answers: TBookQuizAnswers = {
       mood: null,
-      subjects: ["subject-sport", "subject-animals"],
-    })
+      subjects: ["subject-sport", "unknown", "subject-animals"],
+    }
 
-    expect(emojis).toEqual([["🦄"], [], ["⚽", "🐰"], [], []])
+    expect(getSelectedOptions(answers, "subjects").map(option => option.emoji)).toEqual([
+      "⚽",
+      "🐰",
+    ])
+    expect(getSelectedOptions(answers, "mood")).toEqual([])
   })
 })
 

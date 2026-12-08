@@ -4,10 +4,9 @@ import { motion, useReducedMotion } from "framer-motion"
 import React, { useEffect, useState } from "react"
 
 import { buttonVariants } from "@/components/shared/button/Button"
+import type { TBookQuizColor } from "@/lib/book-quiz/groups"
 import type { TBookQuizOption } from "@/lib/book-quiz/questions"
 import { cn } from "@/lib/helpers/helper.cn"
-
-import type { TBookQuizContentColor } from "./helper"
 
 const MESSAGES = ["Blander dine svar …", "Leder på hylderne …", "Finder dine bøger …"]
 const MESSAGE_INTERVAL = 1500
@@ -41,6 +40,10 @@ const FLIGHT_ENDS = [
   { left: "77%", top: "55%" },
 ]
 
+type TBookQuizContentColor = Exclude<TBookQuizColor, "green">
+
+const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pink"]
+
 // As text colour, so SVGs and masks both use it as currentColor. Pink's strong
 // shade is 300.
 const STRONG_SHADE_CLASSES: Record<TBookQuizContentColor, string> = {
@@ -60,15 +63,18 @@ const SHAPES = [
 ]
 
 type TBookQuizLoadingProps = {
-  // See getLoadingColors. The first two are for the big shapes.
-  colors: TBookQuizContentColor[]
+  // The quiz's colour.
+  color: TBookQuizColor
   options: TBookQuizOption[]
 }
 
 // The answers and some shapes fly from one big shape into the other. With
 // reduced motion only the big shapes and the text show.
-const BookQuizLoading = ({ colors, options }: TBookQuizLoadingProps) => {
+const BookQuizLoading = ({ color, options }: TBookQuizLoadingProps) => {
   const isReducedMotion = useReducedMotion()
+  // Without the quiz's own colour, so the shapes stand out. The first two are
+  // for the big shapes.
+  const colors = CONTENT_COLORS.filter(contentColor => contentColor !== color)
   const [sheetColor, ovalColor] = colors
   // Starting with the colours the big shapes do not have.
   const shapes = SHAPES.map((shape, index) => (

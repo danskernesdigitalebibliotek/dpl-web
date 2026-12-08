@@ -15,7 +15,12 @@ import {
 } from "@/components/shared/dialog/dialog"
 import { useModalFlow } from "@/components/shared/modalFlow/useModalFlow"
 import { cyKeys } from "@/cypress/support/constants"
-import type { TBookQuizAnswers } from "@/lib/book-quiz/answers"
+import {
+  type TBookQuizAnswers,
+  getSelectedIds,
+  getSelectedOptions,
+  selectOption,
+} from "@/lib/book-quiz/answers"
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
 import {
   QUESTIONS,
@@ -37,7 +42,6 @@ import BookQuizQuestions from "./BookQuizQuestions"
 import BookQuizWatermark from "./BookQuizWatermark"
 import StepDots from "./StepDots"
 import { QUIZ_COLOR_CLASSES, QUIZ_SURFACE_CLASSES } from "./colors"
-import { getLoadingColors, getSelectedIds, getStepEmojis, selectOption } from "./helper"
 
 // How long the loader shows at least, in ms.
 const MIN_LOADING_TIME = 4500
@@ -87,8 +91,10 @@ const BookQuizModal = ({
   )
   const lastReached = firstOpen === -1 ? QUESTIONS.length - 1 : firstOpen
   // For the loader, in question order.
-  const chosenOptions = QUESTIONS.flatMap(({ id, options }) =>
-    options.filter(option => getSelectedIds(answers, id).includes(option.id))
+  const chosenOptions = QUESTIONS.flatMap(({ id }) => getSelectedOptions(answers, id))
+  // For the progress circles, in the order chosen.
+  const stepEmojis = QUESTIONS.map(({ id }) =>
+    getSelectedOptions(answers, id).flatMap(option => option.emoji ?? [])
   )
 
   const goNext = async (nextAnswers: TBookQuizAnswers) => {
@@ -175,7 +181,7 @@ const BookQuizModal = ({
                     onSelect={selectAnswer}
                   />
                 ) : (
-                  <BookQuizLoading colors={getLoadingColors(color)} options={chosenOptions} />
+                  <BookQuizLoading color={color} options={chosenOptions} />
                 )}
               </div>
               {question && (
@@ -221,7 +227,7 @@ const BookQuizModal = ({
                 className="bg-background px-grid-edge flex justify-center rounded-t-lg
                   py-[clamp(8px,2dvh,16px)] lg:rounded-t-xl lg:px-10 lg:py-[clamp(8px,3dvh,24px)]">
                 <StepDots
-                  emojis={getStepEmojis(answers)}
+                  emojis={stepEmojis}
                   current={questionIndex}
                   lastReached={lastReached}
                   onSelect={goToStep}

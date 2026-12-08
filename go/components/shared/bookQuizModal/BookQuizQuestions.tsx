@@ -1,11 +1,10 @@
 import { motion } from "framer-motion"
 import React from "react"
 
-import type { TBookQuizAnswers } from "@/lib/book-quiz/answers"
+import { type TBookQuizAnswers, getSelectedIds } from "@/lib/book-quiz/answers"
 import { QUESTIONS, type TBookQuizQuestion } from "@/lib/book-quiz/questions"
 
 import BookQuizQuestion from "./BookQuizQuestion"
-import { getSelectedIds } from "./helper"
 
 type TBookQuizQuestionsProps = {
   // Index of the question shown.
