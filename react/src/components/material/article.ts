@@ -13,7 +13,9 @@ export const articleTypes = [
   ManifestationMaterialType.article,
   ManifestationMaterialType.paperArticle,
   ManifestationMaterialType.onlineArticle,
-  ManifestationMaterialType.earticle
+  ManifestationMaterialType.earticle,
+  ManifestationMaterialType.review,
+  ManifestationMaterialType.onlineReview
 ] as const;
 
 /**

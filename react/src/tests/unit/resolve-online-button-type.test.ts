@@ -162,6 +162,20 @@ describe("resolveOnlineButtonType", () => {
     expect(result).toEqual({ type: "digital-article" });
   });
 
+  it("orders a review's access like an article's", () => {
+    const result = resolveOnlineButtonType([
+      manifestationWith(
+        [
+          accessUrl(LinkStatusEnum.Ok, "Zetland"),
+          { __typename: "RetrieverService", id: "1" }
+        ],
+        "anmeldelse (online)"
+      )
+    ]);
+
+    expect(result).toEqual({ type: "retriever-article" });
+  });
+
   it("resolves a retriever article button", () => {
     const result = resolveOnlineButtonType([
       manifestationWith([{ __typename: "RetrieverService", id: "1" }])
