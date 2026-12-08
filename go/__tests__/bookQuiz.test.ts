@@ -178,7 +178,7 @@ describe("getBookQuizSearches", () => {
     expect(searches[3].cql).toMatch(
       /^\(phrase\.subject="dyr" OR .*\) AND \(phrase\.subject="gaming" OR .*\) AND \(phrase\.specificmaterialtype=.*\)$/
     )
-    expect(searches[3].answers.map(option => option.label)).toEqual(["Dyr", "Gaming"])
+    expect(searches[3].options.map(option => option.label)).toEqual(["Dyr", "Gaming"])
   })
 
   it("leaves out skipped questions and answers without a group", () => {
@@ -197,20 +197,19 @@ describe("getBookQuizSearches", () => {
       subjects: ["subject-other"],
       age: ["age-6-8"],
     })
-    expect(searches.map(search => search.fallback?.label)).toEqual([
+    expect(searches.flatMap(search => search.options.map(option => option.label))).toEqual([
       "Romaner",
       "Fakta",
       "Krea og kultur",
       "Mit liv",
     ])
-    // A fallback is not an answer.
-    expect(searches.every(search => search.answers.length === 0)).toBe(true)
+    expect(searches.every(search => search.isFallback)).toBe(true)
     // The age still applies.
     expect(searches[0].cql).toBe(
       `(phrase.genreandform="romaner") AND (ages within "6 8" NOT ages>=11 NOT ages<=3) AND ${DIGITAL_CQL}`
     )
     // And not when there is an answer to search on.
-    expect(getBookQuizSearches({ mood: ["mood-horror"] }).some(search => search.fallback)).toBe(
+    expect(getBookQuizSearches({ mood: ["mood-horror"] }).some(search => search.isFallback)).toBe(
       false
     )
   })
@@ -311,9 +310,9 @@ describe("getShownSearches", () => {
 
   it("stops at the first searches with enough books", () => {
     // Only searches with one or two answers have enough books.
-    const shown = getShownSearches(searches, search => (search.answers.length <= 2 ? 20 : 1))
+    const shown = getShownSearches(searches, search => (search.options.length <= 2 ? 20 : 1))
     expect(shown).toHaveLength(MAX_SECTIONS)
-    expect(shown.every(search => search.answers.length === 2)).toBe(true)
+    expect(shown.every(search => search.options.length === 2)).toBe(true)
   })
 
   it("fills up with the searches with few books when there are not enough others", () => {

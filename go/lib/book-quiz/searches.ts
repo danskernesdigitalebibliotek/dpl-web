@@ -6,29 +6,23 @@ import {
 } from "@/lib/graphql/generated/fbi/graphql"
 import { filterFalsyValuesFromArray } from "@/lib/helpers/helper.arrays"
 
-import {
-  type TBookQuizAnswers,
-  type TBookQuizGroupOption,
-  getAgeRanges,
-  getGroupAnswers,
-  getReadingLevel,
-} from "./answers"
+import { type TBookQuizAnswers, getAgeRanges, getGroupAnswers, getReadingLevel } from "./answers"
 import { NONFICTION, type TBookQuizClause } from "./groups"
-import type { TBookQuizRange } from "./questions"
+import type { TBookQuizOption, TBookQuizRange } from "./questions"
 import { BOOKS_PER_ROW } from "./rank"
 
 // One search, and one section on the result page.
 export type TBookQuizSearch = {
   id: string
-  // Empty in a fallback.
-  answers: TBookQuizGroupOption[]
-  // Only on a fallback, which is not built on the answers.
-  fallback?: { label: string; emoji: string }
+  // Shown in the section title: the answers, or the fallback itself.
+  options: TBookQuizOption[]
+  // Not built on the answers.
+  isFallback?: boolean
   cql: string
 }
 
 // Wide searches for when the answers give nothing to search on.
-const FALLBACKS: { id: string; label: string; emoji: string; match: TBookQuizClause[] }[] = [
+const FALLBACKS: (TBookQuizOption & { match: TBookQuizClause[] })[] = [
   {
     id: "novels",
     label: "Romaner",
@@ -115,8 +109,8 @@ export const getBookQuizSearches = (answers: TBookQuizAnswers): TBookQuizSearch[
   const readingLevel = getReadingLevel(answers)
   const isEasy = readingLevel === "easy"
   const always = filterFalsyValuesFromArray([
-    ageRanges.length > 0 && !isEasy ? agesCql(ageRanges) : null,
-    isEasy ? EASY_TO_READ_CQL : null,
+    ageRanges.length > 0 && !isEasy && agesCql(ageRanges),
+    isEasy && EASY_TO_READ_CQL,
     DIGITAL_CQL,
   ])
   // CQL has no "AND NOT", so the exclusion goes last.
@@ -126,20 +120,20 @@ export const getBookQuizSearches = (answers: TBookQuizAnswers): TBookQuizSearch[
 
   const groupAnswers = getGroupAnswers(answers)
   if (groupAnswers.length === 0) {
-    return FALLBACKS.map(({ id, label, emoji, match }) => ({
-      id: `fallback-${id}`,
-      answers: [],
-      fallback: { label, emoji },
+    return FALLBACKS.map(({ match, ...option }) => ({
+      id: option.id,
+      options: [option],
+      isFallback: true,
       cql: getCql([match]),
     }))
   }
 
   const sizes = groupAnswers.map((_, index) => groupAnswers.length - index)
   return sizes.flatMap(size =>
-    getCombinations(groupAnswers, size).map(searchAnswers => ({
-      id: searchAnswers.map(option => option.id).join("+"),
-      answers: searchAnswers,
-      cql: getCql(searchAnswers.map(option => option.group.match)),
+    getCombinations(groupAnswers, size).map(options => ({
+      id: options.map(option => option.id).join("+"),
+      options,
+      cql: getCql(options.map(option => option.group.match)),
     }))
   )
 }
@@ -170,7 +164,7 @@ export const getShownSearches = (
 }
 
 // Going by the results in the cache so far.
-export const getShownBookQuizSearches = (queryClient: QueryClient, searches: TBookQuizSearch[]) =>
+export const getShownSearchesFromCache = (queryClient: QueryClient, searches: TBookQuizSearch[]) =>
   getShownSearches(searches, ({ cql }) => {
     const { queryKey } = getSearchQueryOptions(cql)
     return queryClient.getQueryData<ComplexSearchForBookQuizQuery>(queryKey)?.complexSearch.works

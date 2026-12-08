@@ -8,7 +8,7 @@ import { sortByAgeFit } from "@/lib/book-quiz/rank"
 import {
   type TBookQuizSearch,
   getSearchQueryOptions,
-  getShownBookQuizSearches,
+  getShownSearchesFromCache,
 } from "@/lib/book-quiz/searches"
 
 import BookQuizSection from "./BookQuizSection"
@@ -22,7 +22,7 @@ type TBookQuizSectionsProps = {
 // next one in.
 const BookQuizSections = ({ searches, ageRanges }: TBookQuizSectionsProps) => {
   const queryClient = useQueryClient()
-  const shownSearches = getShownBookQuizSearches(queryClient, searches)
+  const shownSearches = getShownSearchesFromCache(queryClient, searches)
   const results = useQueries({
     queries: shownSearches.map(({ cql }) => getSearchQueryOptions(cql)),
   })
@@ -34,9 +34,8 @@ const BookQuizSections = ({ searches, ageRanges }: TBookQuizSectionsProps) => {
         <BookQuizSection
           // Starts over with a new search, e.g. when the quiz is retaken here.
           key={search.cql}
-          // A fallback is shown as a pill in the title, like an answer.
-          answers={search.fallback ? [{ id: search.id, ...search.fallback }] : search.answers}
-          isFallback={Boolean(search.fallback)}
+          options={search.options}
+          isFallback={search.isFallback}
           works={sortByAgeFit(results[index]?.data?.complexSearch.works ?? [], ageRanges)}
           isLoading={results[index]?.isLoading ?? true}
         />

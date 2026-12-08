@@ -14,7 +14,7 @@ import BookQuizWorks, { BookQuizWorksSkeleton } from "./BookQuizWorks"
 
 type TBookQuizSectionProps = {
   // Shown as the title.
-  answers: TBookQuizOption[]
+  options: TBookQuizOption[]
   isFallback?: boolean
   // Best first.
   works: WorkTeaserSearchPageFragment[]
@@ -22,7 +22,7 @@ type TBookQuizSectionProps = {
 }
 
 const BookQuizSection = ({
-  answers,
+  options,
   isFallback = false,
   works,
   isLoading,
@@ -46,7 +46,7 @@ const BookQuizSection = ({
         <span className="w-full lg:w-auto">
           {isFallback ? "Måske kan du lide" : "Fordi du valgte"}
         </span>
-        {answers.map((option, index) => (
+        {options.map((option, index) => (
           // Keeps the plus with the next answer, so no line ends with one.
           <span key={option.id} className="flex max-w-full items-center gap-2 lg:gap-3">
             {index > 0 && <span>+</span>}

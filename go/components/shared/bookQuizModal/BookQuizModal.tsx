@@ -27,7 +27,7 @@ import { QUESTIONS, type TBookQuizQuestionId } from "@/lib/book-quiz/questions"
 import {
   getBookQuizSearches,
   getSearchQueryOptions,
-  getShownBookQuizSearches,
+  getShownSearchesFromCache,
 } from "@/lib/book-quiz/searches"
 import { serializeBookQuizAnswers } from "@/lib/book-quiz/url"
 import goConfig from "@/lib/config/goConfig"
@@ -48,7 +48,7 @@ const MIN_LOADING_TIME = 4500
 const prefetchBookQuizResults = async (queryClient: QueryClient, answers: TBookQuizAnswers) => {
   const searches = getBookQuizSearches(answers)
   const getMissing = () =>
-    getShownBookQuizSearches(queryClient, searches).filter(
+    getShownSearchesFromCache(queryClient, searches).filter(
       ({ cql }) => !queryClient.getQueryState(getSearchQueryOptions(cql).queryKey)
     )
 
