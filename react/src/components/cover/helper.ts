@@ -1,7 +1,7 @@
 import { first } from "lodash";
 import type {
-  Cover as GraphQLCover,
-  Manifestation as GraphQLManifestation
+  CoverImagesFragment as GraphQLCover,
+  ManifestationCoverFragment as GraphQLCoverData
 } from "../../core/dbc-gateway/generated/graphql";
 import { Manifestation } from "../../core/utils/types/entities";
 import { Pid } from "../../core/utils/types/ids";
@@ -11,8 +11,6 @@ import {
   DisplaySize,
   graphQLKeyToCssSize
 } from "./cover.types";
-
-type GraphQLCoverData = Pick<GraphQLManifestation, "pid" | "cover">;
 
 /**
  * Resolves the final display size for styling.
@@ -159,7 +157,7 @@ if (import.meta.vitest) {
         }
       }
     }
-  ];
+  ] as GraphQLCoverData[];
 
   describe("Testing getCoverUrl function with no best representation given", () => {
     it("Should show first cover if cover is available in size given", () => {

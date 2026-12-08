@@ -1,7 +1,7 @@
 import React from "react";
 import {
-  AccessUrl,
-  RetrieverService,
+  ReviewAccessUrlFragment,
+  ReviewRetrieverServiceFragment,
   useGetRetrieverQuery
 } from "../../core/dbc-gateway/generated/graphql";
 import {
@@ -56,7 +56,7 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
   const publication = getPublicationName(hostPublication);
   const retrieverAccess = access.filter(
     (accessItem) => accessItem.__typename === "RetrieverService"
-  ) as Pick<RetrieverService, "id">[];
+  ) as ReviewRetrieverServiceFragment[];
   const retrieverId = retrieverAccess[0].id;
   const { data, error, isLoading } = useGetRetrieverQuery({
     id: retrieverId
@@ -119,7 +119,7 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
 
   const accessUrls = access.filter(
     (accessItem) => accessItem.__typename === "AccessUrl"
-  ) as Pick<AccessUrl, "origin" | "url">[];
+  ) as ReviewAccessUrlFragment[];
 
   return (
     <li className="review text-small-caption" id={id} data-scroll-target={id}>

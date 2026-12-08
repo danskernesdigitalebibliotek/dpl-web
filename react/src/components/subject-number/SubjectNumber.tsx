@@ -1,10 +1,10 @@
 import * as React from "react";
 import { FC } from "react";
-import { Shelfmark } from "../../core/dbc-gateway/generated/graphql";
+import { Manifestation } from "../../core/utils/types/entities";
 
 export interface SubjectNumberProps {
   className?: string;
-  shelfmark: Shelfmark;
+  shelfmark: NonNullable<Manifestation["shelfmark"]>;
 }
 
 const SubjectNumber: FC<SubjectNumberProps> = ({

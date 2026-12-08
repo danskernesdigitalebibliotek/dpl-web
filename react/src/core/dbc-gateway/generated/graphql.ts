@@ -464,6 +464,11 @@ export type ComplexFacetSearchQuery = {
   };
 };
 
+export type ComplexSearchFacetValueFieldsFragment = {
+  key: string;
+  score: number;
+};
+
 export type ComplexSuggestQueryVariables = Exact<{
   q: string;
   type: ComplexSuggestionTypeEnum;
@@ -2478,6 +2483,24 @@ export type SearchFacetQuery = {
   };
 };
 
+export type FacetResultFieldsFragment = {
+  name: string;
+  type: FacetFieldEnum;
+  values: Array<{
+    key: string;
+    term: string;
+    score: number | null;
+    traceId: string;
+  }>;
+};
+
+export type FacetValueFieldsFragment = {
+  key: string;
+  term: string;
+  score: number | null;
+  traceId: string;
+};
+
 export type SearchWithPaginationQueryVariables = Exact<{
   q: SearchQueryInput;
   offset: number;
@@ -3828,6 +3851,55 @@ export type GetCoversByPidsQuery = {
       } | null;
     };
   } | null>;
+};
+
+export type ManifestationCoverFragment = {
+  pid: string;
+  cover: {
+    xSmall: {
+      url: string | null;
+      width: number | null;
+      height: number | null;
+    } | null;
+    small: {
+      url: string | null;
+      width: number | null;
+      height: number | null;
+    } | null;
+    medium: {
+      url: string | null;
+      width: number | null;
+      height: number | null;
+    } | null;
+    large: {
+      url: string | null;
+      width: number | null;
+      height: number | null;
+    } | null;
+  };
+};
+
+export type CoverImagesFragment = {
+  xSmall: {
+    url: string | null;
+    width: number | null;
+    height: number | null;
+  } | null;
+  small: {
+    url: string | null;
+    width: number | null;
+    height: number | null;
+  } | null;
+  medium: {
+    url: string | null;
+    width: number | null;
+    height: number | null;
+  } | null;
+  large: {
+    url: string | null;
+    width: number | null;
+    height: number | null;
+  } | null;
 };
 
 export type GetBestRepresentationPidByIsbnQueryVariables = Exact<{
@@ -5226,6 +5298,10 @@ export type WithLanguagesFragment = {
   } | null;
 };
 
+export type ReviewAccessUrlFragment = { url: string; origin: string };
+
+export type ReviewRetrieverServiceFragment = { id: string };
+
 export class TypedDocumentString<TResult, TVariables>
   extends String
   implements DocumentTypeDecoration<TResult, TVariables>
@@ -5246,6 +5322,15 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
+export const ComplexSearchFacetValueFieldsFragmentDoc = new TypedDocumentString(
+  `
+    fragment ComplexSearchFacetValueFields on ComplexSearchFacetValue {
+  key
+  score
+}
+    `,
+  { fragmentName: "ComplexSearchFacetValueFields" }
+);
 export const DashboardRecommendationWorkFragmentDoc = new TypedDocumentString(
   `
     fragment DashboardRecommendationWork on Work {
@@ -5363,6 +5448,110 @@ export const ManifestationBasicDetailsFragmentDoc = new TypedDocumentString(
 }`,
   { fragmentName: "ManifestationBasicDetails" }
 );
+export const FacetValueFieldsFragmentDoc = new TypedDocumentString(
+  `
+    fragment FacetValueFields on FacetValue {
+  key
+  term
+  score
+  traceId
+}
+    `,
+  { fragmentName: "FacetValueFields" }
+);
+export const FacetResultFieldsFragmentDoc = new TypedDocumentString(
+  `
+    fragment FacetResultFields on FacetResult {
+  name
+  type
+  values(limit: $facetLimit) {
+    ...FacetValueFields
+  }
+}
+    fragment FacetValueFields on FacetValue {
+  key
+  term
+  score
+  traceId
+}`,
+  { fragmentName: "FacetResultFields" }
+);
+export const CoverImagesFragmentDoc = new TypedDocumentString(
+  `
+    fragment CoverImages on Cover {
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
+  }
+}
+    `,
+  { fragmentName: "CoverImages" }
+);
+export const ManifestationCoverFragmentDoc = new TypedDocumentString(
+  `
+    fragment ManifestationCover on Manifestation {
+  pid
+  cover {
+    ...CoverImages
+  }
+}
+    fragment CoverImages on Cover {
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
+  }
+}`,
+  { fragmentName: "ManifestationCover" }
+);
+export const ReviewRetrieverServiceFragmentDoc = new TypedDocumentString(
+  `
+    fragment ReviewRetrieverService on RetrieverService {
+  id
+}
+    `,
+  { fragmentName: "ReviewRetrieverService" }
+);
+export const ReviewAccessUrlFragmentDoc = new TypedDocumentString(
+  `
+    fragment ReviewAccessUrl on AccessUrl {
+  url
+  origin
+}
+    `,
+  { fragmentName: "ReviewAccessUrl" }
+);
 export const ManifestationReviewFieldsFragmentDoc = new TypedDocumentString(
   `
     fragment ManifestationReviewFields on Manifestation {
@@ -5373,16 +5562,11 @@ export const ManifestationReviewFieldsFragmentDoc = new TypedDocumentString(
   }
   access {
     __typename
-    ... on RetrieverService {
-      id
-    }
+    ...ReviewRetrieverService
     ... on DigitalArticleService {
       issn
     }
-    ... on AccessUrl {
-      url
-      origin
-    }
+    ...ReviewAccessUrl
   }
   edition {
     publicationYear {
@@ -5420,7 +5604,13 @@ export const ManifestationReviewFieldsFragmentDoc = new TypedDocumentString(
     }
   }
 }
-    `,
+    fragment ReviewAccessUrl on AccessUrl {
+  url
+  origin
+}
+fragment ReviewRetrieverService on RetrieverService {
+  id
+}`,
   { fragmentName: "ManifestationReviewFields" }
 );
 export const ManifestationsAccessFragmentDoc = new TypedDocumentString(
@@ -6322,13 +6512,15 @@ export const ComplexFacetSearchDocument = new TypedDocumentString(`
     facets {
       name
       values {
-        key
-        score
+        ...ComplexSearchFacetValueFields
       }
     }
   }
 }
-    `);
+    fragment ComplexSearchFacetValueFields on ComplexSearchFacetValue {
+  key
+  score
+}`);
 
 export const useComplexFacetSearchQuery = <
   TData = ComplexFacetSearchQuery,
@@ -7620,16 +7812,11 @@ export const GetReviewManifestationsDocument = new TypedDocumentString(`
   }
   access {
     __typename
-    ... on RetrieverService {
-      id
-    }
+    ...ReviewRetrieverService
     ... on DigitalArticleService {
       issn
     }
-    ... on AccessUrl {
-      url
-      origin
-    }
+    ...ReviewAccessUrl
   }
   edition {
     publicationYear {
@@ -7666,6 +7853,13 @@ export const GetReviewManifestationsDocument = new TypedDocumentString(`
       }
     }
   }
+}
+fragment ReviewAccessUrl on AccessUrl {
+  url
+  origin
+}
+fragment ReviewRetrieverService on RetrieverService {
+  id
 }`);
 
 export const useGetReviewManifestationsQuery = <
@@ -7980,18 +8174,23 @@ export const SearchFacetDocument = new TypedDocumentString(`
     includeOnlineMaterials: $includeOnlineMaterials
   ) {
     facets(facets: $facets) {
-      name
-      type
-      values(limit: $facetLimit) {
-        key
-        term
-        score
-        traceId
-      }
+      ...FacetResultFields
     }
   }
 }
-    `);
+    fragment FacetResultFields on FacetResult {
+  name
+  type
+  values(limit: $facetLimit) {
+    ...FacetValueFields
+  }
+}
+fragment FacetValueFields on FacetValue {
+  key
+  term
+  score
+  traceId
+}`);
 
 export const useSearchFacetQuery = <TData = SearchFacetQuery, TError = unknown>(
   variables: SearchFacetQueryVariables,
@@ -8939,32 +9138,37 @@ export const useSuggestionsFromQueryStringQuery = <
 export const GetCoversByPidsDocument = new TypedDocumentString(`
     query GetCoversByPids($pids: [String!]!) {
   manifestations(pid: $pids) {
-    pid
-    cover {
-      xSmall {
-        url
-        width
-        height
-      }
-      small {
-        url
-        width
-        height
-      }
-      medium {
-        url
-        width
-        height
-      }
-      large {
-        url
-        width
-        height
-      }
-    }
+    ...ManifestationCover
   }
 }
-    `);
+    fragment ManifestationCover on Manifestation {
+  pid
+  cover {
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
+  }
+}`);
 
 export const useGetCoversByPidsQuery = <
   TData = GetCoversByPidsQuery,
@@ -9191,9 +9395,14 @@ export const operationNames = {
     placeCopy: "placeCopy"
   },
   Fragment: {
+    ComplexSearchFacetValueFields: "ComplexSearchFacetValueFields",
     DashboardBlueRecommendationWork: "DashboardBlueRecommendationWork",
     DashboardRecommendationWork: "DashboardRecommendationWork",
     ManifestationBasicDetails: "ManifestationBasicDetails",
+    FacetResultFields: "FacetResultFields",
+    FacetValueFields: "FacetValueFields",
+    ManifestationCover: "ManifestationCover",
+    CoverImages: "CoverImages",
     ManifestationsSimple: "ManifestationsSimple",
     ManifestationsAccess: "ManifestationsAccess",
     ManifestationsSimpleFields: "ManifestationsSimpleFields",
@@ -9202,6 +9411,8 @@ export const operationNames = {
     WorkAccess: "WorkAccess",
     WorkSmall: "WorkSmall",
     WorkMedium: "WorkMedium",
-    WithLanguages: "WithLanguages"
+    WithLanguages: "WithLanguages",
+    ReviewAccessUrl: "ReviewAccessUrl",
+    ReviewRetrieverService: "ReviewRetrieverService"
   }
 };

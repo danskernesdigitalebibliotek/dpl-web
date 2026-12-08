@@ -2,8 +2,8 @@ import React, { memo, useMemo } from "react";
 import { useQueryState, parseAsJson, parseAsBoolean } from "nuqs";
 import { useText } from "../../core/utils/text";
 import {
-  FacetResult,
-  FacetFieldEnum
+  FacetFieldEnum,
+  FacetResultFieldsFragment
 } from "../../core/dbc-gateway/generated/graphql";
 import { useFacetTracking } from "./useSearchResultTracking";
 import SearchFacetGroup from "./SearchFacetGroup";
@@ -48,7 +48,7 @@ const AGE_GROUP_OPTIONS: AgeGroupFilterOptions[] = [
 ];
 
 type SearchResultFacetProps = {
-  facets: FacetResult[];
+  facets: FacetResultFieldsFragment[];
   showAccessOptions: boolean;
 };
 
