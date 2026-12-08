@@ -128,6 +128,15 @@ with a type and an optional scope, e.g.
 
 ### Pull requests
 
+The title of a pull request is a short summary of the change in English. When
+the change has a ticket, the title starts with its key, e.g.
+`DDF-410: Sort same-year editions by edition number`. A pull request does not
+need a ticket.
+
+- Describe the change, not the file.
+- Write the title in the imperative, with an upper-case first letter and no
+  trailing period.
+
 The description follows
 [the pull request template](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/PULL_REQUEST_TEMPLATE.md).
 
