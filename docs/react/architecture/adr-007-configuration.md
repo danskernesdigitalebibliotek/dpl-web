@@ -5,7 +5,7 @@
 This project provides a set of React applications which can be placed in a
 mounting application to provide self service features for Danish public
 libraries. To support variations in the appearance and behavior of these
-applications, the applications support [configuration](../../src/core/utils/config.tsx).
+applications, the applications support [configuration](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/react/src/core/utils/config.tsx).
 In practice these are provided through data attributes on the root element of
 the application [set by the mounting application](../README.md#data-attributes-and-props).
 

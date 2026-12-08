@@ -19,5 +19,9 @@ services:
       - '@language_manager'
       - '@module_handler'
       - '@dpl_po.po_file_builder'
+      # Optional on purpose: potx is only enabled while scanning, and Drush
+      # instantiates every service in this file on every run. A required
+      # reference would make all of Drush fail on sites without potx.
+      - '@?Drupal\potx\Potx'
     tags:
       - { name: drush.command }

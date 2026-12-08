@@ -151,7 +151,7 @@ at the account level (see [No login gate](#no-login-gate--physical-editions-only
 Biblio's loan decision requires a token for a specific end user — there is
 no agency-level equivalent to FBS's library token. Without a borrowing
 session (`ServiceLayerConfig.canUseDigitalLoans` — a patron, or a Unilogin
-user per ADR-013), there is nothing to ask.
+user per [ADR-013](./architecture/adr-013-unilogin-via-adgangsplatformen.md)), there is nothing to ask.
 
 For that session, and for anything the decision has not resolved yet, the
 edition is treated as borrowable. The alternative — marking the whole

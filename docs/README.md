@@ -41,7 +41,7 @@ React component library for self-service features.
 For developing across CMS, React, and Design System together (building, linking assets, watch mode), see **[Cross-Project Development](./development.md)**.
 
 Shared API contracts (OpenAPI YAML and vendored GraphQL SDL) live at
-the repo root in **[`/schemas`](../schemas/)** — see that directory's
+the repo root in **[`/schemas`](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/schemas)** — see that directory's
 README for the design rules and the refresh flow.
 
 ---
@@ -91,13 +91,45 @@ GitHub Actions workflows are located in `.github/workflows/` and prefixed by pro
 
 ### Dependencies
 
-Dependabot configuration is unified at `.github/dependabot.yml` and manages all projects.
+Dependabot configuration is unified at `.github/dependabot.yml` and manages all projects. See **[Dependabot triage](./guides/dependabot-triage.md)** for the weekly triage.
 
 ---
 
 ## Contributing
 
-Refer to individual project documentation for guidelines and conventions.
+See [the code guidelines](./code-guidelines.md). They link to the guidelines of
+each project.
+
+### Documentation
+
+Docs only link to other docs and to files in this repository. Do not link to
+other sites: agents read the docs and may follow a link, and nobody here
+reviews what the page behind it says. Name the standard or the tool in the
+text instead.
+
+Older docs still link to other sites. Do not add new links.
+
+### Commit messages
+
+Commit messages help all developers understand the current state of the code
+base, how it has evolved and the context of each change.
+
+Commit messages follow the Conventional Commits format. The subject starts
+with a type and an optional scope, e.g.
+`fix(go): remove video iframe fade-in`.
+
+1. Each line must not be more than 72 characters long.
+2. The first line (the subject) must contain a short summary of the change,
+   around 50 characters long.
+3. The subject must be followed by a blank line.
+4. Subsequent lines (the body) should explain what you have changed and why
+   the change is necessary. The larger the change, the more description is
+   expected.
+
+### Pull requests
+
+The description follows
+[the pull request template](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
