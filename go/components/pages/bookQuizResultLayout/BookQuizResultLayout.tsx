@@ -1,9 +1,12 @@
 import React from "react"
 
+import BookQuizHero from "@/components/shared/bookQuizHero/BookQuizHero"
 import {
   QUIZ_COLOR_CLASSES,
   QUIZ_EMPTY_COLOR_CLASSES,
 } from "@/components/shared/bookQuizModal/colors"
+import BookQuizRetakeBox from "@/components/shared/bookQuizRetakeBox/BookQuizRetakeBox"
+import BookQuizSections from "@/components/shared/bookQuizSections/BookQuizSections"
 import {
   type TBookQuizAnswers,
   getAgeRanges,
@@ -11,10 +14,6 @@ import {
   getGroupAnswers,
 } from "@/lib/book-quiz/answers"
 import { getBookQuizSearches } from "@/lib/book-quiz/searches"
-
-import BookQuizHero from "./BookQuizHero"
-import BookQuizRetakeBox from "./BookQuizRetakeBox"
-import BookQuizSections from "./BookQuizSections"
 
 type TBookQuizResultLayoutProps = {
   answers: TBookQuizAnswers
