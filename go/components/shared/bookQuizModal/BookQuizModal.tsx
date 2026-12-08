@@ -1,7 +1,7 @@
 "use client"
 
 import { type QueryClient, useQueryClient } from "@tanstack/react-query"
-import { AnimatePresence, MotionConfig, motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { useRouter } from "next/navigation"
 import React, { useState } from "react"
 
@@ -17,7 +17,11 @@ import { useModalFlow } from "@/components/shared/modalFlow/useModalFlow"
 import { cyKeys } from "@/cypress/support/constants"
 import type { TBookQuizAnswers } from "@/lib/book-quiz/answers"
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
-import { QUESTIONS, type TBookQuizQuestionId } from "@/lib/book-quiz/questions"
+import {
+  QUESTIONS,
+  type TBookQuizQuestion,
+  type TBookQuizQuestionId,
+} from "@/lib/book-quiz/questions"
 import { getBookQuizSearches } from "@/lib/book-quiz/searches"
 import { serializeBookQuizAnswers } from "@/lib/book-quiz/url"
 import goConfig from "@/lib/config/goConfig"
@@ -102,6 +106,16 @@ const BookQuizModal = ({
     onClose()
   }
 
+  // Options without a group, and unselecting, keep the colour.
+  const selectAnswer = (selected: TBookQuizQuestion, optionId: string) => {
+    const nextAnswers = selectOption(answers, selected, optionId)
+    setAnswers(nextAnswers)
+    const optionColor = selected.options.find(option => option.id === optionId)?.group?.color
+    if (optionColor && getSelectedIds(nextAnswers, selected.id).includes(optionId)) {
+      setColor(optionColor)
+    }
+  }
+
   // Through each question in between, so back still goes one at a time.
   const goToStep = (index: number) => {
     if (index < questionIndex) return flow.backTo(QUESTIONS[index].id)
@@ -157,19 +171,7 @@ const BookQuizModal = ({
                   <BookQuizQuestions
                     current={questionIndex}
                     answers={answers}
-                    onSelect={(selected, optionId) => {
-                      const nextAnswers = selectOption(answers, selected, optionId)
-                      setAnswers(nextAnswers)
-                      // Options without a group, and unselecting, keep the colour.
-                      const optionColor = selected.options.find(option => option.id === optionId)
-                        ?.group?.color
-                      if (
-                        optionColor &&
-                        getSelectedIds(nextAnswers, selected.id).includes(optionId)
-                      ) {
-                        setColor(optionColor)
-                      }
-                    }}
+                    onSelect={selectAnswer}
                   />
                 ) : (
                   <BookQuizLoading colors={getLoadingColors(color)} options={chosenOptions} />
@@ -180,34 +182,28 @@ const BookQuizModal = ({
                   className="mt-[clamp(12px,5dvh,40px)] flex flex-col items-center
                     gap-[clamp(6px,2dvh,16px)]">
                   {/* The last step pulses once an answer is chosen. */}
-                  <MotionConfig reducedMotion="user">
-                    <motion.div
-                      animate={isFinalReady ? { scale: [1, 1.06, 1] } : { scale: 1 }}
-                      transition={
-                        isFinalReady
-                          ? { duration: 1.2, repeat: Infinity, repeatDelay: 1 }
-                          : undefined
-                      }>
-                      <Button
-                        theme="primary"
-                        size="lg"
-                        className={cn("min-w-[200px]", !nextQuestion && "gap-3")}
-                        data-cy={cyKeys["book-quiz-next-button"]}
-                        onClick={() => goNext(answers)}
-                        disabled={selectedIds.length === 0}>
-                        {nextQuestion ? (
-                          "Næste"
-                        ) : (
-                          <>
-                            Find mine bøger
-                            <span aria-hidden="true" className="text-[24px] leading-none">
-                              ✨
-                            </span>
-                          </>
-                        )}
-                      </Button>
-                    </motion.div>
-                  </MotionConfig>
+                  <Button
+                    theme="primary"
+                    size="lg"
+                    className={cn(
+                      "min-w-[200px]",
+                      !nextQuestion && "gap-3",
+                      isFinalReady && "animate-nudge motion-reduce:animate-none"
+                    )}
+                    data-cy={cyKeys["book-quiz-next-button"]}
+                    onClick={() => goNext(answers)}
+                    disabled={selectedIds.length === 0}>
+                    {nextQuestion ? (
+                      "Næste"
+                    ) : (
+                      <>
+                        Find mine bøger
+                        <span aria-hidden="true" className="text-[24px] leading-none">
+                          ✨
+                        </span>
+                      </>
+                    )}
+                  </Button>
                   <button
                     type="button"
                     className="text-typo-button-sm hover:underline"

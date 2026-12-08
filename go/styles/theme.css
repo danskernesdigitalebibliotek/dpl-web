@@ -250,6 +250,7 @@
   --animate-spin-reverse: spin-reverse 900ms ease-in-out infinite;
   --animate-dot-pulse: dot-pulse 900ms ease-in-out infinite;
   --animate-float: float 3.2s ease-in-out infinite;
+  --animate-nudge: nudge 2.2s ease-in-out infinite;
 
   --spacing-navigation-top-height: var(--navigation-top-height);
   --spacing-navigation-height: var(--navigation-height);
@@ -327,6 +328,18 @@
     }
     50% {
       transform: translate(var(--dx, 0), var(--dy, -6px)) rotate(var(--r, 0deg));
+    }
+  }
+
+  /* Grows a little and back, then rests. */
+  @keyframes nudge {
+    0%,
+    55%,
+    100% {
+      scale: 1;
+    }
+    27% {
+      scale: 1.06;
     }
   }
 
