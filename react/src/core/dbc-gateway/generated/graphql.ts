@@ -5302,6 +5302,17 @@ export type ReviewAccessUrlFragment = { url: string; origin: string };
 
 export type ReviewRetrieverServiceFragment = { id: string };
 
+export type ManifestationMaterialTypeFragment = {
+  materialTypeSpecific: { display: string };
+};
+
+export type ManifestationAccessUrlFragment = {
+  origin: string;
+  url: string;
+  loginRequired: boolean;
+  status: LinkStatusEnum;
+};
+
 export class TypedDocumentString<TResult, TVariables>
   extends String
   implements DocumentTypeDecoration<TResult, TVariables>
@@ -5703,6 +5714,27 @@ export const SeriesSimpleFragmentDoc = new TypedDocumentString(
     `,
   { fragmentName: "SeriesSimple" }
 );
+export const ManifestationMaterialTypeFragmentDoc = new TypedDocumentString(
+  `
+    fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+    `,
+  { fragmentName: "ManifestationMaterialType" }
+);
+export const ManifestationAccessUrlFragmentDoc = new TypedDocumentString(
+  `
+    fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
+}
+    `,
+  { fragmentName: "ManifestationAccessUrl" }
+);
 export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
   `
     fragment ManifestationsSimpleFields on Manifestation {
@@ -5724,9 +5756,7 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -5821,12 +5851,7 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -5861,6 +5886,17 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`,
   { fragmentName: "ManifestationsSimpleFields" }
 );
@@ -5896,9 +5932,7 @@ export const ManifestationsSimpleFragmentDoc = new TypedDocumentString(
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -5993,12 +6027,7 @@ export const ManifestationsSimpleFragmentDoc = new TypedDocumentString(
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -6033,6 +6062,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`,
   { fragmentName: "ManifestationsSimple" }
 );
@@ -6099,9 +6139,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -6196,12 +6234,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -6244,6 +6277,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`,
   { fragmentName: "WorkSmall" }
 );
@@ -6327,9 +6371,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -6424,12 +6466,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -6503,6 +6540,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`,
   { fragmentName: "WorkMedium" }
 );
@@ -6844,9 +6892,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -6941,12 +6987,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -7020,6 +7061,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`);
 
 export const useGetSmallWorkQuery = <
@@ -7228,9 +7280,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -7325,12 +7375,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -7452,6 +7497,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`);
 
 export const useGetMaterialQuery = <TData = GetMaterialQuery, TError = unknown>(
@@ -7509,9 +7565,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -7606,12 +7660,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -7733,6 +7782,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`);
 
 export const useGetMaterialGloballyQuery = <
@@ -7962,9 +8022,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -8059,12 +8117,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -8138,6 +8191,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`);
 
 export const useRecommendFromFaustQuery = <
@@ -8254,9 +8318,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -8351,12 +8413,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -8430,6 +8487,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`);
 
 export const useSearchWithPaginationQuery = <
@@ -8571,9 +8639,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -8668,12 +8734,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -8747,6 +8808,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`);
 
 export const useComplexSearchWithPaginationQuery = <
@@ -8879,9 +8951,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -8976,12 +9046,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -9055,6 +9120,17 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }`);
 
 export const useGetSeriesQuery = <TData = GetSeriesQuery, TError = unknown>(
@@ -9413,6 +9489,8 @@ export const operationNames = {
     WorkMedium: "WorkMedium",
     WithLanguages: "WithLanguages",
     ReviewAccessUrl: "ReviewAccessUrl",
-    ReviewRetrieverService: "ReviewRetrieverService"
+    ReviewRetrieverService: "ReviewRetrieverService",
+    ManifestationMaterialType: "ManifestationMaterialType",
+    ManifestationAccessUrl: "ManifestationAccessUrl"
   }
 };

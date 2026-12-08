@@ -1,4 +1,8 @@
 import React, { useState, FC, useEffect } from "react";
+import {
+  ManifestationAccessUrlFragment as AccessUrl,
+  ManifestationMaterialTypeFragment as MaterialType
+} from "../../../../core/dbc-gateway/generated/graphql";
 import { useProxyUrlGET } from "../../../../core/dpl-cms/dpl-cms";
 import { getMaterialTypes } from "../../../../core/utils/helpers/general";
 import { useText } from "../../../../core/utils/text";
@@ -19,8 +23,8 @@ export interface MaterialButtonOnlineExternalProps {
 }
 
 export const getOnlineMaterialType = (
-  sourceName: string,
-  materialTypes: string[]
+  sourceName: AccessUrl["origin"],
+  materialTypes: MaterialType["materialTypeSpecific"]["display"][]
 ) => {
   if (sourceName.toLowerCase().includes("filmstriben")) {
     return "emovie";
@@ -68,7 +72,10 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
     }
   }, [data, error, urlWasTranslated]);
 
-  const label = (sourceName: string, materialTypes: string[]) => {
+  const label = (
+    sourceName: AccessUrl["origin"],
+    materialTypes: MaterialType["materialTypeSpecific"]["display"][]
+  ) => {
     const onlineMaterialType = getOnlineMaterialType(sourceName, materialTypes);
     switch (onlineMaterialType) {
       case "emovie":
