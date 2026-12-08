@@ -318,15 +318,15 @@
     }
   }
 
-  /* Slowly a little away and back. The element sets how far with --dx and
-     --dy, and its tilt with --r. */
+  /* Slowly a little away and back, up by default. An element can set how far
+     with --dx and --dy, and its tilt with --r. */
   @keyframes pop {
     0%,
     100% {
-      transform: translate(0, 0) rotate(var(--r));
+      transform: translate(0, 0) rotate(var(--r, 0deg));
     }
     50% {
-      transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+      transform: translate(var(--dx, 0), var(--dy, -6px)) rotate(var(--r, 0deg));
     }
   }
 

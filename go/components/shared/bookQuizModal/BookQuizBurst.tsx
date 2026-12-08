@@ -6,8 +6,6 @@ import React, { useEffect, useState } from "react"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
-import BookQuizFloatingEmoji from "./BookQuizFloatingEmoji"
-
 // The light in the book, in % of the photo.
 const ORIGIN = { left: 53, top: 76 }
 // Offsets from ORIGIN in % of the photo, so the burst scales with it.
@@ -72,7 +70,13 @@ const BookQuizBurst = ({ emojis, imageClassName = "w-48 lg:w-64" }: TBookQuizBur
                 ? { duration: 0 }
                 : { delay: 0.3 + index * 0.1, duration: 0.7, ease: "backOut" }
             }>
-            <BookQuizFloatingEmoji emoji={emoji} delay={(index % 5) * 0.4} />
+            {/* Floats on its own element, as the burst moves this one. Delayed, so
+                the emojis are out of step. */}
+            <span
+              className="animate-pop inline-block motion-reduce:animate-none"
+              style={{ animationDelay: `${(index % 5) * 0.4}s` }}>
+              {emoji}
+            </span>
           </motion.span>
         )
       })}
