@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs"
-import { fn } from "@storybook/test"
+import { fn, screen, userEvent } from "@storybook/test"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import React from "react"
 
@@ -31,7 +31,6 @@ const withQueryClient =
 
 // Starts the quiz and answers its questions up to the last one in `given`.
 const answerQuiz = (given: TBookQuizAnswers) => async () => {
-  const { screen, userEvent } = await import("@storybook/test")
   const click = async (name: string) => userEvent.click(await screen.findByRole("button", { name }))
 
   await click("Start quizzen")
@@ -73,6 +72,15 @@ export const SeveralChoicesDarkMode: Story = {
   decorators: [darkModeDecorator],
 }
 
+// Back at the first question from the progress bar. The questions up to the
+// first open one can still be jumped to.
+export const WentBack: Story = {
+  play: async () => {
+    await answerQuiz({ genre: answers.genre, mood: answers.mood, subjects: answers.subjects })()
+    await userEvent.click(await screen.findByRole("button", { name: "Gå til spørgsmål 1" }))
+  },
+}
+
 // Once the last question is answered, its button pulses.
 export const LastQuestion: Story = {
   play: answerQuiz(answers),
@@ -91,7 +99,6 @@ export const Loading: Story = {
   tags: ["skip-ui-tests"],
   play: async () => {
     await answerQuiz(answers)()
-    const { screen, userEvent } = await import("@storybook/test")
     await userEvent.click(await screen.findByRole("button", { name: "Find mine bøger" }))
   },
 }

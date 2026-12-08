@@ -1,5 +1,6 @@
 import { ServiceLayerProvider } from "@danskernesdigitalebibliotek/dpl-service-layer"
 import type { Meta, StoryObj } from "@storybook/nextjs"
+import { screen, userEvent } from "@storybook/test"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import React from "react"
 
@@ -40,6 +41,14 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+// The next row, after "Vis flere bøger".
+export const ShowMore: Story = {
+  play: async () => {
+    await userEvent.click(await screen.findByRole("button", { name: "Vis flere bøger" }))
+    await screen.findByText("Harry Potter og Dødsregalierne")
+  },
+}
 
 export const Loading: Story = {
   args: { works: [], isLoading: true },
