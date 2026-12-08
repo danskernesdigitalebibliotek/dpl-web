@@ -61,9 +61,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -159,12 +157,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -365,4 +358,17 @@ fragment ReviewAccessUrl on AccessUrl {
 
 fragment ReviewRetrieverService on RetrieverService {
   id
+}
+
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
 }
