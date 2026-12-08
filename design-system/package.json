@@ -63,7 +63,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/react-helmet": "^6.1.11",
-    "@whitespace/storybook-addon-html": "^8.0.2",
+    "@whitespace/storybook-addon-html": "^9.0.0",
     "chokidar-cli": "^3.0.0",
     "clsx": "^2.1.1",
     "concurrently": "^10.1.0",

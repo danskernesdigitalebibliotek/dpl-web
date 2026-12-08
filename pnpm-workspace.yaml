@@ -48,3 +48,10 @@ minimumReleaseAge: 2880
 
 # Another supply chain risk mitigation: https://pnpm.io/settings#blockexoticsubdeps
 blockExoticSubdeps: true
+
+packageConfigs:
+  '@danskernesdigitalebibliotek/dpl-design-system':
+    overrides:
+      # No release supports Storybook 11 yet; its pull request for it only
+      # widens the peer range (whitespace-se/storybook-addon-html#162).
+      '@whitespace/storybook-addon-html>storybook': ^11.0.2

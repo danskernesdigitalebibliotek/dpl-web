@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@whitespace/storybook-addon-html>storybook': ^11.0.2
+
 importers:
 
   .:
@@ -63,8 +66,8 @@ importers:
         specifier: ^6.1.11
         version: 6.1.11
       '@whitespace/storybook-addon-html':
-        specifier: ^8.0.2
-        version: 8.0.2(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+        specifier: ^9.0.0
+        version: 9.0.0(prettier@3.10.2)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
       chokidar-cli:
         specifier: ^3.0.0
         version: 3.0.0
@@ -3013,10 +3016,11 @@ packages:
   '@webassemblyjs/wast-printer@1.14.1':
     resolution: {integrity: sha512-kPSSXE6De1XOR820C90RIo2ogvZG+c3KiHzqUoO/F34Y2shGzesfqv7o57xrxovZJH/MetF5UjroJ/R/3isoiw==}
 
-  '@whitespace/storybook-addon-html@8.0.2':
-    resolution: {integrity: sha512-NsCpY+jWl6MamuQuSptuC5A1Xa4UWNtqhbBjv710C8Ka+n+t2e/tCfx1UAsB6m3linja2jU4Zmxu8W026lzLGQ==}
+  '@whitespace/storybook-addon-html@9.0.0':
+    resolution: {integrity: sha512-GX2lk5EgE46Lqbs1sa/7mWDWo6g/tPiIH8SyYvzBgMlUmq/q1mulHLxowQeN/HYpdlFMeUskUlYhMmE64qi44w==}
     peerDependencies:
-      storybook: ^9.0.0
+      prettier: ^3.7.1
+      storybook: ^11.0.2
 
   '@xtuc/ieee754@1.2.0':
     resolution: {integrity: sha512-DX8nKgqcGwsc0eJSqYt5lwP4DH5FlHnmuWWBRy7X0NcaGR0ZtuyeESgMwTYVEtxmsNGY+qit4QYT/MIYTOTPeA==}
@@ -10272,8 +10276,9 @@ snapshots:
       '@webassemblyjs/ast': 1.14.1
       '@xtuc/long': 4.2.2
 
-  '@whitespace/storybook-addon-html@8.0.2(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
+  '@whitespace/storybook-addon-html@9.0.0(prettier@3.10.2)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
     dependencies:
+      prettier: 3.10.2
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
 
   '@xtuc/ieee754@1.2.0': {}
