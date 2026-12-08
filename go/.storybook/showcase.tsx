@@ -32,6 +32,12 @@ export const ShowcaseBox = ({
   </div>
 )
 
+// A row of showcase entries, which wraps where the viewport is narrower than
+// the row, so that every entry is in view and in the screenshots.
+export const ShowcaseRow = ({ children }: { children: React.ReactNode }) => (
+  <div className="flex flex-wrap items-end gap-10 p-10">{children}</div>
+)
+
 // A captioned, framed showcase entry with an optional description.
 export const ShowcaseItem = ({
   title,

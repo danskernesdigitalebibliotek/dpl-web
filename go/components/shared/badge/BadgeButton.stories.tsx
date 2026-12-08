@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import React from "react"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
-import { ShowcaseItem } from "@/.storybook/showcase"
+import { ShowcaseItem, ShowcaseRow } from "@/.storybook/showcase"
 import BadgeButton from "@/components/shared/badge/BadgeButton"
 import Icon from "@/components/shared/icon/Icon"
 
@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 const AllStates = (args: React.ComponentProps<typeof BadgeButton>) => (
-  <div className="flex items-end gap-10 p-10">
+  <ShowcaseRow>
     <ShowcaseItem title="default">
       <BadgeButton {...args} />
     </ShowcaseItem>
@@ -42,7 +42,7 @@ const AllStates = (args: React.ComponentProps<typeof BadgeButton>) => (
     <ShowcaseItem title="with animation" description="Contents scale on hover and tap">
       <BadgeButton {...args} withAnimation />
     </ShowcaseItem>
-  </div>
+  </ShowcaseRow>
 )
 
 export const States: Story = {

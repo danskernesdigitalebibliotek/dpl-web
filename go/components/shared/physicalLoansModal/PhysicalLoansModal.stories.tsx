@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import { screen, userEvent } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import {
@@ -42,7 +43,6 @@ export const LoanDetails: Story = {
   decorators: [withServiceLayer()],
   args: baseArgs,
   play: async () => {
-    const { screen, userEvent } = await import("@storybook/test")
     const [firstRow] = await screen.findAllByRole("button", { name: /vis detaljer/i })
     await userEvent.click(firstRow)
     await screen.findByRole("heading", { name: "Dit lån" })

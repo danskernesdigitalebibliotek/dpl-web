@@ -1,9 +1,9 @@
 /* Home for all global custom styles */
-@plugin "tailwindcss-animate";
-
 @import "tailwindcss";
 @import "./theme.css";
 @import "./utilities.css";
+
+@plugin "tailwindcss-animate";
 
 @custom-variant dark (&:where(.dark-mode, .dark-mode *));
 

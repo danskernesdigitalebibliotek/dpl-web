@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
-import { fn } from "@storybook/test"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import React from "react"
+import { fn } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
-import { ShowcaseItem } from "@/.storybook/showcase"
+import { ShowcaseItem, ShowcaseRow } from "@/.storybook/showcase"
 import Icon from "@/components/shared/icon/Icon"
 import PillButton from "@/components/shared/pillButton/PillButton"
 
@@ -26,7 +26,7 @@ export const Default: Story = {
 }
 
 const AllStates = (args: React.ComponentProps<typeof PillButton>) => (
-  <div className="flex items-end gap-10 p-10">
+  <ShowcaseRow>
     <ShowcaseItem title="default" description="Colours come from the caller">
       <PillButton {...args} classNames="bg-background-overlay text-foreground" />
     </ShowcaseItem>
@@ -42,7 +42,7 @@ const AllStates = (args: React.ComponentProps<typeof PillButton>) => (
     <ShowcaseItem title="transparent" description="No background until the caller gives one">
       <PillButton {...args} classNames="text-foreground" />
     </ShowcaseItem>
-  </div>
+  </ShowcaseRow>
 )
 
 export const States: Story = {

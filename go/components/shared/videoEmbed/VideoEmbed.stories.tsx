@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import VideoEmbed from "@/components/shared/videoEmbed/VideoEmbed"
@@ -21,7 +21,9 @@ type Story = StoryObj<typeof meta>
 
 export const Landscape: Story = {
   render: args => (
-    <div className="w-[640px] max-w-full">
+    // Within the viewport less the centred layout's padding, as the layout
+    // sizes to its content and so cannot cap the width itself.
+    <div className="w-[640px] max-w-[calc(100vw-2rem)]">
       <VideoEmbed {...args} />
     </div>
   ),
@@ -42,9 +44,5 @@ export const Portrait: Story = {
 
 export const LandscapeDarkMode: Story = {
   decorators: [darkModeDecorator],
-  render: args => (
-    <div className="w-[640px] max-w-full">
-      <VideoEmbed {...args} />
-    </div>
-  ),
+  render: Landscape.render,
 }

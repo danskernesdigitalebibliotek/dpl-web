@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/nextjs"
+import type { Preview } from "@storybook/nextjs-vite"
 import { MotionGlobalConfig } from "framer-motion"
 import MockDate from "mockdate"
 import { DM_Sans } from "next/font/google"
@@ -6,8 +6,11 @@ import { useEffect } from "react"
 
 import "@/styles/globals.css"
 
+import { toast } from "../components/shared/toaster/Toaster"
 import { useDarkMode, useLightMode } from "../lib/helpers/helper.theme"
-import { isArgosCapture } from "./test-runners/visual/user-agent.mjs"
+import { closeModal } from "../store/modal.store"
+import { themeStore } from "../store/theme.store"
+import { isArgosCapture } from "./visual/user-agent.mjs"
 
 // Freeze "now" so date-derived UI (due dates, countdowns, pickup deadlines)
 // renders identically in every visual regression test instead of drifting
@@ -46,6 +49,33 @@ const visualTestModes = {
 }
 
 const preview: Preview = {
+  beforeEach: ({ parameters }) => {
+    // The modal, toast and theme stores outlive a render, and the theme store
+    // also persists in localStorage. Reset what a previous render or story
+    // left, so every story starts closed and in light mode.
+    closeModal()
+    toast.dismiss()
+    if (themeStore.getSnapshot().context.theme === "dark") {
+      themeStore.trigger.toggleTheme()
+    }
+
+    // Storybook lays a story out with classes on the body of its preview,
+    // which Vitest does not render. Set them for the stories Vitest runs, which
+    // Storybook flags as portable, so the tests see them as Storybook shows them.
+    if (!parameters["__isPortableStory"]) {
+      return undefined
+    }
+    const classes = ["sb-show-main", `sb-main-${parameters.layout ?? "padded"}`]
+    document.body.classList.add(...classes)
+    return () => document.body.classList.remove(...classes)
+  },
+  afterEach: async ({ parameters }) => {
+    // Let the browser render the story before the tests check it. Axe measured
+    // a dark mode story's colours against the light page it replaced.
+    if (parameters["__isPortableStory"]) {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    }
+  },
   parameters: {
     controls: {
       matchers: {
@@ -93,11 +123,9 @@ const preview: Preview = {
       fitToContent: false,
     },
     a11y: {
-      config: {
-        // Add a global 2-second delay for accessibility tests to make sure
-        // all animations are completed before the tests run
-        delay: 3000,
-      },
+      // Fail the story's test on violations. The visual suite leaves them to
+      // the accessibility suite.
+      test: isArgosCapture() ? "off" : "error",
     },
   },
   decorators: [

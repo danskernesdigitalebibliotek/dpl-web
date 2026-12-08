@@ -5,7 +5,7 @@ import {
   materialAvailabilityQueryKey,
   reservationsQueryKey,
 } from "@danskernesdigitalebibliotek/dpl-service-layer"
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import type { QueryClient } from "@tanstack/react-query"
 
 import { PhysicalReservationButton } from "@/components/pages/workPageLayout/WorkPageButtonsLoggedIn"

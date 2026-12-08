@@ -141,7 +141,7 @@ In the project, you'll see the following folders and files:
 
 | File                      | Description                                                                                                                                                                                                       |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| go-ci.yml                 | Everything that gates a change to `go/` or `packages/`: ESLint, Prettier, type check, Vitest unit tests, a check that the committed generated clients are up to date, a Storybook build shared by the accessibility (Axe/Playwright) and Argos jobs, and Cypress E2E. |
+| go-ci.yml                 | Everything that gates a change to `go/` or `packages/`: ESLint, Prettier, type check, Vitest unit tests, a check that the committed generated clients are up to date, a Storybook build that Argos deploys as its preview, the accessibility (Axe) and Argos jobs, which run the stories through the Storybook Vitest addon, and Cypress E2E. |
 | go-build-base-image.yml   | Builds `go/lagoon/stage1.dockerfile` and pushes it to `ghcr.io/danskernesdigitalebibliotek/dpl-web-go`. Called by `lagoon-deploy.yml` with `secrets: inherit`, and runs on its own for semver tags.                                          |
 | lagoon-deploy.yml         | Builds the Go base image, then sends a deploy webhook to Lagoon for pull requests and pushes to `develop`, `main`, `go-demo` and `go-playground`.                                                                  |
 | lagoon-close.yml          | Tears down the Lagoon environment when a pull request is closed.                                                                                                                                                  |
@@ -303,11 +303,11 @@ These all run as jobs in `go-ci.yml` on every pull request touching `go/` or
 
 4. **Type Safety**: the `typecheck` job runs TypeScript checks to ensure type safety across the project. This helps prevent type-related errors and improves code reliability.
 
-5. **Accessibility Testing**: the `accessibility` job runs accessibility tests on each [Storybook] Story using [Axe] through [Playwright]. This ensures that the application meets accessibility standards and provides a better user experience for all users.
+5. **Accessibility Testing**: the `accessibility` job runs every [Storybook] story through [Axe] in Chromium with the Storybook Vitest addon (`pnpm run test:storybook`, the `storybook` project in `vitest.config.mts`). A violation fails the story; a story with a known violation sets `parameters.a11y.test` to `"todo"` with the reason, so Storybook shows it as a warning until it is fixed. The stories are checked in their resting style, without animations.
 
-6. **Visual Regression Testing**: the `argos` job runs [Argos] on every [Storybook] story, so that UI changes do not introduce unexpected visual changes. It screenshots every story in mobile and desktop mode inside the Playwright image matching the installed Playwright, and uploads them to the `dpl-web` Argos project as the `go` build, reported as `argos/go`, and deploys the Storybook build as a preview, linked from Argos' comment on the pull request. Approve the changes your pull request explains, and **Ignore** the ones it cannot explain, so Argos hides them on later builds. The visual suite lives in `.storybook/test-runners/visual`; tag a story `skip-ui-tests` to leave it out.
+6. **Visual Regression Testing**: the `argos` job runs [Argos] on every [Storybook] story, so that UI changes do not introduce unexpected visual changes. It screenshots every story in mobile and desktop mode inside the Playwright image matching the installed Playwright, and uploads them to the `dpl-web` Argos project as the `go` build, reported as `argos/go`, and deploys the Storybook build as a preview, linked from Argos' comment on the pull request. Approve the changes your pull request explains, and **Ignore** the ones it cannot explain, so Argos hides them on later builds. The visual suite is the `storybook-visual` project in `vitest.config.mts`, with its helpers in `.storybook/visual`; tag a story `skip-ui-tests` to leave it out.
 
-   Stories may only load files the Storybook itself serves, so their screenshots never depend on another server. The suite fails a story that requests anything else and names the URL. Keep such files in the Storybook or generate them. The few requests that may leave it are listed, with their reasons, in `.storybook/test-runners/external-requests.ts`.
+   Stories may only load files the Storybook itself serves, so their screenshots never depend on another server. The suite fails a story that requests anything else and names the URL. Keep such files in the Storybook or generate them. The few requests that may leave it are listed, with their reasons, in `.storybook/visual/external-requests.mts`.
 
 7. **Generated code drift**: the `codegen` job re-runs the client generators and fails if the committed output differs, so the checked-in clients cannot silently fall out of sync with the schemas.
 
@@ -320,7 +320,7 @@ To check that stories can be screenshotted, run:
 task argos:capture -- components/shared/button
 ```
 
-It builds the static Storybook and screenshots the given story files, or every story without arguments, into `screenshots/`. The browser runs in the Playwright image matching the installed Playwright, as in CI, so screenshots render the same. The task needs Docker with host networking: OrbStack, Linux, or Docker Desktop with host networking enabled in its settings. It uses ports 3100 and 6106 on `127.0.0.1`.
+It screenshots the given story files, or every story without arguments, into `screenshots/`. The browser runs in the Playwright image matching the installed Playwright, as in CI, so screenshots render the same. The task needs Docker with host networking: OrbStack, Linux, or Docker Desktop with host networking enabled in its settings. The Playwright server listens on port 3100 on `127.0.0.1`, and the browser in the container loads the stories from Vitest's browser server on the host, on port 63315 or the next free port after it.
 
 To compare commits you have not pushed yet with Argos, upload their screenshots:
 
@@ -351,6 +351,5 @@ They are compared with `develop`; set `BASE` to compare with another branch, e.g
 [xstate]: https://xstate.js.org/
 [vitest]: https://vitest.dev/
 [axe]: https://playwright.dev/docs/accessibility-testing
-[playwright]: https://playwright.dev/
 [cypress]: https://www.cypress.io/
 [dpl-cms]: https://github.com/danskernesdigitalebibliotek/dpl-web/tree/main/cms

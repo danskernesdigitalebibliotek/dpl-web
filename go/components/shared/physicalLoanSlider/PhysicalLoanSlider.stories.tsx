@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import { screen, userEvent } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import PhysicalLoanSlider from "@/components/shared/physicalLoanSlider/PhysicalLoanSlider"
@@ -54,7 +55,6 @@ export const OpensLoanDetails: Story = {
   play: async () => {
     // The modal renders to a portal, so query against document.body via
     // screen instead of canvasElement.
-    const { screen, userEvent } = await import("@storybook/test")
     const cardButtons = await screen.findAllByRole("button", { name: /forlæng lån/i })
     await userEvent.click(cardButtons[0])
     await screen.findByRole("dialog")

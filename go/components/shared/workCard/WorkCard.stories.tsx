@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import React from "react"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
-import { ShowcaseItem } from "@/.storybook/showcase"
+import { ShowcaseItem, ShowcaseRow } from "@/.storybook/showcase"
 import WorkCard from "@/components/shared/workCard/WorkCard"
 import { getWorkCardMaterialTypes } from "@/components/shared/workCard/helper"
 
@@ -45,7 +45,7 @@ export const Default: Story = {
 // widths match real render sites: sliders and search results on desktop.
 export const Sizes: Story = {
   render: args => (
-    <div className="flex items-end gap-10 p-10">
+    <ShowcaseRow>
       {(
         [
           ["w-72", "Slider card"],
@@ -58,14 +58,14 @@ export const Sizes: Story = {
           </div>
         </ShowcaseItem>
       ))}
-    </div>
+    </ShowcaseRow>
   ),
 }
 
 // One, two and three material types in the icon row along the bottom.
 export const MaterialTypes: Story = {
   render: () => (
-    <div className="flex items-end gap-10 p-10">
+    <ShowcaseRow>
       <ShowcaseItem title="one type" description="Physical book only">
         <div className="w-72">
           <WorkCard {...cardArgs(oneType)} />
@@ -81,7 +81,7 @@ export const MaterialTypes: Story = {
           <WorkCard {...cardArgs(threeTypes)} />
         </div>
       </ShowcaseItem>
-    </div>
+    </ShowcaseRow>
   ),
 }
 

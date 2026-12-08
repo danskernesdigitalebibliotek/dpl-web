@@ -5,6 +5,11 @@ import pluginCypress from "eslint-plugin-cypress"
 import { flatConfigs as importXConfigs } from "eslint-plugin-import-x"
 import { configs as storybookConfigs } from "eslint-plugin-storybook"
 
+// eslint-config-next parses only .ts and .tsx as TypeScript, so .mts and .cts
+// get its TypeScript parser here.
+const typescriptParser = nextTypescript.find(config => config.languageOptions?.parser)
+  .languageOptions.parser
+
 const eslintConfig = [
   {
     ignores: ["lib/soap/publizon/v2_7/generated/", "lib/rest/**/generated/", "**/.history/"],
@@ -16,6 +21,10 @@ const eslintConfig = [
   },
   ...nextTypescript,
   ...nextCoreWebVitals,
+  {
+    files: ["**/*.mts", "**/*.cts"],
+    languageOptions: { parser: typescriptParser },
+  },
   eslintConfigPrettier,
   ...storybookConfigs["flat/recommended"],
   importXConfigs.recommended,

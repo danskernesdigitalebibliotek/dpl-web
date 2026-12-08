@@ -7,9 +7,10 @@ import {
   patronQueryKey,
   reservationsQueryKey,
 } from "@danskernesdigitalebibliotek/dpl-service-layer"
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import React from "react"
+import { screen, userEvent } from "storybook/test"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import ReservationModal from "@/components/shared/reservationModal/ReservationModal"
@@ -256,7 +257,6 @@ const errorStory = (reason: string): Story => ({
   play: async () => {
     // ResponsiveDialog renders to a portal, so the button is outside
     // canvasElement. Query against document.body via screen instead.
-    const { screen, userEvent } = await import("@storybook/test")
     const button = await screen.findByRole("button", { name: /godkend reservering/i })
     await userEvent.click(button)
   },

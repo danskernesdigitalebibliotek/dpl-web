@@ -1,3 +1,5 @@
+import icons from "./icons"
+
 type IconProps = {
   name: string
   className?: string
@@ -6,14 +8,11 @@ type IconProps = {
 
 export default function Icon({ name, className, ariaLabel }: IconProps) {
   if (!name) return null
-  let SVG
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    SVG = require(`../../../public/icons/${name}.svg`)?.default
-  } catch (error) {
-    console.error(`Icon ${name} not found: ${error}`)
+  const SVG = icons[name]
+  if (!SVG) {
+    console.error(`Icon ${name} not found`)
+    return null
   }
 
-  if (!SVG) return null
   return <SVG className={className} aria-hidden={!ariaLabel} aria-label={ariaLabel || ""} />
 }

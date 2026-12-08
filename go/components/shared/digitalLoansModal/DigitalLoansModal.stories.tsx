@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import { screen, userEvent } from "storybook/test"
 
 import DigitalLoansModal from "@/components/shared/digitalLoansModal/DigitalLoansModal"
 import {
@@ -46,7 +47,6 @@ export const LoanDetails: Story = {
   decorators: [withQueryClient(seedClient())],
   args: baseArgs,
   play: async () => {
-    const { screen, userEvent } = await import("@storybook/test")
     const [firstRow] = await screen.findAllByText("Dette er titlen på en e-bog")
     await userEvent.click(firstRow)
     await screen.findByRole("heading", { name: "Dit lån" })
@@ -75,7 +75,6 @@ export const Player: Story = {
     initialLoan: buildSelectedLoan(fixtureWorks[1], loanListResult),
   },
   play: async () => {
-    const { screen, userEvent } = await import("@storybook/test")
     const listenButton = await screen.findByRole("button", { name: /lyt til lydbog/i })
     await userEvent.click(listenButton)
     await screen.findByRole("heading", { name: /lyt til lydbog/i })

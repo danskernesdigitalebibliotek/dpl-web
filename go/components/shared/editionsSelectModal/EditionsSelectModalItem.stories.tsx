@@ -1,5 +1,5 @@
 import { ServiceLayerProvider } from "@danskernesdigitalebibliotek/dpl-service-layer"
-import type { Meta, StoryObj } from "@storybook/nextjs"
+import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import React, { useState } from "react"
 
