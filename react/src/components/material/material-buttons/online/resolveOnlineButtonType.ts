@@ -2,7 +2,7 @@ import { first, partition } from "lodash";
 import { AccessTypeCodeEnum } from "../../../../core/dbc-gateway/generated/graphql";
 import { isUrlValid } from "../../../../core/utils/helpers/url";
 import { Manifestation } from "../../../../core/utils/types/entities";
-import { findArticleAccess, isArticle } from "../../article";
+import { findPreferredArticleAccess, isArticle } from "../../article";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
@@ -61,7 +61,7 @@ const findActiveAccessUrl = (manifestations: Manifestation[]) => {
 /**
  * Online buttons are only considered if the material has an online access
  * type. This way we avoid showing both physical and online action buttons at
- * once. Articles decide their own access in findArticleAccess.
+ * once. Articles decide their own access in findPreferredArticleAccess.
  */
 const hasOnlineAccess = (manifestations: Manifestation[]) =>
   hasCorrectAccessType(AccessTypeCodeEnum.Online, manifestations);
@@ -69,7 +69,7 @@ const hasOnlineAccess = (manifestations: Manifestation[]) =>
 const resolveArticleButtonType = (
   articles: Manifestation[]
 ): OnlineButtonType | null => {
-  switch (findArticleAccess(articles)) {
+  switch (findPreferredArticleAccess(articles)) {
     case "retriever":
       return { type: "retriever-article" };
     case "external-link": {

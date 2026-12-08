@@ -76,22 +76,22 @@ const canBeAccessedOnline = (articles: Manifestation[]) =>
 /**
  * The preferred access to the articles online, or null when there is none.
  */
-export const findArticleAccess = (
+export const findPreferredArticleAccess = (
   articles: Manifestation[]
 ): ArticleAccess | null => {
   if (!canBeAccessedOnline(articles)) {
     return null;
   }
 
-  return (
-    preferredAccessOrder.find((articleAccess) =>
-      hasArticleAccess(articleAccess, articles)
-    ) ?? null
+  const availableAccess = preferredAccessOrder.filter((articleAccess) =>
+    hasArticleAccess(articleAccess, articles)
   );
+
+  return first(availableAccess) ?? null;
 };
 
 const getAccessRank = (article: Manifestation) => {
-  const articleAccess = findArticleAccess([article]);
+  const articleAccess = findPreferredArticleAccess([article]);
 
   return articleAccess
     ? preferredAccessOrder.indexOf(articleAccess)
