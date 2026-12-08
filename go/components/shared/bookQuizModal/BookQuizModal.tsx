@@ -1,6 +1,6 @@
 "use client"
 
-import { useQueryClient } from "@tanstack/react-query"
+import { type QueryClient, useQueryClient } from "@tanstack/react-query"
 import { AnimatePresence, MotionConfig, motion } from "framer-motion"
 import { useRouter } from "next/navigation"
 import React, { useState } from "react"
@@ -18,6 +18,9 @@ import { cyKeys } from "@/cypress/support/constants"
 import type { TBookQuizAnswers } from "@/lib/book-quiz/answers"
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
 import { QUESTIONS, type TBookQuizQuestionId } from "@/lib/book-quiz/questions"
+import { getBookQuizSearches } from "@/lib/book-quiz/searches"
+import { serializeBookQuizAnswers } from "@/lib/book-quiz/url"
+import goConfig from "@/lib/config/goConfig"
 import { cn } from "@/lib/helpers/helper.cn"
 
 import BookQuizIntro from "./BookQuizIntro"
@@ -27,19 +30,32 @@ import BookQuizWatermark from "./BookQuizWatermark"
 import StepDots from "./StepDots"
 import { QUIZ_COLOR_CLASSES, QUIZ_SURFACE_CLASSES } from "./colors"
 import {
-  getBookQuizResultUrl,
-  getChosenOptions,
-  getColorAfterSelect,
   getFurthestStep,
   getLoadingColors,
+  getSearchQueryOptions,
   getSelectedIds,
+  getShownBookQuizSearches,
   getStepEmojis,
-  prefetchBookQuizResults,
   selectOption,
 } from "./helper"
 
 // How long the loader shows at least, in ms.
 const MIN_LOADING_TIME = 4500
+
+// Fills the cache before the result page opens. In rounds, as searches with too
+// few books let the next ones in. A failed search is fetched again by the page.
+const prefetchBookQuizResults = async (queryClient: QueryClient, answers: TBookQuizAnswers) => {
+  const searches = getBookQuizSearches(answers)
+  for (;;) {
+    const missing = getShownBookQuizSearches(queryClient, searches).filter(
+      ({ cql }) => !queryClient.getQueryState(getSearchQueryOptions(cql).queryKey)
+    )
+    if (missing.length === 0) return
+    await Promise.all(
+      missing.map(({ cql }) => queryClient.prefetchQuery(getSearchQueryOptions(cql)))
+    )
+  }
+}
 
 // The quiz takes no props. `open`/`onClose` come from the DynamicModal host.
 export type BookQuizModalProps = object
@@ -53,7 +69,7 @@ const BookQuizModal = ({
   const queryClient = useQueryClient()
   const flow = useModalFlow<"intro" | TBookQuizQuestionId | "loading">({ initial: "intro" })
   const [answers, setAnswers] = useState<TBookQuizAnswers>({})
-  // Follows the last chosen answer, see getColorAfterSelect.
+  // Follows the last chosen answer.
   const [color, setColor] = useState<TBookQuizColor>("green")
 
   const questionIndex = QUESTIONS.findIndex(question => question.id === flow.view)
@@ -62,6 +78,10 @@ const BookQuizModal = ({
   const selectedIds = question ? getSelectedIds(answers, question.id) : []
   const isFinalReady = Boolean(question) && !nextQuestion && selectedIds.length > 0
   const phase = flow.view === "intro" ? "intro" : question ? "questions" : "loading"
+  // For the loader, in question order.
+  const chosenOptions = QUESTIONS.flatMap(({ id, options }) =>
+    options.filter(option => getSelectedIds(answers, id).includes(option.id))
+  )
 
   const goNext = async (nextAnswers: TBookQuizAnswers) => {
     setAnswers(nextAnswers)
@@ -73,7 +93,7 @@ const BookQuizModal = ({
       prefetchBookQuizResults(queryClient, nextAnswers),
       new Promise(resolve => setTimeout(resolve, MIN_LOADING_TIME)),
     ])
-    router.push(getBookQuizResultUrl(nextAnswers))
+    router.push(serializeBookQuizAnswers(`/${goConfig("routes.book-quiz")}`, nextAnswers))
     // Retaking the quiz on the result page only changes the query, which does
     // not close it.
     onClose()
@@ -137,14 +157,19 @@ const BookQuizModal = ({
                     onSelect={(selected, optionId) => {
                       const nextAnswers = selectOption(answers, selected, optionId)
                       setAnswers(nextAnswers)
-                      setColor(getColorAfterSelect(color, nextAnswers, selected, optionId))
+                      // Options without a group, and unselecting, keep the colour.
+                      const optionColor = selected.options.find(option => option.id === optionId)
+                        ?.group?.color
+                      if (
+                        optionColor &&
+                        getSelectedIds(nextAnswers, selected.id).includes(optionId)
+                      ) {
+                        setColor(optionColor)
+                      }
                     }}
                   />
                 ) : (
-                  <BookQuizLoading
-                    colors={getLoadingColors(color)}
-                    options={getChosenOptions(answers)}
-                  />
+                  <BookQuizLoading colors={getLoadingColors(color)} options={chosenOptions} />
                 )}
               </div>
               {question && (

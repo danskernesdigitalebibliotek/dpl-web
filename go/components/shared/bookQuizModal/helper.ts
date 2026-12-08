@@ -9,12 +9,9 @@ import {
 } from "@/lib/book-quiz/questions"
 import {
   type TBookQuizSearch,
-  getBookQuizSearches,
   getSearchQueryVariables,
   getShownSearches,
 } from "@/lib/book-quiz/searches"
-import { serializeBookQuizAnswers } from "@/lib/book-quiz/url"
-import goConfig from "@/lib/config/goConfig"
 import {
   type ComplexSearchForBookQuizQuery,
   useComplexSearchForBookQuizQuery,
@@ -57,17 +54,6 @@ export const getFurthestStep = (answers: TBookQuizAnswers) => {
   return index === -1 ? QUESTIONS.length - 1 : index
 }
 
-// Options without a group, and unselecting, keep the colour.
-export const getColorAfterSelect = (
-  color: TBookQuizColor,
-  answers: TBookQuizAnswers,
-  question: TBookQuizQuestion,
-  optionId: string
-): TBookQuizColor => {
-  if (!getSelectedIds(answers, question.id).includes(optionId)) return color
-  return question.options.find(option => option.id === optionId)?.group?.color ?? color
-}
-
 export type TBookQuizContentColor = Exclude<TBookQuizColor, "green">
 
 const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pink"]
@@ -75,15 +61,6 @@ const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pi
 // Without the quiz's own colour, so the shapes stand out.
 export const getLoadingColors = (color: TBookQuizColor) =>
   CONTENT_COLORS.filter(contentColor => contentColor !== color)
-
-// For the loader, in question order.
-export const getChosenOptions = (answers: TBookQuizAnswers) =>
-  QUESTIONS.flatMap(question =>
-    question.options.filter(option => getSelectedIds(answers, question.id).includes(option.id))
-  )
-
-export const getBookQuizResultUrl = (answers: TBookQuizAnswers) =>
-  serializeBookQuizAnswers(`/${goConfig("routes.book-quiz")}`, answers)
 
 // Shared by the result page and the modal, so the cache keys match.
 export const getSearchQueryOptions = (cql: string) => {
@@ -101,21 +78,3 @@ export const getShownBookQuizSearches = (queryClient: QueryClient, searches: TBo
     return queryClient.getQueryData<ComplexSearchForBookQuizQuery>(queryKey)?.complexSearch.works
       .length
   })
-
-// Fills the cache before the result page opens. In rounds, as searches with too
-// few books let the next ones in. A failed search is fetched again by the page.
-export const prefetchBookQuizResults = async (
-  queryClient: QueryClient,
-  answers: TBookQuizAnswers
-) => {
-  const searches = getBookQuizSearches(answers)
-  for (;;) {
-    const missing = getShownBookQuizSearches(queryClient, searches).filter(
-      ({ cql }) => !queryClient.getQueryState(getSearchQueryOptions(cql).queryKey)
-    )
-    if (missing.length === 0) return
-    await Promise.all(
-      missing.map(({ cql }) => queryClient.prefetchQuery(getSearchQueryOptions(cql)))
-    )
-  }
-}

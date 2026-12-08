@@ -11,7 +11,8 @@ import type { TBookQuizGroupOption } from "@/lib/book-quiz/answers"
 import { cn } from "@/lib/helpers/helper.cn"
 import { openModal } from "@/store/modal.store"
 
-import { getHeroEmojis, getHeroTexts } from "./helper"
+// So the burst is never sparse.
+const EXTRA_EMOJIS = ["📚", "✨", "⭐"]
 
 type TBookQuizHeroProps = {
   answers: TBookQuizGroupOption[]
@@ -20,7 +21,11 @@ type TBookQuizHeroProps = {
 
 const BookQuizHero = ({ answers, colorClasses }: TBookQuizHeroProps) => {
   const hasAnswers = answers.length > 0
-  const texts = getHeroTexts(hasAnswers)
+  // Without answers, worded so it does not sound like the user did wrong.
+  const texts = hasAnswers
+    ? { leadIn: "Vi tror, du kan lide", text: "Vi har fundet de her bøger til dig" }
+    : { title: "Du kan vist lide lidt forskelligt", text: "Vi har fundet nogle forslag til dig" }
+  const emojis = [...new Set([...answers.flatMap(({ emoji }) => emoji ?? []), ...EXTRA_EMOJIS])]
 
   return (
     <div
@@ -76,7 +81,7 @@ const BookQuizHero = ({ answers, colorClasses }: TBookQuizHeroProps) => {
       </div>
       {/* Room above for the burst. */}
       <div className="flex justify-center self-end pt-16 pb-6 lg:pt-[84px]">
-        <BookQuizBurst emojis={getHeroEmojis(answers)} imageClassName="w-32 lg:w-44" />
+        <BookQuizBurst emojis={emojis} imageClassName="w-32 lg:w-44" />
       </div>
     </div>
   )

@@ -1,12 +1,20 @@
 import React from "react"
 
-import { type TBookQuizAnswers, getAgeRanges, getGroupAnswers } from "@/lib/book-quiz/answers"
+import {
+  QUIZ_COLOR_CLASSES,
+  QUIZ_EMPTY_COLOR_CLASSES,
+} from "@/components/shared/bookQuizModal/colors"
+import {
+  type TBookQuizAnswers,
+  getAgeRanges,
+  getBookQuizColor,
+  getGroupAnswers,
+} from "@/lib/book-quiz/answers"
 import { getBookQuizSearches } from "@/lib/book-quiz/searches"
 
 import BookQuizHero from "./BookQuizHero"
 import BookQuizRetakeBox from "./BookQuizRetakeBox"
 import BookQuizSections from "./BookQuizSections"
-import { getResultColorClasses } from "./helper"
 
 type TBookQuizResultLayoutProps = {
   answers: TBookQuizAnswers
@@ -14,7 +22,11 @@ type TBookQuizResultLayoutProps = {
 
 const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
   const groupAnswers = getGroupAnswers(answers)
-  const colorClasses = getResultColorClasses(groupAnswers)
+  // Without answers, a colour of its own.
+  const colorClasses =
+    groupAnswers.length > 0
+      ? QUIZ_COLOR_CLASSES[getBookQuizColor(groupAnswers)]
+      : QUIZ_EMPTY_COLOR_CLASSES
 
   return (
     <div className="content-container space-y-grid-gap-3">

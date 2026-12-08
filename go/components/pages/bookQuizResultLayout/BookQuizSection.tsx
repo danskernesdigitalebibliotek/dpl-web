@@ -13,8 +13,6 @@ import { BOOKS_PER_ROW } from "@/lib/book-quiz/rank"
 import type { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
-import { getBatches } from "./helper"
-
 type TBookQuizSectionProps = {
   // Shown as the title.
   answers: TBookQuizOption[]
@@ -34,7 +32,9 @@ const BookQuizSection = ({
 }: TBookQuizSectionProps) => {
   // One row at a time. "Vis flere bøger" swaps in the next and starts over after
   // the last. Tied to the search, so a retaken quiz starts from the first row.
-  const batches = getBatches(works, BOOKS_PER_ROW)
+  const batches = Array.from({ length: Math.ceil(works.length / BOOKS_PER_ROW) }, (_, index) =>
+    works.slice(index * BOOKS_PER_ROW, (index + 1) * BOOKS_PER_ROW)
+  )
   const [shown, setShown] = useState<{ cql: string; batch: number }>()
   const batch = shown?.cql === cql ? shown.batch : 0
   const canShowMore = batches.length > 1
