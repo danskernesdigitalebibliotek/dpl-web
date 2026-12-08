@@ -1,7 +1,6 @@
 import React from "react"
 
-import { Button } from "@/components/shared/button/Button"
-import { cyKeys } from "@/cypress/support/constants"
+import BookQuizAnswer from "@/components/shared/bookQuizAnswer/BookQuizAnswer"
 import type { TBookQuizQuestion } from "@/lib/book-quiz/questions"
 
 type TBookQuizQuestionProps = {
@@ -18,27 +17,16 @@ const BookQuizQuestion = ({ question, selectedIds, onSelect }: TBookQuizQuestion
     <ul
       className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center
         sm:gap-x-3 sm:gap-y-[clamp(6px,1.5dvh,12px)]">
-      {question.options.map(option => {
-        const isSelected = selectedIds.includes(option.id)
-        return (
-          <li key={option.id} className="last:odd:col-span-2">
-            <Button
-              variant="option"
-              theme={isSelected ? "primary" : "secondary"}
-              aria-pressed={isSelected}
-              className="h-full w-full gap-2 px-3 sm:h-auto sm:w-auto sm:gap-3 sm:px-8"
-              data-cy={cyKeys["book-quiz-option"]}
-              onClick={() => onSelect(option.id)}>
-              {option.emoji && (
-                <span aria-hidden="true" className="text-[24px] leading-none sm:text-[28px]">
-                  {option.emoji}
-                </span>
-              )}
-              {option.label}
-            </Button>
-          </li>
-        )
-      })}
+      {question.options.map(option => (
+        <li key={option.id} className="last:odd:col-span-2">
+          <BookQuizAnswer
+            option={option}
+            isSelected={selectedIds.includes(option.id)}
+            className="h-full w-full gap-2 px-3 sm:h-auto sm:w-auto sm:gap-3 sm:px-8"
+            onClick={() => onSelect(option.id)}
+          />
+        </li>
+      ))}
     </ul>
   </div>
 )

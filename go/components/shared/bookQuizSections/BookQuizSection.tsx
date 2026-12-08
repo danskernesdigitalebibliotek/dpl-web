@@ -3,12 +3,12 @@
 import { AnimatePresence } from "framer-motion"
 import React, { useState } from "react"
 
-import { Button, buttonVariants } from "@/components/shared/button/Button"
+import BookQuizAnswer from "@/components/shared/bookQuizAnswer/BookQuizAnswer"
+import { Button } from "@/components/shared/button/Button"
 import { cyKeys } from "@/cypress/support/constants"
 import type { TBookQuizOption } from "@/lib/book-quiz/questions"
 import { BOOKS_PER_ROW } from "@/lib/book-quiz/rank"
 import type { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
-import { cn } from "@/lib/helpers/helper.cn"
 
 import BookQuizWorks, { BookQuizWorksSkeleton } from "./BookQuizWorks"
 
@@ -42,7 +42,6 @@ const BookQuizSection = ({
     <section
       className="py-grid-gap-2 space-y-6 first:pt-0 last:pb-0 lg:space-y-8"
       data-cy={cyKeys["book-quiz-section"]}>
-      {/* Look like the quiz's answer buttons, but are not clickable. */}
       <h2 className="text-typo-heading-4 flex flex-wrap items-center gap-2 lg:gap-3">
         <span className="w-full lg:w-auto">
           {isFallback ? "Måske kan du lide" : "Fordi du valgte"}
@@ -51,18 +50,10 @@ const BookQuizSection = ({
           // Keeps the plus with the next answer, so no line ends with one.
           <span key={option.id} className="flex max-w-full items-center gap-2 lg:gap-3">
             {index > 0 && <span>+</span>}
-            <span
-              className={cn(
-                buttonVariants({ variant: "option" }),
-                "pointer-events-none min-h-10 gap-2 px-4 lg:min-h-[44px] lg:gap-3 lg:px-8"
-              )}>
-              {option.emoji && (
-                <span aria-hidden="true" className="text-[22px] leading-none lg:text-[28px]">
-                  {option.emoji}
-                </span>
-              )}
-              {option.label}
-            </span>
+            <BookQuizAnswer
+              option={option}
+              className="min-h-10 gap-2 px-4 lg:min-h-[44px] lg:gap-3 lg:px-8"
+            />
           </span>
         ))}
       </h2>

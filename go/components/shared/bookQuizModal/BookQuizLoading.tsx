@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion"
 import React, { useEffect, useState } from "react"
 
-import { buttonVariants } from "@/components/shared/button/Button"
+import BookQuizAnswer from "@/components/shared/bookQuizAnswer/BookQuizAnswer"
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
 import type { TBookQuizOption } from "@/lib/book-quiz/questions"
 import { cn } from "@/lib/helpers/helper.cn"
@@ -110,12 +110,11 @@ const BookQuizLoading = ({ color, options }: TBookQuizLoadingProps) => {
         : []),
       ...(option
         ? [
-            <span
+            <BookQuizAnswer
               key={`label-${option.id}`}
-              className={cn(buttonVariants({ variant: "option" }), "whitespace-nowrap")}>
-              {option.emoji && <span className="text-[28px] leading-none">{option.emoji}</span>}
-              {option.label}
-            </span>,
+              option={option}
+              className="whitespace-nowrap"
+            />,
           ]
         : []),
       shapes[index % shapes.length],
