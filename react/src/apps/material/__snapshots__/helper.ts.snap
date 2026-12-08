@@ -24,6 +24,7 @@ exports[`divideManifestationsByMaterialType > should divide manifestations by ma
         "nationalBibliography": [],
         "otherCatalogues": [],
       },
+      "contents": [],
       "contributors": [],
       "creators": [
         {
@@ -324,6 +325,7 @@ exports[`divideManifestationsByMaterialType > should divide manifestations by ma
         "nationalBibliography": [],
         "otherCatalogues": [],
       },
+      "contents": [],
       "contributors": [],
       "creators": [
         {
