@@ -2,8 +2,6 @@ import { Metadata } from "next"
 import type { SearchParams } from "nuqs/server"
 
 import BookQuizResultLayout from "@/components/pages/bookQuizResultLayout/BookQuizResultLayout"
-import { getLadderSteps } from "@/lib/book-quiz/ladder"
-import { getBookQuizProfile } from "@/lib/book-quiz/profile"
 import { loadBookQuizAnswers } from "@/lib/book-quiz/url"
 import { setPageMetadata } from "@/lib/helpers/helper.metadata"
 
@@ -16,9 +14,7 @@ type TBookQuizPageProps = { searchParams: Promise<SearchParams> }
 const BookQuizPage = async ({ searchParams }: TBookQuizPageProps) => {
   const answers = await loadBookQuizAnswers(searchParams)
 
-  return (
-    <BookQuizResultLayout profile={getBookQuizProfile(answers)} steps={getLadderSteps(answers)} />
-  )
+  return <BookQuizResultLayout answers={answers} />
 }
 
 export default BookQuizPage

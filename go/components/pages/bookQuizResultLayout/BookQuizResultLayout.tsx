@@ -6,8 +6,13 @@ import {
   QUIZ_COLOR_CLASSES,
   QUIZ_EMPTY_COLOR_CLASSES,
 } from "@/components/shared/bookQuizModal/colors"
-import type { TLadderStep } from "@/lib/book-quiz/ladder"
-import { type TBookQuizProfile, getBookQuizColor } from "@/lib/book-quiz/profile"
+import { getLadderSteps } from "@/lib/book-quiz/ladder"
+import {
+  type TBookQuizAnswers,
+  getBookQuizColor,
+  getBookQuizProfile,
+  getGroupAnswers,
+} from "@/lib/book-quiz/profile"
 import { cn } from "@/lib/helpers/helper.cn"
 
 import BookQuizSections from "./BookQuizSections"
@@ -15,19 +20,19 @@ import OpenBookQuizButton from "./OpenBookQuizButton"
 import { getHeroEmojis, getHeroTexts } from "./helper"
 
 type TBookQuizResultLayoutProps = {
-  profile: TBookQuizProfile
-  steps: TLadderStep[]
+  answers: TBookQuizAnswers
 }
 
-const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) => {
+const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
+  const profile = getBookQuizProfile(answers)
+  const steps = getLadderSteps(answers)
   // Without genre, mood or subjects there is nothing to search for, e.g. when
   // every question is answered with its "no answer", or the page is opened from
   // an old or broken link. The steps are then the fallbacks, and the hero also
   // holds the way back into the quiz. With answers the hero only points at the
   // books. Either way the way back into the quiz comes after them.
-  // The first step holds all the answers. A fallback step holds none.
-  const answers = steps[0]?.answers ?? []
-  const hasAnswers = answers.length > 0
+  const groupAnswers = getGroupAnswers(answers)
+  const hasAnswers = groupAnswers.length > 0
   const texts = getHeroTexts(hasAnswers)
   const colorClasses = hasAnswers
     ? QUIZ_COLOR_CLASSES[getBookQuizColor(profile)]
@@ -66,7 +71,7 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
             className="text-typo-heading-2 flex flex-wrap justify-center gap-x-[0.45em]
               lg:justify-start">
             {texts.title ??
-              answers.map((option, index) => (
+              groupAnswers.map((option, index) => (
                 <span key={option.id} className="whitespace-nowrap">
                   {index > 0 && <span className="sr-only">, </span>}
                   {option.group.label}
@@ -100,7 +105,7 @@ const BookQuizResultLayout = ({ profile, steps }: TBookQuizResultLayoutProps) =>
               retaken from this page, where only the query changes. */}
           <BookQuizBurst
             key={steps.map(step => step.cql).join("|")}
-            emojis={getHeroEmojis(answers)}
+            emojis={getHeroEmojis(groupAnswers)}
             imageClassName="w-32 lg:w-44"
           />
         </div>
