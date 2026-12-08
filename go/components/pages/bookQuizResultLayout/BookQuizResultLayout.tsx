@@ -26,11 +26,6 @@ type TBookQuizResultLayoutProps = {
 const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
   const profile = getBookQuizProfile(answers)
   const searches = getBookQuizSearches(answers)
-  // Without genre, mood or subjects there is nothing to search for, e.g. when
-  // every question is answered with its "no answer", or the page is opened from
-  // an old or broken link. The searches are then the fallbacks, and the hero also
-  // holds the way back into the quiz. With answers the hero only points at the
-  // books. Either way the way back into the quiz comes after them.
   const groupAnswers = getGroupAnswers(answers)
   const hasAnswers = groupAnswers.length > 0
   const texts = getHeroTexts(hasAnswers)
