@@ -1,5 +1,6 @@
 import type { TBookQuizColor, TBookQuizGroup } from "./groups"
 import {
+  QUESTIONS,
   type TBookQuizOption,
   type TBookQuizQuestion,
   type TBookQuizQuestionId,
@@ -44,16 +45,14 @@ export type TBookQuizGroupOption = TBookQuizOption & { group: TBookQuizGroup }
 
 const hasGroup = (option: TBookQuizOption): option is TBookQuizGroupOption => Boolean(option.group)
 
-// The questions whose answers search on a group.
-const GROUP_QUESTIONS: TBookQuizQuestionId[] = ["genre", "mood", "subjects"]
-
 // In question order. Each counts as its own answer.
 export const getGroupAnswers = (answers: TBookQuizAnswers): TBookQuizGroupOption[] =>
-  GROUP_QUESTIONS.flatMap(questionId => getSelectedOptions(answers, questionId)).filter(hasGroup)
+  QUESTIONS.flatMap(({ id }) => getSelectedOptions(answers, id)).filter(hasGroup)
 
-// The colour of the first answer with one, as in the quiz.
+// The colour of the last answer with one. Both the quiz and the result page
+// take it.
 export const getBookQuizColor = (groupAnswers: TBookQuizGroupOption[]): TBookQuizColor =>
-  groupAnswers.find(option => option.group.color)?.group.color ?? "green"
+  groupAnswers.findLast(option => option.group.color)?.group.color ?? "green"
 
 // Several choices are alternatives: a book has to fit one. A choice without a
 // filter, e.g. "Alle aldre", fits every book, so then nothing is filtered.

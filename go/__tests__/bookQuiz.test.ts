@@ -95,8 +95,11 @@ describe("the answers", () => {
     expect(getReadingLevel(answers)).toBeUndefined()
   })
 
-  it("takes the colour of the first answer with a colour", () => {
+  it("takes the colour of the last answer with a colour", () => {
     expect(getBookQuizColor(getGroupAnswers({ genre: ["genre-fantasy"] }))).toBe(FANTASY.color)
+    expect(
+      getBookQuizColor(getGroupAnswers({ genre: ["genre-fantasy"], subjects: ["subject-sport"] }))
+    ).toBe(SPORT.color)
     expect(getBookQuizColor([])).toBe("green")
   })
 })

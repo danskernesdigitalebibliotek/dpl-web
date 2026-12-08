@@ -17,16 +17,13 @@ import { useModalFlow } from "@/components/shared/modalFlow/useModalFlow"
 import { cyKeys } from "@/cypress/support/constants"
 import {
   type TBookQuizAnswers,
+  getBookQuizColor,
+  getGroupAnswers,
   getSelectedIds,
   getSelectedOptions,
   selectOption,
 } from "@/lib/book-quiz/answers"
-import type { TBookQuizColor } from "@/lib/book-quiz/groups"
-import {
-  QUESTIONS,
-  type TBookQuizQuestion,
-  type TBookQuizQuestionId,
-} from "@/lib/book-quiz/questions"
+import { QUESTIONS, type TBookQuizQuestionId } from "@/lib/book-quiz/questions"
 import {
   getBookQuizSearches,
   getSearchQueryOptions,
@@ -76,8 +73,7 @@ const BookQuizModal = ({
   const queryClient = useQueryClient()
   const flow = useModalFlow<"intro" | TBookQuizQuestionId | "loading">({ initial: "intro" })
   const [answers, setAnswers] = useState<TBookQuizAnswers>({})
-  // Follows the last chosen answer.
-  const [color, setColor] = useState<TBookQuizColor>("green")
+  const color = getBookQuizColor(getGroupAnswers(answers))
 
   const questionIndex = QUESTIONS.findIndex(question => question.id === flow.view)
   const question = QUESTIONS[questionIndex]
@@ -111,16 +107,6 @@ const BookQuizModal = ({
     // Retaking the quiz on the result page only changes the query, which does
     // not close it.
     onClose()
-  }
-
-  // Options without a group, and unselecting, keep the colour.
-  const selectAnswer = (selected: TBookQuizQuestion, optionId: string) => {
-    const nextAnswers = selectOption(answers, selected, optionId)
-    setAnswers(nextAnswers)
-    const optionColor = selected.options.find(option => option.id === optionId)?.group?.color
-    if (optionColor && getSelectedIds(nextAnswers, selected.id).includes(optionId)) {
-      setColor(optionColor)
-    }
   }
 
   // Through each question in between, so back still goes one at a time.
@@ -178,7 +164,9 @@ const BookQuizModal = ({
                   <BookQuizQuestions
                     current={questionIndex}
                     answers={answers}
-                    onSelect={selectAnswer}
+                    onSelect={(selected, optionId) =>
+                      setAnswers(selectOption(answers, selected, optionId))
+                    }
                   />
                 ) : (
                   <BookQuizLoading color={color} options={chosenOptions} />
