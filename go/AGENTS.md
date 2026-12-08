@@ -39,6 +39,12 @@ to see [ADR-005](../docs/go/architecture/adr-005-dual-login-and-publizon-adapter
 [ADR-013](../docs/go/architecture/adr-013-unilogin-via-adgangsplatformen.md) and
 [`../docs/go/authentication.md`](../docs/go/authentication.md).
 
+## Logging goes through Pino on the server
+
+In production, `console.*` on the server becomes one JSON line in Loki. Pass
+the `Error` object, not its message. Browser-side `console` calls never reach
+Grafana. See [Logging](../docs/go/logging.md).
+
 ## Where to learn more
 
 - [`../docs/go/`](../docs/go/) — code guidelines, env vars, authentication,

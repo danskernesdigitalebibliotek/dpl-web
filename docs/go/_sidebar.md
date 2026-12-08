@@ -6,6 +6,7 @@
   - [Authentication](/go/authentication.md)
   - [Environment variables](/go/environment-variables.md)
   - [Expected session behaviour](/go/expected-session-behaviour.md)
+  - [Logging](/go/logging.md)
   - [Material availability](/go/material-availability.md)
 
 - Guides
@@ -35,3 +36,5 @@
   - [ADR 012: Session follows user token](/go/architecture/adr-012-session-follows-user-token.md)
   - [ADR 013: Unilogin via Adgangsplatformen](/go/architecture/adr-013-unilogin-via-adgangsplatformen.md)
   - [ADR 014: Unilogin digital loans](/go/architecture/adr-014-unilogin-digital-loans.md)
+  - [ADR 015: Server logging](/go/architecture/adr-015-server-logging.md)
+  - [ADR 016: Browser source maps](/go/architecture/adr-016-browser-source-maps.md)
