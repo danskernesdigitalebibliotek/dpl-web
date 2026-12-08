@@ -8,3 +8,4 @@
 - Architecture decisions
   - [ADR 001: Skeleton screens](/design-system/architecture/adr-001-skeleton-screens.md)
   - [ADR 002: Form styling](/design-system/architecture/adr-002-form-styling.md)
+  - [ADR 003: Storybook 10](/design-system/architecture/adr-003-storybook-10.md)
