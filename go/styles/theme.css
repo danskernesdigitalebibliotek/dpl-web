@@ -249,7 +249,7 @@
   --animate-content-grow: content-grow 300ms ease-in-out 1;
   --animate-spin-reverse: spin-reverse 900ms ease-in-out infinite;
   --animate-dot-pulse: dot-pulse 900ms ease-in-out infinite;
-  --animate-pop: pop 3.2s ease-in-out infinite;
+  --animate-float: float 3.2s ease-in-out infinite;
 
   --spacing-navigation-top-height: var(--navigation-top-height);
   --spacing-navigation-height: var(--navigation-height);
@@ -320,7 +320,7 @@
 
   /* Slowly a little away and back, up by default. An element can set how far
      with --dx and --dy, and its tilt with --r. */
-  @keyframes pop {
+  @keyframes float {
     0%,
     100% {
       transform: translate(0, 0) rotate(var(--r, 0deg));

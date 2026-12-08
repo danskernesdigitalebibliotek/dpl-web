@@ -73,7 +73,7 @@ const BookQuizBurst = ({ emojis, imageClassName = "w-48 lg:w-64" }: TBookQuizBur
             {/* Floats on its own element, as the burst moves this one. Delayed, so
                 the emojis are out of step. */}
             <span
-              className="animate-pop inline-block motion-reduce:animate-none"
+              className="animate-float inline-block motion-reduce:animate-none"
               style={{ animationDelay: `${(index % 5) * 0.4}s` }}>
               {emoji}
             </span>
