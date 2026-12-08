@@ -2,7 +2,7 @@
 .internal-container-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, 150px);
-  grid-gap: 20px;
+  gap: 20px;
 }
 
 // Colors
@@ -13,7 +13,7 @@
 .internal-colors-wrapper {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  grid-gap: 30px;
+  gap: 30px;
   margin-top: 40px;
   margin-bottom: 40px;
 }

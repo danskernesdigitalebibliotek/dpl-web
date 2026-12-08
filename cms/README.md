@@ -5,7 +5,7 @@ Public Libraries.
 
 You can find the full documentation, along with setup instructions in either the
 [documentation site](https://danskernesdigitalebibliotek.github.io/dpl-docs/DPL-CMS/),
-or directly in [the docs folder](docs/)
+or directly in [the docs folder](../docs/cms/)
 
 **tl;dr:** Run `task dev:reset`, or use `task dev:reset:clean` for a full local
 reinstall.

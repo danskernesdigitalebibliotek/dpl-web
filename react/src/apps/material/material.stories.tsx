@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import serviceUrlArgs, {
   argTypes as serviceUrlArgTypes
 } from "../../core/storybook/serviceUrlArgs";
@@ -509,14 +509,6 @@ const meta: Meta<typeof MaterialEntry> = {
       description: "reader/player Loan response title",
       control: { type: "text" }
     },
-    onlineInternalResponseReservedSubtitleText: {
-      description: "reader/player reservation response subtitle",
-      control: { type: "text" }
-    },
-    onlineInternalResponseReservedTitleText: {
-      description: "reader/player reservation response title",
-      control: { type: "text" }
-    },
     onlineInternalErrorsText: {
       description: "reader/player Loan/reservation error text",
       control: { type: "text" }
@@ -974,9 +966,6 @@ const meta: Meta<typeof MaterialEntry> = {
     onlineInternalResponseLoanedSubtitleText: "@title is borrowed to you",
     onlineInternalResponseLoanedTitleText:
       "You have now borrowed the material!",
-    onlineInternalResponseReservedSubtitleText: "@title is reserved for you",
-    onlineInternalResponseReservedTitleText:
-      "The material is now reserved for you!",
     onlineInternalErrorsText: "something went wrong",
     onlineInternalSuccessLoanedText:
       "You can read/listen to the material until @expirationDate",

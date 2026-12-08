@@ -151,6 +151,3 @@ them are content to fill in, not guidance to drop. The rules below are about
   if the diff itself needs work, that is a separate task.
 - To change which sections a PR has, change `.github/PULL_REQUEST_TEMPLATE.md`,
   not this skill — the template serves both people and agents.
-- Keeping ticket keys in code or commit messages is wrong (the repo is open
-  source); the ticket number belongs in the PR title and the Jira link. This
-  skill only edits PR metadata, so it never introduces keys into the codebase.

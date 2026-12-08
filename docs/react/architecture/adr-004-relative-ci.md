@@ -7,7 +7,7 @@ download to use the project plays an important part in ensuring a performant
 solution.
 
 We currently have no awareness of this in this project and the result surfaces
-down the line when the project is integrated with [the CMS](dpl-cms), which is
+down the line when the project is integrated with [the CMS](../../cms/README.md), which is
 tested with Lighthouse.
 
 To address this we want a solution that will help us monitor the changes to the

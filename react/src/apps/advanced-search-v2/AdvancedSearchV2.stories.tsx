@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import AdvancedSearchV2Entry from "./AdvancedSearchV2.entry";
 import serviceUrlArgs, {
   argTypes as serviceUrlArgTypes
