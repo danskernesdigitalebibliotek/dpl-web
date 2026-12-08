@@ -16,7 +16,6 @@ type TBookQuizSectionProps = {
   // Shown as the title.
   answers: TBookQuizOption[]
   isFallback?: boolean
-  cql: string
   // Best first.
   works: WorkTeaserSearchPageFragment[]
   isLoading: boolean
@@ -25,19 +24,17 @@ type TBookQuizSectionProps = {
 const BookQuizSection = ({
   answers,
   isFallback = false,
-  cql,
   works,
   isLoading,
 }: TBookQuizSectionProps) => {
   // One row at a time. "Vis flere bøger" swaps in the next and starts over after
-  // the last. Tied to the search, so a retaken quiz starts from the first row.
+  // the last.
   const rows = Array.from({ length: Math.ceil(works.length / BOOKS_PER_ROW) }, (_, index) =>
     works.slice(index * BOOKS_PER_ROW, (index + 1) * BOOKS_PER_ROW)
   )
-  const [shown, setShown] = useState<{ cql: string; row: number }>()
-  const row = shown?.cql === cql ? shown.row : 0
+  const [row, setRow] = useState(0)
   const canShowMore = rows.length > 1
-  const showMore = () => setShown({ cql, row: (row + 1) % rows.length })
+  const showMore = () => setRow((row + 1) % rows.length)
 
   if (!isLoading && works.length === 0) return null
 
@@ -74,7 +71,7 @@ const BookQuizSection = ({
       ) : (
         // Keyed by the row, so the books leave before the next ones come in.
         <AnimatePresence mode="wait">
-          <BookQuizWorks key={`${cql}-${row}`} works={rows[row] ?? []} />
+          <BookQuizWorks key={row} works={rows[row] ?? []} />
         </AnimatePresence>
       )}
       {canShowMore && (

@@ -32,11 +32,11 @@ const BookQuizSections = ({ searches, ageRanges }: TBookQuizSectionsProps) => {
     <div className="divide-foreground/10 divide-y">
       {shownSearches.map((search, index) => (
         <BookQuizSection
-          key={search.id}
+          // Starts over with a new search, e.g. when the quiz is retaken here.
+          key={search.cql}
           // A fallback is shown as a pill in the title, like an answer.
           answers={search.fallback ? [{ id: search.id, ...search.fallback }] : search.answers}
           isFallback={Boolean(search.fallback)}
-          cql={search.cql}
           works={getSearchWorkPool(results[index]?.data?.complexSearch.works ?? [], ageRanges)}
           isLoading={results[index]?.isLoading ?? true}
         />
