@@ -5,11 +5,11 @@ import React, { useState } from "react"
 import Tilt from "react-parallax-tilt"
 
 import Icon from "@/components/shared/icon/Icon"
-import { CoverImagesFragment } from "@/lib/graphql/generated/fbi/graphql"
+import { CoverImagesFragment as Cover } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
 type CoverPictureProps = {
-  covers: CoverImagesFragment
+  covers: Cover
   className?: string
   alt: string
   withTilt?: boolean

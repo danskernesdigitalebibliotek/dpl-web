@@ -13,16 +13,16 @@ import WorkTeaser from "@/components/shared/workTeaser/WorkTeaser"
 import { getWorkTeaserProps } from "@/components/shared/workTeaser/helper"
 import { cyKeys } from "@/cypress/support/constants"
 import {
-  GoMaterialSliderAutomaticFragment,
-  GoMaterialSliderManualFragment,
+  GoMaterialSliderAutomaticFragment as ParagraphGoMaterialSliderAutomatic,
+  GoMaterialSliderManualFragment as ParagraphGoMaterialSliderManual,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 
 type MaterialSliderProps = {
   works?: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"]
   title:
-    | GoMaterialSliderAutomaticFragment["titleOptional"]
-    | GoMaterialSliderManualFragment["titleOptional"]
+    | ParagraphGoMaterialSliderAutomatic["titleOptional"]
+    | ParagraphGoMaterialSliderManual["titleOptional"]
 }
 
 const MaterialSlider = ({ works, title }: MaterialSliderProps) => {

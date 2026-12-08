@@ -2,16 +2,16 @@
 
 import React from "react"
 
-import { GoMaterialSliderAutomaticFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { GoMaterialSliderAutomaticFragment as ParagraphGoMaterialSliderAutomatic } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { useComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"
 
 import MaterialSlider, { MaterialSliderSkeleton } from "./MaterialSlider"
 
 type MaterialSliderAutomatic = {
-  titleOptional: GoMaterialSliderAutomaticFragment["titleOptional"]
-  cqlSearch: GoMaterialSliderAutomaticFragment["cqlSearch"]
-  sliderAmountOfMaterials: GoMaterialSliderAutomaticFragment["sliderAmountOfMaterials"]
+  titleOptional: ParagraphGoMaterialSliderAutomatic["titleOptional"]
+  cqlSearch: ParagraphGoMaterialSliderAutomatic["cqlSearch"]
+  sliderAmountOfMaterials: ParagraphGoMaterialSliderAutomatic["sliderAmountOfMaterials"]
 }
 
 const MaterialSliderAutomatic = ({

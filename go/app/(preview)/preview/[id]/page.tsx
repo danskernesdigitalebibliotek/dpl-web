@@ -9,7 +9,10 @@ import ArticlePageLayout, {
 } from "@/components/pages/articlePageLayout/ArticlePageLayout"
 import BasicPageLayout from "@/components/pages/basicPageLayout/BasicPageLayout"
 import CategoryPageLayout from "@/components/pages/categoryPageLayout/CategoryPageLayout"
-import { NodeGoCategoryFragment, NodeGoPageFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
+import {
+  NodeGoCategoryFragment as NodeGoCategory,
+  NodeGoPageFragment as NodeGoPage,
+} from "@/lib/graphql/generated/dpl-cms/graphql"
 import { setPageMetadata } from "@/lib/helpers/helper.metadata"
 
 import loadPreviewPage from "./loadPreviewPage"
@@ -42,7 +45,7 @@ async function PreviewPage(props: {
   if (pageType === "NodeGoPage") {
     return (
       <CategorySliderLayout>
-        <BasicPageLayout pageData={data.preview as NodeGoPageFragment} />
+        <BasicPageLayout pageData={data.preview as NodeGoPage} />
       </CategorySliderLayout>
     )
   }
@@ -56,7 +59,7 @@ async function PreviewPage(props: {
   if (pageType === "NodeGoCategory") {
     return (
       <CategorySliderLayout>
-        <CategoryPageLayout pageData={data.preview as NodeGoCategoryFragment} />
+        <CategoryPageLayout pageData={data.preview as NodeGoCategory} />
       </CategorySliderLayout>
     )
   }

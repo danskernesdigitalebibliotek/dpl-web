@@ -2,15 +2,15 @@
 
 import React from "react"
 
-import { GoMaterialSliderManualFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { GoMaterialSliderManualFragment as ParagraphGoMaterialSliderManual } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { useComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"
 
 import MaterialSlider, { MaterialSliderSkeleton } from "./MaterialSlider"
 
 type MaterialSliderManual = {
-  titleOptional: GoMaterialSliderManualFragment["titleOptional"]
-  materialSliderWorkIds: GoMaterialSliderManualFragment["materialSliderWorkIds"]
+  titleOptional: ParagraphGoMaterialSliderManual["titleOptional"]
+  materialSliderWorkIds: ParagraphGoMaterialSliderManual["materialSliderWorkIds"]
 }
 
 const MaterialSliderManual = ({ titleOptional, materialSliderWorkIds }: MaterialSliderManual) => {
