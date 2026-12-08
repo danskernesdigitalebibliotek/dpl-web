@@ -46,14 +46,17 @@ const MIN_LOADING_TIME = 4500
 // few books let the next ones in. A failed search is fetched again by the page.
 const prefetchBookQuizResults = async (queryClient: QueryClient, answers: TBookQuizAnswers) => {
   const searches = getBookQuizSearches(answers)
-  for (;;) {
-    const missing = getShownBookQuizSearches(queryClient, searches).filter(
+  const getMissing = () =>
+    getShownBookQuizSearches(queryClient, searches).filter(
       ({ cql }) => !queryClient.getQueryState(getSearchQueryOptions(cql).queryKey)
     )
-    if (missing.length === 0) return
+
+  let missing = getMissing()
+  while (missing.length > 0) {
     await Promise.all(
       missing.map(({ cql }) => queryClient.prefetchQuery(getSearchQueryOptions(cql)))
     )
+    missing = getMissing()
   }
 }
 
