@@ -15,8 +15,8 @@ import {
 } from "@/components/shared/dialog/dialog"
 import { useModalFlow } from "@/components/shared/modalFlow/useModalFlow"
 import { cyKeys } from "@/cypress/support/constants"
+import type { TBookQuizAnswers } from "@/lib/book-quiz/answers"
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
-import type { TBookQuizAnswers } from "@/lib/book-quiz/profile"
 import { QUESTIONS, type TBookQuizQuestionId } from "@/lib/book-quiz/questions"
 import { cn } from "@/lib/helpers/helper.cn"
 

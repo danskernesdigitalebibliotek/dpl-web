@@ -8,10 +8,10 @@ import {
 } from "@/components/shared/bookQuizModal/colors"
 import {
   type TBookQuizAnswers,
+  getAgeRanges,
   getBookQuizColor,
-  getBookQuizProfile,
   getGroupAnswers,
-} from "@/lib/book-quiz/profile"
+} from "@/lib/book-quiz/answers"
 import { getBookQuizSearches } from "@/lib/book-quiz/searches"
 import { cn } from "@/lib/helpers/helper.cn"
 
@@ -24,13 +24,12 @@ type TBookQuizResultLayoutProps = {
 }
 
 const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
-  const profile = getBookQuizProfile(answers)
   const searches = getBookQuizSearches(answers)
   const groupAnswers = getGroupAnswers(answers)
   const hasAnswers = groupAnswers.length > 0
   const texts = getHeroTexts(hasAnswers)
   const colorClasses = hasAnswers
-    ? QUIZ_COLOR_CLASSES[getBookQuizColor(profile)]
+    ? QUIZ_COLOR_CLASSES[getBookQuizColor(groupAnswers)]
     : QUIZ_EMPTY_COLOR_CLASSES
 
   return (
@@ -105,7 +104,7 @@ const BookQuizResultLayout = ({ answers }: TBookQuizResultLayoutProps) => {
           />
         </div>
       </div>
-      <BookQuizSections searches={searches} ageRanges={profile.ageRanges} />
+      <BookQuizSections searches={searches} ageRanges={getAgeRanges(answers)} />
       {/* After the books: the offer to take the quiz again, in the colours of
           the hero. Side by side from lg. */}
       <div

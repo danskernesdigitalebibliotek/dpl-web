@@ -5,8 +5,14 @@ import {
   getStepEmojis,
   selectOption,
 } from "@/components/shared/bookQuizModal/helper"
+import {
+  type TBookQuizAnswers,
+  getAgeRanges,
+  getBookQuizColor,
+  getGroupAnswers,
+  getReadingLevel,
+} from "@/lib/book-quiz/answers"
 import { ANIMALS, FANTASY, FUNNY, SPORT } from "@/lib/book-quiz/groups"
-import { getBookQuizProfile } from "@/lib/book-quiz/profile"
 import { getQuestion } from "@/lib/book-quiz/questions"
 import {
   BOOKS_PER_ROW,
@@ -44,44 +50,57 @@ const withEdition = (rankable: TRankableWork, code: string): TRankableWork => ({
   },
 })
 
-describe("getBookQuizProfile", () => {
+describe("the answers", () => {
   it("maps answer ids to groups, age range and reading level", () => {
-    const profile = getBookQuizProfile({
+    const answers: TBookQuizAnswers = {
       genre: ["genre-fantasy"],
       mood: ["mood-funny"],
       subjects: ["subject-animals", "subject-sport"],
       age: ["age-9-10"],
       level: ["level-easy"],
-    })
-    expect(profile.groups).toEqual([FANTASY, FUNNY, ANIMALS, SPORT])
-    expect(profile.ageRanges).toEqual([[9, 10]])
-    expect(profile.readingLevel).toBe("easy")
+    }
+    expect(getGroupAnswers(answers).map(option => option.group)).toEqual([
+      FANTASY,
+      FUNNY,
+      ANIMALS,
+      SPORT,
+    ])
+    expect(getAgeRanges(answers)).toEqual([[9, 10]])
+    expect(getReadingLevel(answers)).toBe("easy")
   })
 
   it("takes several choices in any question, and treats filters as alternatives", () => {
-    const profile = getBookQuizProfile({
+    const answers: TBookQuizAnswers = {
       genre: ["genre-fantasy", "genre-thriller"],
       age: ["age-6-8", "age-11-12"],
       level: ["level-easy", "level-advanced"],
-    })
-    expect(profile.groups.map(group => group.label)).toEqual(["Fantasy", "Spænding"])
-    expect(profile.ageRanges).toEqual([
+    }
+    expect(getGroupAnswers(answers).map(option => option.group.label)).toEqual([
+      "Fantasy",
+      "Spænding",
+    ])
+    expect(getAgeRanges(answers)).toEqual([
       [6, 8],
       [11, 12],
     ])
     // The two reading levels cover every book between them.
-    expect(profile.readingLevel).toBeUndefined()
+    expect(getReadingLevel(answers)).toBeUndefined()
   })
 
   it("leaves out answers without a mapping", () => {
-    const profile = getBookQuizProfile({
+    const answers: TBookQuizAnswers = {
       mood: ["mood-any"],
       age: ["age-any"],
       level: ["level-any"],
-    })
-    expect(profile.groups).toEqual([])
-    expect(profile.ageRanges).toEqual([])
-    expect(profile.readingLevel).toBeUndefined()
+    }
+    expect(getGroupAnswers(answers)).toEqual([])
+    expect(getAgeRanges(answers)).toEqual([])
+    expect(getReadingLevel(answers)).toBeUndefined()
+  })
+
+  it("takes the colour of the first answer with a colour", () => {
+    expect(getBookQuizColor(getGroupAnswers({ genre: ["genre-fantasy"] }))).toBe(FANTASY.color)
+    expect(getBookQuizColor([])).toBe("green")
   })
 })
 

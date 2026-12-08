@@ -1,12 +1,13 @@
 import { filterFalsyValuesFromArray } from "@/lib/helpers/helper.arrays"
 
-import { NONFICTION, type TBookQuizClause } from "./groups"
 import {
   type TBookQuizAnswers,
   type TBookQuizGroupOption,
-  getBookQuizProfile,
+  getAgeRanges,
   getGroupAnswers,
-} from "./profile"
+  getReadingLevel,
+} from "./answers"
+import { NONFICTION, type TBookQuizClause } from "./groups"
 import type { TBookQuizRange } from "./questions"
 import { BOOKS_PER_ROW } from "./rank"
 
@@ -120,7 +121,8 @@ const getCombinations = <T>(items: T[], size: number): T[][] =>
 // leave too few books. The books are still sorted by the age, see rank.ts. The
 // "advanced" reading level leaves out the books marked as easy to read.
 export const getBookQuizSearches = (answers: TBookQuizAnswers): TBookQuizSearch[] => {
-  const { ageRanges, readingLevel } = getBookQuizProfile(answers)
+  const ageRanges = getAgeRanges(answers)
+  const readingLevel = getReadingLevel(answers)
   const isEasy = readingLevel === "easy"
   const always = filterFalsyValuesFromArray([
     ageRanges.length > 0 && !isEasy ? agesCql(ageRanges) : null,

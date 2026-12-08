@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query"
 
+import type { TBookQuizAnswers } from "@/lib/book-quiz/answers"
 import type { TBookQuizColor } from "@/lib/book-quiz/groups"
-import type { TBookQuizAnswers } from "@/lib/book-quiz/profile"
 import {
   QUESTIONS,
   type TBookQuizQuestion,
