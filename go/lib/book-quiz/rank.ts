@@ -1,5 +1,3 @@
-import { isAudioMaterialType, isEbookMaterialType } from "@/components/pages/workPageLayout/helper"
-
 import type { TBookQuizRange } from "./questions"
 
 // Books shown per section at a time: one row.
@@ -10,7 +8,6 @@ export type TRankableWork = {
   workId: string
   manifestations: {
     all: {
-      materialTypes: { materialTypeSpecific: { code: string } }[]
       audience?: { ages: { begin?: number | null; end?: number | null }[] } | null
     }[]
   }
@@ -36,7 +33,8 @@ export const getAgeSpill = (work: TRankableWork, ranges: TBookQuizRange[]): numb
   return spills.length > 0 ? Math.min(...spills) : null
 }
 
-// Best age fit first, works without age data last.
+// Best age fit first, works without age data last, otherwise FBI's order. The
+// same book can show in several sections.
 export const sortByAgeFit = <TWork extends TRankableWork>(
   works: TWork[],
   ageRanges: TBookQuizRange[]
@@ -47,22 +45,3 @@ export const sortByAgeFit = <TWork extends TRankableWork>(
   const getSpill = (work: TWork) => getAgeSpill(work, ageRanges) ?? Number.MAX_SAFE_INTEGER
   return [...works].sort((a, b) => getSpill(a) - getSpill(b))
 }
-
-export const hasEbookOrAudiobook = (work: TRankableWork) =>
-  work.manifestations.all.some(({ materialTypes }) =>
-    materialTypes.some(
-      ({ materialTypeSpecific: { code } }) => isEbookMaterialType(code) || isAudioMaterialType(code)
-    )
-  )
-
-export const sortDigitalFirst = <TWork extends TRankableWork>(works: TWork[]): TWork[] => [
-  ...works.filter(hasEbookOrAudiobook),
-  ...works.filter(work => !hasEbookOrAudiobook(work)),
-]
-
-// Digital first, then best age fit, then FBI's order. The same book can show
-// in several sections.
-export const getSearchWorkPool = <TWork extends TRankableWork>(
-  works: TWork[],
-  ageRanges: TBookQuizRange[]
-): TWork[] => sortDigitalFirst(sortByAgeFit(works, ageRanges))

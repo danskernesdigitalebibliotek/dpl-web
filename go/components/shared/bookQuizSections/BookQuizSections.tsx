@@ -4,7 +4,7 @@ import { useQueries, useQueryClient } from "@tanstack/react-query"
 import React from "react"
 
 import type { TBookQuizRange } from "@/lib/book-quiz/questions"
-import { getSearchWorkPool } from "@/lib/book-quiz/rank"
+import { sortByAgeFit } from "@/lib/book-quiz/rank"
 import {
   type TBookQuizSearch,
   getSearchQueryOptions,
@@ -37,7 +37,7 @@ const BookQuizSections = ({ searches, ageRanges }: TBookQuizSectionsProps) => {
           // A fallback is shown as a pill in the title, like an answer.
           answers={search.fallback ? [{ id: search.id, ...search.fallback }] : search.answers}
           isFallback={Boolean(search.fallback)}
-          works={getSearchWorkPool(results[index]?.data?.complexSearch.works ?? [], ageRanges)}
+          works={sortByAgeFit(results[index]?.data?.complexSearch.works ?? [], ageRanges)}
           isLoading={results[index]?.isLoading ?? true}
         />
       ))}
