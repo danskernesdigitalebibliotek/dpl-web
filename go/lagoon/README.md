@@ -20,6 +20,15 @@ scripts in `go/package.json` that they each run:
 
 `start.sh` sets runtime environment variables and starts the Next.js server.
 
+## Browser source maps
+
+Stage 1 deletes the browser source maps from `.next/static` unless the
+`BROWSER_SOURCE_MAPS` build argument is `true`. CI passes `true` for every
+build that is not a release tag, so PR, playground and demo environments serve
+maps and staging and production do not. A local
+`task -d go lagoon:stage1:build` passes nothing and builds like a release. See
+[ADR 016](../../docs/go/architecture/adr-016-browser-source-maps.md).
+
 ## The WeDoBooks credential
 
 Both stages need a token for WeDoBooks' private npm registry — stage 1 for the

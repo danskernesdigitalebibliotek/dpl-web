@@ -74,7 +74,7 @@ $list-reservation-space-desktop: 24px;
 
 .list-reservation__hidden-explanation {
   position: absolute;
-  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
   padding: 0;
   border: 0;
   height: 1px;
@@ -200,7 +200,7 @@ $list-reservation-space-desktop: 24px;
 
 .list-reservation__deadline {
   display: inline-grid;
-  grid-row-gap: $s-sm;
+  row-gap: $s-sm;
   margin-left: 2px;
 
   @include media-query__small {
