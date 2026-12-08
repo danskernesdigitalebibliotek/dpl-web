@@ -1,12 +1,16 @@
+"use client"
+
 import React from "react"
 
 import BookQuizBurst from "@/components/shared/bookQuizModal/BookQuizBurst"
 import BookQuizWatermark from "@/components/shared/bookQuizModal/BookQuizWatermark"
 import { QUIZ_SURFACE_CLASSES } from "@/components/shared/bookQuizModal/colors"
+import { Button } from "@/components/shared/button/Button"
+import { cyKeys } from "@/cypress/support/constants"
 import type { TBookQuizGroupOption } from "@/lib/book-quiz/answers"
 import { cn } from "@/lib/helpers/helper.cn"
+import { openModal } from "@/store/modal.store"
 
-import OpenBookQuizButton from "./OpenBookQuizButton"
 import { getHeroEmojis, getHeroTexts } from "./helper"
 
 type TBookQuizHeroProps = {
@@ -60,9 +64,14 @@ const BookQuizHero = ({ answers, colorClasses }: TBookQuizHeroProps) => {
           <span aria-hidden="true"> 👇</span>
         </p>
         {!hasAnswers && (
-          <OpenBookQuizButton theme="secondary" className="bg-background mt-6 lg:mt-10">
+          <Button
+            theme="secondary"
+            size="lg"
+            className="bg-background mt-6 lg:mt-10"
+            data-cy={cyKeys["open-book-quiz-button"]}
+            onClick={() => openModal("BookQuizModal", {})}>
             Tag quizzen igen
-          </OpenBookQuizButton>
+          </Button>
         )}
       </div>
       {/* Room above for the burst. */}

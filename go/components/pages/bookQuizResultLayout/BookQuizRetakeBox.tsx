@@ -1,10 +1,13 @@
+"use client"
+
 import React from "react"
 
 import BookQuizWatermark from "@/components/shared/bookQuizModal/BookQuizWatermark"
 import { QUIZ_SURFACE_CLASSES } from "@/components/shared/bookQuizModal/colors"
+import { Button } from "@/components/shared/button/Button"
+import { cyKeys } from "@/cypress/support/constants"
 import { cn } from "@/lib/helpers/helper.cn"
-
-import OpenBookQuizButton from "./OpenBookQuizButton"
+import { openModal } from "@/store/modal.store"
 
 type TBookQuizRetakeBoxProps = {
   colorClasses: string
@@ -25,9 +28,14 @@ const BookQuizRetakeBox = ({ colorClasses }: TBookQuizRetakeBoxProps) => (
       <h2 className="text-typo-heading-3">Fandt du ikke noget, der passer til dig?</h2>
       <p className="text-typo-body-lg mt-2">Tag quizzen igen og få nye forslag.</p>
     </div>
-    <OpenBookQuizButton theme="secondary" className="bg-background shrink-0">
+    <Button
+      theme="secondary"
+      size="lg"
+      className="bg-background shrink-0"
+      data-cy={cyKeys["open-book-quiz-button"]}
+      onClick={() => openModal("BookQuizModal", {})}>
       Tag quizzen igen
-    </OpenBookQuizButton>
+    </Button>
   </div>
 )
 
