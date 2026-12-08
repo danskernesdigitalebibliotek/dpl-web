@@ -1,37 +1,62 @@
 import { useEffect } from "react";
-import { parseAsString, useQueryState } from "nuqs";
+import { parseAsString, useQueryStates } from "nuqs";
 import { Work } from "../../core/utils/types/entities";
-import { resolveMaterialTypeSelection } from "./helper";
+import { getSelectionRequest, resolveMaterialTypeSelection } from "./helper";
+
+const requestParsers = {
+  materialType: parseAsString,
+  manifestationId: parseAsString
+};
+
+// The material type keeps its existing `?type` name in the URL.
+const requestUrlKeys = { urlKeys: { materialType: "type" } };
 
 /**
- * The material type the material page shows, with its manifestations. The
- * `?type` query parameter holds the requested type, and a missing or unknown
- * type is replaced in the URL by the fallback that is shown.
+ * The material type the material page shows, with its manifestations. The URL
+ * names an article by its `?manifestationId` and any other material type by
+ * its `?type`. A missing or unknown selection is replaced in the URL by the
+ * fallback that is shown, and an article requested by type is replaced by its
+ * manifestation id.
  */
 export const useMaterialTypeSelectionFromUrl = (work: Work | null) => {
-  // For reading and writing the `?type` query parameter in the URL
-  const [requestedMaterialType, setRequestedMaterialType] = useQueryState(
-    "type",
-    parseAsString
+  const [requested, setRequested] = useQueryStates(
+    requestParsers,
+    requestUrlKeys
   );
 
   const materialTypeSelection = work
-    ? resolveMaterialTypeSelection(work, requestedMaterialType)
+    ? resolveMaterialTypeSelection(work, requested)
     : null;
-  const resolvedMaterialType = materialTypeSelection?.materialType ?? null;
+  const resolvedRequest = materialTypeSelection
+    ? getSelectionRequest(materialTypeSelection)
+    : null;
+  const resolvedMaterialType = resolvedRequest?.materialType ?? null;
+  const resolvedManifestationId = resolvedRequest?.manifestationId ?? null;
 
-  // Write a fallback selection back, so the URL always names what is shown.
+  // Write the resolved selection back, so the URL always names what is shown.
   useEffect(() => {
-    if (
-      resolvedMaterialType &&
-      resolvedMaterialType !== requestedMaterialType
-    ) {
-      setRequestedMaterialType(resolvedMaterialType);
-    }
-  }, [resolvedMaterialType, requestedMaterialType, setRequestedMaterialType]);
+    const isSelectionResolved =
+      resolvedMaterialType !== null || resolvedManifestationId !== null;
+    const isUrlOutOfStep =
+      resolvedMaterialType !== requested.materialType ||
+      resolvedManifestationId !== requested.manifestationId;
 
-  return {
-    materialTypeSelection,
-    selectMaterialType: setRequestedMaterialType
-  };
+    if (isSelectionResolved && isUrlOutOfStep) {
+      setRequested({
+        materialType: resolvedMaterialType,
+        manifestationId: resolvedManifestationId
+      });
+    }
+  }, [
+    resolvedMaterialType,
+    resolvedManifestationId,
+    requested.materialType,
+    requested.manifestationId,
+    setRequested
+  ]);
+
+  const selectMaterialType = (materialType: string) =>
+    setRequested({ materialType, manifestationId: null });
+
+  return { materialTypeSelection, selectMaterialType };
 };

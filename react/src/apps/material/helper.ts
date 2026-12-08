@@ -2,12 +2,17 @@ import { compact, first, groupBy, head, uniq, uniqBy } from "lodash";
 import { UseQueryOptions } from "@tanstack/react-query";
 import { ManifestationHoldings } from "../../components/find-on-shelf/types";
 import { ListData } from "../../components/material/MaterialDetailsList";
-import { isArticle } from "../../components/material/article";
+import {
+  getDefaultArticle,
+  isArticle,
+  isArticleMaterialType
+} from "../../components/material/article";
 import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
 import {
   AccessTypeCodeEnum,
   GeneralMaterialTypeCodeEnum,
   IdentifierTypeEnum,
+  LinkStatusEnum,
   WorkTypeEnum,
   WithLanguagesFragment
 } from "../../core/dbc-gateway/generated/graphql";
@@ -457,30 +462,95 @@ export const getBestMaterialTypeForWork = (work: Work) => {
     .materialTypes[0].materialTypeSpecific.display;
 };
 
-export type MaterialTypeSelection = {
-  materialType: string;
-  manifestations: Manifestation[];
+/**
+ * What the material page shows: an article, selected on its own, or a
+ * material type with all its manifestations. Both carry the type's
+ * manifestations, which the rest of the page works on.
+ */
+export type MaterialTypeSelection =
+  | {
+      kind: "article";
+      materialType: string;
+      manifestations: Manifestation[];
+      article: Manifestation;
+    }
+  | {
+      kind: "material-type";
+      materialType: string;
+      manifestations: Manifestation[];
+    };
+
+/**
+ * The request that names a selection: an article by its manifestation id, any
+ * other material type by its type.
+ */
+export const getSelectionRequest = (
+  selection: MaterialTypeSelection
+): RequestedMaterialSelection =>
+  selection.kind === "article"
+    ? { materialType: null, manifestationId: selection.article.pid }
+    : { materialType: selection.materialType, manifestationId: null };
+
+/**
+ * The manifestations the page's buttons and details act on: the selected
+ * article, or every manifestation of the selected material type.
+ */
+export const getActionManifestations = (selection: MaterialTypeSelection) =>
+  selection.kind === "article" ? [selection.article] : selection.manifestations;
+
+export type RequestedMaterialSelection = {
+  materialType: string | null;
+  manifestationId: string | null;
+};
+
+/**
+ * The requested manifestation, when it is an article in the work. Anything
+ * else is ignored, so the page falls back as if no manifestation was requested.
+ */
+const findRequestedArticle = (work: Work, manifestationId: string | null) => {
+  const manifestation = work.manifestations.all.find(
+    ({ pid }) => pid === manifestationId
+  );
+  if (!manifestation) {
+    return null;
+  }
+
+  const materialType = getFirstMaterialType(manifestation);
+  if (!materialType || !isArticleMaterialType(materialType)) {
+    return null;
+  }
+
+  return { manifestation, materialType };
 };
 
 /**
  * Resolves which manifestations the material page shows, from the work and
- * the selection requested in the URL. Falls back to the work's best material
- * type when the requested type is missing or not present in the work, and
- * returns null when no manifestation has that type as its first type.
+ * the selection requested in the URL. A requested article decides the
+ * material type. Otherwise it falls back to the work's best material type
+ * when the requested type is missing or not present in the work, and returns
+ * null when no manifestation has that type as its first type. Articles are
+ * selected one at a time, defaulting to the best accessible one.
  */
 export const resolveMaterialTypeSelection = (
   work: Work,
-  requestedMaterialType: string | null
+  {
+    materialType: requestedMaterialType,
+    manifestationId: requestedManifestationId
+  }: RequestedMaterialSelection
 ): MaterialTypeSelection | null => {
   const manifestationsByMaterialType = divideManifestationsByMaterialType(
     work.manifestations.all
   );
+  const requestedArticle = findRequestedArticle(work, requestedManifestationId);
+
   const isRequestedMaterialTypeInWork =
     requestedMaterialType !== null &&
     manifestationsByMaterialType[requestedMaterialType]?.length > 0;
-  const materialType = isRequestedMaterialTypeInWork
+
+  const fallbackMaterialType = isRequestedMaterialTypeInWork
     ? requestedMaterialType
     : getBestMaterialTypeForWork(work);
+  const materialType = requestedArticle?.materialType ?? fallbackMaterialType;
   // The best type can come from any of a manifestation's types, while the
   // grouping only uses the first one, so it can name a type with no group.
   const manifestations: Manifestation[] | undefined =
@@ -490,7 +560,13 @@ export const resolveMaterialTypeSelection = (
     return null;
   }
 
-  return { materialType, manifestations };
+  const article = isArticleMaterialType(materialType)
+    ? (requestedArticle?.manifestation ?? getDefaultArticle(manifestations))
+    : null;
+
+  return article
+    ? { kind: "article", materialType, manifestations, article }
+    : { kind: "material-type", materialType, manifestations };
 };
 
 export const reservationModalId = (faustIds: FaustId[]) => {
@@ -746,25 +822,52 @@ if (import.meta.vitest) {
         bestRepresentation: book
       }
     } as unknown as Work;
+    const noRequest = { materialType: null, manifestationId: null };
 
     it("selects every manifestation of the requested material type", () => {
-      expect(resolveMaterialTypeSelection(work, "e-bog")).toEqual({
+      expect(
+        resolveMaterialTypeSelection(work, {
+          materialType: "e-bog",
+          manifestationId: null
+        })
+      ).toEqual({
+        kind: "material-type",
         materialType: "e-bog",
         manifestations: [ebook, secondEbook]
       });
     });
 
     it("falls back to the best material type when no type is requested", () => {
-      expect(resolveMaterialTypeSelection(work, null)).toEqual({
+      expect(resolveMaterialTypeSelection(work, noRequest)).toEqual({
+        kind: "material-type",
         materialType: "bog",
         manifestations: [book]
       });
     });
 
     it("falls back to the best material type when the requested type is not in the work", () => {
-      expect(resolveMaterialTypeSelection(work, "lydbog (cd)")).toEqual({
+      expect(
+        resolveMaterialTypeSelection(work, {
+          materialType: "lydbog (cd)",
+          manifestationId: null
+        })
+      ).toEqual({
+        kind: "material-type",
         materialType: "bog",
         manifestations: [book]
+      });
+    });
+
+    it("ignores a requested manifestation that is not an article", () => {
+      expect(
+        resolveMaterialTypeSelection(work, {
+          materialType: "e-bog",
+          manifestationId: "book-1"
+        })
+      ).toEqual({
+        kind: "material-type",
+        materialType: "e-bog",
+        manifestations: [ebook, secondEbook]
       });
     });
 
@@ -784,8 +887,89 @@ if (import.meta.vitest) {
       } as unknown as Work;
 
       expect(
-        resolveMaterialTypeSelection(workWithoutBookGroup, null)
+        resolveMaterialTypeSelection(workWithoutBookGroup, noRequest)
       ).toBeNull();
+    });
+
+    describe("for articles", () => {
+      const createArticle = (
+        pid: string,
+        materialType: string,
+        year: string,
+        access: { __typename: string; status?: string; url?: string }[]
+      ) =>
+        ({
+          pid,
+          materialTypes: [{ materialTypeSpecific: { display: materialType } }],
+          accessTypes: [{ code: AccessTypeCodeEnum.Online }],
+          access,
+          edition: { publicationYear: { display: year } }
+        }) as unknown as Manifestation;
+
+      const workingLink = {
+        __typename: "AccessUrl",
+        status: LinkStatusEnum.Ok,
+        url: "https://example.com"
+      };
+
+      const retrieverArticle = createArticle(
+        "retriever-2001",
+        "artikel",
+        "2001",
+        [{ __typename: "RetrieverService" }]
+      );
+      const onlineArticle = createArticle("online-2020", "artikel", "2020", [
+        workingLink
+      ]);
+      const onlineReview = createArticle(
+        "review-2015",
+        "anmeldelse (online)",
+        "2015",
+        [workingLink]
+      );
+      const articleWork = {
+        manifestations: {
+          all: [onlineArticle, retrieverArticle, onlineReview],
+          bestRepresentation: onlineArticle
+        }
+      } as unknown as Work;
+
+      it("selects the requested article and its material type", () => {
+        expect(
+          resolveMaterialTypeSelection(articleWork, {
+            materialType: "artikel",
+            manifestationId: "review-2015"
+          })
+        ).toEqual({
+          kind: "article",
+          materialType: "anmeldelse (online)",
+          manifestations: [onlineReview],
+          article: onlineReview
+        });
+      });
+
+      it("exchanges a requested article type for its default article", () => {
+        expect(
+          resolveMaterialTypeSelection(articleWork, {
+            materialType: "artikel",
+            manifestationId: null
+          })
+        ).toEqual({
+          kind: "article",
+          materialType: "artikel",
+          manifestations: [onlineArticle, retrieverArticle],
+          article: retrieverArticle
+        });
+      });
+
+      it("falls back to the default article when the requested one is not in the work", () => {
+        expect(
+          resolveMaterialTypeSelection(articleWork, {
+            materialType: null,
+            manifestationId: "unknown-pid"
+          })
+        ).toMatchObject({ kind: "article", article: retrieverArticle });
+      });
     });
   });
 
