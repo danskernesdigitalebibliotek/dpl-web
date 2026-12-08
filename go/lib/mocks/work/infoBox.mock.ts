@@ -1,7 +1,7 @@
 import { coverFactory } from "@/cypress/factories/fbi/factory-parts/cover"
 import { WorkFullWorkPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 
-const workMock = {
+const workMock: WorkFullWorkPageFragment = {
   workId: "work-of:870970-basis:28412932",
   titles: {
     full: ["Den vingede hest Skar"],
@@ -117,6 +117,7 @@ const workMock = {
         },
         physicalDescription: {
           summaryFull: "61 min.",
+          numberOfPages: null,
         },
         dateFirstEdition: null,
         genreAndForm: ["fantasy", "romaner", "roman"],
@@ -133,6 +134,7 @@ const workMock = {
           },
         ],
         contributorsFromDescription: [],
+        edition: null,
       },
       {
         pid: "870970-basis:51579623",
@@ -208,6 +210,7 @@ const workMock = {
         },
         physicalDescription: {
           summaryFull: "112 sider, ill.",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2015",
@@ -226,6 +229,7 @@ const workMock = {
           },
         ],
         contributorsFromDescription: [],
+        edition: null,
       },
     ],
     bestRepresentation: {
@@ -302,6 +306,7 @@ const workMock = {
       },
       physicalDescription: {
         summaryFull: "61 min.",
+        numberOfPages: null,
       },
       dateFirstEdition: null,
       genreAndForm: ["fantasy", "romaner", "roman"],
@@ -318,8 +323,9 @@ const workMock = {
         },
       ],
       contributorsFromDescription: [],
+      edition: null,
     },
   },
-} as WorkFullWorkPageFragment
+}
 
 export default workMock

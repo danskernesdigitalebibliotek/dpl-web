@@ -39,6 +39,8 @@ export const eBookManifestationFactory = Factory.define<Manifestation>(() => ({
   pid: "870970-basis:38772791",
   identifiers: [eBookManifestationIdentifierFactory.build()],
   materialTypes: [materialTypeEbookFactory.build()],
+  physicalDescription: null,
+  dateFirstEdition: null,
   edition: {
     publicationYear: {
       display: "2023",
@@ -65,6 +67,8 @@ export const audioBookManifestationFactory = Factory.define<Manifestation>(() =>
   pid: "870970-basis:38772791",
   identifiers: [audioBookManifestationIdentifierFactory.build()],
   materialTypes: [materialTypeAudioBookFactory.build()],
+  physicalDescription: null,
+  dateFirstEdition: null,
   edition: {
     publicationYear: {
       display: "2022",
