@@ -43,6 +43,11 @@ We prefer a lint rule over a written guideline.
 
 All code and comments are written in English.
 
+## Accessibility
+
+All user interfaces meet WCAG 2.1 level AA. The libraries are public bodies,
+and the Danish web accessibility act requires that level of them.
+
 ## Code comments
 
 Comments that describe _what_ an implementation does should only be used for
