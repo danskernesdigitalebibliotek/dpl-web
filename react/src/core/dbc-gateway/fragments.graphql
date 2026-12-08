@@ -201,16 +201,11 @@ fragment ManifestationReviewFields on Manifestation {
   }
   access {
     __typename
-    ... on RetrieverService {
-      id
-    }
+    ...ReviewRetrieverService
     ... on DigitalArticleService {
       issn
     }
-    ... on AccessUrl {
-      url
-      origin
-    }
+    ...ReviewAccessUrl
   }
   edition {
     publicationYear {
@@ -361,4 +356,13 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
+}
+
+fragment ReviewAccessUrl on AccessUrl {
+  url
+  origin
+}
+
+fragment ReviewRetrieverService on RetrieverService {
+  id
 }

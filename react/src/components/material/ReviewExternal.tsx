@@ -1,5 +1,5 @@
 import React from "react";
-import { AccessUrl } from "../../core/dbc-gateway/generated/graphql";
+import { ReviewAccessUrlFragment } from "../../core/dbc-gateway/generated/graphql";
 import ReviewMetadata from "./ReviewMetadata";
 import ReviewHearts from "./ReviewHearts";
 import {
@@ -41,7 +41,7 @@ const ReviewExternal: React.FC<ReviewExternalProps> = ({
   // This value needs to be casted, because TS for some reason doesn't accept that we filter the access
   const accessUrls = access.filter(
     (accessItem) => accessItem.__typename === "AccessUrl"
-  ) as Pick<AccessUrl, "origin" | "url">[];
+  ) as ReviewAccessUrlFragment[];
 
   const id = createUrlHash(HashPrefix.REVIEW, pid);
 

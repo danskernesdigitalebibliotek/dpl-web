@@ -1,11 +1,11 @@
-import { Cover } from "../../core/dbc-gateway/generated/graphql";
+import { CoverImagesFragment } from "../../core/dbc-gateway/generated/graphql";
 
 /**
  * The keys in the GraphQL `Cover` object that refer to the actual image sizes.
  * Present in the data.
  */
 export type FbiCoverImageSizeKey = Extract<
-  keyof Cover,
+  keyof CoverImagesFragment,
   "xSmall" | "small" | "medium" | "large"
 >;
 

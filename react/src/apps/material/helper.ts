@@ -10,7 +10,8 @@ import {
   AccessTypeCodeEnum,
   GeneralMaterialTypeCodeEnum,
   IdentifierTypeEnum,
-  WorkTypeEnum
+  WorkTypeEnum,
+  WithLanguagesFragment
 } from "../../core/dbc-gateway/generated/graphql";
 import {
   getAvailabilityV3,
@@ -157,7 +158,7 @@ export const getManifestationLanguages = (manifestation: Manifestation) => {
 };
 
 export const getManifestationLanguageCode = (
-  manifestations: Pick<Manifestation, "languages">[]
+  manifestations: WithLanguagesFragment[]
 ) => {
   const mainLanguages = manifestations
     .map(({ languages }) => languages)
