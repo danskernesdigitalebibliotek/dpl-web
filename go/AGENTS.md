@@ -10,6 +10,9 @@ Read [the GO code guidelines](../docs/go/code-guidelines.md) before writing
 code. They cover language, the Server vs. Client Component boundary,
 components, configuration, state, types, styling and tests.
 
+**Hand-written types**
+See [Types](../docs/go/code-guidelines.md#types) in the code guidelines.
+
 ## Configuration is two systems, don't confuse them
 
 - **Env vars** — see
