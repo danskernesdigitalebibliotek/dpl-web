@@ -50,7 +50,7 @@ export const assertNoExternalRequests = (page) => {
   if (urls.length > 0) {
     throw new Error(
       `The story loads files from outside the Storybook:\n${urls.join("\n")}\n` +
-        "Serve them from public/, or list them with a reason in .storybook/external-requests.js.",
+        "Serve them from public/, or list them with a reason in .storybook/external-requests.mjs.",
     );
   }
 };

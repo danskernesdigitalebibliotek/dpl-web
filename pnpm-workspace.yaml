@@ -52,6 +52,8 @@ blockExoticSubdeps: true
 packageConfigs:
   '@danskernesdigitalebibliotek/dpl-design-system':
     overrides:
-      # No release supports Storybook 11 yet; its pull request for it only
-      # widens the peer range (whitespace-se/storybook-addon-html#162).
+      # No release of these supports Storybook 11 yet, but they work with it.
+      # storybook-addon-html's pull request for it only widens the peer range
+      # (whitespace-se/storybook-addon-html#162).
       '@whitespace/storybook-addon-html>storybook': ^11.0.2
+      '@chanzuckerberg/axe-storybook-testing>storybook': ^11.0.2

@@ -115,9 +115,9 @@ tasks:
   argos:capture:
     summary: |
       Screenshot every story into ./screenshots for Argos. A node container
-      builds and serves the static Storybook and runs the tests, with the
-      browser in the playwright service, in the image matching the installed
-      Playwright, so screenshots render the same on every machine.
+      builds and serves the static Storybook and takes the screenshots, with
+      the browser in the playwright service, in the image matching the
+      installed Playwright, so screenshots render the same on every machine.
     vars:
       PLAYWRIGHT_VERSION:
         sh: >-
@@ -138,12 +138,10 @@ tasks:
         {{.COMPOSE}} run --rm --no-deps --name {{.CONTAINER}}
         --user "$(id -u):$(id -g)" --env HOME=/tmp
         --env PLAYWRIGHT_SERVER=ws://playwright:3000/
-        --env NODE_OPTIONS=--experimental-vm-modules
+        --env STORYBOOK_HOST={{.CONTAINER}}
         node sh -c '
         corepack pnpm run css:build && corepack pnpm run build-storybook --quiet &&
-        { node_modules/.bin/http-server storybook-static -p 6006 --silent & } &&
-        corepack pnpm exec wait-on --timeout 60000 http-get://localhost:6006/index.json &&
-        corepack pnpm exec test-storybook --url http://{{.CONTAINER}}:6006 {{.CLI_ARGS}}'
+        node .storybook/argos-capture.mjs {{.CLI_ARGS}}'
 
   dev:cli:
     summary: Performs command inside container. Expects parameter(s).

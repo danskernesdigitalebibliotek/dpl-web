@@ -10,16 +10,10 @@
     "wysiwyg.scss",
     "admin-base.scss",
     "src/**/*.js",
-    "test-runner-jest.config.js",
+    // Run by the argos:capture task.
+    ".storybook/argos-capture.mjs",
   ],
-  // Referenced from build/test config strings (Jest, the SVG loader) or
-  // invoked in CI via full paths, none of which Knip can trace.
-  "ignoreDependencies": [
-    "@svgr/webpack",
-    "playwright",
-    "@argos-ci/cli",
-    "http-server",
-    "wait-on",
-    "@jest/types",
-  ],
+  // Invoked in CI via its full path, or named as a loader in
+  // .storybook/main.mjs, neither of which Knip can trace.
+  "ignoreDependencies": ["@argos-ci/cli", "@svgr/webpack"],
 }
