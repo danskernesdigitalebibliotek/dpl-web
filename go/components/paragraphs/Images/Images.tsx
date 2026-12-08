@@ -1,11 +1,11 @@
 import ImageBase from "@/components/shared/image/ImageBase"
 import ImageCaptionWrapper from "@/components/shared/image/ImageCaptionWrapper"
-import { MediaImage, ParagraphGoImages } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { GoImagesFragment, ImageFragmentFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
 type TParagraphGoImagesProps = {
-  goImages: Array<MediaImage>
-} & ParagraphGoImages
+  goImages: Array<ImageFragmentFragment>
+} & GoImagesFragment
 
 export default function Images(props: TParagraphGoImagesProps) {
   const imagesCount = props.goImages.length
@@ -22,7 +22,7 @@ export default function Images(props: TParagraphGoImagesProps) {
   return <ImageMultiple images={props.goImages} />
 }
 
-const ImageSingle = ({ image }: { image: MediaImage }) => {
+const ImageSingle = ({ image }: { image: ImageFragmentFragment }) => {
   return (
     <div>
       <div className="content-container">
@@ -49,7 +49,7 @@ const ImageSingle = ({ image }: { image: MediaImage }) => {
   )
 }
 
-const ImageMultiple = ({ images }: { images: Array<MediaImage> }) => {
+const ImageMultiple = ({ images }: { images: Array<ImageFragmentFragment> }) => {
   return (
     <div className="content-container">
       <div className="grid-go gap-y-8 py-5 xl:py-10">

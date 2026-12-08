@@ -6,7 +6,7 @@ import React, { Suspense } from "react"
 import RedirectNotFoundOrRenderPage from "@/components/global/dplCmsPage/RedirectNotFoundOrRenderPage"
 import CategoryPageLayout from "@/components/pages/categoryPageLayout/CategoryPageLayout"
 import PageLoading from "@/components/shared/pageLoading/PageLoading"
-import { NodeGoCategory } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { NodeGoCategoryFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { getEntityFromPageData, loadPageData } from "@/lib/helpers/dpl-cms-content"
 import { setPageMetadata } from "@/lib/helpers/helper.metadata"
 
@@ -35,7 +35,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string[]
   const data = await getPage((await props.params).slug)
 
   if (data.route?.__typename === "RouteInternal") {
-    const { title } = data.route.entity as NodeGoCategory
+    const { title } = data.route.entity as NodeGoCategoryFragment
 
     return setPageMetadata(title)
   }
@@ -49,7 +49,7 @@ async function CategoryPage(props: { params: Promise<{ slug: string[] }> }) {
 
   return (
     <RedirectNotFoundOrRenderPage data={data} pageType="NodeGoCategory">
-      <CategoryPageLayout pageData={entity as NodeGoCategory} />
+      <CategoryPageLayout pageData={entity as NodeGoCategoryFragment} />
     </RedirectNotFoundOrRenderPage>
   )
 }

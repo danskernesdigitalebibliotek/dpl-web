@@ -89,15 +89,17 @@ fragment goLinkbox on ParagraphGoLinkbox {
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
+}
+
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }
 
 fragment goTextBody on ParagraphGoTextBody {

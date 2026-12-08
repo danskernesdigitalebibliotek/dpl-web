@@ -4,10 +4,10 @@ import React from "react"
 
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
 import { cyKeys } from "@/cypress/support/constants"
-import type { Cover } from "@/lib/graphql/generated/fbi/graphql"
+import type { CoverImagesFragment } from "@/lib/graphql/generated/fbi/graphql"
 
 type Props = {
-  cover: Cover
+  cover: CoverImagesFragment
 }
 
 // role="status" announces the receipt — the success feedback — when it appears.

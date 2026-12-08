@@ -1,9 +1,9 @@
 import React from "react"
 
 import ParagraphResolver from "@/components/paragraphs/ParagraphResolver"
-import { NodeGoCategory } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { NodeGoCategoryFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
 
-function CategoryPageLayout({ pageData }: { pageData: NodeGoCategory }) {
+function CategoryPageLayout({ pageData }: { pageData: NodeGoCategoryFragment }) {
   const { paragraphs } = pageData
 
   return (

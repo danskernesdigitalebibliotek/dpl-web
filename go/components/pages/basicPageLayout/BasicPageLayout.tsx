@@ -1,9 +1,9 @@
 import React from "react"
 
 import ParagraphResolver from "@/components/paragraphs/ParagraphResolver"
-import { NodeGoPage } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { NodeGoPageFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
 
-function BasicPageLayout({ pageData }: { pageData: NodeGoPage }) {
+function BasicPageLayout({ pageData }: { pageData: NodeGoPageFragment }) {
   const { paragraphs } = pageData
 
   return (

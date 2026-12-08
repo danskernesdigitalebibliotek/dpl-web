@@ -1,29 +1,19 @@
 query getCategories {
   goCategories {
     results {
-      ... on NodeGoCategory {
-        id
-        path
-        categoryMenuTitle
-        categoryMenuImage {
-          ... on MediaImage {
-            name
-            mediaImage {
-              url
-              alt
-              height
-              width
-              mime
-              size
-              title
-            }
-            byline
-          }
-        }
-        changed {
-          timestamp
-        }
-      }
+      ...categoryMenuItem
     }
+  }
+}
+
+fragment categoryMenuItem on NodeGoCategory {
+  id
+  path
+  categoryMenuTitle
+  categoryMenuImage {
+    ...imageFragment
+  }
+  changed {
+    timestamp
   }
 }

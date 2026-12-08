@@ -4,9 +4,9 @@ import React from "react"
 import { Button } from "@/components/shared/button/Button"
 import ImageBase from "@/components/shared/image/ImageBase"
 import {
-  Image,
-  ParagraphGoLink,
-  ParagraphGoLinkbox as TParagraphGoLinkbox,
+  GoLinkFragment,
+  ImageFragmentFragment,
+  GoLinkboxFragment as TParagraphGoLinkbox,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
@@ -14,8 +14,8 @@ type TParagraphGoLinkboxProps = {
   title: TParagraphGoLinkbox["title"]
   goColor?: TParagraphGoLinkbox["goColor"]
   goDescription: TParagraphGoLinkbox["goDescription"]
-  goImage: { mediaImage: Image }
-  goLinkParagraph: Omit<ParagraphGoLink, "id" | "langcode" | "status" | "created">
+  goImage: Pick<ImageFragmentFragment, "mediaImage">
+  goLinkParagraph: GoLinkFragment
 }
 
 const colorMap = {

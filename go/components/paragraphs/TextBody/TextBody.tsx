@@ -1,7 +1,7 @@
-import { ParagraphGoTextBody } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { GoTextBodyFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
 
 type TParagraphGoTextBodyProps = {
-  body: ParagraphGoTextBody["body"]
+  body: GoTextBodyFragment["body"]
 }
 
 const TextBody = (props: TParagraphGoTextBodyProps) => {

@@ -7,7 +7,10 @@ import { usePathname, useRouter } from "next/navigation"
 import React, { startTransition, useEffect, useOptimistic, useState } from "react"
 
 import { WheelControls } from "@/components/paragraphs/MaterialSlider/helper"
-import { MediaImage, NodeGoCategory } from "@/lib/graphql/generated/dpl-cms/graphql"
+import {
+  CategoryMenuItemFragment,
+  ImageFragmentFragment,
+} from "@/lib/graphql/generated/dpl-cms/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
 import ImageBase from "../image/ImageBase"
@@ -36,11 +39,11 @@ export const sliderOptions: KeenSliderOptions = {
 }
 
 export type TNodeGoCategory = {
-  categoryMenuImage: MediaImage
+  categoryMenuImage: ImageFragmentFragment
   changed: {
     timestamp: string
   }
-} & NodeGoCategory
+} & CategoryMenuItemFragment
 
 function CategorySlider() {
   const [sliderRef, categorySlider] = useKeenSlider(sliderOptions, [WheelControls])

@@ -165,6 +165,8 @@ export type GoLinkboxFragment = { __typename: 'ParagraphGoLinkbox', title: strin
     | Record<PropertyKey, never>
    };
 
+export type GoLinkFragment = { targetBlank: boolean | null, ariaLabel: string | null, link: { title: string | null, url: string | null } };
+
 export type GoTextBodyFragment = { __typename: 'ParagraphGoTextBody', body: { processed: unknown } };
 
 export type GoImagesFragment = { __typename: 'ParagraphGoImages', goImages: Array<
@@ -251,6 +253,11 @@ export type GetCategoriesQuery = { go: { cacheTags: string[] } } & { goCategorie
         , changed: { timestamp: unknown } }
       | Record<PropertyKey, never>
     > } | null };
+
+export type CategoryMenuItemFragment = { id: string, path: string | null, categoryMenuTitle: string, categoryMenuImage:
+    | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
+    | Record<PropertyKey, never>
+  , changed: { timestamp: unknown } };
 
 export type GetCategoryPageByPathQueryVariables = Exact<{
   path: string;
@@ -671,6 +678,16 @@ export const ImageFragmentFragmentDoc = new TypedDocumentString(`
   byline
 }
     `, {"fragmentName":"imageFragment"});
+export const GoLinkFragmentDoc = new TypedDocumentString(`
+    fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
+}
+    `, {"fragmentName":"goLink"});
 export const GoLinkboxFragmentDoc = new TypedDocumentString(`
     fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -681,14 +698,7 @@ export const GoLinkboxFragmentDoc = new TypedDocumentString(`
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
 }
     fragment imageFragment on MediaImage {
@@ -703,6 +713,14 @@ export const GoLinkboxFragmentDoc = new TypedDocumentString(`
     title
   }
   byline
+}
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }`, {"fragmentName":"goLinkbox"});
 export const GoTextBodyFragmentDoc = new TypedDocumentString(`
     fragment goTextBody on ParagraphGoTextBody {
@@ -857,15 +875,16 @@ fragment goLinkbox on ParagraphGoLinkbox {
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
+}
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }
 fragment goTextBody on ParagraphGoTextBody {
   __typename
@@ -1013,15 +1032,16 @@ fragment goLinkbox on ParagraphGoLinkbox {
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
+}
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }
 fragment goTextBody on ParagraphGoTextBody {
   __typename
@@ -1163,15 +1183,16 @@ fragment goLinkbox on ParagraphGoLinkbox {
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
+}
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }
 fragment goTextBody on ParagraphGoTextBody {
   __typename
@@ -1191,6 +1212,31 @@ export const RouteRedirectFragmentDoc = new TypedDocumentString(`
   url
 }
     `, {"fragmentName":"routeRedirect"});
+export const CategoryMenuItemFragmentDoc = new TypedDocumentString(`
+    fragment categoryMenuItem on NodeGoCategory {
+  id
+  path
+  categoryMenuTitle
+  categoryMenuImage {
+    ...imageFragment
+  }
+  changed {
+    timestamp
+  }
+}
+    fragment imageFragment on MediaImage {
+  name
+  mediaImage {
+    url
+    alt
+    height
+    width
+    mime
+    size
+    title
+  }
+  byline
+}`, {"fragmentName":"categoryMenuItem"});
 export const GetArticleByPathDocument = new TypedDocumentString(`
     query getArticleByPath($path: String!) {
   route(path: $path) {
@@ -1336,15 +1382,16 @@ fragment goLinkbox on ParagraphGoLinkbox {
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
+}
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }
 fragment goTextBody on ParagraphGoTextBody {
   __typename
@@ -1501,33 +1548,34 @@ export const GetCategoriesDocument = new TypedDocumentString(`
     query getCategories {
   goCategories {
     results {
-      ... on NodeGoCategory {
-        id
-        path
-        categoryMenuTitle
-        categoryMenuImage {
-          ... on MediaImage {
-            name
-            mediaImage {
-              url
-              alt
-              height
-              width
-              mime
-              size
-              title
-            }
-            byline
-          }
-        }
-        changed {
-          timestamp
-        }
-      }
+      ...categoryMenuItem
     }
   }
 }
-    `);
+    fragment imageFragment on MediaImage {
+  name
+  mediaImage {
+    url
+    alt
+    height
+    width
+    mime
+    size
+    title
+  }
+  byline
+}
+fragment categoryMenuItem on NodeGoCategory {
+  id
+  path
+  categoryMenuTitle
+  categoryMenuImage {
+    ...imageFragment
+  }
+  changed {
+    timestamp
+  }
+}`);
 
 export const useGetCategoriesQuery = <
       TData = GetCategoriesQuery,
@@ -1708,15 +1756,16 @@ fragment goLinkbox on ParagraphGoLinkbox {
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
+}
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }
 fragment goTextBody on ParagraphGoTextBody {
   __typename
@@ -2036,15 +2085,16 @@ fragment goLinkbox on ParagraphGoLinkbox {
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
+}
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }
 fragment goTextBody on ParagraphGoTextBody {
   __typename
@@ -2278,15 +2328,16 @@ fragment goLinkbox on ParagraphGoLinkbox {
   goColor
   goDescription
   goLinkParagraph {
-    ... on ParagraphGoLink {
-      link {
-        title
-        url
-      }
-      targetBlank
-      ariaLabel
-    }
+    ...goLink
   }
+}
+fragment goLink on ParagraphGoLink {
+  link {
+    title
+    url
+  }
+  targetBlank
+  ariaLabel
 }
 fragment goTextBody on ParagraphGoTextBody {
   __typename
@@ -2582,8 +2633,10 @@ export const operationNames = {
     goMaterialSliderAutomatic: 'goMaterialSliderAutomatic',
     goMaterialSliderManual: 'goMaterialSliderManual',
     goLinkbox: 'goLinkbox',
+    goLink: 'goLink',
     goTextBody: 'goTextBody',
     goImages: 'goImages',
-    routeRedirect: 'routeRedirect'
+    routeRedirect: 'routeRedirect',
+    categoryMenuItem: 'categoryMenuItem'
   }
 }
