@@ -2,8 +2,8 @@
 
 import VideoBundle, { VideoBundleSkeleton } from "@/components/paragraphs/VideoBundle/VideoBundle"
 import {
-  MediaVideotool,
-  ParagraphGoVideoBundleManual,
+  MediaVideotoolFragmentFragment as MediaVideotool,
+  GoVideoBundleManualFragment as ParagraphGoVideoBundleManual,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { useComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"

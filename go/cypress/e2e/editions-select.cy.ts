@@ -34,7 +34,7 @@ const withTwoEbookEditions = () => {
       { type: "ISBN", value: SECOND_EBOOK_IDENTIFIER },
     ],
     edition: {
-      ...ebook.edition,
+      edition: ebook.edition?.edition ?? null,
       summary: "2008",
       publicationYear: { display: "2008", year: 2008 },
     },

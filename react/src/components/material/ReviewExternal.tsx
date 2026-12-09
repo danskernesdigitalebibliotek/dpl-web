@@ -1,5 +1,5 @@
 import React from "react";
-import { AccessUrl } from "../../core/dbc-gateway/generated/graphql";
+import { ReviewAccessUrlFragment as AccessUrl } from "../../core/dbc-gateway/generated/graphql";
 import ReviewMetadata from "./ReviewMetadata";
 import ReviewHearts from "./ReviewHearts";
 import {

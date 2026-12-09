@@ -4,11 +4,14 @@ import React from "react"
 import ParagraphResolver from "@/components/paragraphs/ParagraphResolver"
 import ImageBase from "@/components/shared/image/ImageBase"
 import ImageCaptionWrapper from "@/components/shared/image/ImageCaptionWrapper"
-import { Maybe, MediaImage, NodeGoArticle } from "@/lib/graphql/generated/dpl-cms/graphql"
+import {
+  ImageFragmentFragment as MediaImage,
+  NodeGoArticleFragment as NodeGoArticle,
+} from "@/lib/graphql/generated/dpl-cms/graphql"
 import { generalGoDateFormat } from "@/lib/helpers/helper.dates"
 
 export type TArticlePageLayoutProps = {
-  goArticleImage?: Maybe<MediaImage>
+  goArticleImage?: MediaImage | null
   publicationDate: { timestamp: string }
 } & NodeGoArticle
 

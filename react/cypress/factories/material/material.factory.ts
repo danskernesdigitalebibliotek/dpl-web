@@ -16,7 +16,8 @@ export const materialFactory = Factory.define<GetMaterialQuery>(() => ({
     workId: "work-of:870970-basis:52557240",
     titles: {
       full: ["De syv søstre : Maias historie"],
-      original: ["The seven sisters"]
+      original: ["The seven sisters"],
+      titlePlusLanguage: null
     },
     abstract: [
       "Pa Salt dør og hans seks adoptivdøtre står tilbage med muligheden for at finde deres ophav."
@@ -81,6 +82,7 @@ export const materialFactory = Factory.define<GetMaterialQuery>(() => ({
     series: [
       {
         title: "De syv søstre-serien",
+        seriesId: null,
         isPopular: true,
         numberInSeries: "Del 1",
         readThisFirst: true,

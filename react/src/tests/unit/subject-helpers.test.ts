@@ -7,15 +7,8 @@ import { Work } from "../../core/utils/types/entities";
 import { Pid } from "../../core/utils/types/ids";
 
 const workSubjects: Work["subjects"] = {
-  dbcVerified: [
-    { display: "familien", __typename: "SubjectText" },
-    { display: "identitet", __typename: "SubjectText" }
-  ],
-  all: [
-    { display: "familien", __typename: "SubjectText" },
-    { display: "identitet", __typename: "SubjectText" },
-    { display: "arv", __typename: "SubjectText" }
-  ]
+  dbcVerified: [{ display: "familien" }, { display: "identitet" }],
+  all: [{ display: "familien" }, { display: "identitet" }, { display: "arv" }]
 };
 
 const manifestations = [

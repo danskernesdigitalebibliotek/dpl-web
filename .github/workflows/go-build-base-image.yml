@@ -60,6 +60,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             DPL_VERSION=${{ steps.meta.outputs.version }}
+            BROWSER_SOURCE_MAPS=${{ github.ref_type != 'tag' }}
           # A BuildKit secret, not a build argument: this Dockerfile has a
           # single stage and that stage is what gets published, so a build
           # argument would be readable from `docker history`.

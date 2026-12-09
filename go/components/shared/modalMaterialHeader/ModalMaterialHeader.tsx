@@ -2,7 +2,7 @@ import Link from "next/link"
 import React from "react"
 
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
-import type { Cover } from "@/lib/graphql/generated/fbi/graphql"
+import type { CoverImagesFragment as Cover } from "@/lib/graphql/generated/fbi/graphql"
 import type { MaterialTypeIconNamesType } from "@/lib/types/icons"
 
 type ModalMaterialHeaderProps = {

@@ -18,13 +18,14 @@ const meta = {
         height: 600,
         size: 0,
         width: 800,
+        mime: null,
+        title: null,
       },
     },
     goLinkParagraph: {
       link: {
         title: "Læs mere",
         url: "/",
-        internal: false,
       },
       ariaLabel: "Adrians bogklub 2.0",
       targetBlank: false,

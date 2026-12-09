@@ -6,7 +6,7 @@ import React, { Suspense } from "react"
 import RedirectNotFoundOrRenderPage from "@/components/global/dplCmsPage/RedirectNotFoundOrRenderPage"
 import CategoryPageLayout from "@/components/pages/categoryPageLayout/CategoryPageLayout"
 import PageLoading from "@/components/shared/pageLoading/PageLoading"
-import { NodeGoCategory } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { NodeGoCategoryFragment as NodeGoCategory } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { getEntityFromPageData, loadPageData } from "@/lib/helpers/dpl-cms-content"
 import { setPageMetadata } from "@/lib/helpers/helper.metadata"
 
