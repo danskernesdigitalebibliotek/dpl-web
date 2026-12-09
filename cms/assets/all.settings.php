@@ -227,7 +227,6 @@ if (getenv('LAGOON')) {
     $settings['cache']['bins']['graphql_ast'] = 'cache.backend.database';
     $settings['cache']['bins']['graphql_results'] = 'cache.backend.database';
     $settings['cache']['bins']['graphql_definitions'] = 'cache.backend.database';
-    $settings['cache']['bins']['graphql_results'] = 'cache.backend.database';
     $settings['cache']['bins']['graphql_compose_definitions'] = 'cache.backend.database';
 
     // The default example configuration that ships with the module works fine.
