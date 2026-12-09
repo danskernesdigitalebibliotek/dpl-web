@@ -457,6 +457,42 @@ export const getBestMaterialTypeForWork = (work: Work) => {
     .materialTypes[0].materialTypeSpecific.display;
 };
 
+export type MaterialTypeSelection = {
+  materialType: string;
+  manifestations: Manifestation[];
+};
+
+/**
+ * Resolves which manifestations the material page shows, from the work and
+ * the selection requested in the URL. Falls back to the work's best material
+ * type when the requested type is missing or not present in the work, and
+ * returns null when no manifestation has that type as its first type.
+ */
+export const resolveMaterialTypeSelection = (
+  work: Work,
+  requestedMaterialType: string | null
+): MaterialTypeSelection | null => {
+  const manifestationsByMaterialType = divideManifestationsByMaterialType(
+    work.manifestations.all
+  );
+  const isRequestedMaterialTypeInWork =
+    requestedMaterialType !== null &&
+    manifestationsByMaterialType[requestedMaterialType]?.length > 0;
+  const materialType = isRequestedMaterialTypeInWork
+    ? requestedMaterialType
+    : getBestMaterialTypeForWork(work);
+  // The best type can come from any of a manifestation's types, while the
+  // grouping only uses the first one, so it can name a type with no group.
+  const manifestations: Manifestation[] | undefined =
+    manifestationsByMaterialType[materialType];
+
+  if (!manifestations) {
+    return null;
+  }
+
+  return { materialType, manifestations };
+};
+
 export const reservationModalId = (faustIds: FaustId[]) => {
   return constructModalId("reservation-modal", faustIds.sort());
 };
@@ -691,6 +727,65 @@ if (import.meta.vitest) {
         divideManifestationsByMaterialType(manifestations);
 
       expect(dividedManifestations).toMatchSnapshot();
+    });
+  });
+
+  describe("resolveMaterialTypeSelection", () => {
+    const createManifestation = (pid: string, materialType: string) =>
+      ({
+        pid,
+        materialTypes: [{ materialTypeSpecific: { display: materialType } }]
+      }) as unknown as Manifestation;
+
+    const book = createManifestation("book-1", "bog");
+    const ebook = createManifestation("ebook-1", "e-bog");
+    const secondEbook = createManifestation("ebook-2", "e-bog");
+    const work = {
+      manifestations: {
+        all: [book, ebook, secondEbook],
+        bestRepresentation: book
+      }
+    } as unknown as Work;
+
+    it("selects every manifestation of the requested material type", () => {
+      expect(resolveMaterialTypeSelection(work, "e-bog")).toEqual({
+        materialType: "e-bog",
+        manifestations: [ebook, secondEbook]
+      });
+    });
+
+    it("falls back to the best material type when no type is requested", () => {
+      expect(resolveMaterialTypeSelection(work, null)).toEqual({
+        materialType: "bog",
+        manifestations: [book]
+      });
+    });
+
+    it("falls back to the best material type when the requested type is not in the work", () => {
+      expect(resolveMaterialTypeSelection(work, "lydbog (cd)")).toEqual({
+        materialType: "bog",
+        manifestations: [book]
+      });
+    });
+
+    it("returns null when the best material type has no manifestations of its own", () => {
+      const audioBookWithBookType = {
+        pid: "audiobook-1",
+        materialTypes: [
+          { materialTypeSpecific: { display: "lydbog (cd)" } },
+          { materialTypeSpecific: { display: "bog" } }
+        ]
+      } as unknown as Manifestation;
+      const workWithoutBookGroup = {
+        manifestations: {
+          all: [audioBookWithBookType],
+          bestRepresentation: audioBookWithBookType
+        }
+      } as unknown as Work;
+
+      expect(
+        resolveMaterialTypeSelection(workWithoutBookGroup, null)
+      ).toBeNull();
     });
   });
 

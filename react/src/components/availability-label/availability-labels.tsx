@@ -1,13 +1,9 @@
 import React from "react";
 import {
   getAllFaustIds,
-  getMaterialType,
   getMaterialTypes
 } from "../../core/utils/helpers/general";
-import {
-  constructMaterialUrl,
-  setQueryParametersInUrl
-} from "../../core/utils/helpers/url";
+import { constructMaterialUrl } from "../../core/utils/helpers/url";
 import { WorkId } from "../../core/utils/types/ids";
 import { useUrls } from "../../core/utils/url";
 import { AvailabilityLabel } from "./availability-label";
@@ -18,15 +14,15 @@ import { getPublizonManifestation } from "../../core/utils/helpers/digital-loana
 export interface AvailabilityLabelsProps {
   manifestations: Manifestation[];
   workId: WorkId;
-  selectedManifestations?: Manifestation[];
-  setSelectedManifestations?: (manifestations: Manifestation[]) => void;
+  selectedMaterialType?: string;
+  onSelectMaterialType?: (materialType: string) => void;
   cursorPointer?: boolean;
 }
 export const AvailabilityLabels: React.FC<AvailabilityLabelsProps> = ({
   manifestations,
   workId,
-  selectedManifestations,
-  setSelectedManifestations,
+  selectedMaterialType,
+  onSelectMaterialType,
   cursorPointer = false
 }) => {
   const u = useUrls();
@@ -63,18 +59,10 @@ export const AvailabilityLabels: React.FC<AvailabilityLabelsProps> = ({
             faustIds={faustIds}
             manifestText={materialType}
             accessTypes={accessTypesCodes}
-            selected={
-              selectedManifestations &&
-              materialType === getMaterialType(selectedManifestations)
-            }
+            selected={materialType === selectedMaterialType}
             handleSelectManifestation={
-              setSelectedManifestations
-                ? () => {
-                    setSelectedManifestations(manifestationsOfMaterialType);
-                    setQueryParametersInUrl({
-                      type: materialType
-                    });
-                  }
+              onSelectMaterialType
+                ? () => onSelectMaterialType(materialType)
                 : undefined
             }
             identifier={identifier}
