@@ -6,6 +6,7 @@ import {
   ManifestationSearchPageTeaserFragment,
   ManifestationWorkPageFragment,
 } from "@/lib/graphql/generated/fbi/graphql"
+import { sortManifestationsNewestFirst } from "@/lib/helpers/helper.manifestation"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 import { MaterialTypeIconNamesType } from "@/lib/types/icons"
 
@@ -315,19 +316,6 @@ export const getManifestationMaterialTypeIcon = (
   const materialType = getManifestationMaterialType(manifestation)
   return getIconNameFromMaterialType(materialType.code)
 }
-
-// Sorts a copy by publication year, newest first. Manifestations without a
-// year go last.
-export const sortManifestationsNewestFirst = <
-  TManifestation extends Pick<ManifestationWorkPageFragment, "edition">,
->(
-  manifestations: TManifestation[]
-): TManifestation[] =>
-  [...manifestations].sort(
-    (a, b) =>
-      (b.edition?.publicationYear?.year ?? -Infinity) -
-      (a.edition?.publicationYear?.year ?? -Infinity)
-  )
 
 //Find the editions for the selected type and sort them by publication year, newest first
 export const getEditionsForMaterialType = <

@@ -20,3 +20,16 @@ export const findManifestationByPid = (
 export const getManifestationTitle = (
   manifestation: Pick<ManifestationWorkPageFragment, "titles"> | undefined
 ): string | undefined => manifestation?.titles?.main[0] ?? manifestation?.titles?.full[0]
+
+// Sorts a copy by publication year, newest first. Manifestations without a
+// year go last.
+export const sortManifestationsNewestFirst = <
+  TManifestation extends Pick<ManifestationWorkPageFragment, "edition">,
+>(
+  manifestations: TManifestation[]
+): TManifestation[] =>
+  [...manifestations].sort(
+    (a, b) =>
+      (b.edition?.publicationYear?.year ?? -Infinity) -
+      (a.edition?.publicationYear?.year ?? -Infinity)
+  )

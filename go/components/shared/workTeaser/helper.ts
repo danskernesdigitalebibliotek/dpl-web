@@ -4,9 +4,9 @@ import {
   getEbookManifestationOrFallbackManifestation,
   getEditionsForMaterialType,
   sortManifestationsBySortPriority,
-  sortManifestationsNewestFirst,
 } from "@/components/pages/workPageLayout/helper"
 import { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
+import { sortManifestationsNewestFirst } from "@/lib/helpers/helper.manifestation"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 
 // Picks the material type to link to and the work page url, the same way
