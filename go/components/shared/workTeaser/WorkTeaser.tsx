@@ -1,68 +1,48 @@
-"use client"
-
-import { useInView } from "framer-motion"
 import Link from "next/link"
-import React, { useRef } from "react"
+import React from "react"
 
-import { getManifestationTitle } from "@/components/pages/workPageLayout/helper"
 import WorkCard, { WorkCardEmpty, WorkCardSkeleton } from "@/components/shared/workCard/WorkCard"
-import { getWorkCardMaterialTypes } from "@/components/shared/workCard/helper"
+import { TWorkCardMaterialType } from "@/components/shared/workCard/helper"
 import { cyKeys } from "@/cypress/support/constants"
-import { usePreferredManifestation } from "@/hooks/usePreferredManifestation"
 import {
   ManifestationSearchPageTeaserFragment,
   WorkTeaserSearchPageFragment,
 } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
-import { isManifestationCostFree } from "@/lib/helpers/helper.costFree"
 import { displayCreators } from "@/lib/helpers/helper.creators"
 
 export type TWorkTeaserProps = {
-  workTitle: string
+  title: string
   creators: WorkTeaserSearchPageFragment["creators"]
   url: string
-  manifestations: ManifestationSearchPageTeaserFragment[]
-  linkedManifestations: ManifestationSearchPageTeaserFragment[]
+  cover?: ManifestationSearchPageTeaserFragment["cover"]
+  materialTypes: TWorkCardMaterialType[]
+  // Shows the card skeleton in place of the card, title and creators.
+  isWaiting?: boolean
+  ref?: React.Ref<HTMLDivElement>
   className?: string
   captionClassName?: string
   cardClassName?: string
   isWithTilt?: boolean
 }
 
-// A work card with title and creators below, linking to `url`. Cover and
-// title are the manifestation the work page lands on, except that the teaser
-// does not know which physical editions the kommune can supply. `workTitle`
-// is the work's own, used when no manifestation is linked.
+// A work card with title and creators below, linking to `url`. A work with
+// any cost-free material type is a "BLÅ" title.
 const WorkTeaser = ({
-  workTitle,
+  title,
   creators,
   url,
-  manifestations,
-  linkedManifestations,
+  cover,
+  materialTypes,
+  isWaiting = false,
+  ref,
   className,
   captionClassName,
   cardClassName,
   isWithTilt = true,
 }: TWorkTeaserProps) => {
-  const ref = useRef<HTMLDivElement>(null)
-  // Starts the lookup a little before the teaser scrolls into view.
-  const isInView = useInView(ref, { once: true, margin: "400px" })
-  // The same pick as the work page. Every manifestation is asked about in the
-  // same lookup, so the icons are settled before the teaser shows.
-  const { manifestation, decisions, isWaiting } = usePreferredManifestation(linkedManifestations, {
-    isEnabled: isInView,
-    alsoAskAbout: manifestations,
-  })
-  const materialTypes = getWorkCardMaterialTypes(manifestations, manifestation =>
-    isManifestationCostFree(manifestation, decisions)
-  )
-  const isBlueTitle = materialTypes.some(materialType => materialType.isCostFree)
-
-  const title = (!isWaiting && getManifestationTitle(manifestation)) || workTitle
-  const cover = manifestation?.cover
-
   // The link and its wrapper stay while waiting: the slider holds on to the
-  // slide element, and the wrapper carries the in-view ref.
+  // slide element, and the wrapper carries the ref.
   return (
     <Link
       prefetch={false}
@@ -75,13 +55,13 @@ const WorkTeaser = ({
           <WorkCardSkeleton />
         ) : (
           <>
-            {cover && manifestations.length ? (
+            {cover && materialTypes.length ? (
               <WorkCard
                 className={cardClassName}
                 title={title}
                 covers={cover}
                 materialTypes={materialTypes}
-                isBlueTitle={isBlueTitle}
+                isBlueTitle={materialTypes.some(materialType => materialType.isCostFree)}
                 isWithTilt={isWithTilt}
               />
             ) : (

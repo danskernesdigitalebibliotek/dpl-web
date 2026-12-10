@@ -9,8 +9,7 @@ import { WheelControls, defaultSliderOptions } from "@/components/paragraphs/Mat
 import { Button } from "@/components/shared/button/Button"
 import Icon from "@/components/shared/icon/Icon"
 import { WorkCardSkeleton } from "@/components/shared/workCard/WorkCard"
-import WorkTeaser from "@/components/shared/workTeaser/WorkTeaser"
-import { getWorkTeaserProps } from "@/components/shared/workTeaser/helper"
+import WorkTeaserContainer from "@/components/shared/workTeaser/WorkTeaserContainer"
 import { cyKeys } from "@/cypress/support/constants"
 import {
   ParagraphGoMaterialSliderAutomatic,
@@ -86,25 +85,15 @@ const MaterialSlider = ({ works, title }: MaterialSliderProps) => {
           <div className="my-paragraph-spacing">
             <div ref={sliderRef} className={"keen-slider !overflow-visible"}>
               {works &&
-                works.map(work => {
-                  const { workTitle, creators, url, manifestations, linkedManifestations } =
-                    getWorkTeaserProps(work, {
-                      u_navigatedby_go_mat: 1,
-                    })
-                  return (
-                    <WorkTeaser
-                      key={work.workId}
-                      workTitle={workTitle}
-                      creators={creators}
-                      url={url}
-                      manifestations={manifestations}
-                      linkedManifestations={linkedManifestations}
-                      className="keen-slider__slide outline-accent-foreground
-                        focus:outline-offset-2"
-                      cardClassName="dark:bg-background-overlay"
-                    />
-                  )
-                })}
+                works.map(work => (
+                  <WorkTeaserContainer
+                    key={work.workId}
+                    work={work}
+                    queryParams={{ u_navigatedby_go_mat: 1 }}
+                    className="keen-slider__slide outline-accent-foreground focus:outline-offset-2"
+                    cardClassName="dark:bg-background-overlay"
+                  />
+                ))}
             </div>
           </div>
         </div>

@@ -3,8 +3,7 @@
 import React from "react"
 
 import { WorkCardSkeleton } from "@/components/shared/workCard/WorkCard"
-import WorkTeaser from "@/components/shared/workTeaser/WorkTeaser"
-import { getWorkTeaserProps } from "@/components/shared/workTeaser/helper"
+import WorkTeaserContainer from "@/components/shared/workTeaser/WorkTeaserContainer"
 import { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 
 type SearchResultProps = {
@@ -14,21 +13,11 @@ type SearchResultProps = {
 const SearchResults = ({ works }: SearchResultProps) => {
   return (
     <div className="grid-go gap-x-grid-gap-x gap-y-[calc(var(--grid-gap-x)*2)]">
-      {works.map(work => {
-        const { workTitle, creators, url, manifestations, linkedManifestations } =
-          getWorkTeaserProps(work)
-        return (
-          <div key={work.workId} className="col-span-3 lg:col-span-4">
-            <WorkTeaser
-              workTitle={workTitle}
-              creators={creators}
-              url={url}
-              manifestations={manifestations}
-              linkedManifestations={linkedManifestations}
-            />
-          </div>
-        )
-      })}
+      {works.map(work => (
+        <div key={work.workId} className="col-span-3 lg:col-span-4">
+          <WorkTeaserContainer work={work} />
+        </div>
+      ))}
     </div>
   )
 }
