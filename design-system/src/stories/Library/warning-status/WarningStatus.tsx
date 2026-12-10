@@ -1,6 +1,6 @@
 import { Button } from "../Buttons/button/Button";
 import { Links } from "../links/Links";
-import { ReactComponent as WarningIcon } from "../../../public/icons/basic/icon-warning.svg";
+import { ReactComponent as WarningIcon } from "../../../../public/icons/basic/icon-warning.svg";
 
 export type WarningStatusProps = {
   title?: string;

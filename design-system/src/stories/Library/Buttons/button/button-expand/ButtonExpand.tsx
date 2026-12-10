@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { FC } from "react";
-import { ReactComponent as ExpandMoreIcon } from "../../../../../public/icons/collection/ExpandMore.svg";
+import { ReactComponent as ExpandMoreIcon } from "../../../../../../public/icons/collection/ExpandMore.svg";
 
 export type ButtonExpandProps = {
   showMore: boolean;

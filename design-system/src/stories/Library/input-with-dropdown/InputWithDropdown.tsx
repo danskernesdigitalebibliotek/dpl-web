@@ -1,5 +1,5 @@
 import { Dropdown } from "../dropdown/Dropdown";
-import { ReactComponent as MinusIcon } from "../../../public/icons/collection/MinusButton.svg";
+import { ReactComponent as MinusIcon } from "../../../../public/icons/collection/MinusButton.svg";
 
 export interface InputWithDropdownProps {
   inputPlaceholder: string;
