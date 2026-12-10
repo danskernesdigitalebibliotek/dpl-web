@@ -7,7 +7,7 @@ const MaterialHeaderText = ({ title, author }: MaterialHeaderTextProps) => {
   return (
     <>
       <h1 className="text-header-h1 mb-16">{title}</h1>
-      <p className="text-body-large">
+      <p className="text-body-large material-header__author">
         <span>Af </span>
         {author}
       </p>

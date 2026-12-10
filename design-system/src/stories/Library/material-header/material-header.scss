@@ -84,3 +84,20 @@
     }
   }
 }
+
+.material-header__author {
+  color: $color__text-secondary-gray;
+}
+
+// Closer to what follows, when the edition line comes between the labels and
+// the buttons.
+.material-header__availability-label--compact {
+  margin-bottom: $s-lg;
+}
+
+// Explains the access the button takes, e.g. for an article.
+.material-header__help-text {
+  @include typography($typo__body-copy-m);
+  margin-top: $s-sm;
+  color: $color__text-secondary-gray;
+}

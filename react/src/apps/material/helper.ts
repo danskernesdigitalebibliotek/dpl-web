@@ -3,11 +3,20 @@ import { UseQueryOptions } from "@tanstack/react-query";
 import { ManifestationHoldings } from "../../components/find-on-shelf/types";
 import { ListData } from "../../components/material/MaterialDetailsList";
 import {
+  ArticleAccess,
+  findPreferredArticleAccess,
+  getArticleAccesses,
+  getArticleAccessKey,
   getDefaultArticle,
   isArticle,
   isArticleMaterialType
 } from "../../components/material/article";
 import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
+import { getArticleButtonType } from "../../components/material/material-buttons/online/resolveOnlineButtonType";
+import {
+  MaterialButtonsType,
+  resolveMaterialButtonsType
+} from "../../components/material/material-buttons/resolveMaterialButtonsType";
 import {
   AccessTypeCodeEnum,
   GeneralMaterialTypeCodeEnum,
@@ -463,9 +472,10 @@ export const getBestMaterialTypeForWork = (work: Work) => {
 };
 
 /**
- * What the material page shows: an article, selected on its own, or a
- * material type with all its manifestations. Both carry the type's
- * manifestations, which the rest of the page works on.
+ * What the material page shows: an article, selected on its own with the
+ * access the page offers for it, or a material type with all its
+ * manifestations. Both carry the type's manifestations, which the rest of the
+ * page works on.
  */
 export type MaterialTypeSelection =
   | {
@@ -473,6 +483,8 @@ export type MaterialTypeSelection =
       materialType: string;
       manifestations: Manifestation[];
       article: Manifestation;
+      // Null when the article cannot be accessed online.
+      access: ArticleAccess | null;
     }
   | {
       kind: "material-type";
@@ -480,16 +492,45 @@ export type MaterialTypeSelection =
       manifestations: Manifestation[];
     };
 
+const isPreferredAccess = (article: Manifestation, access: ArticleAccess) => {
+  const preferredAccess = findPreferredArticleAccess(article);
+
+  return (
+    preferredAccess !== null &&
+    getArticleAccessKey(preferredAccess) === getArticleAccessKey(access)
+  );
+};
+
 /**
- * The request that names a selection: an article by its manifestation id, any
- * other material type by its type.
+ * The request that names an article by its manifestation id, and its access
+ * when it is not the article's preferred one.
+ */
+export const getArticleRequest = (
+  article: Manifestation,
+  access: ArticleAccess | null
+): RequestedMaterialSelection => ({
+  materialType: null,
+  manifestationId: article.pid,
+  access:
+    access && !isPreferredAccess(article, access)
+      ? getArticleAccessKey(access)
+      : null
+});
+
+/**
+ * The request that names a selection: an article by its manifestation id and
+ * access, any other material type by its type.
  */
 export const getSelectionRequest = (
   selection: MaterialTypeSelection
 ): RequestedMaterialSelection =>
   selection.kind === "article"
-    ? { materialType: null, manifestationId: selection.article.pid }
-    : { materialType: selection.materialType, manifestationId: null };
+    ? getArticleRequest(selection.article, selection.access)
+    : {
+        materialType: selection.materialType,
+        manifestationId: null,
+        access: null
+      };
 
 /**
  * The manifestations the page's buttons and details act on: the selected
@@ -498,9 +539,27 @@ export const getSelectionRequest = (
 export const getActionManifestations = (selection: MaterialTypeSelection) =>
   selection.kind === "article" ? [selection.article] : selection.manifestations;
 
+/**
+ * The page's buttons: an article's follow its access, a material type's
+ * follow all of its manifestations.
+ */
+export const resolveSelectionButtonsType = (
+  selection: MaterialTypeSelection
+): MaterialButtonsType | null => {
+  if (selection.kind === "material-type") {
+    return resolveMaterialButtonsType(selection.manifestations);
+  }
+
+  return selection.access
+    ? { type: "online", online: getArticleButtonType(selection.access) }
+    : null;
+};
+
 export type RequestedMaterialSelection = {
   materialType: string | null;
   manifestationId: string | null;
+  // An article's access by its key, e.g. "external-link:doi.org".
+  access: string | null;
 };
 
 /**
@@ -524,6 +583,22 @@ const findRequestedArticle = (work: Work, manifestationId: string | null) => {
 };
 
 /**
+ * The requested access when the article has it, matched by its whole key.
+ * Anything else falls back to the article's preferred access.
+ */
+const resolveArticleAccess = (
+  article: Manifestation,
+  requestedAccessKey: string | null
+) => {
+  const accesses = getArticleAccesses(article);
+  const requestedAccess = accesses.find(
+    (access) => getArticleAccessKey(access) === requestedAccessKey
+  );
+
+  return requestedAccess ?? first(accesses) ?? null;
+};
+
+/**
  * Resolves which manifestations the material page shows, from the work and
  * the selection requested in the URL. A requested article decides the
  * material type. Otherwise it falls back to the work's best material type
@@ -535,7 +610,8 @@ export const resolveMaterialTypeSelection = (
   work: Work,
   {
     materialType: requestedMaterialType,
-    manifestationId: requestedManifestationId
+    manifestationId: requestedManifestationId,
+    access: requestedAccessKey
   }: RequestedMaterialSelection
 ): MaterialTypeSelection | null => {
   const manifestationsByMaterialType = divideManifestationsByMaterialType(
@@ -565,7 +641,13 @@ export const resolveMaterialTypeSelection = (
     : null;
 
   return article
-    ? { kind: "article", materialType, manifestations, article }
+    ? {
+        kind: "article",
+        materialType,
+        manifestations,
+        article,
+        access: resolveArticleAccess(article, requestedAccessKey)
+      }
     : { kind: "material-type", materialType, manifestations };
 };
 
@@ -822,13 +904,18 @@ if (import.meta.vitest) {
         bestRepresentation: book
       }
     } as unknown as Work;
-    const noRequest = { materialType: null, manifestationId: null };
+    const noRequest = {
+      materialType: null,
+      manifestationId: null,
+      access: null
+    };
 
     it("selects every manifestation of the requested material type", () => {
       expect(
         resolveMaterialTypeSelection(work, {
           materialType: "e-bog",
-          manifestationId: null
+          manifestationId: null,
+          access: null
         })
       ).toEqual({
         kind: "material-type",
@@ -849,7 +936,8 @@ if (import.meta.vitest) {
       expect(
         resolveMaterialTypeSelection(work, {
           materialType: "lydbog (cd)",
-          manifestationId: null
+          manifestationId: null,
+          access: null
         })
       ).toEqual({
         kind: "material-type",
@@ -862,7 +950,8 @@ if (import.meta.vitest) {
       expect(
         resolveMaterialTypeSelection(work, {
           materialType: "e-bog",
-          manifestationId: "book-1"
+          manifestationId: "book-1",
+          access: null
         })
       ).toEqual({
         kind: "material-type",
@@ -938,13 +1027,15 @@ if (import.meta.vitest) {
         expect(
           resolveMaterialTypeSelection(articleWork, {
             materialType: "artikel",
-            manifestationId: "review-2015"
+            manifestationId: "review-2015",
+            access: null
           })
         ).toEqual({
           kind: "article",
           materialType: "anmeldelse (online)",
           manifestations: [onlineReview],
-          article: onlineReview
+          article: onlineReview,
+          access: { kind: "external-link", accessUrl: workingLink }
         });
       });
 
@@ -952,13 +1043,15 @@ if (import.meta.vitest) {
         expect(
           resolveMaterialTypeSelection(articleWork, {
             materialType: "artikel",
-            manifestationId: null
+            manifestationId: null,
+            access: null
           })
         ).toEqual({
           kind: "article",
           materialType: "artikel",
           manifestations: [onlineArticle, retrieverArticle],
-          article: retrieverArticle
+          article: retrieverArticle,
+          access: { kind: "retriever" }
         });
       });
 
@@ -966,9 +1059,66 @@ if (import.meta.vitest) {
         expect(
           resolveMaterialTypeSelection(articleWork, {
             materialType: null,
-            manifestationId: "unknown-pid"
+            manifestationId: "unknown-pid",
+            access: null
           })
         ).toMatchObject({ kind: "article", article: retrieverArticle });
+      });
+
+      describe("and their access", () => {
+        const otherLink = {
+          __typename: "AccessUrl",
+          status: LinkStatusEnum.Ok,
+          url: "https://doi.org/1"
+        };
+        const twoLinkArticle = createArticle("two-links", "artikel", "2022", [
+          { __typename: "RetrieverService" },
+          workingLink,
+          otherLink
+        ]);
+        const twoLinkWork = {
+          manifestations: {
+            all: [twoLinkArticle],
+            bestRepresentation: twoLinkArticle
+          }
+        } as unknown as Work;
+        const requestAccess = (access: string) =>
+          resolveMaterialTypeSelection(twoLinkWork, {
+            materialType: null,
+            manifestationId: "two-links",
+            access
+          });
+
+        it("selects the requested access when the article has it", () => {
+          expect(requestAccess("external-link:doi.org")).toMatchObject({
+            access: { kind: "external-link", accessUrl: otherLink }
+          });
+        });
+
+        it.each(["external-link:evil.com", "external-link:doi.org.evil.com"])(
+          "falls back to the preferred access for %s",
+          (access) => {
+            expect(requestAccess(access)).toMatchObject({
+              access: { kind: "retriever" }
+            });
+          }
+        );
+
+        it("names a chosen access in the request, but not the preferred one", () => {
+          const chosen = requestAccess("external-link:doi.org");
+          const preferred = requestAccess("retriever");
+
+          expect(chosen && getSelectionRequest(chosen)).toEqual({
+            materialType: null,
+            manifestationId: "two-links",
+            access: "external-link:doi.org"
+          });
+          expect(preferred && getSelectionRequest(preferred)).toEqual({
+            materialType: null,
+            manifestationId: "two-links",
+            access: null
+          });
+        });
       });
     });
   });

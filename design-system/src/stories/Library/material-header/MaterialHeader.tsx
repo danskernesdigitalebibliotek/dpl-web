@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import AvailabilityLabel from "../availability-label/AvailabilityLabel";
 import { ButtonFavourite } from "../Buttons/button-favourite/ButtonFavourite";
 import { Button } from "../Buttons/button/Button";
@@ -5,6 +6,7 @@ import { generateId } from "../horizontal-term-line/HorizontalTermLine";
 import Cover from "../cover/Cover";
 import MaterialHeaderText from "./MaterialHeaderText";
 import MaterialPeriodicalSelect from "./MaterialPeriodicalSelect";
+import ManifestationLine from "../manifestation-line/ManifestationLine";
 
 const listOfAvailabilityLabels = [
   {
@@ -44,6 +46,7 @@ interface MaterialHeaderProps {
   author: string;
   periodical?: boolean;
   ctaText?: string;
+  article?: { year: string; helpText: string };
 }
 
 const MaterialHeader: React.FC<MaterialHeaderProps> = ({
@@ -51,6 +54,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   author,
   periodical,
   ctaText,
+  article,
 }) => {
   return (
     <header className="border-bottom">
@@ -67,9 +71,14 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
         <div className="material-header__content">
           <ButtonFavourite />
           <MaterialHeaderText title={title} author={author} />
-          <div className="material-header__availability-label">
+          <div
+            className={clsx("material-header__availability-label", {
+              "material-header__availability-label--compact": article,
+            })}
+          >
             {listOfAvailabilityLabels}
           </div>
+          {article && <ManifestationLine year={article.year} />}
           {periodical && <MaterialPeriodicalSelect />}
           <div className="material-header__button">
             <Button
@@ -91,6 +100,9 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
               classNames="capitalize-all"
             />
           </div>
+          {article && (
+            <p className="material-header__help-text">{article.helpText}</p>
+          )}
           {ctaText && <p className="mt-16 text-small-caption">{ctaText}</p>}
         </div>
       </div>

@@ -2,7 +2,11 @@ import { first, partition } from "lodash";
 import { AccessTypeCodeEnum } from "../../../../core/dbc-gateway/generated/graphql";
 import { isUrlValid } from "../../../../core/utils/helpers/url";
 import { Manifestation } from "../../../../core/utils/types/entities";
-import { findPreferredArticleAccess, isArticle } from "../../article";
+import {
+  ArticleAccess,
+  findPreferredArticleAccess,
+  isArticle
+} from "../../article";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
@@ -61,27 +65,31 @@ const findActiveAccessUrl = (manifestations: Manifestation[]) => {
 /**
  * Online buttons are only considered if the material has an online access
  * type. This way we avoid showing both physical and online action buttons at
- * once. Articles decide their own access in findPreferredArticleAccess.
+ * once. Articles decide their own access in getArticleAccesses.
  */
 const hasOnlineAccess = (manifestations: Manifestation[]) =>
   hasCorrectAccessType(AccessTypeCodeEnum.Online, manifestations);
 
-const resolveArticleButtonType = (
-  articles: Manifestation[]
-): OnlineButtonType | null => {
-  switch (findPreferredArticleAccess(articles)) {
+/**
+ * The button for one access to an article.
+ */
+export const getArticleButtonType = (
+  access: ArticleAccess
+): OnlineButtonType => {
+  switch (access.kind) {
     case "retriever":
       return { type: "retriever-article" };
-    case "external-link": {
-      const access = findActiveAccessUrl(articles);
-
-      return access ? { type: "external", access } : null;
-    }
+    case "external-link":
+      return { type: "external", access: access.accessUrl };
     case "digital-copy":
       return { type: "digital-article" };
-    default:
-      return null;
   }
+};
+
+const resolveArticleButtonType = (article: Manifestation | undefined) => {
+  const access = article ? findPreferredArticleAccess(article) : null;
+
+  return access ? getArticleButtonType(access) : null;
 };
 
 /**
@@ -91,7 +99,7 @@ export const resolveOnlineButtonType = (
   manifestations: Manifestation[]
 ): OnlineButtonType | null => {
   if (isArticle(manifestations)) {
-    return resolveArticleButtonType(manifestations);
+    return resolveArticleButtonType(first(manifestations));
   }
 
   if (!hasOnlineAccess(manifestations)) {

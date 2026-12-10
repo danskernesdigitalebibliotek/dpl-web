@@ -18,6 +18,7 @@ export interface MaterialPageProps {
   description?: string;
   editionsDisclosureOpen?: boolean;
   contents?: Content[];
+  article?: { year: string; helpText: string };
 }
 
 const MaterialPage: React.FC<MaterialPageProps> = ({
@@ -28,6 +29,7 @@ const MaterialPage: React.FC<MaterialPageProps> = ({
   description,
   editionsDisclosureOpen = false,
   contents,
+  article,
 }) => {
   const amountOfRenders = [1, 2];
   return (
@@ -37,6 +39,7 @@ const MaterialPage: React.FC<MaterialPageProps> = ({
         author={author}
         periodical={periodical}
         ctaText={ctaText}
+        article={article}
       />
       <MaterialDescription description={description} contents={contents} />
       <div className="disclosure-section">

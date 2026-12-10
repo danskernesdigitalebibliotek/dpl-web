@@ -41,6 +41,8 @@ import useAvailabilityData from "../../components/availability-label/useAvailabi
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { useScrollToLocation } from "../../core/utils/UseScrollToLocation";
 import EditionSwitchModal from "../../components/reservation/EditionSwitchModal";
+import { ManifestationPickerModal } from "../../components/material/manifestation-picker/ManifestationPickerModal";
+import { resolveManifestationPicker } from "../../components/material/manifestation-picker/resolveManifestationPicker";
 
 export interface MaterialProps {
   wid: WorkId;
@@ -54,7 +56,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
 
   const { data, isLoading, workType } = useGetWork(wid);
 
-  const { materialTypeSelection, selectMaterialType } =
+  const { materialTypeSelection, selectMaterialType, selectManifestation } =
     useMaterialTypeSelectionFromUrl(data?.work ? (data.work as Work) : null);
 
   const { data: userData } = usePatronData();
@@ -140,6 +142,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
   } = data as { work: Work };
 
   const pid = getWorkPid(work);
+  const manifestationPicker = resolveManifestationPicker(materialTypeSelection);
   const detailsListData = getDetailsListData({
     manifestation: getActionManifestations(materialTypeSelection)[0],
     work,
@@ -153,6 +156,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
           wid={wid}
           work={work}
           selection={materialTypeSelection}
+          manifestationPicker={manifestationPicker}
           onSelectMaterialType={selectMaterialType}
           selectedPeriodical={selectedPeriodical}
           selectPeriodicalHandler={setSelectedPeriodical}
@@ -200,6 +204,16 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
             workId={wid}
             handleReserveFirstAvailable={handleReserveFirstAvailable}
           />
+          {/* Beside the other modals, so selectManifestation reaches it
+              without passing through MaterialHeader. */}
+          {manifestationPicker && (
+            <ManifestationPickerModal
+              picker={manifestationPicker}
+              work={work}
+              selection={materialTypeSelection}
+              onConfirm={selectManifestation}
+            />
+          )}
         </MaterialHeader>
         <MaterialDescription pid={pid} work={work} />
         <div className="disclosure-section">

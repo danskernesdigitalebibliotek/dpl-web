@@ -284,6 +284,39 @@ $typo__small-caption: (
   ),
 );
 
+// "Body Copy - M"
+$typo__body-copy-m: (
+  mobile: (
+    font-family: $font__body,
+    font-style: normal,
+    font-weight: $font__weight--normal,
+    font-size: 16px,
+    line-height: 24px,
+  ),
+);
+
+// "Body Copy - M - Medium"
+$typo__body-copy-m--medium: (
+  mobile: (
+    font-family: $font__body,
+    font-style: normal,
+    font-weight: $font__weight--semi-bold,
+    font-size: 16px,
+    line-height: 24px,
+  ),
+);
+
+// "Form label"
+$typo__form-label: (
+  mobile: (
+    font-family: $font__body,
+    font-style: normal,
+    font-weight: $font__weight--semi-bold,
+    font-size: 12px,
+    line-height: 24px,
+  ),
+);
+
 // "Label"
 $typo__label: (
   mobile: (

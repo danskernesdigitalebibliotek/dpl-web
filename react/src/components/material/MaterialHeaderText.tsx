@@ -33,7 +33,10 @@ const MaterialHeaderText: React.FC<MaterialHeaderTextProps> = ({
         {title}
       </h1>
       {!!creators.length && (
-        <p data-cy="material-header-author-text" className="text-body-large">
+        <p
+          data-cy="material-header-author-text"
+          className="text-body-large material-header__author"
+        >
           <span>{t("materialHeaderAuthorByText")} </span>
           {creators.map((creator, index) => (
             <React.Fragment key={creator.display}>

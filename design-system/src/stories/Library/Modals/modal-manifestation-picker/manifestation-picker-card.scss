@@ -1,0 +1,138 @@
+// Figma's colour for a checked access; it has no token.
+$manifestation-picker-card__checked-color: #f0efea;
+
+.manifestation-picker-card {
+  display: flex;
+  flex-direction: column;
+  gap: $s-md;
+  padding: $s-lg $s-lg $s-md;
+  border: 1px solid $color__global-tertiary-1;
+}
+
+.manifestation-picker-card--selected {
+  border-color: $color__global-black;
+  background-color: $color__global-white;
+}
+
+.manifestation-picker-card__info {
+  display: flex;
+  align-items: flex-start;
+  gap: $s-md + $s-xs;
+}
+
+.manifestation-picker-card__cover {
+  flex-shrink: 0;
+}
+
+.manifestation-picker-card__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.manifestation-picker-card__title {
+  @include typography($typo__body-copy-m--medium);
+}
+
+.manifestation-picker-card__material-type {
+  @include typography($typo__small-caption);
+  color: $color__text-secondary-gray;
+}
+
+.manifestation-picker-card__access {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.manifestation-picker-card__legend {
+  @include typography($typo__form-label);
+  margin-bottom: $s-xs;
+  padding: 0;
+  color: $color__text-secondary-gray;
+}
+
+.manifestation-picker-card__option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: $s-sm;
+  padding: $s-sm $s-sm + $s-xs;
+  cursor: pointer;
+
+  &:has(.manifestation-picker-card__radio:focus-visible) {
+    outline: 2px solid $color__global-black;
+  }
+}
+
+.manifestation-picker-card__option--checked {
+  background-color: $manifestation-picker-card__checked-color;
+}
+
+.manifestation-picker-card__radio {
+  width: $s-lg;
+  height: $s-lg;
+  margin: 0;
+  accent-color: $color__global-black;
+  cursor: pointer;
+}
+
+.manifestation-picker-card__option-label {
+  @include typography($typo__body-copy-m);
+  color: $color__text-secondary-gray;
+}
+
+.manifestation-picker-card__option-help-text {
+  @include typography($typo__small-caption);
+  grid-column: 2;
+  color: $color__text-inactive;
+}
+
+// A single access is shown as text; its radio is only there for keyboards
+// and screen readers.
+.manifestation-picker-card__option--hidden-input {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+
+  .manifestation-picker-card__radio {
+    @include hide-visually;
+  }
+
+  .manifestation-picker-card__option-label {
+    @include typography($typo__body-copy-m--medium);
+    color: $color__text-primary-black;
+  }
+}
+
+.manifestation-picker-card__details-toggle {
+  @include typography($typo__links);
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color__text-primary-black;
+  text-decoration: underline;
+  text-underline-offset: $s-xs;
+  cursor: pointer;
+}
+
+.manifestation-picker-card__details {
+  @include typography($typo__small-caption);
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: $s-sm + $s-xs $s-lg;
+  margin: 0;
+
+  dt {
+    color: $color__text-secondary-gray;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
