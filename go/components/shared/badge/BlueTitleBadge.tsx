@@ -1,46 +1,27 @@
 "use client"
 
-import {
-  isCostFreeLoan,
-  useDigitalLoanDecision,
-} from "@danskernesdigitalebibliotek/dpl-service-layer"
+import { useDigitalLoanDecision } from "@danskernesdigitalebibliotek/dpl-service-layer"
 import React from "react"
 
-import {
-  isPhysicalMaterialType,
-  isPodcastMaterialType,
-} from "@/components/pages/workPageLayout/helper"
 import { Badge } from "@/components/shared/badge/Badge"
-import { ManifestationSearchPageTeaserFragment } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
-import { getPublizonIdentifierFromManifestation } from "@/lib/helpers/ids"
+import {
+  type TCostFreeManifestation,
+  getDigitalMaterialId,
+  isCostFree,
+} from "@/lib/helpers/helper.costFree"
 
-// Both the search teaser and work page manifestation fragments carry these.
-type BlueTitleManifestation = Pick<
-  ManifestationSearchPageTeaserFragment,
-  "identifiers" | "materialTypes"
->
-
-// Whether a manifestation is a cost-free ("BLÅ") title: podcasts always are,
-// the rest is whatever Biblio's loan decision says. That decision is
-// patron-scoped, so a reader without a borrowing session is answered false
-// and the badge stays hidden until they sign in.
+// Whether a manifestation is a cost-free ("BLÅ") title, by isCostFree. The
+// loan decision is patron-scoped, so a reader without a borrowing session is
+// answered false and the badge stays hidden until they sign in.
 export const useIsBlueTitle = (
-  manifestation: BlueTitleManifestation | undefined,
+  manifestation: TCostFreeManifestation | undefined,
   enabled = true
 ): boolean => {
-  const materialId = getPublizonIdentifierFromManifestation(manifestation)
-  const isDigital =
-    !!manifestation &&
-    !isPhysicalMaterialType(manifestation.materialTypes[0]?.materialTypeSpecific.code)
-  const { data: loanDecision } = useDigitalLoanDecision(
-    enabled && isDigital ? (materialId ?? null) : null
-  )
+  const materialId = manifestation && getDigitalMaterialId(manifestation)
+  const { data: loanDecision } = useDigitalLoanDecision(enabled ? (materialId ?? null) : null)
   if (!enabled || !manifestation) return false
-  return Boolean(
-    isCostFreeLoan(loanDecision?.loanProvider) ||
-    isPodcastMaterialType(manifestation.materialTypes[0]?.materialTypeSpecific.code)
-  )
+  return isCostFree(manifestation, loanDecision)
 }
 
 // "BLÅ" badge for cost-free titles. Always takes up its space so layouts

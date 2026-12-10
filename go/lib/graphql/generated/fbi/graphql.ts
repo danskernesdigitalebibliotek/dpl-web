@@ -220,7 +220,7 @@ export type ManifestationSearchPageTeaserFragment = { pid: string, genreAndForm:
   >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
     | { display: string, roles: Array<{ function: { singular: string } }> }
     | { display: string, roles: Array<{ function: { singular: string } }> }
-  > };
+  >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } };
 
 export type ManifestationWorkPageFragment = { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
     | { __typename: 'AccessUrl', origin: string, url: string, loginRequired: boolean }
@@ -278,7 +278,7 @@ export type WorkTeaserSearchPageFragment = { workId: string, manifestations: { a
       >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
         | { display: string, roles: Array<{ function: { singular: string } }> }
         | { display: string, roles: Array<{ function: { singular: string } }> }
-      > }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
+      >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
         | { __typename: 'AccessUrl', origin: string, url: string, loginRequired: boolean }
         | { __typename: 'DigitalArticleService', issn: string }
         | { __typename: 'Ereol', origin: string, url: string, canAlwaysBeLoaned: boolean }
@@ -289,7 +289,7 @@ export type WorkTeaserSearchPageFragment = { workId: string, manifestations: { a
       >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
         | { display: string, roles: Array<{ function: { singular: string } }> }
         | { display: string, roles: Array<{ function: { singular: string } }> }
-      > } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
+      >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
     | { __typename: 'Corporation', display: string }
     | { __typename: 'Person', display: string }
   >, materialTypes: Array<{ materialTypeGeneral: { display: string, code: GeneralMaterialTypeCodeEnum }, materialTypeSpecific: { display: string, code: string } }>, workYear: { display: string } | null };
@@ -358,7 +358,7 @@ export type SearchWithPaginationQuery = { search: { hitcount: number, works: Arr
           >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
             | { display: string, roles: Array<{ function: { singular: string } }> }
             | { display: string, roles: Array<{ function: { singular: string } }> }
-          > }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
+          >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
             | { __typename: 'AccessUrl', origin: string, url: string, loginRequired: boolean }
             | { __typename: 'DigitalArticleService', issn: string }
             | { __typename: 'Ereol', origin: string, url: string, canAlwaysBeLoaned: boolean }
@@ -369,7 +369,7 @@ export type SearchWithPaginationQuery = { search: { hitcount: number, works: Arr
           >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
             | { display: string, roles: Array<{ function: { singular: string } }> }
             | { display: string, roles: Array<{ function: { singular: string } }> }
-          > } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
+          >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
         | { __typename: 'Corporation', display: string }
         | { __typename: 'Person', display: string }
       >, materialTypes: Array<{ materialTypeGeneral: { display: string, code: GeneralMaterialTypeCodeEnum }, materialTypeSpecific: { display: string, code: string } }>, workYear: { display: string } | null }> } };
@@ -403,7 +403,7 @@ export type ComplexSearchForWorkTeaserQuery = { complexSearch: { hitcount: numbe
           >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
             | { display: string, roles: Array<{ function: { singular: string } }> }
             | { display: string, roles: Array<{ function: { singular: string } }> }
-          > }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
+          >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
             | { __typename: 'AccessUrl', origin: string, url: string, loginRequired: boolean }
             | { __typename: 'DigitalArticleService', issn: string }
             | { __typename: 'Ereol', origin: string, url: string, canAlwaysBeLoaned: boolean }
@@ -414,7 +414,7 @@ export type ComplexSearchForWorkTeaserQuery = { complexSearch: { hitcount: numbe
           >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
             | { display: string, roles: Array<{ function: { singular: string } }> }
             | { display: string, roles: Array<{ function: { singular: string } }> }
-          > } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
+          >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
         | { __typename: 'Corporation', display: string }
         | { __typename: 'Person', display: string }
       >, materialTypes: Array<{ materialTypeGeneral: { display: string, code: GeneralMaterialTypeCodeEnum }, materialTypeSpecific: { display: string, code: string } }>, workYear: { display: string } | null }> } };
@@ -435,7 +435,7 @@ export type GetManifestationsByFaustQuery = { manifestations: Array<{ pid: strin
           >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
             | { display: string, roles: Array<{ function: { singular: string } }> }
             | { display: string, roles: Array<{ function: { singular: string } }> }
-          > }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
+          >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
             | { __typename: 'AccessUrl', origin: string, url: string, loginRequired: boolean }
             | { __typename: 'DigitalArticleService', issn: string }
             | { __typename: 'Ereol', origin: string, url: string, canAlwaysBeLoaned: boolean }
@@ -446,7 +446,7 @@ export type GetManifestationsByFaustQuery = { manifestations: Array<{ pid: strin
           >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<
             | { display: string, roles: Array<{ function: { singular: string } }> }
             | { display: string, roles: Array<{ function: { singular: string } }> }
-          > } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
+          >, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
         | { __typename: 'Corporation', display: string }
         | { __typename: 'Person', display: string }
       >, materialTypes: Array<{ materialTypeGeneral: { display: string, code: GeneralMaterialTypeCodeEnum }, materialTypeSpecific: { display: string, code: string } }>, workYear: { display: string } | null } } | null> };
@@ -742,6 +742,15 @@ export const ManifestationDetailsFragmentDoc = new TypedDocumentString(`
   contributorsFromDescription
 }
     `, {"fragmentName":"ManifestationDetails"});
+export const ManifestationTitlesFragmentDoc = new TypedDocumentString(`
+    fragment ManifestationTitles on Manifestation {
+  titles {
+    identifyingAddition
+    full
+    main
+  }
+}
+    `, {"fragmentName":"ManifestationTitles"});
 export const ManifestationSearchPageTeaserFragmentDoc = new TypedDocumentString(`
     fragment ManifestationSearchPageTeaser on Manifestation {
   ...ManifestationAccess
@@ -749,6 +758,7 @@ export const ManifestationSearchPageTeaserFragmentDoc = new TypedDocumentString(
   ...ManifestationIdentifiers
   ...ManifestationCover
   ...ManifestationDetails
+  ...ManifestationTitles
 }
     fragment ManifestationCover on Manifestation {
   pid
@@ -812,6 +822,13 @@ fragment ManifestationAccess on Manifestation {
     ... on DigitalArticleService {
       issn
     }
+  }
+}
+fragment ManifestationTitles on Manifestation {
+  titles {
+    identifyingAddition
+    full
+    main
   }
 }
 fragment ManifestationDetails on Manifestation {
@@ -934,6 +951,13 @@ fragment ManifestationAccess on Manifestation {
     }
   }
 }
+fragment ManifestationTitles on Manifestation {
+  titles {
+    identifyingAddition
+    full
+    main
+  }
+}
 fragment ManifestationDetails on Manifestation {
   physicalDescription {
     summaryFull
@@ -980,6 +1004,7 @@ fragment ManifestationSearchPageTeaser on Manifestation {
   ...ManifestationIdentifiers
   ...ManifestationCover
   ...ManifestationDetails
+  ...ManifestationTitles
 }
 fragment WorkMaterialTypes on Work {
   materialTypes {
@@ -1015,15 +1040,6 @@ export const WorkDescriptionFragmentDoc = new TypedDocumentString(`
   abstract
 }
     `, {"fragmentName":"WorkDescription"});
-export const ManifestationTitlesFragmentDoc = new TypedDocumentString(`
-    fragment ManifestationTitles on Manifestation {
-  titles {
-    identifyingAddition
-    full
-    main
-  }
-}
-    `, {"fragmentName":"ManifestationTitles"});
 export const ManifestationLanguagesFragmentDoc = new TypedDocumentString(`
     fragment ManifestationLanguages on Manifestation {
   languages {
@@ -1465,6 +1481,13 @@ fragment ManifestationAccess on Manifestation {
     }
   }
 }
+fragment ManifestationTitles on Manifestation {
+  titles {
+    identifyingAddition
+    full
+    main
+  }
+}
 fragment ManifestationDetails on Manifestation {
   physicalDescription {
     summaryFull
@@ -1511,6 +1534,7 @@ fragment ManifestationSearchPageTeaser on Manifestation {
   ...ManifestationIdentifiers
   ...ManifestationCover
   ...ManifestationDetails
+  ...ManifestationTitles
 }
 fragment WorkMaterialTypes on Work {
   materialTypes {
@@ -1725,6 +1749,13 @@ fragment ManifestationAccess on Manifestation {
     }
   }
 }
+fragment ManifestationTitles on Manifestation {
+  titles {
+    identifyingAddition
+    full
+    main
+  }
+}
 fragment ManifestationDetails on Manifestation {
   physicalDescription {
     summaryFull
@@ -1771,6 +1802,7 @@ fragment ManifestationSearchPageTeaser on Manifestation {
   ...ManifestationIdentifiers
   ...ManifestationCover
   ...ManifestationDetails
+  ...ManifestationTitles
 }
 fragment WorkMaterialTypes on Work {
   materialTypes {
@@ -1934,6 +1966,13 @@ fragment ManifestationAccess on Manifestation {
     }
   }
 }
+fragment ManifestationTitles on Manifestation {
+  titles {
+    identifyingAddition
+    full
+    main
+  }
+}
 fragment ManifestationDetails on Manifestation {
   physicalDescription {
     summaryFull
@@ -1980,6 +2019,7 @@ fragment ManifestationSearchPageTeaser on Manifestation {
   ...ManifestationIdentifiers
   ...ManifestationCover
   ...ManifestationDetails
+  ...ManifestationTitles
 }
 fragment WorkMaterialTypes on Work {
   materialTypes {

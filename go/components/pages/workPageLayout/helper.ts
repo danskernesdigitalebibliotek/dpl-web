@@ -6,6 +6,7 @@ import {
   ManifestationSearchPageTeaserFragment,
   ManifestationWorkPageFragment,
 } from "@/lib/graphql/generated/fbi/graphql"
+import { sortManifestationsNewestFirst } from "@/lib/helpers/helper.manifestation"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 import { MaterialTypeIconNamesType } from "@/lib/types/icons"
 
@@ -184,8 +185,8 @@ export const isEbookMaterialType = (code: string): boolean => ebookMaterialTypeC
 
 export const isAudioMaterialType = (code: string): boolean => audioMaterialTypeCodes.includes(code)
 
-export const isPodcastMaterialType = (code: string): boolean =>
-  podcastMaterialTypeCodes.includes(code)
+export const isPodcastMaterialType = (code: string | undefined): boolean =>
+  !!code && podcastMaterialTypeCodes.includes(code)
 
 // Everything the digital providers answer for: the counterpart to
 // isPhysicalMaterialType, which FBS answers for.
@@ -317,23 +318,21 @@ export const getManifestationMaterialTypeIcon = (
 }
 
 //Find the editions for the selected type and sort them by publication year, newest first
-export const getEditionsForMaterialType = (
-  manifestations: ManifestationWorkPageFragment[],
+export const getEditionsForMaterialType = <
+  TManifestation extends ManifestationWorkPageFragment | ManifestationSearchPageTeaserFragment,
+>(
+  manifestations: TManifestation[],
   materialTypeCode: string
-): ManifestationWorkPageFragment[] => {
+): TManifestation[] => {
   const selectedLabel = translateMaterialTypesStringForRender(materialTypeCode)
 
-  return (filterMaterialTypes(manifestations) as ManifestationWorkPageFragment[])
-    .filter(manifestation =>
+  return sortManifestationsNewestFirst(
+    (filterMaterialTypes(manifestations) as TManifestation[]).filter(manifestation =>
       manifestation.materialTypes.some(
         materialType =>
           translateMaterialTypesStringForRender(materialType.materialTypeSpecific.code) ===
           selectedLabel
       )
     )
-    .sort(
-      (a, b) =>
-        (b.edition?.publicationYear?.year ?? -Infinity) -
-        (a.edition?.publicationYear?.year ?? -Infinity)
-    )
+  )
 }
