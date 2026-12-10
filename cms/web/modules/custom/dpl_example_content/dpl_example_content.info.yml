@@ -31,6 +31,8 @@ default_content:
     - 4ead3326-3b15-447e-851e-a30a49f8a77a
     # Navigation grids with and without teaser images.
     - 95e23ae7-bd28-4f6e-91d0-00ebc9239485
+    # Content teasers, horizontal and vertical, with and without teaser text.
+    - 7c1e4f2a-3b8d-4e6f-9a2c-5d0b8e1f6a34
     # Breadcrumb children for the example page above.
     - 3cf9181f-3102-4e3d-bb55-549754b6a2cc
     - c34d8793-1b81-44ab-bd25-3202202a1d7c
