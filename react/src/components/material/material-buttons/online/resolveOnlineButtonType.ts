@@ -1,27 +1,18 @@
 import { first, partition } from "lodash";
-import {
-  AccessTypeCodeEnum,
-  LinkStatusEnum
-} from "../../../../core/dbc-gateway/generated/graphql";
+import { AccessTypeCodeEnum } from "../../../../core/dbc-gateway/generated/graphql";
 import { isUrlValid } from "../../../../core/utils/helpers/url";
 import { Manifestation } from "../../../../core/utils/types/entities";
-import { ManifestationMaterialType } from "../../../../core/utils/types/material-type";
+import { findPreferredArticleAccess, isArticle } from "../../article";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
-  hasCorrectMaterialType,
-  isArticle
+  isActiveAccessUrl,
+  ManifestationAccessUrl
 } from "../helper";
 import {
   DigitalLoanableManifestation,
   getDigitalLoanableManifestation
 } from "../../../../core/utils/helpers/digital-loanable-manifestation";
-
-type ManifestationAccess = Manifestation["access"][number];
-type ManifestationAccessUrl = Extract<
-  ManifestationAccess,
-  { __typename: "AccessUrl" }
->;
 
 /**
  * The online button a set of manifestations resolves to.
@@ -40,11 +31,6 @@ export type OnlineButtonType =
   | { type: "external"; access: ManifestationAccessUrl }
   | { type: "digital-article" }
   | { type: "retriever-article" };
-
-const isActiveAccessUrl = (
-  access: ManifestationAccess
-): access is ManifestationAccessUrl =>
-  access.__typename === "AccessUrl" && access.status === LinkStatusEnum.Ok;
 
 /**
  * Picks the access url to link to, preferring DBC Webarkiv over other origins.
@@ -73,14 +59,30 @@ const findActiveAccessUrl = (manifestations: Manifestation[]) => {
 };
 
 /**
- * Online buttons are only considered if the material has an online access type,
- * or it has a DigitalArticleService access and is an article. This way we avoid
- * showing both physical and online action buttons at once.
+ * Online buttons are only considered if the material has an online access
+ * type. This way we avoid showing both physical and online action buttons at
+ * once. Articles decide their own access in findPreferredArticleAccess.
  */
 const hasOnlineAccess = (manifestations: Manifestation[]) =>
-  hasCorrectAccessType(AccessTypeCodeEnum.Online, manifestations) ||
-  (hasCorrectAccess("DigitalArticleService", manifestations) &&
-    isArticle(manifestations));
+  hasCorrectAccessType(AccessTypeCodeEnum.Online, manifestations);
+
+const resolveArticleButtonType = (
+  articles: Manifestation[]
+): OnlineButtonType | null => {
+  switch (findPreferredArticleAccess(articles)) {
+    case "retriever":
+      return { type: "retriever-article" };
+    case "external-link": {
+      const access = findActiveAccessUrl(articles);
+
+      return access ? { type: "external", access } : null;
+    }
+    case "digital-copy":
+      return { type: "digital-article" };
+    default:
+      return null;
+  }
+};
 
 /**
  * Decides which online button, if any, the given manifestations support.
@@ -88,6 +90,10 @@ const hasOnlineAccess = (manifestations: Manifestation[]) =>
 export const resolveOnlineButtonType = (
   manifestations: Manifestation[]
 ): OnlineButtonType | null => {
+  if (isArticle(manifestations)) {
+    return resolveArticleButtonType(manifestations);
+  }
+
   if (!hasOnlineAccess(manifestations)) {
     return null;
   }
@@ -102,13 +108,6 @@ export const resolveOnlineButtonType = (
     const access = findActiveAccessUrl(manifestations);
 
     return access ? { type: "external", access } : null;
-  }
-
-  if (
-    hasCorrectAccess("DigitalArticleService", manifestations) &&
-    hasCorrectMaterialType(ManifestationMaterialType.article, manifestations)
-  ) {
-    return { type: "digital-article" };
   }
 
   if (hasCorrectAccess("RetrieverService", manifestations)) {

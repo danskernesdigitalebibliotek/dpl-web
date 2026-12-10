@@ -1,6 +1,15 @@
 import { Manifestation } from "../../../core/utils/types/entities";
-import articleTypes from "../../../core/utils/types/article-types";
-import { AccessTypeCodeEnum } from "../../../core/dbc-gateway/generated/graphql";
+import {
+  AccessTypeCodeEnum,
+  LinkStatusEnum
+} from "../../../core/dbc-gateway/generated/graphql";
+import { isUrlValid } from "../../../core/utils/helpers/url";
+
+type ManifestationAccess = Manifestation["access"][number];
+export type ManifestationAccessUrl = Extract<
+  ManifestationAccess,
+  { __typename: "AccessUrl" }
+>;
 
 export const hasCorrectAccess = (
   // TODO: This should be an enum or something more precise.
@@ -39,8 +48,15 @@ export const hasCorrectMaterialType = (
   });
 };
 
-export const isArticle = (manifestations: Manifestation[]) => {
-  return articleTypes.some((type) =>
-    hasCorrectMaterialType(type, manifestations)
-  );
-};
+export const isActiveAccessUrl = (
+  access: ManifestationAccess
+): access is ManifestationAccessUrl =>
+  access.__typename === "AccessUrl" && access.status === LinkStatusEnum.Ok;
+
+/**
+ * An active access url that is also a valid url, so it can be linked to.
+ */
+export const isWorkingAccessUrl = (
+  access: ManifestationAccess
+): access is ManifestationAccessUrl =>
+  isActiveAccessUrl(access) && isUrlValid(access.url);

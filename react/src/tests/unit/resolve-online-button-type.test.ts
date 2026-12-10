@@ -134,6 +134,48 @@ describe("resolveOnlineButtonType", () => {
     expect(result).toEqual({ type: "digital-article" });
   });
 
+  it("prefers Retriever over a working link for an article", () => {
+    const result = resolveOnlineButtonType([
+      manifestationWith(
+        [
+          accessUrl(LinkStatusEnum.Ok, "Zetland"),
+          { __typename: "RetrieverService", id: "1" }
+        ],
+        "artikel"
+      )
+    ]);
+
+    expect(result).toEqual({ type: "retriever-article" });
+  });
+
+  it("falls through a broken link to a digital copy for an article", () => {
+    const result = resolveOnlineButtonType([
+      manifestationWith(
+        [
+          accessUrl(LinkStatusEnum.Gone, "Zetland"),
+          { __typename: "DigitalArticleService", issn: "1234-5678" }
+        ],
+        "artikel"
+      )
+    ]);
+
+    expect(result).toEqual({ type: "digital-article" });
+  });
+
+  it("orders a review's access like an article's", () => {
+    const result = resolveOnlineButtonType([
+      manifestationWith(
+        [
+          accessUrl(LinkStatusEnum.Ok, "Zetland"),
+          { __typename: "RetrieverService", id: "1" }
+        ],
+        "anmeldelse (online)"
+      )
+    ]);
+
+    expect(result).toEqual({ type: "retriever-article" });
+  });
+
   it("resolves a retriever article button", () => {
     const result = resolveOnlineButtonType([
       manifestationWith([{ __typename: "RetrieverService", id: "1" }])
