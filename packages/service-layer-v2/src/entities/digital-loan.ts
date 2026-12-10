@@ -178,7 +178,9 @@ export class DigitalLoan {
       materialId,
       materialType: null,
       startDate: "",
-      endDate: required(created.expirationDateUtc, "the created loan's expirationDateUtc"),
+      // Empty when Publizon leaves it out, which the page has always shown
+      // the receipt without.
+      endDate: created.expirationDateUtc ?? "",
       active: true,
       title: "",
       authors: [],

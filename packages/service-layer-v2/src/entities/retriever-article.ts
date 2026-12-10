@@ -52,7 +52,16 @@ export const RetrieverArticle = {
   createFromFbi(fbiResponse: unknown): RetrieverArticle {
     const { error, article } = RetrieverResponseSchema.parse(fbiResponse).retriever
     if (error) return { kind: "error", error }
-    if (!article) return { kind: "error", error: "ARTICLE_NOT_FOUND" }
-    return { kind: "article", ...article }
+    // Neither an error nor an article: an article with nothing in it, which
+    // the page shows as the review's details alone, as it always has.
+    return {
+      kind: "article",
+      headline: null,
+      subHeadline: null,
+      publishingDate: null,
+      sourceName: null,
+      fullTextHtml: null,
+      ...article,
+    }
   },
 }

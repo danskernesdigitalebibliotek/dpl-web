@@ -24,7 +24,8 @@ const isUrl = (url: string) => {
 // zod strips unknown keys, so added FBI fields do not break parsing.
 const ReviewManifestationSchema = z.object({
   pid: PidSchema,
-  recordCreationDate: z.string(),
+  // Optional to the page: the date it shows falls back on it, if there.
+  recordCreationDate: z.string().nullish(),
   creators: list(z.object({ display: z.string() })),
   // Kinds of access a review does not use are dropped, not fatal.
   access: list(z.unknown()).transform(all =>
@@ -92,7 +93,7 @@ type ReviewCommon = {
   /** When the review was published, as FBI words it. */
   readonly date: string | null
   /** When the record was created (an ISO date) - the date to show when `date` is null. */
-  readonly recordCreationDate: string
+  readonly recordCreationDate: string | null
   /** Links to the review, valid urls only. */
   readonly links: readonly ReviewLink[]
 }
@@ -148,7 +149,7 @@ const toReview = (review: FbiReview): Review | null => {
       review.workYear?.display ||
       review.edition?.publicationYear?.display ||
       null,
-    recordCreationDate: review.recordCreationDate,
+    recordCreationDate: review.recordCreationDate ?? null,
     links: review.access.flatMap(access =>
       access.__typename === "AccessUrl" && isUrl(access.url)
         ? [{ url: access.url, origin: access.origin }]

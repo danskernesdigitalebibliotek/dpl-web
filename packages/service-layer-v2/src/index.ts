@@ -169,6 +169,8 @@ export type {
   LoanDecisionStatus,
   LoanRequestResult,
   DigitalLoanQuota,
+  DigitalLoanQuotaCombined,
+  DigitalLoanQuotaSplit,
   DigitalReservationLimits,
   DigitalSample,
   DigitalSampleFormat,

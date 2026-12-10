@@ -27,10 +27,14 @@ describe("RetrieverArticle.createFromFbi", () => {
     ).toEqual({ kind: "error", error: "BORROWER_NOT_LOGGED_IN" })
   })
 
-  it("reads no error and no article as an article not found", () => {
+  it("reads no error and no article as an empty article", () => {
     expect(RetrieverArticle.createFromFbi({ retriever: { error: null, article: null } })).toEqual({
-      kind: "error",
-      error: "ARTICLE_NOT_FOUND",
+      kind: "article",
+      headline: null,
+      subHeadline: null,
+      publishingDate: null,
+      sourceName: null,
+      fullTextHtml: null,
     })
   })
 })
