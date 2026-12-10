@@ -141,7 +141,7 @@ Stories may only load files the Storybook serves itself, such as images in
 `public/images/`. Anything else makes their screenshots depend on another
 server, so the capture blocks it and fails the story with the URLs it
 requested. Exceptions go, each with its reason, in
-`.storybook/external-requests.js`.
+`.storybook/external-requests.mjs`.
 
 Tag a story `skip-ui-tests` to leave it out of the screenshots. Use it only for
 stories that cannot be screenshotted reliably at all: an untagged story with
@@ -245,7 +245,7 @@ Additional addons used for this project:
 - [A11Y](https://storybook.js.org/addons/@storybook/addon-a11y/):
   This addon is used to check the accessibility of the components.
 
-All the addons can be found in `storybook/main.js` directory.
+All the addons can be found in `.storybook/main.mjs`.
 
 ### Important to notice
 
