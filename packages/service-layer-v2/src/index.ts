@@ -23,9 +23,15 @@ export { RESERVATION_FAILURE_REASONS, RENEWAL_FAILURE_REASONS } from "./types"
 
 // Entities — domain classes.
 export { Work } from "./entities/work"
-export type { WorkId } from "./entities/work"
+export type { Adaptation, Catalogue, CodeAndName, WorkId, WorkSeries } from "./entities/work"
 export { WorkRecord } from "./entities/work-record"
-export type { Pid } from "./entities/work-record"
+export type {
+  ContentsEntry,
+  ContentsSection,
+  Language,
+  Pid,
+  RecordAccess,
+} from "./entities/work-record"
 
 // React provider — wraps an app subtree and supplies config to the hooks.
 export { ServiceLayerProvider, useServiceLayerConfig } from "./context/ServiceLayerContext"

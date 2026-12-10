@@ -179,3 +179,44 @@ describe("Work's relations", () => {
     expect(work.reviewPids).toEqual(["870976-anmeld:1"])
   })
 })
+
+describe("Work's editions", () => {
+  const edition = (pid: string, materialType: string, year: number, summary?: string) => ({
+    ...fbiRecord,
+    pid,
+    materialTypes: [{ materialTypeSpecific: { display: materialType } }],
+    edition: { summary, publicationYear: { year } },
+  })
+  const work = Work.createFromFbi({
+    work: {
+      ...fbiWork,
+      manifestations: {
+        all: [
+          edition("870970-basis:1", "lydbog (cd)", 2010),
+          edition("870970-basis:2", "bog", 2001),
+          edition("870970-basis:3", "bog", 2020, "2020 (166. udgave)"),
+          edition("870970-basis:4", "bog", 2020, "2020 (167. udgave)"),
+        ],
+        bestRepresentation: { pid: "870970-basis:1" },
+      },
+    },
+  })!
+
+  it("groups records by material type", () => {
+    expect([...work.recordsByMaterialType.keys()]).toEqual(["lydbog (cd)", "bog"])
+    expect(work.recordsByMaterialType.get("bog")).toHaveLength(3)
+  })
+
+  it("orders editions by type, then newest first, then by edition number", () => {
+    expect(work.editions.map(({ pid }) => pid)).toEqual([
+      "870970-basis:4",
+      "870970-basis:3",
+      "870970-basis:2",
+      "870970-basis:1",
+    ])
+  })
+
+  it("shows the best record's material type first", () => {
+    expect(work.bestMaterialType).toBe("lydbog (cd)")
+  })
+})

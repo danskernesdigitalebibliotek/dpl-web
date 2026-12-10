@@ -310,6 +310,19 @@ export class WorkRecord {
     return this.pid.slice(this.pid.indexOf(":") + 1)
   }
 
+  /**
+   * The edition number in the edition text, which may lead with the year:
+   * "2025 (167. ajourførte udgave)" is 167. Null when it names none.
+   */
+  get editionNumber(): number | null {
+    const match = this.edition?.match(/(\d+)\.\s*(?:\S+\s+)?udgave/i)
+    return match ? Number(match[1]) : null
+  }
+
+  get isBook(): boolean {
+    return this.materialTypes.some(type => type.toLowerCase() === "bog")
+  }
+
   hasAccessType(code: string): boolean {
     return this.accessTypes.includes(code)
   }

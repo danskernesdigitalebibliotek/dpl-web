@@ -214,6 +214,43 @@ export class Work {
     return work ? new Work(work, catalogue) : null
   }
 
+  /** Records by their first material type; records without one are left out. */
+  get recordsByMaterialType(): ReadonlyMap<string, readonly WorkRecord[]> {
+    const byType = new Map<string, WorkRecord[]>()
+    for (const record of this.records) {
+      if (!record.materialType) continue
+      byType.set(record.materialType, [...(byType.get(record.materialType) ?? []), record])
+    }
+    return byType
+  }
+
+  /** The material type to show first: a book if the best record is one, else its own type. */
+  get bestMaterialType(): string {
+    const best = [this.bestRepresentation, this.latest, ...this.records].find(
+      record => record.materialType
+    )
+    if (!best) return ""
+    return best.isBook ? "bog" : best.materialType
+  }
+
+  /**
+   * The editions grouped by material type in alphabetical order, newest
+   * first within a type. Editions from the same year go by edition number.
+   */
+  get editions(): readonly WorkRecord[] {
+    const newestFirst = [...this.records].sort(
+      (a, b) =>
+        (b.publicationYear ?? 0) - (a.publicationYear ?? 0) ||
+        (a.editionNumber !== null && b.editionNumber !== null
+          ? b.editionNumber - a.editionNumber
+          : 0)
+    )
+    const type = (record: WorkRecord) => record.materialType || "unknown"
+    return [...new Set(newestFirst.map(type))]
+      .sort()
+      .flatMap(materialType => newestFirst.filter(record => type(record) === materialType))
+  }
+
   get primaryCreator(): string | null {
     return this.creators[0] ?? null
   }
