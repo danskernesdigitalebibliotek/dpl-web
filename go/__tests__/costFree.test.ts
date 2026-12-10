@@ -3,8 +3,9 @@ import { describe, expect, test } from "vitest"
 
 import { ManifestationWorkPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 import {
-  getLoanDecisionMaterialIds,
+  getDigitalMaterialIds,
   getPreferredManifestation,
+  isCostFree,
   isManifestationCostFree,
 } from "@/lib/helpers/helper.costFree"
 
@@ -18,15 +19,30 @@ const manifestation = (pid: string, code: string, isbn: string) =>
 const blue: LoanDecision = { status: "loanable", loanProvider: "selection" }
 const notBlue: LoanDecision = { status: "loanable", loanProvider: "click" }
 
-describe("getLoanDecisionMaterialIds", () => {
-  test("asks about digital manifestations only", () => {
-    const ids = getLoanDecisionMaterialIds([
+describe("getDigitalMaterialIds", () => {
+  test("gives the ids of digital manifestations only", () => {
+    const ids = getDigitalMaterialIds([
       manifestation("ebook", "EBOOK", "1"),
       manifestation("book", "BOOK", "2"),
       manifestation("audio", "AUDIO_BOOK_ONLINE", "3"),
     ])
 
     expect(ids).toEqual(["1", "3"])
+  })
+})
+
+describe("isCostFree", () => {
+  test("follows the decision for a digital manifestation", () => {
+    expect(isCostFree(manifestation("ebook", "EBOOK", "1"), blue)).toBe(true)
+    expect(isCostFree(manifestation("ebook", "EBOOK", "1"), notBlue)).toBe(false)
+  })
+
+  test("is never true for a physical manifestation, whatever the decision", () => {
+    expect(isCostFree(manifestation("book", "BOOK", "1"), blue)).toBe(false)
+  })
+
+  test("is always true for a podcast", () => {
+    expect(isCostFree(manifestation("podcast", "PODCAST", "1"), undefined)).toBe(true)
   })
 })
 

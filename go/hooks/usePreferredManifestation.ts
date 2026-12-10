@@ -9,7 +9,7 @@ import { useEffect, useState } from "react"
 
 import {
   type TCostFreeManifestation,
-  getLoanDecisionMaterialIds,
+  getDigitalMaterialIds,
   getPreferredManifestation,
 } from "@/lib/helpers/helper.costFree"
 import { useIsServiceLayerSessionResolved } from "@/lib/providers/ServiceLayerProvider"
@@ -45,7 +45,7 @@ export const usePreferredManifestation = <TManifestation extends TCostFreeManife
   const isSessionResolved = useIsServiceLayerSessionResolved()
   const canUseDigitalLoans = useCanUseDigitalLoans()
 
-  const materialIds = getLoanDecisionMaterialIds([...manifestations, ...alsoAskAbout])
+  const materialIds = getDigitalMaterialIds([...manifestations, ...alsoAskAbout])
   const { decisions, isLoading } = useDigitalLoanDecisions(isEnabled ? materialIds : [])
 
   // Without a digital manifestation the pick is the newest whoever is signed

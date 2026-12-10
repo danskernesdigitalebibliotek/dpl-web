@@ -17,29 +17,35 @@ export type TCostFreeManifestation = Pick<
 const getMaterialTypeCode = (manifestation: TCostFreeManifestation) =>
   manifestation.materialTypes[0]?.materialTypeSpecific.code
 
-// The id Biblio's loan decision is asked about. Physical manifestations have none.
-export const getLoanDecisionMaterialId = (
-  manifestation: TCostFreeManifestation
-): string | undefined =>
+// The id a digital manifestation has with the digital providers: its Publizon
+// id, else its ISBN. Physical manifestations have none.
+export const getDigitalMaterialId = (manifestation: TCostFreeManifestation): string | undefined =>
   isDigitalMaterialType(getMaterialTypeCode(manifestation))
     ? getPublizonIdentifierFromManifestation(manifestation)
     : undefined
 
-export const getLoanDecisionMaterialIds = (manifestations: TCostFreeManifestation[]): string[] =>
-  manifestations.map(getLoanDecisionMaterialId).filter((id): id is string => !!id)
+export const getDigitalMaterialIds = (manifestations: TCostFreeManifestation[]): string[] =>
+  manifestations.map(getDigitalMaterialId).filter((id): id is string => !!id)
 
-// Podcasts are always cost-free. Other digital manifestations are cost-free
-// when the loan decision says so. Physical ones never are.
+// Whether a manifestation is cost-free ("BLÅ"), given its loan decision.
+// Podcasts always are. Other digital manifestations are when the decision
+// says so. Physical ones never are.
+export const isCostFree = (
+  manifestation: TCostFreeManifestation,
+  decision: LoanDecision | undefined
+): boolean => {
+  const code = getMaterialTypeCode(manifestation)
+  if (isPodcastMaterialType(code)) return true
+  return isDigitalMaterialType(code) && isCostFreeLoan(decision?.loanProvider)
+}
+
+// As isCostFree, with the decision looked up by the manifestation's id.
 export const isManifestationCostFree = (
   manifestation: TCostFreeManifestation,
   decisions: Record<string, LoanDecision>
 ): boolean => {
-  if (isPodcastMaterialType(getMaterialTypeCode(manifestation))) return true
-
-  const materialId = getLoanDecisionMaterialId(manifestation)
-  if (!materialId) return false
-
-  return isCostFreeLoan(decisions[materialId]?.loanProvider)
+  const materialId = getDigitalMaterialId(manifestation)
+  return isCostFree(manifestation, materialId ? decisions[materialId] : undefined)
 }
 
 // The newest cost-free manifestation, else the newest. Expects newest first.
