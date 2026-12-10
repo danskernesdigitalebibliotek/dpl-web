@@ -18,6 +18,7 @@
   - [ADR 003: Service-layer validation boundary](/architecture/adr-003-service-layer-validation-boundary.md)
   - [ADR 004: Catalogue names digital materials](/architecture/adr-004-catalogue-names-digital-materials.md)
   - [ADR 005: Argos replaces Chromatic](/architecture/adr-005-argos-replaces-chromatic.md)
+  - [ADR 006: Favorites provider](/architecture/adr-006-favorites-provider.md)
 
 - Changelogs
   - [Overview](/changelogs/README.md)
