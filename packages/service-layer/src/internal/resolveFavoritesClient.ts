@@ -9,7 +9,6 @@ export type FavoritesClient = {
   remove: (workId: string) => Promise<void>
 }
 
-// The one place that reads config.favoritesProvider.
 export const resolveFavoritesClient = (config: ServiceLayerConfig): FavoritesClient => {
   switch (config.favoritesProvider ?? "material-list") {
     case "material-list":

@@ -56,7 +56,6 @@ describe("parseAndMapWorksById", () => {
     expect(parseAndMapWorksById(raw, ["work-of:1"])[0]?.title).toBe("Ilddåb")
   })
 
-  // FBI can answer with another work id than the one asked for.
   it("pairs by position when FBI answers with another work id than the one asked for", () => {
     const raw = worksByIdResult([
       {
@@ -70,7 +69,6 @@ describe("parseAndMapWorksById", () => {
     ])
   })
 
-  // The answer is paired with the ids by position.
   it("throws when FBI answers for a different number of ids", () => {
     const raw = worksByIdResult([worksByIdWork("Ilddåb", [])])
 

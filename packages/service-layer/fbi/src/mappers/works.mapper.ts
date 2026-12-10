@@ -2,7 +2,6 @@ import { z } from "zod"
 
 import type { WorksByIdQuery } from "../generated/graphql"
 
-// How the catalogue describes a work.
 export type WorkDetails = {
   title: string
   authors: string[]
