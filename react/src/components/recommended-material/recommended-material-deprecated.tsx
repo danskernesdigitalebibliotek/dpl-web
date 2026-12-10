@@ -29,7 +29,7 @@ export type RecommendedMaterialProps = {
   partOfGrid?: boolean;
 };
 
-const RecommendedMaterialComp: React.FC<RecommendedMaterialProps> = ({
+const RecommendedMaterialCompDeprecated: React.FC<RecommendedMaterialProps> = ({
   wid,
   materialType,
   partOfGrid = false
@@ -122,4 +122,4 @@ const RecommendedMaterialComp: React.FC<RecommendedMaterialProps> = ({
     />
   );
 };
-export default RecommendedMaterialComp;
+export default RecommendedMaterialCompDeprecated;

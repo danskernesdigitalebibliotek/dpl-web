@@ -1,16 +1,17 @@
 import React from "react";
+import {
+  type Work,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import ReservationModal from "../../components/reservation/ReservationModal";
 import FindOnShelfModal from "../../components/find-on-shelf/FindOnShelfModal";
 import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
 import { PatronV5 } from "../../core/fbs/model";
-import { Manifestation, Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../../components/material/periodical/helper";
-import { getManifestationTitle, getWorkTitle } from "./helper";
-import { first } from "lodash";
 
 export interface ReservationFindOnShelfModalsProps {
   patron: PatronV5 | undefined;
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   selectedPeriodical: PeriodicalEdition | null;
   setSelectedPeriodical: React.Dispatch<
     React.SetStateAction<PeriodicalEdition | null>
@@ -20,35 +21,23 @@ export interface ReservationFindOnShelfModalsProps {
 
 const ReservationFindOnShelfModals: React.FC<
   ReservationFindOnShelfModalsProps
-> = ({
-  patron,
-  manifestations,
-  selectedPeriodical,
-  setSelectedPeriodical,
-  work
-}) => {
+> = ({ patron, records, selectedPeriodical, setSelectedPeriodical, work }) => {
   const isUserBlocked = !!(patron && isBlocked(patron));
-  const title =
-    manifestations.length > 1
-      ? getWorkTitle(work)
-      : getManifestationTitle(first(manifestations)!);
-  const authors =
-    manifestations.length > 1 ? work.creators : manifestations[0].creators;
+  const title = records.length > 1 ? work.title : records[0].displayTitle;
+  const authors = records.length > 1 ? work.creators : records[0].creators;
 
   return (
     <>
       {!isAnonymous() && !isUserBlocked && (
         <ReservationModal
-          selectedManifestations={manifestations}
+          selectedRecords={records}
           selectedPeriodical={selectedPeriodical}
           work={work}
-          dataCy={
-            manifestations.length > 1 ? "reservation-modal-parallel" : undefined
-          }
+          dataCy={records.length > 1 ? "reservation-modal-parallel" : undefined}
         />
       )}
       <FindOnShelfModal
-        manifestations={manifestations}
+        records={records}
         workTitle={title}
         authors={authors}
         selectedPeriodical={selectedPeriodical}

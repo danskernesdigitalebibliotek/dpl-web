@@ -3,7 +3,7 @@ import { FC } from "react";
 import { statistics } from "../../../../core/statistics/statistics";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
 import { ButtonSize } from "../../../../core/utils/types/button";
-import { Manifestation } from "../../../../core/utils/types/entities";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { WorkId } from "../../../../core/utils/types/ids";
 import MaterialButtonOnlineDigitalArticle from "./MaterialButtonOnlineDigitalArticle";
 import MaterialButtonOnlineExternal from "./MaterialButtonOnlineExternal";
@@ -16,17 +16,17 @@ import { OnlineButtonType } from "./resolveOnlineButtonType";
 
 export interface MaterialButtonsOnlineProps {
   type: OnlineButtonType;
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   size?: ButtonSize;
   workId: WorkId;
   dataCy?: string;
-  ariaLabelledBy: string;
+  ariaLabelledBy?: string;
   isEditionPicker?: boolean;
 }
 
 const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
   type,
-  manifestations,
+  records,
   size,
   workId,
   dataCy = "material-buttons-online",
@@ -52,7 +52,7 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
         <MaterialButtonsOnlineInternal
           openModal
           size={size}
-          loanableManifestation={type.loanableManifestation}
+          loanableManifestation={type.loanableRecord}
           dataCy={`${dataCy}-internal`}
           workId={workId}
           isEditionPicker={isEditionPicker}
@@ -68,7 +68,7 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
           origin={origin}
           size={size}
           trackOnlineView={trackOnlineView}
-          manifestations={manifestations}
+          records={records}
           dataCy={`${dataCy}-external`}
           ariaLabelledBy={ariaLabelledBy}
         />
@@ -82,7 +82,7 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
 
       return (
         <MaterialButtonOnlineDigitalArticle
-          pid={manifestations[0].pid}
+          pid={records[0].pid}
           size={size}
           dataCy={`${dataCy}-digital-article`}
         />
@@ -96,7 +96,7 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
       return (
         <MaterialButtonOnlineRetrieverArticle
           size={size}
-          manifestations={manifestations}
+          records={records}
           trackOnlineView={trackOnlineView}
           dataCy={`${dataCy}-retriever-article`}
         />

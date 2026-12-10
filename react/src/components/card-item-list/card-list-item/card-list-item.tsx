@@ -2,7 +2,7 @@ import React, { useCallback, useId } from "react";
 import { useText } from "../../../core/utils/text";
 import { WorkId } from "../../../core/utils/types/ids";
 import Arrow from "../../atoms/icons/arrow/arrow";
-import { AvailabilityLabels } from "../../availability-label/availability-labels";
+import { AvailabilityLabelsDeprecated } from "../../availability-label/availability-labels-deprecated";
 import ButtonFavourite from "../../button-favourite/button-favourite";
 import { CoverProps } from "../../cover/cover";
 import Link from "../../atoms/links/Link";
@@ -184,7 +184,7 @@ const CardListItem: React.FC<CardListItemProps> = ({
         data-cy="card-list-item-availability"
       >
         {showItem && (
-          <AvailabilityLabels
+          <AvailabilityLabelsDeprecated
             cursorPointer
             workId={workId}
             manifestations={manifestations}

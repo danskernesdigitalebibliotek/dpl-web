@@ -1,35 +1,33 @@
 import * as React from "react";
-import { AccessTypeCodeEnum } from "../../../core/dbc-gateway/generated/graphql";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import {
-  getAllPids,
-  getMaterialType
-} from "../../../core/utils/helpers/general";
-import { Manifestation } from "../../../core/utils/types/entities";
-import { hasCorrectAccessType } from "../material-buttons/helper";
+  DigitalLoanableRecord,
+  hasAccessType
+} from "../../../core/utils/helpers/record";
+import { getMaterialTypeOfRecords } from "../helper";
 import MaterialAvailabilityTextOnline from "./online/MaterialAvailabilityTextOnline";
 import MaterialAvailabilityTextPhysical from "./physical/MaterialAvailabilityTextPhysical";
 import useReservableFromAnotherLibrary from "../../../core/utils/useReservableFromAnotherLibrary";
 import MaterialAvailabilityTextParagraph from "./generic/MaterialAvailabilityTextParagraph";
 import { useText } from "../../../core/utils/text";
-import { DigitalLoanableManifestation } from "../../../core/utils/helpers/digital-loanable-manifestation";
 
 interface Props {
-  manifestations: Manifestation[];
-  /** The manifestation the header buttons lend, if they lend one. */
-  loanableManifestation: DigitalLoanableManifestation | null;
+  records: readonly WorkRecord[];
+  /** The record the header buttons lend, if they lend one. */
+  loanableRecord: DigitalLoanableRecord | null;
 }
 
 const MaterialAvailabilityText: React.FC<Props> = ({
-  manifestations,
-  loanableManifestation
+  records,
+  loanableRecord
 }) => {
   const t = useText();
-  const materialType = getMaterialType(manifestations);
+  const materialType = getMaterialTypeOfRecords(records);
   const { materialIsReservableFromAnotherLibrary } =
-    useReservableFromAnotherLibrary(manifestations);
+    useReservableFromAnotherLibrary(records);
 
-  if (hasCorrectAccessType(AccessTypeCodeEnum.Physical, manifestations)) {
-    const pids = getAllPids(manifestations);
+  if (hasAccessType("PHYSICAL", records)) {
+    const pids = records.map(({ pid }) => pid);
     if (materialIsReservableFromAnotherLibrary) {
       return (
         <MaterialAvailabilityTextParagraph>
@@ -40,19 +38,14 @@ const MaterialAvailabilityText: React.FC<Props> = ({
     return <MaterialAvailabilityTextPhysical pids={pids} />;
   }
 
-  if (
-    hasCorrectAccessType(AccessTypeCodeEnum.Online, manifestations) &&
-    materialType
-  ) {
-    // Text and buttons ask about the same manifestation and share one request.
+  if (hasAccessType("ONLINE", records) && materialType) {
+    // Text and buttons ask about the same record and share one request.
     // Nothing to lend means no text: the buttons cannot lend it either.
-    if (!loanableManifestation) {
+    if (!loanableRecord) {
       return null;
     }
     return (
-      <MaterialAvailabilityTextOnline
-        loanableManifestation={loanableManifestation}
-      />
+      <MaterialAvailabilityTextOnline loanableManifestation={loanableRecord} />
     );
   }
 

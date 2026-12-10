@@ -14,7 +14,6 @@ import {
 import useBiblioAdapter from "../../../../core/utils/useBiblioAdapter";
 import LinkButton from "../../../Buttons/LinkButton";
 import { Button } from "../../../Buttons/Button";
-import { getMaterialType } from "../../../../core/utils/helpers/general";
 import { RequestStatus } from "../../../../core/utils/types/request";
 import DeleteReservationModal, {
   deleteReservationModalId
@@ -22,7 +21,7 @@ import DeleteReservationModal, {
 import { ReservationType } from "../../../../core/utils/types/reservation-type";
 import useOnlineInternalHandleLoanReservation from "../../../../core/utils/useOnlineInternalHandleLoanReservation";
 import { ApiResult, CreateLoanResult } from "../../../../core/publizon/model";
-import { onlineInternalModalId } from "../../../../apps/material/helper";
+import { onlineInternalModalIdForRecord } from "../../../reservation/online-internal-modal-id";
 import { WorkId } from "../../../../core/utils/types/ids";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
 import { statistics } from "../../../../core/statistics/statistics";
@@ -32,14 +31,13 @@ import MaterialButtonLoading from "../generic/MaterialButtonLoading";
 import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
 import { useModalIdsToCloseForReservation } from "../../../../core/utils/useModalIdsToCloseForReservation";
 import useCanCancelReservation from "../../../../core/utils/useCanCancelReservation";
-import {
-  DigitalLoanableManifestation,
-  opensInReader
-} from "../../../../core/utils/helpers/digital-loanable-manifestation";
+import { opensInReader } from "../../../../core/utils/helpers/digital-loanable-manifestation";
+import { DigitalLoanableRecord } from "../../../../core/utils/helpers/record";
+import { getMaterialTypeOfRecords } from "../../helper";
 
 type MaterialButtonsOnlineInternalType = {
   size?: ButtonSize;
-  loanableManifestation: DigitalLoanableManifestation;
+  loanableManifestation: DigitalLoanableRecord;
   dataCy?: string;
   openModal: boolean;
   setReservationStatus?: (status: RequestStatus) => void;
@@ -88,7 +86,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
   const { handleModalLoanReservation, isSubmitting } =
     useOnlineInternalHandleLoanReservation({
       openModal,
-      modalId: onlineInternalModalId(loanableManifestation),
+      modalId: onlineInternalModalIdForRecord(loanableManifestation),
       material: { identifier, canBeLoaned, canBeReserved, offerId },
       setReservationStatus,
       setLoanResponse,
@@ -102,8 +100,8 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
 
   const isReady = !isLoading && !isSubmitting;
 
-  const manifestationType = getMaterialType([
-    loanableManifestation.manifestation
+  const manifestationType = getMaterialTypeOfRecords([
+    loanableManifestation.record
   ]);
   const reseveLabel = openModal
     ? t("reserveWithMaterialTypeText", {

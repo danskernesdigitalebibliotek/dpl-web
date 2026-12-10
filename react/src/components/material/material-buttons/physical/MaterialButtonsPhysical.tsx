@@ -1,12 +1,8 @@
 import React from "react";
-import {
-  getAllFaustIds,
-  getAllPids,
-  getMaterialType
-} from "../../../../core/utils/helpers/general";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { getFaustIds } from "../../../../core/utils/helpers/record";
 import { isBlocked } from "../../../../core/utils/helpers/user";
 import { ButtonSize } from "../../../../core/utils/types/button";
-import { Manifestation } from "../../../../core/utils/types/entities";
 import UseReservableManifestations from "../../../../core/utils/UseReservableManifestations";
 import MaterialButtonUserBlocked from "../generic/MaterialButtonUserBlocked";
 import MaterialButtonReservePhysical from "./MaterialButtonPhysical";
@@ -16,10 +12,11 @@ import { useText } from "../../../../core/utils/text";
 import { usePatronData } from "../../../../core/utils/helpers/usePatronData";
 import useGetAvailability from "../../../../core/utils/useGetAvailability";
 import { useConfig } from "../../../../core/utils/config";
+import { getMaterialTypeOfRecords } from "../../helper";
 
 export interface MaterialButtonsPhysicalProps {
   isSpecificManifestation?: boolean;
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   size?: ButtonSize;
   dataCy?: string;
   isEditionPicker?: boolean;
@@ -27,15 +24,15 @@ export interface MaterialButtonsPhysicalProps {
 
 const MaterialButtonsPhysical: React.FC<MaterialButtonsPhysicalProps> = ({
   isSpecificManifestation,
-  manifestations,
+  records,
   size,
   dataCy = "material-buttons-physical",
   isEditionPicker = false
 }) => {
   const t = useText();
   const config = useConfig();
-  const faustIds = getAllFaustIds(manifestations);
-  const pids = getAllPids(manifestations);
+  const faustIds = getFaustIds(records);
+  const pids = records.map(({ pid }) => pid);
   // We extract loading of Availability here, as it isn't possible within
   // UseReservableManifestations. React query uses cached version of the data
   // so we can determine if the request inside UseReservableManifestations is
@@ -45,7 +42,7 @@ const MaterialButtonsPhysical: React.FC<MaterialButtonsPhysicalProps> = ({
     config
   });
   const { reservableManifestations } = UseReservableManifestations({
-    manifestations
+    records
   });
   const { data: userData, isLoading } = usePatronData();
   const isUserBlocked = userData?.patron ? isBlocked(userData.patron) : false;
@@ -73,7 +70,7 @@ const MaterialButtonsPhysical: React.FC<MaterialButtonsPhysicalProps> = ({
   return (
     <MaterialButtonReservePhysical
       dataCy={dataCy}
-      manifestationMaterialType={getMaterialType(manifestations)}
+      manifestationMaterialType={getMaterialTypeOfRecords(records)}
       size={size}
       isSpecificManifestation={isSpecificManifestation}
       pids={pids}

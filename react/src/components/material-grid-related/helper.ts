@@ -9,7 +9,7 @@ import {
   MaterialGridFilterType
 } from "./MaterialGridRelated.types";
 
-export function prepareCreatorCql(creators: string[]): string {
+export function prepareCreatorCql(creators: readonly string[]): string {
   if (creators.length === 0) return "";
   return creators.map((name) => `term.creator='${name}'`).join(" OR ");
 }

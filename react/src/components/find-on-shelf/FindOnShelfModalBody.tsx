@@ -7,14 +7,10 @@ import {
   totalBranchesHaveMaterial,
   useGetHoldings
 } from "../../apps/material/helper";
-import {
-  convertPostIdToFaustId,
-  creatorsToString,
-  flattenCreators,
-  getManifestationsPids
-} from "../../core/utils/helpers/general";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { creatorsToString } from "../../core/utils/helpers/general";
+import { getFaustIds } from "../../core/utils/helpers/record";
 import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
 import { ManifestationHoldings } from "./types";
 import Disclosure from "../Disclosures/disclosure";
 import FindOnShelfManifestationList from "./FindOnShelfManifestationList";
@@ -25,15 +21,15 @@ import DisclosureSummary from "../Disclosures/DisclosureSummary";
 import { isConfigValueOne } from "../reservation/helper";
 
 export interface FindOnShelfModalBodyProps {
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   workTitle: string;
-  authors: Work["creators"];
+  authors: readonly string[];
   selectedPeriodical: PeriodicalEdition | null;
   setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
 }
 
 const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
-  manifestations,
+  records,
   workTitle,
   authors,
   selectedPeriodical,
@@ -47,21 +43,15 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
     config("findOnShelfHideUnavailableHoldingsConfig")
   );
   const t = useText();
-  const pidArray = getManifestationsPids(manifestations);
-  const faustIdArray = pidArray.map((manifestationPid) =>
-    convertPostIdToFaustId(manifestationPid)
-  );
   const { data, isLoading } = useGetHoldings({
-    faustIds: faustIdArray,
+    faustIds: getFaustIds(records),
     blacklist: "availability",
     config
   });
-  const author = creatorsToString(flattenCreators(authors), t);
-  const isPeriodical = manifestations.some((manifestation) => {
-    return manifestation.materialTypes.some((materialType) => {
-      return materialType.materialTypeSpecific.display === "tidsskrift";
-    });
-  });
+  const author = creatorsToString([...authors], t);
+  const isPeriodical = records.some((record) =>
+    record.hasMaterialType("tidsskrift")
+  );
 
   if (!data || data.length < 1) {
     return null;
@@ -73,8 +63,8 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
   const pairedManifestationsWithBranches: ManifestationHoldings = data
     .map((holdingsPerManifestation, index) => {
       return holdingsPerManifestation.holdings.map((holding) => {
-        const manifestation = manifestations[index];
-        return { manifestation, holding };
+        const record = records[index];
+        return { record, holding };
       });
     })
     .flat();

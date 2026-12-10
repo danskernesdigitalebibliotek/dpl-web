@@ -1,11 +1,11 @@
 import * as React from "react";
+import { type Work } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 import {
   useComplexSearchWithPaginationQuery,
   useWorkRecommendationsQuery
 } from "../../core/dbc-gateway/generated/graphql";
 import { useText } from "../../core/utils/text";
-import { Work } from "../../core/utils/types/entities";
 import MaterialGrid, {
   MaterialGridItemProps
 } from "../material-grid/MaterialGrid";
@@ -13,7 +13,6 @@ import MaterialGridSkeleton from "../material-grid/MaterialGridSkeleton";
 
 import { first } from "lodash";
 import { FC, useEffect, useMemo, useState } from "react";
-import { flattenCreators, getWorkPid } from "../../core/utils/helpers/general";
 import {
   extractMaterialsFromComplexSearch,
   extractMaterialsFromRecommendations,
@@ -38,13 +37,9 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
   const t = useText();
   const title = t("materialGridRelatedTitleText");
 
-  const pid = getWorkPid(work);
-
-  const { creators } = work.manifestations.bestRepresentation;
-  const { series } = work;
-  const seriesObject = first(series);
-  const flattenedCreators = flattenCreators(creators);
-  const creatorCqlString = prepareCreatorCql(flattenedCreators);
+  const { pid, creators } = work.bestRepresentation;
+  const seriesObject = first(work.series);
+  const creatorCqlString = prepareCreatorCql(creators);
 
   const { data: recommendationData, isLoading: recommendationLoading } =
     useWorkRecommendationsQuery(

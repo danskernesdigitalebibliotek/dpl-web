@@ -5,19 +5,17 @@ import {
   CreateReservationBatchV2,
   HoldingsLogisticsV1
 } from "../../core/fbs/model";
-import {
-  convertPostIdToFaustId,
-  creatorsToString,
-  flattenCreators,
-  getLatestManifestation,
-  getManifestationPublicationYear,
-  materialIsFiction
-} from "../../core/utils/helpers/general";
-import { Manifestation, Patron } from "../../core/utils/types/entities";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { creatorsToString } from "../../core/utils/helpers/general";
+import { newestFirst } from "../../core/utils/helpers/record";
+import { Patron } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import { ModalReservationFormTextType } from "./forms/helper";
 import invalidSwitchCase from "../../core/utils/helpers/invalid-switch-case";
-import { SubmitOrderStatusEnum } from "../../core/dbc-gateway/generated/graphql";
+import {
+  FictionNonfictionCodeEnum,
+  SubmitOrderStatusEnum
+} from "../../core/dbc-gateway/generated/graphql";
 import { Periods } from "./types";
 
 export const isConfigValueOne = (configValue: string | undefined | string[]) =>
@@ -62,19 +60,20 @@ type Periodical = Pick<
   "volumeNumber" | "volumeYear" | "volume"
 >;
 
+const isFiction = (record: WorkRecord) =>
+  record.fictionNonfictionCode === FictionNonfictionCodeEnum.Fiction;
+
 const constructReservation = ({
-  manifestation: { pid },
+  record: { faustId },
   pickupBranch,
   expiryDate,
   periodical
 }: {
-  manifestation: Manifestation;
+  record: WorkRecord;
   pickupBranch?: string;
   expiryDate?: string;
   periodical?: Periodical;
 }): CreateReservation => {
-  const faustId = convertPostIdToFaustId(pid);
-
   return {
     recordId: faustId,
     ...(pickupBranch ? { pickupBranch } : {}),
@@ -84,19 +83,19 @@ const constructReservation = ({
 };
 
 const constructReservations = ({
-  manifestations,
+  records,
   pickupBranch,
   expiryDate,
   periodical
 }: {
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   pickupBranch?: string;
   expiryDate?: string;
   periodical?: Periodical;
 }): CreateReservation[] =>
-  manifestations.map((manifestation) =>
+  records.map((record) =>
     constructReservation({
-      manifestation,
+      record,
       pickupBranch,
       expiryDate,
       periodical
@@ -104,19 +103,19 @@ const constructReservations = ({
   );
 
 export const constructReservationData = ({
-  manifestations,
+  records,
   selectedBranch,
   expiryDate,
   periodical
 }: {
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   selectedBranch: string | null;
   expiryDate: string | null;
   periodical: PeriodicalEdition | null;
 }): CreateReservationBatchV2 => {
   return {
     reservations: constructReservations({
-      manifestations,
+      records,
       ...(selectedBranch ? { pickupBranch: selectedBranch } : {}),
       ...(expiryDate ? { expiryDate } : {}),
       ...(periodical
@@ -129,30 +128,29 @@ export const constructReservationData = ({
           }
         : {})
     }),
-    ...(manifestations.length > 1 ? { type: "parallel" } : {})
+    ...(records.length > 1 ? { type: "parallel" } : {})
   };
 };
 
 export const getAuthorLine = (
-  manifestation: Manifestation | undefined,
+  record: WorkRecord | undefined,
   t: UseTextFunction
 ) => {
-  // Manifestation may be undefined if it is retrieved from an array which might
+  // The record may be undefined if it is retrieved from an array which might
   // be empty.
-  if (manifestation === undefined) {
+  if (record === undefined) {
     // This should never happen. Therefore, it’s not translated.
     return [t("materialHeaderAuthorByText"), "Unknown"].join(" ");
   }
 
-  const { creators } = manifestation;
-  const publicationYear = getManifestationPublicationYear(manifestation);
-  const author = creatorsToString(flattenCreators(creators), t) || null;
+  const publicationYear = record.publicationYearDisplay;
+  const author = creatorsToString([...record.creators], t) || null;
 
   let year = "";
   if (publicationYear) {
     year = publicationYear;
   }
-  if (materialIsFiction(manifestation)) {
+  if (isFiction(record)) {
     year = `(${t("materialHeaderAllEditionsText")})`;
   }
   return !author
@@ -161,25 +159,25 @@ export const getAuthorLine = (
 };
 
 export const getManifestationsToReserve = (
-  reservableManifestations: Manifestation[],
+  reservableRecords: readonly WorkRecord[],
   isPeriodical?: boolean
-) => {
+): readonly WorkRecord[] => {
   if (isPeriodical) {
     // Specific issues of periodical works usually don't have multiple
     // manifestations - eg. there only is one version of Vogue January 2023.
-    return reservableManifestations;
+    return reservableRecords;
   }
-  if (!reservableManifestations || reservableManifestations.length < 1) {
+  if (!reservableRecords || reservableRecords.length < 1) {
     return [];
   }
   // Newer nonfiction-work's editions have updated more accurate content, so we
   // want to always reserve the latest edition.
-  if (!materialIsFiction(reservableManifestations[0])) {
-    return [getLatestManifestation(reservableManifestations)];
+  if (!isFiction(reservableRecords[0])) {
+    return [newestFirst(reservableRecords)[0]];
   }
   // Fictional work editions don't change content, only appearance, and so we can
   // reserve whichever one of the reservable manifestations will be home soonest.
-  return reservableManifestations;
+  return reservableRecords;
 };
 
 export const getReservationModalTypeTranslation = (

@@ -3,7 +3,7 @@ import { useModalButtonHandler } from "../../../../core/utils/modal";
 import { useText } from "../../../../core/utils/text";
 import { useConfig } from "../../../../core/utils/config";
 import { ButtonSize } from "../../../../core/utils/types/button";
-import { Manifestation } from "../../../../core/utils/types/entities";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useUrls } from "../../../../core/utils/url";
 import { Button } from "../../../Buttons/Button";
 import { retrieverModalId } from "../../retriever/RetrieverModal";
@@ -15,7 +15,7 @@ import { isAnonymous } from "../../../../core/utils/helpers/user";
 
 export interface MaterialButtonOnlineRetrieverArticleProps {
   size?: ButtonSize;
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   trackOnlineView: () => Promise<unknown>;
   dataCy?: string;
 }
@@ -24,7 +24,7 @@ const MaterialButtonOnlineRetrieverArticle: FC<
   MaterialButtonOnlineRetrieverArticleProps
 > = ({
   size,
-  manifestations,
+  records,
   trackOnlineView,
   dataCy = "material-button-online-retriever-article"
 }) => {
@@ -41,17 +41,17 @@ const MaterialButtonOnlineRetrieverArticle: FC<
   const isUserResident =
     userInfo && siteAgencyId ? isResident(userInfo, siteAgencyId) : null;
 
-  if (manifestations.length < 1) {
+  if (records.length < 1) {
     return null;
   }
 
-  // Although we may be passed multiple manifestations, there is only one button
+  // Although we may be passed multiple records, there is only one button
   // and one Retriever article modal to open, as we only associate a singular article
   // with a given work as of now.
   const onClick = () => {
     openGuarded({
       authUrl,
-      modalId: retrieverModalId(manifestations[0].pid),
+      modalId: retrieverModalId(records[0].pid),
       trackOnlineView
     });
   };

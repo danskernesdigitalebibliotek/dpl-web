@@ -15,14 +15,16 @@ import { Manifestation } from "../../core/utils/types/entities";
 import { divideManifestationsByMaterialType } from "../../apps/material/helper";
 import { getPublizonManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
-export interface AvailabilityLabelsProps {
+export interface AvailabilityLabelsDeprecatedProps {
   manifestations: Manifestation[];
   workId: WorkId;
   selectedManifestations?: Manifestation[];
   setSelectedManifestations?: (manifestations: Manifestation[]) => void;
   cursorPointer?: boolean;
 }
-export const AvailabilityLabels: React.FC<AvailabilityLabelsProps> = ({
+export const AvailabilityLabelsDeprecated: React.FC<
+  AvailabilityLabelsDeprecatedProps
+> = ({
   manifestations,
   workId,
   selectedManifestations,

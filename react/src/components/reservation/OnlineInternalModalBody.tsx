@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { getMaterialType } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
 import { Cover } from "../cover/cover";
 import { getAuthorLine } from "./helper";
+import { getMaterialTypeOfRecords } from "../material/helper";
 import ModalMessage from "../message/modal-message/ModalMessage";
 import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { RequestStatus } from "../../core/utils/types/request";
@@ -10,20 +10,20 @@ import MaterialAvailabilityTextOnline from "../material/MaterialAvailabilityText
 import useReaderPlayer from "../../core/utils/useReaderPlayer";
 import OnlineInternalModalUserListItems from "./OnlineInternalModalUserListItems";
 import MaterialButtonsOnlineInternal from "../material/material-buttons/online/MaterialButtonsOnlineInternal";
-import { onlineInternalModalId } from "../../apps/material/helper";
+import { onlineInternalModalIdForRecord } from "./online-internal-modal-id";
 import { ApiResult, CreateLoanResult } from "../../core/publizon/model";
 import { formatDate } from "../../core/utils/helpers/date";
 import { getPublizonErrorStatusText } from "../../core/utils/helpers/publizon";
 import { WorkId } from "../../core/utils/types/ids";
-import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
+import { DigitalLoanableRecord } from "../../core/utils/helpers/record";
 
 type OnlineInternalModalBodyProps = {
-  loanableManifestation: DigitalLoanableManifestation;
+  loanableRecord: DigitalLoanableRecord;
   workId: WorkId;
 };
 
 const OnlineInternalModalBody = ({
-  loanableManifestation,
+  loanableRecord,
   workId
 }: OnlineInternalModalBodyProps) => {
   const t = useText();
@@ -36,19 +36,19 @@ const OnlineInternalModalBody = ({
   const [reservationOrLoanErrorResponse, setReservationOrLoanErrorResponse] =
     useState<ApiResult | null>(null);
 
-  const { manifestation } = loanableManifestation;
-  const manifestationType = getMaterialType([manifestation]);
-  const authorLine = getAuthorLine(manifestation, t);
+  const { record } = loanableRecord;
+  const manifestationType = getMaterialTypeOfRecords([record]);
+  const authorLine = getAuthorLine(record, t);
 
   const { data: userData } = usePatronData();
-  const { canBeReserved } = useReaderPlayer(loanableManifestation.identifier);
+  const { canBeReserved } = useReaderPlayer(loanableRecord.identifier);
 
   if (loanStatus === "success") {
     return (
       <ModalMessage
         title={t("onlineInternalResponseLoanedTitleText")}
         subTitle={t("onlineInternalResponseLoanedSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
+          placeholders: { "@title": record.title }
         })}
       >
         {/* Accepting an offer answers with the loan id only, so the
@@ -68,7 +68,7 @@ const OnlineInternalModalBody = ({
         )}
         <MaterialButtonsOnlineInternal
           openModal={false}
-          loanableManifestation={loanableManifestation}
+          loanableManifestation={loanableRecord}
           workId={workId}
         />
       </ModalMessage>
@@ -80,7 +80,7 @@ const OnlineInternalModalBody = ({
       <ModalMessage
         title={t("onlineInternalResponseReservedTitleText")}
         subTitle={t("onlineInternalResponseReservedSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
+          placeholders: { "@title": record.title }
         })}
         ctaButton={{
           text: t("okButtonText"),
@@ -109,11 +109,11 @@ const OnlineInternalModalBody = ({
       <ModalMessage
         title={t("onlineInternalResponseErrorTitleText")}
         subTitle={t("onlineInternalResponseErrorSubtitleText", {
-          placeholders: { "@title": manifestation.titles.main[0] }
+          placeholders: { "@title": record.title }
         })}
         ctaButton={{
           text: t("tryAginButtonText"),
-          modalId: onlineInternalModalId(loanableManifestation),
+          modalId: onlineInternalModalIdForRecord(loanableRecord),
           dataCy: "online-internal-close-button"
         }}
       >
@@ -135,12 +135,10 @@ const OnlineInternalModalBody = ({
     return (
       <section className="reservation-modal">
         <header className="reservation-modal-header">
-          <Cover ids={[manifestation.pid]} size="medium" animate />
+          <Cover ids={[record.pid]} size="medium" animate />
           <div className="reservation-modal-description">
             <div className="reservation-modal-tag">{manifestationType}</div>
-            <h2 className="text-header-h2 mt-22 mb-8">
-              {manifestation.titles.main}
-            </h2>
+            <h2 className="text-header-h2 mt-22 mb-8">{record.mainTitles}</h2>
             {authorLine && (
               <p className="text-body-medium-regular">{authorLine}</p>
             )}
@@ -150,12 +148,12 @@ const OnlineInternalModalBody = ({
         <div>
           <div className="reservation-modal-submit">
             <MaterialAvailabilityTextOnline
-              loanableManifestation={loanableManifestation}
+              loanableManifestation={loanableRecord}
             />
             <MaterialButtonsOnlineInternal
               workId={workId}
               openModal={false}
-              loanableManifestation={loanableManifestation}
+              loanableManifestation={loanableRecord}
               setReservationStatus={setReservationStatus}
               setLoanStatus={setloanStatus}
               setLoanResponse={setLoanResponse}

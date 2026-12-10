@@ -5,7 +5,7 @@ import React, { ReactNode, act } from "react";
 import { renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import useReservableFromAnotherLibrary from "../../core/utils/useReservableFromAnotherLibrary";
-import { Manifestation } from "../../core/utils/types/entities";
+import { recordFromFbi } from "./__vitest_data__/work-record";
 import configReducer from "../../core/config.slice";
 import { useGetHoldings } from "../../apps/material/helper";
 
@@ -25,13 +25,13 @@ const store = configureStore({
 });
 
 const mockedManifestations = [
-  {
+  recordFromFbi({
     pid: "870970-basis:27721257",
     catalogueCodes: {
       otherCatalogues: ["OVE123"]
     }
-  }
-] as unknown as Manifestation[];
+  })
+];
 
 const Wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={queryClient}>

@@ -1,45 +1,36 @@
-import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
-import { Manifestation } from "../../core/utils/types/entities";
-import { ManifestationMaterialType } from "../../core/utils/types/material-type";
-import { hasCorrectMaterialType, isArticle } from "./material-buttons/helper";
-import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
+import { uniq } from "lodash";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import {
+  DigitalLoanableRecord,
+  isArticle,
+  isPeriodical,
+  isPhysical
+} from "../../core/utils/helpers/record";
 
-export const isPhysical = (manifestations: Manifestation[]) => {
-  return manifestations.some((manifestation) => {
-    return manifestation.accessTypes.some((acc) => {
-      return acc.code === AccessTypeCodeEnum.Physical;
-    });
-  });
-};
+// If a record has several types we only are interested in the first one.
+export const getMaterialTypesOfRecords = (records: readonly WorkRecord[]) =>
+  uniq(records.map(({ materialType }) => materialType).filter(Boolean));
 
-export const isPeriodical = (manifestations: Manifestation[]) => {
-  return (
-    hasCorrectMaterialType(
-      ManifestationMaterialType.magazine,
-      manifestations
-    ) ||
-    hasCorrectMaterialType(
-      ManifestationMaterialType.yearBook,
-      manifestations
-    ) ||
-    hasCorrectMaterialType(
-      ManifestationMaterialType.yearBookOnline,
-      manifestations
-    ) ||
-    hasCorrectMaterialType(ManifestationMaterialType.newspaper, manifestations)
-  );
-};
+export const getMaterialTypeOfRecords = (records: readonly WorkRecord[]) =>
+  // "Unknown" should never happen.
+  getMaterialTypesOfRecords(records)[0] ?? "Unknown";
 
 export const shouldShowMaterialAvailabilityText = (
-  manifestations: Manifestation[],
-  loanableManifestation: DigitalLoanableManifestation | null
+  records: readonly WorkRecord[],
+  loanableRecord: DigitalLoanableRecord | null
 ) => {
-  const shouldShowOnlineAvailability = loanableManifestation !== null;
+  const shouldShowOnlineAvailability = loanableRecord !== null;
 
   const shouldShowPhysicalAvailability =
-    isPhysical(manifestations) &&
-    !isPeriodical(manifestations) &&
-    !isArticle(manifestations);
+    isPhysical(records) && !isPeriodical(records) && !isArticle(records);
 
   return shouldShowOnlineAvailability || shouldShowPhysicalAvailability;
+};
+
+// Only one language code sets the lang attribute; undefined leaves it unset.
+export const getLanguageCodeOfRecords = (records: readonly WorkRecord[]) => {
+  const codes = uniq(
+    records.flatMap(({ languages }) => languages.map(({ isoCode }) => isoCode))
+  );
+  return (codes.length === 1 && codes[0]) || undefined;
 };

@@ -1,15 +1,11 @@
 import React, { useState } from "react";
-import { first } from "lodash";
+import {
+  type Work,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import Various from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import { useQueryClient } from "@tanstack/react-query";
 import { useModalButtonHandler } from "../../core/utils/modal";
-import {
-  convertPostIdsToFaustIds,
-  getAllPids,
-  getMaterialType,
-  getWorkPid,
-  materialIsFiction
-} from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
 import { Cover } from "../cover/cover";
@@ -23,7 +19,6 @@ import UserListItems from "./UserListItems";
 import ReservationSucces from "./ReservationSucces";
 import ReservationError from "./ReservationError";
 import {
-  getManifestationTitle,
   getTotalHoldings,
   getTotalReservations,
   reservationModalId,
@@ -34,11 +29,7 @@ import {
   getGetHoldingsLogisticsV1QueryKey,
   useAddReservationsV2
 } from "../../core/fbs/fbs";
-import {
-  AuthenticatedPatron,
-  Manifestation,
-  Work
-} from "../../core/utils/types/entities";
+import { AuthenticatedPatron } from "../../core/utils/types/entities";
 import {
   canSubmitOpenOrderReservation,
   getPreferredBranch,
@@ -79,15 +70,17 @@ import {
 } from "../../core/utils/helpers/date";
 import MaterialGrid from "../material-grid/MaterialGrid";
 import { WorkId } from "../../core/utils/types/ids";
+import { getFaustIds } from "../../core/utils/helpers/record";
+import { getMaterialTypeOfRecords } from "../material/helper";
 
 type ReservationModalProps = {
-  selectedManifestations: Manifestation[];
+  selectedRecords: readonly WorkRecord[];
   selectedPeriodical: PeriodicalEdition | null;
   work: Work;
 };
 
 export const ReservationModalBody = ({
-  selectedManifestations,
+  selectedRecords,
   selectedPeriodical,
   work
 }: ReservationModalProps) => {
@@ -122,11 +115,12 @@ export const ReservationModalBody = ({
     branches,
     blacklistBranchesInstantLoan.concat(blacklistPickupBranches)
   );
-  const mainManifestationType = getMaterialType(selectedManifestations);
-  const { reservableManifestations } = UseReservableManifestations({
-    manifestations: selectedManifestations,
-    type: mainManifestationType
-  });
+  const mainManifestationType = getMaterialTypeOfRecords(selectedRecords);
+  const { reservableManifestations: reservableRecords } =
+    UseReservableManifestations({
+      records: selectedRecords,
+      type: mainManifestationType
+    });
   const queryClient = useQueryClient();
   const [reservationResponse, setReservationResponse] =
     useState<ReservationResponseV2 | null>(null);
@@ -134,8 +128,8 @@ export const ReservationModalBody = ({
     useState<OpenOrderMutation | null>(null);
   const [selectedBranch, setSelectedBranch] = useState<string | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<number | null>(null);
-  const allPids = getAllPids(selectedManifestations);
-  const faustIds = convertPostIdsToFaustIds(allPids);
+  const allPids = selectedRecords.map(({ pid }) => pid);
+  const faustIds = getFaustIds(selectedRecords);
   const { mutate: mutateAddReservations } = useAddReservationsV2();
   const { mutate: mutateOpenOrder } = useOpenOrderMutation();
   const userResponse = usePatronData();
@@ -149,8 +143,8 @@ export const ReservationModalBody = ({
     work,
     allPids
   );
-  const manifestationsToReserve = getManifestationsToReserve(
-    reservableManifestations ?? [],
+  const recordsToReserve = getManifestationsToReserve(
+    reservableRecords ?? [],
     !!selectedPeriodical
   );
   const [reservationStatus, setReservationStatus] =
@@ -158,7 +152,7 @@ export const ReservationModalBody = ({
   const {
     reservablePidsFromAnotherLibrary,
     materialIsReservableFromAnotherLibrary
-  } = useReservableFromAnotherLibrary(selectedManifestations);
+  } = useReservableFromAnotherLibrary(selectedRecords);
 
   // If we don't have all data for displaying the view render nothing.
   if (!userResponse.data || !holdingsResponse.data) {
@@ -171,19 +165,19 @@ export const ReservationModalBody = ({
   const holdings = getTotalHoldings(holdingsData);
   const reservations = getTotalReservations(holdingsData);
   const { patron } = userData;
-  const authorLine = getAuthorLine(first(selectedManifestations), t);
+  const authorLine = getAuthorLine(selectedRecords[0], t);
   const interestPeriods = config<Periods>("interestPeriodsConfig", {
     transformer: "jsonParse"
   });
   const interestPeriod =
     selectedInterest || interestPeriods.defaultInterestPeriod.value;
   const expiryDate = getFutureDateString(interestPeriod);
-  const materialType = getMaterialType(selectedManifestations);
+  const materialType = getMaterialTypeOfRecords(selectedRecords);
 
   const userHasEmail = Boolean(patron?.emailAddress);
 
   const canSubmitFbs =
-    manifestationsToReserve?.length && !materialIsReservableFromAnotherLibrary;
+    recordsToReserve.length && !materialIsReservableFromAnotherLibrary;
   const canSubmitOpenOrder = canSubmitOpenOrderReservation({
     materialIsReservableFromAnotherLibrary,
     patron
@@ -196,7 +190,7 @@ export const ReservationModalBody = ({
       mutateAddReservations(
         {
           data: constructReservationData({
-            manifestations: manifestationsToReserve,
+            records: recordsToReserve,
             selectedBranch,
             expiryDate,
             periodical: selectedPeriodical
@@ -209,7 +203,7 @@ export const ReservationModalBody = ({
             track("click", {
               id: statistics.reservation.id,
               name: statistics.reservation.name,
-              trackedData: `${work.workId} ${materialType}`
+              trackedData: `${work.id} ${materialType}`
             });
             // This state is used to show the success or error modal.
             setReservationResponse(res);
@@ -263,11 +257,10 @@ export const ReservationModalBody = ({
   const reservationResults = reservationResponse?.reservationResults;
   const reservationDetails =
     reservationResponse?.reservationResults[0]?.reservationDetails;
-  const manifestation =
-    manifestationsToReserve?.[0] || selectedManifestations[0];
+  const record = recordsToReserve[0] || selectedRecords[0];
   const editionText =
-    !materialIsFiction(work) || manifestationsToReserve?.length === 1
-      ? manifestation.edition?.summary
+    !work.isFiction || recordsToReserve.length === 1
+      ? record.edition
       : t("firstAvailableEditionText");
 
   const instantLoanBranchHoldings = getInstantLoanBranchHoldings(
@@ -295,11 +288,11 @@ export const ReservationModalBody = ({
       {!reservationResults && !openOrderResponse && (
         <section className="reservation-modal">
           <header className="reservation-modal-header">
-            <Cover ids={[manifestation.pid]} size="medium" animate />
+            <Cover ids={[record.pid]} size="medium" animate />
             <div className="reservation-modal-description">
               <div className="reservation-modal-tag">{materialType}</div>
               <h2 className="text-header-h2 mt-22 mb-8">
-                {getManifestationTitle(manifestation)}
+                {record.displayTitle}
                 {selectedPeriodical && ` ${selectedPeriodical.displayText}`}
               </h2>
               {authorLine && (
@@ -338,7 +331,7 @@ export const ReservationModalBody = ({
               {instantLoanEnabled &&
                 instantLoanBranchHoldingsAboveThreshold.length > 0 && (
                   <InstantLoan
-                    manifestation={manifestation}
+                    record={record}
                     instantLoanBranchHoldings={
                       instantLoanBranchHoldingsAboveThreshold
                     }
@@ -352,19 +345,20 @@ export const ReservationModalBody = ({
                 changeHandler={handleEditionSwitchClick}
                 buttonAriaLabel={t("editionSwitchButtonChangeText")}
               />
-              {!materialIsFiction(work) && otherManifestationPreferred && (
+              {!work.isFiction && otherManifestationPreferred && (
                 <PromoBar
                   classNames="px-35"
                   sticky
                   type="info"
                   text={t("materialIsAvailableInAnotherEditionText", {
                     placeholders: {
-                      "@title": getManifestationTitle(
-                        otherManifestationPreferred
-                      ),
+                      "@title": otherManifestationPreferred.record.displayTitle,
                       "@authorAndYear":
-                        getAuthorLine(otherManifestationPreferred, t) ?? "",
-                      "@reservations": otherManifestationPreferred.reservations
+                        getAuthorLine(otherManifestationPreferred.record, t) ??
+                        "",
+                      "@reservations":
+                        otherManifestationPreferred.availabilityRemote
+                          .reservations
                     }
                   })}
                 />
@@ -393,7 +387,7 @@ export const ReservationModalBody = ({
       {openOrderResponse?.submitOrder?.status && (
         <ModalMessage
           title={t("openOrderResponseTitleText")}
-          subTitle={manifestation.titles.main[0]}
+          subTitle={record.title}
           ctaButton={{
             text: t("okButtonText"),
             modalId: reservationModalId(faustIds),
@@ -415,7 +409,7 @@ export const ReservationModalBody = ({
       )}
       {reservationSuccess && reservationDetails && (
         <ReservationSucces
-          title={getManifestationTitle(manifestation)}
+          title={record.displayTitle}
           preferredPickupBranch={getPreferredBranch(
             reservationDetails.pickupBranch,
             branches
@@ -437,7 +431,7 @@ export const ReservationModalBody = ({
 
 const Recommendations = (props: { work: Work }) => {
   const t = useText();
-  const pid = getWorkPid(props.work);
+  const { pid } = props.work.bestRepresentation;
 
   const { data: recommendationData } = useWorkRecommendationsQuery(
     {

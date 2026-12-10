@@ -1,15 +1,14 @@
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useModalButtonHandler } from "./modal";
 import { useModalIdsToCloseForReservation } from "./useModalIdsToCloseForReservation";
 import { useUrls } from "./url";
-import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
-import { AccessTypeCodeEnum } from "../dbc-gateway/generated/graphql";
+import { reservationModalId } from "../../apps/material/helper";
+import { onlineInternalModalIdForRecord } from "../../components/reservation/online-internal-modal-id";
 import {
-  reservationModalId,
-  onlineInternalModalId
-} from "../../apps/material/helper";
-import { getAllFaustIds } from "./helpers/general";
-import { Manifestation } from "./types/entities";
-import { getDigitalLoanableManifestation } from "./helpers/digital-loanable-manifestation";
+  getDigitalLoanableRecord,
+  getFaustIds,
+  isPhysical as hasPhysicalAccess
+} from "./helpers/record";
 
 /**
  * Custom hook that creates a handler for edition switch modal reservation logic.
@@ -17,7 +16,7 @@ import { getDigitalLoanableManifestation } from "./helpers/digital-loanable-mani
  * manifestation's access type (physical vs digital).
  */
 export const useEditionSwitch = (
-  selectedManifestations: Manifestation[] | null
+  selectedRecords: readonly WorkRecord[] | null
 ) => {
   const { openGuarded } = useModalButtonHandler();
   const modalsToClose = useModalIdsToCloseForReservation();
@@ -25,14 +24,11 @@ export const useEditionSwitch = (
   const authUrl = u("authUrl");
 
   const handleReserveFirstAvailable = () => {
-    if (!selectedManifestations?.length) return;
+    if (!selectedRecords?.length) return;
 
-    const faustIds = getAllFaustIds(selectedManifestations);
+    const faustIds = getFaustIds(selectedRecords);
 
-    const isPhysical = hasCorrectAccessType(
-      AccessTypeCodeEnum.Physical,
-      selectedManifestations
-    );
+    const isPhysical = hasPhysicalAccess(selectedRecords);
 
     if (isPhysical) {
       openGuarded({
@@ -43,15 +39,13 @@ export const useEditionSwitch = (
       return;
     }
 
-    // Only a manifestation we can lend has a loan modal to open.
-    const loanableManifestation = getDigitalLoanableManifestation(
-      selectedManifestations
-    );
-    if (!loanableManifestation) return;
+    // Only a record we can lend has a loan modal to open.
+    const loanableRecord = getDigitalLoanableRecord(selectedRecords);
+    if (!loanableRecord) return;
 
     openGuarded({
       authUrl,
-      modalId: onlineInternalModalId(loanableManifestation),
+      modalId: onlineInternalModalIdForRecord(loanableRecord),
       options: { modalsToClose }
     });
   };

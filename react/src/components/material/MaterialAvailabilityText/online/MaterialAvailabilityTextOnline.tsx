@@ -25,18 +25,13 @@ import {
 import { useUrls } from "../../../../core/utils/url";
 import { SortOption } from "../../../../core/advanced-search/types";
 import Link from "../../../atoms/links/Link";
-import {
-  DigitalLoanableManifestation,
-  opensInPlayer
-} from "../../../../core/utils/helpers/digital-loanable-manifestation";
+import { opensInPlayer } from "../../../../core/utils/helpers/digital-loanable-manifestation";
+import { DigitalLoanableRecord } from "../../../../core/utils/helpers/record";
 
 type MaterialAvailabilityTextOnlineProps = {
   /** Shared with the loan buttons so both ask the providers about the same
-   * manifestation, and the quota shown is the one its reader or player draws on. */
-  loanableManifestation: Pick<
-    DigitalLoanableManifestation,
-    "identifier" | "opensIn"
-  >;
+   * record, and the quota shown is the one its reader or player draws on. */
+  loanableManifestation: Pick<DigitalLoanableRecord, "identifier" | "opensIn">;
 };
 
 const MaterialAvailabilityTextOnline: React.FC<

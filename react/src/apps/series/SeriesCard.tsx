@@ -1,7 +1,7 @@
 import * as React from "react";
 import Link from "../../components/atoms/links/Link";
 import Arrow from "../../components/atoms/icons/arrow/arrow";
-import { AvailabilityLabels } from "../../components/availability-label/availability-labels";
+import { AvailabilityLabelsDeprecated } from "../../components/availability-label/availability-labels-deprecated";
 import ButtonFavourite, {
   ButtonFavouriteId
 } from "../../components/button-favourite/button-favourite";
@@ -99,7 +99,7 @@ const SeriesCard: React.FC<SeriesCardProps> = ({
       </div>
 
       <div className="series-card__availability">
-        <AvailabilityLabels
+        <AvailabilityLabelsDeprecated
           cursorPointer
           workId={workId}
           manifestations={manifestations}

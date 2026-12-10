@@ -1,7 +1,7 @@
 import * as React from "react";
-import MaterialGrid, {
+import MaterialGridDeprecated, {
   MaterialGridItemProps
-} from "../../../components/material-grid/MaterialGrid";
+} from "../../../components/material-grid/MaterialGridDeprecated";
 
 export type MaterialGridManualProps = {
   materials: MaterialGridItemProps[];
@@ -17,7 +17,7 @@ const MaterialGridManual: React.FC<MaterialGridManualProps> = ({
   useShowAllButton
 }) => {
   return (
-    <MaterialGrid
+    <MaterialGridDeprecated
       title={title}
       description={description}
       materials={materials}

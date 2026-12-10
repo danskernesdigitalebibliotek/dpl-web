@@ -31,7 +31,7 @@ const defaultIncrement: number = 4;
 // add a safeguard here.
 const maxAmount: number = 100;
 
-const MaterialGrid: React.FC<MaterialGridProps> = ({
+const MaterialGridDeprecated: React.FC<MaterialGridProps> = ({
   materials,
   title,
   description,
@@ -115,4 +115,4 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
     </div>
   );
 };
-export default MaterialGrid;
+export default MaterialGridDeprecated;

@@ -24,14 +24,14 @@ export const MaterialContent: React.FC<MaterialContentProps> = ({
   const t = useText();
   const [isExpanded, setIsExpanded] = useState(false);
   const hasShowAllFunctionality = shouldShowAllButton(contentEntity.type);
-  if (!contentEntity.entries && !contentEntity.raw) {
+  if (!contentEntity.entries.length && !contentEntity.raw) {
     return null;
   }
 
   const shouldLimitEntries = hasShowAllFunctionality && !isExpanded;
   const entriesToShow = shouldLimitEntries
     ? INITIAL_ENTRIES_TO_SHOW
-    : contentEntity.entries?.length || 0;
+    : contentEntity.entries.length;
 
   return (
     <section className="material-content">
@@ -41,7 +41,7 @@ export const MaterialContent: React.FC<MaterialContentProps> = ({
         <p className="material-content__raw">{contentEntity.raw}</p>
       )}
 
-      {contentEntity.entries && contentEntity.entries.length > 0 && (
+      {contentEntity.entries.length > 0 && (
         <>
           <ol className="material-content__list material-content__list--level-1">
             {contentEntity.entries

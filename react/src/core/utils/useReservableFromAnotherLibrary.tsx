@@ -1,18 +1,18 @@
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useConfig } from "./config";
-import { getAllFaustIds } from "./helpers/general";
+import { getFaustIds } from "./helpers/record";
 import { useGetHoldings } from "../../apps/material/helper";
-import { Manifestation } from "./types/entities";
 import { Pid } from "./types/ids";
 
 const useReservableFromAnotherLibrary = (
-  manifestations: Manifestation[]
+  records: readonly WorkRecord[]
 ): {
   reservablePidsFromAnotherLibrary: Pid[];
   materialIsReservableFromAnotherLibrary: boolean;
 } => {
   const config = useConfig();
   const { data: holdingsData } = useGetHoldings({
-    faustIds: getAllFaustIds(manifestations),
+    faustIds: getFaustIds(records),
     blacklist: "availability",
     config
   });
@@ -26,9 +26,9 @@ const useReservableFromAnotherLibrary = (
     };
   }
 
-  const reservablePidsFromAnotherLibrary = manifestations
-    .filter(({ catalogueCodes }) =>
-      catalogueCodes?.otherCatalogues.some((code) => code.startsWith("OVE"))
+  const reservablePidsFromAnotherLibrary = records
+    .filter(({ otherCatalogues }) =>
+      otherCatalogues.some((code) => code.startsWith("OVE"))
     )
     .map(({ pid }) => pid);
 

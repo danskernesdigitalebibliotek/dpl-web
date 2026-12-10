@@ -4,22 +4,22 @@ import {
   MaterialType
 } from "../../../../core/dbc-gateway/generated/graphql";
 import { useProxyUrlGET } from "../../../../core/dpl-cms/dpl-cms";
-import { getMaterialTypes } from "../../../../core/utils/helpers/general";
 import { useText } from "../../../../core/utils/text";
 import { ButtonSize } from "../../../../core/utils/types/button";
-import { Manifestation } from "../../../../core/utils/types/entities";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { ManifestationMaterialType } from "../../../../core/utils/types/material-type";
 import LinkButton from "../../../Buttons/LinkButton";
 import MaterialButtonLoading from "../generic/MaterialButtonLoading";
+import { getMaterialTypesOfRecords } from "../../helper";
 
 export interface MaterialButtonOnlineExternalProps {
   externalUrl: string;
   origin: string;
   size?: ButtonSize;
   trackOnlineView: () => Promise<unknown>;
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   dataCy?: string;
-  ariaLabelledBy: string;
+  ariaLabelledBy?: string;
 }
 
 export const getOnlineMaterialType = (
@@ -44,7 +44,7 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
   origin,
   size,
   trackOnlineView,
-  manifestations,
+  records,
   dataCy = "material-button-online-external",
   ariaLabelledBy
 }) => {
@@ -102,7 +102,7 @@ const MaterialButtonOnlineExternal: FC<MaterialButtonOnlineExternalProps> = ({
       dataCy={dataCy}
       ariaLabelledBy={ariaLabelledBy}
     >
-      {label(origin, getMaterialTypes(manifestations))}
+      {label(origin, getMaterialTypesOfRecords(records))}
     </LinkButton>
   );
 };

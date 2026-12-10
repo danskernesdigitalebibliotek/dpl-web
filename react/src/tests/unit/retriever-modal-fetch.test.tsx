@@ -3,7 +3,7 @@ import { render } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import RetrieverModal from "../../components/material/retriever/RetrieverModal";
 import { useGetRetrieverQuery } from "../../core/dbc-gateway/generated/graphql";
-import { Manifestation } from "../../core/utils/types/entities";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { Pid } from "../../core/utils/types/ids";
 
 /**
@@ -50,16 +50,16 @@ vi.mock("../../core/utils/text", () => ({
   useText: () => (key: string) => key
 }));
 
-const manifestation = {
+const record = {
   pid: PID as Pid,
-  titles: { main: ["Professor: Hvis vi skal redde klimaet"] },
+  displayTitle: "Professor: Hvis vi skal redde klimaet",
   creators: []
-} as unknown as Manifestation;
+} as unknown as WorkRecord;
 
 const renderModal = () =>
   render(
     <RetrieverModal
-      manifestation={manifestation}
+      record={record}
       retrieverId="03500720200125gUJ80JzxQGmYeVHrNsfmA"
     />
   );

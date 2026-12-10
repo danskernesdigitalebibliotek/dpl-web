@@ -1,29 +1,25 @@
 import React, { useEffect, useState } from "react";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useGetRetrieverQuery } from "../../../core/dbc-gateway/generated/graphql";
 import Modal, { useIsModalOpen } from "../../../core/utils/modal";
 import { useText } from "../../../core/utils/text";
 import { useConfig } from "../../../core/utils/config";
 import { Pid } from "../../../core/utils/types/ids";
 import RetrieverModalBody from "./RetrieverModalBody";
-import { Manifestation } from "../../../core/utils/types/entities";
 import RetrieverSkeleton from "./RetrieverSkeleton";
 import { isResident } from "../../../core/utils/helpers/userInfo";
 import useUserInfo from "../../../core/adgangsplatformen/useUserInfo";
-import {
-  getManifestationAuthors,
-  getManifestationTitle
-} from "../../../apps/material/helper";
 import { isAnonymous } from "../../../core/utils/helpers/user";
 
 export const retrieverModalId = (pid: Pid) => `retriever-modal-${pid}`;
 
 interface RetrieverModalProps {
-  manifestation: Manifestation;
+  record: WorkRecord;
   retrieverId: string;
 }
 
 const RetrieverModal: React.FunctionComponent<RetrieverModalProps> = ({
-  manifestation,
+  record,
   retrieverId
 }) => {
   const t = useText();
@@ -41,7 +37,7 @@ const RetrieverModal: React.FunctionComponent<RetrieverModalProps> = ({
     }
   }, [userInfo, siteAgencyId]);
 
-  const modalId = retrieverModalId(manifestation.pid);
+  const modalId = retrieverModalId(record.pid);
   const isModalOpen = useIsModalOpen(modalId);
 
   // The article body is only worth fetching once the reader asks for it: a
@@ -64,8 +60,8 @@ const RetrieverModal: React.FunctionComponent<RetrieverModalProps> = ({
     return null;
   }
 
-  const author = getManifestationAuthors(manifestation);
-  const title = getManifestationTitle(manifestation);
+  const author = record.creators.join(", ");
+  const title = record.displayTitle;
 
   return (
     <Modal

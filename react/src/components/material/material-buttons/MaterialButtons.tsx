@@ -1,11 +1,8 @@
 import * as React from "react";
 import { FC } from "react";
-import {
-  getAllFaustIds,
-  getMaterialType
-} from "../../../core/utils/helpers/general";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { getFaustIds } from "../../../core/utils/helpers/record";
 import { ButtonSize } from "../../../core/utils/types/button";
-import { Manifestation } from "../../../core/utils/types/entities";
 import { WorkId } from "../../../core/utils/types/ids";
 import MaterialButtonsOnline from "./online/MaterialButtonsOnline";
 import MaterialButtonsFindOnShelf from "./physical/MaterialButtonsFindOnShelf";
@@ -13,31 +10,32 @@ import MaterialButtonsPhysical from "./physical/MaterialButtonsPhysical";
 import MaterialButtonReservableFromAnotherLibrary from "./physical/MaterialButtonReservableFromAnotherLibrary";
 import useReservableFromAnotherLibrary from "../../../core/utils/useReservableFromAnotherLibrary";
 import { MaterialButtonsType } from "./resolveMaterialButtonsType";
+import { getMaterialTypeOfRecords } from "../helper";
 
 export interface MaterialButtonsProps {
   type: MaterialButtonsType;
   isSpecificManifestation?: boolean;
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   size?: ButtonSize;
   workId: WorkId;
   dataCy?: string;
-  materialTitleId: string;
+  materialTitleId?: string;
   isEditionPicker?: boolean;
 }
 
 const MaterialButtons: FC<MaterialButtonsProps> = ({
   type,
   isSpecificManifestation = false,
-  manifestations,
+  records,
   size,
   workId,
   dataCy = "material-buttons",
   materialTitleId,
   isEditionPicker = false
 }) => {
-  const faustIds = getAllFaustIds(manifestations);
+  const faustIds = getFaustIds(records);
   const { materialIsReservableFromAnotherLibrary } =
-    useReservableFromAnotherLibrary(manifestations);
+    useReservableFromAnotherLibrary(records);
 
   switch (type.type) {
     case "physical":
@@ -48,7 +46,7 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
           <MaterialButtonReservableFromAnotherLibrary
             workId={workId}
             size={size}
-            manifestationMaterialType={getMaterialType(manifestations)}
+            manifestationMaterialType={getMaterialTypeOfRecords(records)}
             faustIds={faustIds}
           />
         );
@@ -57,7 +55,7 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
       return (
         <>
           <MaterialButtonsPhysical
-            manifestations={manifestations}
+            records={records}
             size={size}
             dataCy={`${dataCy}-physical`}
             isSpecificManifestation={isSpecificManifestation}
@@ -78,7 +76,7 @@ const MaterialButtons: FC<MaterialButtonsProps> = ({
       return (
         <MaterialButtonsOnline
           type={type.online}
-          manifestations={manifestations}
+          records={records}
           size={size}
           workId={workId}
           dataCy={`${dataCy}-online`}

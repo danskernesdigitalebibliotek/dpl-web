@@ -3,7 +3,7 @@ import { ContentEntry } from "./types";
 
 interface EntryDetailsProps {
   creators?: ContentEntry["creators"];
-  contributors?: string[];
+  contributors?: readonly string[];
   playingTime?: string | null;
 }
 
@@ -12,10 +12,7 @@ export const EntryDetails: React.FC<EntryDetailsProps> = ({
   contributors,
   playingTime
 }) => {
-  const allCreators = [
-    ...(creators?.persons?.map((p) => p.display) ?? []),
-    ...(creators?.corporations?.map((c) => c.display) ?? [])
-  ];
+  const allCreators = creators ?? [];
   const hasCreators = allCreators.length > 0;
 
   return (
