@@ -5,7 +5,7 @@ import InputPreview from "../../Library/input-preview/InputPreview";
 import data from "../../Library/card-list-page/SearchResultPageData";
 import { CardListItem } from "../../Library/card-list-item/CardListItem";
 import ResultPager from "../../Library/card-list-page/ResultPager";
-import { ReactComponent as PlusButtonIcon } from "../../../public/icons/collection/PlusButton.svg";
+import { ReactComponent as PlusButtonIcon } from "../../../../public/icons/collection/PlusButton.svg";
 import Input from "../../Library/Forms/input/Input";
 import { Checkbox } from "../../Library/Forms/checkbox/Checkbox";
 import Textarea from "../../Library/Forms/textarea/Textarea";

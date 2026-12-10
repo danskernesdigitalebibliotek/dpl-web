@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { Links } from "../links/Links";
 import Pagefold from "../pagefold/Pagefold";
-import { ReactComponent as CheckIcon } from "../../../public/icons/collection/Check.svg";
+import { ReactComponent as CheckIcon } from "../../../../public/icons/collection/Check.svg";
 
 export interface InputPreviewProps {
   cqlPreviewText: string;

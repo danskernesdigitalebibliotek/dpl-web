@@ -1,4 +1,4 @@
-import { ReactComponent as ReservationsIcon } from "../../../public/icons/collection/Reservations.svg";
+import { ReactComponent as ReservationsIcon } from "../../../../public/icons/collection/Reservations.svg";
 
 export type PauseReservationProps = {
   isChecked?: boolean;

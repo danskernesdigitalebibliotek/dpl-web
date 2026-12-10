@@ -1,4 +1,4 @@
-import { ReactComponent as CheckIcon } from "../../../public/icons/basic/icon-check.svg";
+import { ReactComponent as CheckIcon } from "../../../../public/icons/basic/icon-check.svg";
 
 export type StatusMessageProps = {
   message: string;

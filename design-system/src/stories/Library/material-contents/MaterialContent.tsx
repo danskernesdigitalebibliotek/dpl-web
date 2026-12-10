@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import EntryItem from "./EntryItem";
-import { ReactComponent as ExpandIcon } from "../../../public/icons/collection/ExpandMore.svg";
+import { ReactComponent as ExpandIcon } from "../../../../public/icons/collection/ExpandMore.svg";
 import { Content } from "./types";
 
 const INITIAL_ENTRIES_TO_SHOW = 10;

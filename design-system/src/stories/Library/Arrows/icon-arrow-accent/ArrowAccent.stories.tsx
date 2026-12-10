@@ -1,6 +1,6 @@
 import { Meta } from "@storybook/react-webpack5";
 
-import { ReactComponent as ArrowAccentIcon } from "../../../../public/icons/arrow-accent/icon-arrow-accent.svg";
+import { ReactComponent as ArrowAccentIcon } from "../../../../../public/icons/arrow-accent/icon-arrow-accent.svg";
 
 const StoryBase: Meta = {
   title: "Library / Arrows / Arrow Accent",
