@@ -10,7 +10,6 @@ _meta:
     f6aafa27-a538-44a3-ae1f-02f8efbfb068: eventseries
     479ad4da-b402-4eab-801f-0d3db375df1c: node
     33a56f4a-fa42-42e1-9097-84f759bbbe4c: node
-    b0db20b5-da9c-4ac2-8272-6ad133ca66c3: node
 default:
   revision_uid:
     -
@@ -85,11 +84,8 @@ default:
               value: true
           field_underlined_title:
             -
-              value: 'Vandret <u>med</u> manchet'
+              value: '<u>Med</u> manchet og link'
               format: underlined_title
-          field_vertical_listing:
-            -
-              value: false
     -
       entity:
         _meta:
@@ -115,102 +111,13 @@ default:
               entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
             -
               entity: 479ad4da-b402-4eab-801f-0d3db375df1c
-          field_more_link:
-            -
-              uri: 'internal:/arrangementer'
-              resolvable_uri: /arrangementer
-              title: 'Se alle arrangementer'
-              options: {  }
           field_show_subtitles:
             -
               value: false
           field_underlined_title:
             -
-              value: 'Vandret <u>uden</u> manchet'
+              value: '<u>Uden</u> manchet og link'
               format: underlined_title
-          field_vertical_listing:
-            -
-              value: false
-    -
-      entity:
-        _meta:
-          version: '1.0'
-          entity_type: paragraph
-          uuid: 697d8ae9-d7b2-4089-9f5e-64fd1d883fde
-          bundle: content_teasers
-          default_langcode: en
-        default:
-          status:
-            -
-              value: true
-          created:
-            -
-              value: 1796908512
-          behavior_settings:
-            -
-              value: {  }
-          field_content_references:
-            -
-              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
-            -
-              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
-            -
-              entity: f6aafa27-a538-44a3-ae1f-02f8efbfb068
-          field_more_link:
-            -
-              uri: 'internal:/arrangementer'
-              resolvable_uri: /arrangementer
-              title: 'Se alle arrangementer'
-              options: {  }
-          field_show_subtitles:
-            -
-              value: true
-          field_underlined_title:
-            -
-              value: 'Lodret <u>med</u> manchet'
-              format: underlined_title
-          field_vertical_listing:
-            -
-              value: true
-    -
-      entity:
-        _meta:
-          version: '1.0'
-          entity_type: paragraph
-          uuid: d4e1dbc6-6217-4abc-8958-da7bbe2c80e0
-          bundle: content_teasers
-          default_langcode: en
-        default:
-          status:
-            -
-              value: true
-          created:
-            -
-              value: 1796908512
-          behavior_settings:
-            -
-              value: {  }
-          field_content_references:
-            -
-              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
-            -
-              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
-            -
-              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
-            -
-              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
-            -
-              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
-          field_show_subtitles:
-            -
-              value: false
-          field_underlined_title:
-            -
-              value: 'Lodret <u>uden</u> manchet og link'
-              format: underlined_title
-          field_vertical_listing:
-            -
-              value: true
   field_publication_date:
     -
       value: '2026-12-10'
