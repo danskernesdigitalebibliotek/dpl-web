@@ -36,7 +36,7 @@ describe("Work.createFromFbi", () => {
       catalogue: "local",
       title: "Harry Potter og De Vises Sten",
       originalTitle: "Harry Potter and the Philosopher's Stone",
-      abstract: null,
+      abstract: [],
       creators: ["J. K. Rowling", "Hanna Lützen"],
       genreAndForm: ["fantasy"],
       firstPublishedYear: 1997,
@@ -71,7 +71,7 @@ describe("Work.createFromFbi", () => {
   })
 
   it("ignores fields FBI adds beyond what the query asked for", () => {
-    expect(Work.createFromFbi({ work: { ...fbiWork, dk5MainEntry: { code: "86" } } })?.title).toBe(
+    expect(Work.createFromFbi({ work: { ...fbiWork, traceId: "abc" } })?.title).toBe(
       "Harry Potter og De Vises Sten"
     )
   })
@@ -114,5 +114,68 @@ describe("Work.title", () => {
   it("falls back to the original title, then to nothing", () => {
     expect(titleOf({ full: [], original: ["Original"] })).toBe("Original")
     expect(titleOf({ full: [] })).toBe("")
+  })
+})
+
+describe("Work's relations", () => {
+  const second = { ...fbiRecord, pid: "870970-basis:87654321" }
+  const work = Work.createFromFbi({
+    work: {
+      ...fbiWork,
+      abstract: ["First paragraph.", "Second paragraph."],
+      series: [
+        {
+          seriesId: "s1",
+          title: "Harry Potter",
+          numberInSeries: "1",
+          isPopular: true,
+          members: [
+            {
+              numberInSeries: "2",
+              work: {
+                workId: "work-of:870970-basis:22222222",
+                titles: { main: ["Hemmelighedernes Kammer"] },
+              },
+            },
+          ],
+        },
+      ],
+      fictionNonfiction: { code: "FICTION", display: "skønlitteratur" },
+      relations: { hasReview: [{ pid: "870976-anmeld:1" }], hasAdaptation: [] },
+      manifestations: {
+        all: [fbiRecord, second],
+        bestRepresentation: { pid: second.pid },
+        latest: null,
+      },
+    },
+  })!
+
+  it("keeps the abstract's paragraphs", () => {
+    expect(work.abstract).toEqual(["First paragraph.", "Second paragraph."])
+  })
+
+  it("names its series and their members", () => {
+    expect(work.series[0]).toMatchObject({
+      title: "Harry Potter",
+      isPopular: true,
+      readThisFirst: false,
+      members: [
+        {
+          workId: "work-of:870970-basis:22222222",
+          title: "Hemmelighedernes Kammer",
+          numberInSeries: "2",
+        },
+      ],
+    })
+  })
+
+  it("knows its best representation, and falls back to the first record", () => {
+    expect(work.bestRepresentation.pid).toBe(second.pid)
+    expect(work.latest.pid).toBe(fbiRecord.pid)
+  })
+
+  it("reads fiction and its reviews", () => {
+    expect(work.isFiction).toBe(true)
+    expect(work.reviewPids).toEqual(["870976-anmeld:1"])
   })
 })

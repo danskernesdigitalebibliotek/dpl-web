@@ -11,37 +11,216 @@ query workById($wid: String!) {
     creators {
       display
     }
+    genreAndForm
     materialTypes {
       materialTypeGeneral {
         code
       }
     }
-    genreAndForm
     workYear {
       year
     }
+    # 1000 means "all": the FBI default is 50, and the largest series we know
+    # of has about 630 members.
+    series {
+      seriesId
+      title
+      numberInSeries
+      isPopular
+      readThisFirst
+      readThisWhenever
+      members(limit: 1000) {
+        numberInSeries
+        work {
+          workId
+          titles {
+            main
+          }
+        }
+      }
+    }
+    mainLanguages {
+      display
+      iso639Set1
+    }
+    subjects {
+      all {
+        display
+      }
+      dbcVerified {
+        display
+      }
+    }
+    fictionNonfiction {
+      display
+      code
+    }
+    dk5MainEntry {
+      display
+      code
+    }
+    relations {
+      hasReview {
+        pid
+      }
+      hasAdaptation {
+        ownerWork {
+          workId
+          workTypes
+          titles {
+            main
+          }
+        }
+      }
+    }
     manifestations {
       all {
+        ...FbiRecord
+      }
+      latest {
         pid
-        titles {
-          main
-        }
-        creators {
+      }
+      bestRepresentation {
+        pid
+      }
+    }
+  }
+}
+
+fragment FbiRecord on Manifestation {
+  pid
+  titles {
+    main
+    original
+  }
+  creators {
+    display
+  }
+  contributors {
+    display
+    roles {
+      function {
+        singular
+      }
+    }
+  }
+  materialTypes {
+    materialTypeSpecific {
+      display
+    }
+  }
+  accessTypes {
+    code
+  }
+  access {
+    __typename
+    ... on AccessUrl {
+      origin
+      url
+      loginRequired
+      status
+    }
+    ... on RetrieverService {
+      id
+    }
+    ... on InterLibraryLoan {
+      loanIsPossible
+    }
+    ... on Ereol {
+      origin
+      url
+      canAlwaysBeLoaned
+    }
+    ... on DigitalArticleService {
+      issn
+    }
+  }
+  identifiers {
+    type
+    value
+  }
+  languages {
+    main {
+      display
+      iso639Set1
+    }
+    notes
+  }
+  edition {
+    summary
+    publicationYear {
+      display
+      year
+    }
+  }
+  publisher
+  genreAndForm
+  source
+  subjects {
+    all {
+      display
+    }
+  }
+  fictionNonfiction {
+    code
+  }
+  notes {
+    display
+  }
+  physicalDescription {
+    summaryFull
+    numberOfPages
+  }
+  audience {
+    generalAudience
+    ages {
+      display
+    }
+    childrenOrAdults {
+      display
+      code
+    }
+  }
+  hostPublication {
+    summary
+  }
+  shelfmark {
+    postfix
+    shelfmark
+  }
+  catalogueCodes {
+    otherCatalogues
+  }
+  contents {
+    heading
+    type
+    raw
+    entries {
+      title {
+        display
+      }
+      creators {
+        persons {
           display
         }
-        materialTypes {
-          materialTypeSpecific {
+        corporations {
+          display
+        }
+      }
+      contributors
+      playingTime
+      sublevel {
+        title {
+          display
+        }
+        contributors
+        playingTime
+        sublevel {
+          title {
             display
           }
-        }
-        edition {
-          publicationYear {
-            year
-          }
-        }
-        identifiers {
-          type
-          value
+          contributors
+          playingTime
         }
       }
     }
