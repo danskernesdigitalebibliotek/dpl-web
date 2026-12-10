@@ -10,17 +10,18 @@ const API_VERSION = "2"
 type RequestOptions = {
   method: "GET" | "PUT" | "DELETE"
   path: string
+  allowNotFound?: boolean
 }
 
 export function createMaterialListClient(config: MaterialListConfig) {
-  const request = async ({ method, path }: RequestOptions): Promise<Response> => {
+  const request = async ({ method, path, allowNotFound }: RequestOptions): Promise<Response> => {
     const authHeader = await config.getAuthHeader()
     const response = await fetch(`${config.baseUrl}${path}`, {
       method,
       headers: { authorization: authHeader, "accept-version": API_VERSION },
     })
 
-    if (!response.ok) {
+    if (!response.ok && !(allowNotFound && response.status === 404)) {
       throw new Error(
         `Material list ${method} ${path} failed: ${response.status} ${response.statusText}`
       )
@@ -44,10 +45,12 @@ export function createMaterialListClient(config: MaterialListConfig) {
       })
     },
 
+    // A 404 means the work is already off the list.
     remove: async (workId: string): Promise<void> => {
       await request({
         method: "DELETE",
         path: getRemoveItemUrl(LIST_ID, encodeURIComponent(workId)),
+        allowNotFound: true,
       })
     },
   }

@@ -1,76 +1,80 @@
 import { describe, expect, it } from "vitest"
 
-import { worksByIdResult, worksByIdWork } from "../../../src/test-utils"
+import { fbiWork, worksByIdResult } from "../../../src/test-utils"
 import { parseAndMapWorksById } from "./works.mapper"
 
 describe("parseAndMapWorksById", () => {
-  it("maps each work to the position of its id", () => {
+  it("keys each work by the id it was asked for", () => {
     const raw = worksByIdResult([
-      worksByIdWork("Ilddåb", ["Andrzej Sapkowski"]),
-      worksByIdWork("Tættere end man tror", ["Brad Parks"]),
+      fbiWork("Ilddåb", ["Andrzej Sapkowski"]),
+      fbiWork("Tættere end man tror", ["Brad Parks"]),
     ])
 
-    expect(parseAndMapWorksById(raw, ["work-of:1", "work-of:2"])).toEqual([
-      { title: "Ilddåb", authors: ["Andrzej Sapkowski"] },
-      { title: "Tættere end man tror", authors: ["Brad Parks"] },
-    ])
+    expect(parseAndMapWorksById(raw, ["work-of:1", "work-of:2"])).toEqual(
+      new Map([
+        ["work-of:1", { title: "Ilddåb", authors: ["Andrzej Sapkowski"] }],
+        ["work-of:2", { title: "Tættere end man tror", authors: ["Brad Parks"] }],
+      ])
+    )
   })
 
   it("credits every creator, not only the first", () => {
     const raw = worksByIdResult([
-      worksByIdWork("FC Forza - Bo går i panik", ["Silja Lin", "Thomas Vium"]),
+      fbiWork("FC Forza - Bo går i panik", ["Silja Lin", "Thomas Vium"]),
     ])
 
-    expect(parseAndMapWorksById(raw, ["work-of:1"])[0]?.authors).toEqual([
+    expect(parseAndMapWorksById(raw, ["work-of:1"]).get("work-of:1")?.authors).toEqual([
       "Silja Lin",
       "Thomas Vium",
     ])
   })
 
   it("credits nobody for a work with no creators", () => {
-    const raw = worksByIdResult([worksByIdWork("Ilddåb", [])])
+    const raw = worksByIdResult([fbiWork("Ilddåb", [])])
 
-    expect(parseAndMapWorksById(raw, ["work-of:1"])[0]?.authors).toEqual([])
+    expect(parseAndMapWorksById(raw, ["work-of:1"]).get("work-of:1")?.authors).toEqual([])
   })
 
-  it("leaves a gap where FBI does not know the work", () => {
-    const raw = worksByIdResult([null, worksByIdWork("Ilddåb", [])])
+  it("omits the id of a work FBI does not know", () => {
+    const raw = worksByIdResult([null, fbiWork("Ilddåb", [])])
 
-    expect(parseAndMapWorksById(raw, ["work-of:1", "work-of:2"])).toEqual([
-      undefined,
-      { title: "Ilddåb", authors: [] },
-    ])
+    expect([...parseAndMapWorksById(raw, ["work-of:1", "work-of:2"]).keys()]).toEqual(["work-of:2"])
   })
 
-  it("leaves a gap for a work with no title rather than throwing", () => {
-    const raw = worksByIdResult([{ ...worksByIdWork("", []), titles: { full: [] } }])
+  it("omits the id of a work with no title rather than throwing", () => {
+    const raw = worksByIdResult([{ ...fbiWork("", []), titles: { full: [] } }])
 
-    expect(parseAndMapWorksById(raw, ["work-of:1"])).toEqual([undefined])
+    expect(parseAndMapWorksById(raw, ["work-of:1"]).size).toBe(0)
   })
 
   it("ignores fields FBI adds beyond what the query asked for", () => {
     const raw = worksByIdResult([
-      { ...worksByIdWork("Ilddåb", ["Andrzej Sapkowski"]), workId: "work-of:11111111" },
+      { ...fbiWork("Ilddåb", ["Andrzej Sapkowski"]), workId: "work-of:11111111" },
     ])
 
-    expect(parseAndMapWorksById(raw, ["work-of:1"])[0]?.title).toBe("Ilddåb")
+    expect(parseAndMapWorksById(raw, ["work-of:1"]).get("work-of:1")?.title).toBe("Ilddåb")
   })
 
-  it("pairs by position when FBI answers with another work id than the one asked for", () => {
+  it("keys by the id asked for when FBI answers with another work id", () => {
     const raw = worksByIdResult([
       {
-        ...worksByIdWork("Harry Potter og de vises sten", ["J.K. Rowling"]),
+        ...fbiWork("Harry Potter og de vises sten", ["J.K. Rowling"]),
         workId: "work-of:800010-katalog:99122014196505763",
       },
     ])
 
-    expect(parseAndMapWorksById(raw, ["work-of:870970-basis:54871910"])).toEqual([
-      { title: "Harry Potter og de vises sten", authors: ["J.K. Rowling"] },
-    ])
+    expect(parseAndMapWorksById(raw, ["work-of:870970-basis:54871910"])).toEqual(
+      new Map([
+        [
+          "work-of:870970-basis:54871910",
+          { title: "Harry Potter og de vises sten", authors: ["J.K. Rowling"] },
+        ],
+      ])
+    )
   })
 
   it("throws when FBI answers for a different number of ids", () => {
-    const raw = worksByIdResult([worksByIdWork("Ilddåb", [])])
+    const raw = worksByIdResult([fbiWork("Ilddåb", [])])
 
     expect(() => parseAndMapWorksById(raw, ["work-of:1", "work-of:2"])).toThrow(/1 works for 2 ids/)
   })

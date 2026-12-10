@@ -3,7 +3,7 @@
 import type { UseMutationResult } from "@tanstack/react-query"
 
 import { deleteDigitalReservation } from "../digital-reservations"
-import { type DigitalMutationOptions, useDigitalMutation } from "./internal"
+import { type IdMutationOptions, useIdMutation } from "./internal"
 
 /**
  * Cancel a reservation in the Biblio adapter, by the reservation's own id -
@@ -13,5 +13,5 @@ import { type DigitalMutationOptions, useDigitalMutation } from "./internal"
  * resolves; see deleteDigitalReservation for why.
  */
 export const useDigitalDeleteReservation = (
-  options?: DigitalMutationOptions<void>
-): UseMutationResult<void, Error, string> => useDigitalMutation(deleteDigitalReservation, options)
+  options?: IdMutationOptions<void>
+): UseMutationResult<void, Error, string> => useIdMutation(deleteDigitalReservation, options)

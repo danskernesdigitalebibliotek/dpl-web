@@ -4,8 +4,9 @@ import {
   WorksByIdDocument,
   type WorksByIdQueryVariables,
 } from "./generated/graphql"
-import { type CatalogueDetails, parseAndMapCatalogueDetails } from "./mappers/catalogue.mapper"
-import { type WorkDetails, parseAndMapWorksById } from "./mappers/works.mapper"
+import type { CatalogueDetails } from "./mappers/catalogue-details.mapper"
+import { parseAndMapCatalogueDetails } from "./mappers/catalogue.mapper"
+import { parseAndMapWorksById } from "./mappers/works.mapper"
 import type { FbiConfig } from "./types"
 
 // FBI caps a complexSearch page at 100 works. The page is counted in works,
@@ -13,6 +14,9 @@ import type { FbiConfig } from "./types"
 // for isbns.length of them can truncate the answer and drop a material that
 // was searched for.
 const MAX_WORKS = 100
+
+// The most ids sent in one worksById request.
+const MAX_WORKS_BY_ID = 100
 
 // Ids are interpolated into CQL, and the whole batch travels as one query, so
 // one id that is not an ISBN would cost every material in the list its
@@ -91,13 +95,16 @@ export function createFbiClient(config: FbiConfig) {
     },
 
     /**
-     * How the catalogue describes the works with these ids, as one request.
-     * The answer holds one entry per id, in the order asked, and an entry is
-     * undefined for a work FBI does not know.
+     * How the catalogue describes the works with these ids, as one request. The
+     * map omits what FBI does not know. Throws for more ids than one request
+     * holds.
      */
-    getWorksById: async (ids: string[]): Promise<(WorkDetails | undefined)[]> => {
+    getWorksById: async (ids: string[]): Promise<Map<string, CatalogueDetails>> => {
       if (ids.length === 0) {
-        return []
+        return new Map()
+      }
+      if (ids.length > MAX_WORKS_BY_ID) {
+        throw new Error(`FBI worksById takes at most ${MAX_WORKS_BY_ID} ids, got ${ids.length}`)
       }
 
       const variables: WorksByIdQueryVariables = { ids }

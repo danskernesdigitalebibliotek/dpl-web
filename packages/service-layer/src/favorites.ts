@@ -3,27 +3,24 @@ import { resolveFavoritesClient } from "./internal/resolveFavoritesClient"
 import { resolveFbiConfig } from "./internal/resolveFbiConfig"
 import type { FavoritesList, ServiceLayerConfig } from "./types"
 
-// The most works one FBI request is asked for.
-const MAX_PAGE_SIZE = 50
-
 /**
- * The most recently added favorites, at most `limit` of them (and never more
- * than one FBI request holds), described by the catalogue. A work FBI does not
- * know is left out, but still counts in `total`. Fails if either the list or
- * the catalogue does.
+ * The most recently added favorites, at most `limit` of them, described by the
+ * catalogue. A work FBI does not know is left out, but still counts in `total`.
+ * Fails if the list or the catalogue does, or if `limit` is more than one
+ * catalogue request holds.
  */
 export async function getFavorites(
   config: ServiceLayerConfig,
   { limit }: { limit: number }
 ): Promise<FavoritesList> {
   const ids = await resolveFavoritesClient(config).getIds()
-  const page = ids.slice(0, Math.min(Math.max(limit, 0), MAX_PAGE_SIZE))
+  const page = ids.slice(0, Math.max(limit, 0))
   const works = await createFbiClient(resolveFbiConfig(config)).getWorksById(page)
 
   return {
-    favorites: page.flatMap((workId, index) => {
-      const work = works[index]
-      return work ? [{ workId, ...work }] : []
+    favorites: page.flatMap(workId => {
+      const details = works.get(workId)
+      return details ? [{ workId, ...details }] : []
     }),
     total: ids.length,
   }

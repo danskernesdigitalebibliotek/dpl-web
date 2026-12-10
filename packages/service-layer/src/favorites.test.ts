@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { addFavorite, getFavorites, removeFavorite } from "./favorites"
-import { mockJsonResponse, worksByIdResponse, worksByIdWork } from "./test-utils"
+import { fbiWork, mockJsonResponse, worksByIdResponse } from "./test-utils"
 import type { ServiceLayerConfig } from "./types"
 
 const config: ServiceLayerConfig = {
@@ -9,7 +9,7 @@ const config: ServiceLayerConfig = {
   getAuthHeader: api => `Bearer ${api}-token`,
 }
 
-const listUrl = "https://material-list.example"
+const listUrl = "https://materialList.example"
 const fbiUrl = "https://fbi.example"
 
 const idOf = (n: number) => `work-of:870970-basis:${n}`
@@ -24,9 +24,7 @@ const givenServices = (list: string[], titles: Record<string, string> = {}) =>
     }
     const { ids } = JSON.parse(init?.body as string).variables as { ids: string[] }
     return mockJsonResponse(
-      worksByIdResponse(
-        ids.map(id => (titles[id] ? worksByIdWork(titles[id], ["Forfatter"]) : null))
-      )
+      worksByIdResponse(ids.map(id => (titles[id] ? fbiWork(titles[id], ["Forfatter"]) : null)))
     )
   })
 
@@ -71,12 +69,11 @@ describe("favorites", () => {
       expect(total).toBe(30)
     })
 
-    it("never asks the catalogue for more than one request holds", async () => {
+    it("fails rather than ask the catalogue for more than one request holds", async () => {
       givenServices(idsUpTo(120))
 
-      await getFavorites(config, { limit: 200 })
-
-      expect(idsAskedOfFbi()).toEqual(idsUpTo(50))
+      await expect(getFavorites(config, { limit: 200 })).rejects.toThrow(/at most 100 ids/)
+      expect(callTo(fbiUrl)).toBeUndefined()
     })
 
     it("asks the catalogue for nothing when the limit is not positive", async () => {
@@ -108,7 +105,7 @@ describe("favorites", () => {
       await getFavorites(config, { limit: 25 })
 
       expect(callTo(listUrl)?.[1]).toMatchObject({
-        headers: { authorization: "Bearer material-list-token" },
+        headers: { authorization: "Bearer materialList-token" },
       })
       expect(callTo(fbiUrl)?.[1]).toMatchObject({
         headers: { authorization: "Bearer fbi-token" },
@@ -140,7 +137,7 @@ describe("favorites", () => {
         `${listUrl}/list/default/work-of%3A870970-basis%3A1`,
         expect.objectContaining({
           method: "PUT",
-          headers: expect.objectContaining({ authorization: "Bearer material-list-token" }),
+          headers: expect.objectContaining({ authorization: "Bearer materialList-token" }),
         })
       )
     })
