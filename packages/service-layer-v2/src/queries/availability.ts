@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query"
 
-import { getMaterialAvailability } from "../availability"
+import { getMaterialAvailability, getRecordsAvailability } from "../availability"
 import type { ServiceLayerConfig } from "../types"
 import { serviceLayerNamespace } from "./namespace"
 
@@ -24,4 +24,17 @@ export const materialAvailabilityQuery = (
   queryOptions({
     queryKey: materialAvailabilityQueryKey(workId, recordIds, excludeBranchIds),
     queryFn: () => getMaterialAvailability(config, recordIds, excludeBranchIds),
+  })
+
+export const recordsAvailabilityQueryKey = (recordIds: string[], excludeBranchIds: string[] = []) =>
+  [serviceLayerNamespace, "recordsAvailability", recordIds, excludeBranchIds] as const
+
+export const recordsAvailabilityQuery = (
+  config: ServiceLayerConfig,
+  recordIds: string[],
+  excludeBranchIds: string[] = []
+) =>
+  queryOptions({
+    queryKey: recordsAvailabilityQueryKey(recordIds, excludeBranchIds),
+    queryFn: () => getRecordsAvailability(config, recordIds, excludeBranchIds),
   })

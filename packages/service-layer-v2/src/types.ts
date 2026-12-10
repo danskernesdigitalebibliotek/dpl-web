@@ -39,10 +39,26 @@ export type RecordAvailability = {
 }
 
 export type CreateReservationInput = {
-  recordId: string
+  // More than one record is reserved in parallel: the first copy of any of
+  // them fulfils the reservation.
+  records: readonly {
+    recordId: string
+    periodical?: { volume?: string; volumeNumber?: string; volumeYear?: string }
+  }[]
   pickupBranchId?: string
   expiryDate?: string
 }
+
+// What a patron may change about themselves. Settings left out are kept.
+export type PatronChanges = Partial<{
+  emailAddress: string
+  phoneNumber: string
+  receiveEmail: boolean
+  receiveSms: boolean
+  receivePostalMail: boolean
+  pickupBranchId: string
+  preferredLanguage: string
+}>
 
 // FBS-documented failure codes. Unknown values from the API are coerced to "unknown"
 // so callers can render a generic fallback while staying inside the union.
@@ -132,10 +148,17 @@ export type { DigitalReservation } from "./entities/digital-reservation"
 export type { DigitalReservationLimits } from "./entities/digital-reservation-limits"
 export type { DigitalSample } from "./entities/digital-sample"
 export type { Fee } from "./entities/fee"
+export type {
+  BranchHoldings,
+  Holdings,
+  HoldingsMaterial,
+  RecordHoldings,
+} from "./entities/holdings"
 export type { Loan } from "./entities/loan"
 export type { LoanDecision, LoanRequestResult } from "./entities/loan-decision"
 export type { MaterialAvailability } from "./entities/material-availability"
 export type { Patron } from "./entities/patron"
+export type { RecordAvailabilityStatus, RecordsAvailability } from "./entities/records-availability"
 export type { ReaderSignInToken } from "./entities/reader-sign-in-token"
 export type { RenewedLoan } from "./entities/renewed-loan/renewed-loan"
 export type { RenewedLoanFailed } from "./entities/renewed-loan/renewed-loan-failed"

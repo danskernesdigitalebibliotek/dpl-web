@@ -2,6 +2,13 @@
 export type {
   ApiId,
   Patron,
+  PatronChanges,
+  RecordsAvailability,
+  RecordAvailabilityStatus,
+  Holdings,
+  RecordHoldings,
+  BranchHoldings,
+  HoldingsMaterial,
   MaterialAvailability,
   RecordAvailability,
   ServiceLayerConfig,
@@ -38,7 +45,10 @@ export { ServiceLayerProvider, useServiceLayerConfig } from "./context/ServiceLa
 
 // React hooks — fetch + lifecycle. Require ServiceLayerProvider above in the tree.
 export { usePatron } from "./hooks/usePatron"
+export { useUpdatePatron } from "./hooks/useUpdatePatron"
 export { useMaterialAvailability } from "./hooks/useMaterialAvailability"
+export { useRecordsAvailability } from "./hooks/useRecordsAvailability"
+export { useHoldings } from "./hooks/useHoldings"
 export { useReservations } from "./hooks/useReservations"
 export { useCreateReservation } from "./hooks/useCreateReservation"
 export { useDeleteReservation } from "./hooks/useDeleteReservation"
@@ -49,7 +59,8 @@ export { useWork } from "./hooks/useWork"
 
 // queryOptions factories — for prefetchQuery / setQueryData in non-hook contexts.
 export { patronQuery } from "./queries/patron"
-export { materialAvailabilityQuery } from "./queries/availability"
+export { materialAvailabilityQuery, recordsAvailabilityQuery } from "./queries/availability"
+export { holdingsQuery } from "./queries/holdings"
 export { reservationsQuery } from "./queries/reservations"
 export { loansQuery } from "./queries/loans"
 export { feesQuery } from "./queries/fees"
@@ -57,15 +68,17 @@ export { workQuery } from "./queries/work"
 
 // Query keys — for cache mutations (tests, stories, setQueryData).
 export { patronQueryKey } from "./queries/patron"
-export { materialAvailabilityQueryKey } from "./queries/availability"
+export { materialAvailabilityQueryKey, recordsAvailabilityQueryKey } from "./queries/availability"
+export { holdingsQueryKey } from "./queries/holdings"
 export { reservationsQueryKey } from "./queries/reservations"
 export { loansQueryKey } from "./queries/loans"
 export { feesQueryKey } from "./queries/fees"
 export { workQueryKey } from "./queries/work"
 
 // Imperative fetchers — for non-react-query contexts (e.g. baking patron name into session).
-export { getPatron } from "./patron"
-export { getMaterialAvailability } from "./availability"
+export { getPatron, updatePatron } from "./patron"
+export { getMaterialAvailability, getRecordsAvailability } from "./availability"
+export { getHoldings } from "./holdings"
 export { createReservation } from "./reservation"
 export { getReservations, deleteReservation } from "./reservations"
 export { getLoans, renewLoans } from "./loans"
