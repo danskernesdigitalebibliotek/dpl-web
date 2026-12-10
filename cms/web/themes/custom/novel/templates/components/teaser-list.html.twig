@@ -1,0 +1,23 @@
+{%
+  set classes = [
+    'teaser-list',
+    vertical ? 'teaser-list--vertical' : 'teaser-list--horizontal',
+    not show_subtitles ? 'teaser-list--simple',
+  ]
+%}
+
+<section {{ attributes.addClass(classes) }}>
+  {% if title|striptags|trim %}
+    <h2 class="teaser-list__title">{{ title|striptags('<u>')|raw }}</h2>
+  {% endif %}
+
+  <ul class="teaser-list__items">
+    {% for item in items %}
+      <li class="teaser-list__item">
+        {{- item.content|default(item) -}}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {{ link }}
+</section>
