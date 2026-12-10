@@ -3,7 +3,6 @@ import {
   useGetBestRepresentationPidByIsbnQuery,
   useGetCoversByPidsQuery
 } from "../../core/dbc-gateway/generated/graphql";
-import { Manifestation } from "../../core/utils/types/entities";
 import { Pid } from "../../core/utils/types/ids";
 import { CoverIdType, FbiCoverImageSizeKey, DisplaySize } from "./cover.types";
 import {
@@ -21,7 +20,8 @@ export type CoverProps = {
   displaySize?: DisplaySize;
   tint?: "20" | "40" | "80" | "100" | "120";
   ids: (Pid | string)[];
-  bestRepresentation?: Manifestation;
+  // Only its pid is read, so a v2 WorkRecord fits as well as an FBI manifestation.
+  bestRepresentation?: { pid: string };
   alt?: string;
   url?: URL;
   idType?: CoverIdType;

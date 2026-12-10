@@ -3,7 +3,6 @@ import type {
   Cover as GraphQLCover,
   Manifestation as GraphQLManifestation
 } from "../../core/dbc-gateway/generated/graphql";
-import { Manifestation } from "../../core/utils/types/entities";
 import { Pid } from "../../core/utils/types/ids";
 import {
   CoverIdType,
@@ -53,7 +52,7 @@ export const getCoverUrl = ({
   size
 }: {
   coverData: GraphQLCoverData[];
-  bestRepresentation?: Manifestation;
+  bestRepresentation?: { pid: string };
   size: FbiCoverImageSizeKey;
 }) => {
   if (!coverData) {
