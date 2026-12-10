@@ -106,6 +106,16 @@ $_arrow-width: 33px;
   }
 }
 
+// The larger list rows only apply on larger screens. On mobile the rows
+// keep the nav teaser's own sizes.
 .nav-grid--has-few .nav-teaser__title {
-  @include typography($typo__h3);
+  @include media-query__medium {
+    @include typography($typo__h3);
+  }
+}
+
+.nav-grid--has-few .nav-teaser__subtitle {
+  @include media-query__medium {
+    @include typography($typo__body-large);
+  }
 }
