@@ -15,7 +15,7 @@ import {
 // Same shape as react/src/core/utils/types/ids.ts, so ids pass between them.
 export type WorkId = `work-of:${number}-${string}:${string}`
 
-const WorkIdSchema = z
+export const WorkIdSchema = z
   .string()
   .regex(/^work-of:\d+-[^:]+:.+$/)
   .transform(id => id as WorkId)

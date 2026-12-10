@@ -1,0 +1,13 @@
+# A Retriever article, e.g. a newspaper review.
+query getRetriever($id: String!) {
+  retriever(id: $id) {
+    error
+    article {
+      headline
+      subHeadline
+      publishingDate
+      sourceName
+      fullTextHtml
+    }
+  }
+}

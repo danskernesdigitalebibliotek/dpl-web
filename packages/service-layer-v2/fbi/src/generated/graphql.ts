@@ -13,6 +13,39 @@ export type ChildOrAdultCodeEnum = "FOR_ADULTS" | "FOR_CHILDREN"
 export type ContentsEntityEnum =
   "ARTICLES" | "CHAPTERS" | "FICTION" | "MUSIC_TRACKS" | "NOT_SPECIFIED" | "SHEET_MUSIC"
 
+export type CopyRequestInput = {
+  authorOfComponent?: string | null | undefined
+  issueOfComponent?: string | null | undefined
+  openURL?: string | null | undefined
+  pagesOfComponent?: string | null | undefined
+  pickUpAgencySubdivision?: string | null | undefined
+  /** The pid of an article or periodica */
+  pid: string
+  publicationDateOfComponent?: string | null | undefined
+  publicationTitle?: string | null | undefined
+  publicationYearOfComponent?: string | null | undefined
+  titleOfComponent?: string | null | undefined
+  userInterestDate?: string | null | undefined
+  userMail?: string | null | undefined
+  userName?: string | null | undefined
+  volumeOfComponent?: string | null | undefined
+}
+
+export type CopyRequestStatusEnum =
+  | "BORCHK_USER_BLOCKED_BY_AGENCY"
+  | "BORCHK_USER_NOT_VERIFIED"
+  | "BORCHK_USER_NO_LONGER_EXIST_ON_AGENCY"
+  | "ERROR_AGENCY_NOT_SUBSCRIBED"
+  | "ERROR_INVALID_PICKUP_BRANCH"
+  | "ERROR_MISSING_CLIENT_CONFIGURATION"
+  | "ERROR_MISSING_MUNICIPALITYAGENCYID"
+  | "ERROR_MUNICIPALITYAGENCYID_NOT_FOUND"
+  | "ERROR_PID_NOT_RESERVABLE"
+  | "ERROR_UNAUTHENTICATED_USER"
+  | "INTERNAL_ERROR"
+  | "OK"
+  | "UNKNOWN_USER"
+
 export type FictionNonfictionCodeEnum = "FICTION" | "NONFICTION" | "NOT_SPECIFIED"
 
 export type GeneralMaterialTypeCodeEnum =
@@ -48,6 +81,102 @@ export type IdentifierTypeEnum =
 
 export type LinkStatusEnum = "BROKEN" | "GONE" | "INVALID" | "OK"
 
+export type OrderTypeEnum =
+  "ESTIMATE" | "HOLD" | "LOAN" | "NON_RETURNABLE_COPY" | "NORMAL" | "STACK_RETRIEVAL"
+
+/** Error codes returned when an article cannot be fetched or the user is not allowed to access it. */
+export type RetrieverErrorEnum =
+  | "ARTICLE_NOT_FOUND"
+  | "BORROWERCHECK_NOT_ALLOWED"
+  | "BORROWER_NOT_FOUND"
+  | "BORROWER_NOT_IN_MUNICIPALITY"
+  | "BORROWER_NOT_LOGGED_IN"
+  | "INTERNAL_SERVER_ERROR"
+  | "LIBRARY_NOT_FOUND"
+  | "NO_AGENCYID"
+  | "SERVICE_NOT_LICENSED"
+  | "SERVICE_UNAVAILABLE"
+
+export type ReviewElementTypeEnum =
+  | "ABSTRACT"
+  | "ACQUISITION_RECOMMENDATIONS"
+  | "AUDIENCE"
+  | "CONCLUSION"
+  | "DESCRIPTION"
+  | "EVALUATION"
+  | "SIMILAR_MATERIALS"
+
+export type SubmitOrderInput = {
+  author?: string | null | undefined
+  authorOfComponent?: string | null | undefined
+  exactEdition?: boolean | null | undefined
+  /** expires is required to be iso 8601 dateTime eg. "2024-03-15T12:24:32Z" */
+  expires?: string | null | undefined
+  key?: string | null | undefined
+  orderType?: OrderTypeEnum | null | undefined
+  pagination?: string | null | undefined
+  pickUpBranch: string
+  pids: Array<string>
+  publicationDate?: string | null | undefined
+  publicationDateOfComponent?: string | null | undefined
+  title?: string | null | undefined
+  titleOfComponent?: string | null | undefined
+  userParameters: SubmitOrderUserParametersInput
+  volume?: string | null | undefined
+}
+
+export type SubmitOrderStatusEnum =
+  /** Authentication error */
+  | "AUTHENTICATION_ERROR"
+  /** Borchk: User is blocked by agency */
+  | "BORCHK_USER_BLOCKED_BY_AGENCY"
+  /** Borchk: User could not be verified */
+  | "BORCHK_USER_NOT_VERIFIED"
+  /** Borchk: User is no longer loaner at the provided pickupbranch */
+  | "BORCHK_USER_NO_LONGER_EXIST_ON_AGENCY"
+  /** Pincode was not found in arguments */
+  | "ERROR_MISSING_PINCODE"
+  /** Order does not validate */
+  | "INVALID_ORDER"
+  /** Item not available at pickupAgency, item localised for ILL */
+  | "NOT_OWNED_ILL_LOC"
+  /** Item not available at pickupAgency, item not localised for ILL */
+  | "NOT_OWNED_NO_ILL_LOC"
+  /** Item not available at pickupAgency, ILL of mediumType not accepted */
+  | "NOT_OWNED_WRONG_ILL_MEDIUMTYPE"
+  /** ServiceRequester is obligatory */
+  | "NO_SERVICEREQUESTER"
+  /** Error sending order to ORS */
+  | "ORS_ERROR"
+  /** Item available at pickupAgency, order accepted */
+  | "OWNED_ACCEPTED"
+  /** Item available at pickupAgency, item may be ordered through the library's catalogue */
+  | "OWNED_OWN_CATALOGUE"
+  /** Item available at pickupAgency, order of mediumType not accepted */
+  | "OWNED_WRONG_MEDIUMTYPE"
+  /** Service unavailable */
+  | "SERVICE_UNAVAILABLE"
+  /** Unknown error occured, status is unknown */
+  | "UNKNOWN_ERROR"
+  /** PickupAgency not found */
+  | "UNKNOWN_PICKUPAGENCY"
+  /** User not found */
+  | "UNKNOWN_USER"
+
+export type SubmitOrderUserParametersInput = {
+  barcode?: string | null | undefined
+  cardno?: string | null | undefined
+  cpr?: string | null | undefined
+  customId?: string | null | undefined
+  pincode?: string | null | undefined
+  userAddress?: string | null | undefined
+  userDateOfBirth?: string | null | undefined
+  userId?: string | null | undefined
+  userMail?: string | null | undefined
+  userName?: string | null | undefined
+  userTelephone?: string | null | undefined
+}
+
 export type WorkTypeEnum =
   | "ANALYSIS"
   | "ARTICLE"
@@ -63,6 +192,31 @@ export type WorkTypeEnum =
   | "REVIEW"
   | "SHEETMUSIC"
   | "TRACK"
+
+export type GetCoversByPidsQueryVariables = Exact<{
+  pids: Array<string> | string
+}>
+
+export type GetCoversByPidsQuery = {
+  manifestations: Array<{
+    pid: string
+    cover: {
+      xSmall: { url: string | null } | null
+      small: { url: string | null } | null
+      medium: { url: string | null } | null
+      large: { url: string | null } | null
+    }
+  } | null>
+}
+
+export type WorkRecommendationsQueryVariables = Exact<{
+  pid: string
+  limit: number
+}>
+
+export type WorkRecommendationsQuery = {
+  recommend: { result: Array<{ work: { workId: string } }> }
+}
 
 export type CatalogueDetailsByIsbnQueryVariables = Exact<{
   cql: string
@@ -81,6 +235,79 @@ export type CatalogueDetailsByIsbnQuery = {
     }>
   }
 }
+
+export type ComplexSearchWithPaginationQueryVariables = Exact<{
+  cql: string
+  offset: number
+  limit: unknown
+}>
+
+export type ComplexSearchWithPaginationQuery = {
+  complexSearch: { errorMessage: string | null; works: Array<{ workId: string }> }
+}
+
+export type GetRetrieverQueryVariables = Exact<{
+  id: string
+}>
+
+export type GetRetrieverQuery = {
+  retriever: {
+    error: RetrieverErrorEnum | null
+    article: {
+      headline: string | null
+      subHeadline: string | null
+      publishingDate: string | null
+      sourceName: string | null
+      fullTextHtml: string | null
+    } | null
+  }
+}
+
+export type GetReviewManifestationsQueryVariables = Exact<{
+  pid: Array<string> | string
+}>
+
+export type GetReviewManifestationsQuery = {
+  manifestations: Array<{
+    pid: string
+    recordCreationDate: string
+    creators: Array<{ display: string } | { display: string }>
+    access: Array<
+      | { __typename: "AccessUrl"; url: string; origin: string }
+      | { __typename: "DigitalArticleService" }
+      | { __typename: "Ereol" }
+      | { __typename: "InfomediaService" }
+      | { __typename: "InterLibraryLoan" }
+      | { __typename: "Publizon" }
+      | { __typename: "RetrieverService"; id: string }
+    >
+    edition: { publicationYear: { display: string } | null } | null
+    hostPublication: { title: string } | null
+    dateFirstEdition: { display: string } | null
+    workYear: { display: string } | null
+    review: {
+      rating: string | null
+      reviewByLibrarians: Array<{
+        content: string | null
+        heading: string | null
+        type: ReviewElementTypeEnum | null
+        manifestations: Array<{ pid: string; titles: { main: Array<string> } } | null> | null
+      } | null> | null
+    } | null
+  } | null>
+}
+
+export type OpenOrderMutationVariables = Exact<{
+  input: SubmitOrderInput
+}>
+
+export type OpenOrderMutation = { submitOrder: { status: SubmitOrderStatusEnum } | null }
+
+export type PlaceCopyMutationVariables = Exact<{
+  input: CopyRequestInput
+}>
+
+export type PlaceCopyMutation = { elba: { placeCopyRequest: { status: CopyRequestStatusEnum } } }
 
 export type WorkByIdQueryVariables = Exact<{
   wid: string
@@ -486,6 +713,41 @@ export const FbiRecordFragmentDoc = new TypedDocumentString(
     `,
   { fragmentName: "FbiRecord" }
 ) as unknown as TypedDocumentString<FbiRecordFragment, unknown>
+export const GetCoversByPidsDocument = new TypedDocumentString(`
+    query GetCoversByPids($pids: [String!]!) {
+  manifestations(pid: $pids) {
+    pid
+    cover {
+      xSmall {
+        url
+      }
+      small {
+        url
+      }
+      medium {
+        url
+      }
+      large {
+        url
+      }
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<GetCoversByPidsQuery, GetCoversByPidsQueryVariables>
+export const WorkRecommendationsDocument = new TypedDocumentString(`
+    query WorkRecommendations($pid: String!, $limit: Int!) {
+  recommend(pid: $pid, limit: $limit) {
+    result {
+      work {
+        workId
+      }
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<
+  WorkRecommendationsQuery,
+  WorkRecommendationsQueryVariables
+>
 export const CatalogueDetailsByIsbnDocument = new TypedDocumentString(`
     query catalogueDetailsByIsbn($cql: String!, $limit: PaginationLimitScalar!) {
   complexSearch(cql: $cql) {
@@ -512,6 +774,101 @@ export const CatalogueDetailsByIsbnDocument = new TypedDocumentString(`
   CatalogueDetailsByIsbnQuery,
   CatalogueDetailsByIsbnQueryVariables
 >
+export const ComplexSearchWithPaginationDocument = new TypedDocumentString(`
+    query complexSearchWithPagination($cql: String!, $offset: Int!, $limit: PaginationLimitScalar!) {
+  complexSearch(cql: $cql) {
+    errorMessage
+    works(offset: $offset, limit: $limit) {
+      workId
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<
+  ComplexSearchWithPaginationQuery,
+  ComplexSearchWithPaginationQueryVariables
+>
+export const GetRetrieverDocument = new TypedDocumentString(`
+    query getRetriever($id: String!) {
+  retriever(id: $id) {
+    error
+    article {
+      headline
+      subHeadline
+      publishingDate
+      sourceName
+      fullTextHtml
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<GetRetrieverQuery, GetRetrieverQueryVariables>
+export const GetReviewManifestationsDocument = new TypedDocumentString(`
+    query getReviewManifestations($pid: [String!]!) {
+  manifestations(pid: $pid) {
+    pid
+    recordCreationDate
+    creators {
+      display
+    }
+    access {
+      __typename
+      ... on RetrieverService {
+        id
+      }
+      ... on AccessUrl {
+        url
+        origin
+      }
+    }
+    edition {
+      publicationYear {
+        display
+      }
+    }
+    hostPublication {
+      title
+    }
+    dateFirstEdition {
+      display
+    }
+    workYear {
+      display
+    }
+    review {
+      rating
+      reviewByLibrarians {
+        content
+        heading
+        type
+        manifestations {
+          pid
+          titles {
+            main
+          }
+        }
+      }
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<
+  GetReviewManifestationsQuery,
+  GetReviewManifestationsQueryVariables
+>
+export const OpenOrderDocument = new TypedDocumentString(`
+    mutation openOrder($input: SubmitOrderInput!) {
+  submitOrder(input: $input, dryRun: false) {
+    status
+  }
+}
+    `) as unknown as TypedDocumentString<OpenOrderMutation, OpenOrderMutationVariables>
+export const PlaceCopyDocument = new TypedDocumentString(`
+    mutation placeCopy($input: CopyRequestInput!) {
+  elba {
+    placeCopyRequest(input: $input) {
+      status
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<PlaceCopyMutation, PlaceCopyMutationVariables>
 export const WorkByIdDocument = new TypedDocumentString(`
     query workById($wid: String!) {
   work(id: $wid) {

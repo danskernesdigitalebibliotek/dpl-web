@@ -7,7 +7,23 @@ import type {
 
 // Backends this package knows how to talk to. Apps never name these in
 // hook calls — only in the resolvers they implement on ServiceLayerConfig.
-export type ApiId = "fbs" | "biblio" | "fbi" | "fbiGlobal"
+// "fbiDefault" is FBI's default profile; "userinfo" is Adgangsplatformen's
+// full userinfo url; "dplCms" the library's own CMS.
+export type ApiId =
+  | "fbs"
+  | "biblio"
+  | "fbi"
+  | "fbiGlobal"
+  | "fbiDefault"
+  | "publizon"
+  | "materialList"
+  | "dplCms"
+  | "userinfo"
+
+// Who lends a library its digital materials. Libraries are moving from
+// Publizon to Biblio one at a time, so the host says which one this library
+// is on - see getDigitalProvider.
+export type DigitalProvider = "biblio" | "publizon"
 
 export type ServiceLayerConfig = {
   getBaseUrl: (api: ApiId) => string
@@ -25,7 +41,16 @@ export type ServiceLayerConfig = {
   // falls back to isPatronAuthenticated when omitted (the React apps, where a
   // Unilogin user is anonymous). Defaults to true when both are omitted.
   canUseDigitalLoans?: boolean
+  // The library's digital lending provider. New loans, reservations and the
+  // questions leading up to them (decision, quotas, limits, samples) go to it;
+  // what the patron already holds is also read from Publizon on a library that
+  // has left it. Resolved per call, like getBaseUrl. Defaults to "biblio".
+  getDigitalProvider?: () => DigitalProvider
 }
+
+// Who a Publizon reservation notifies. Biblio derives the patron from the
+// token and ignores it.
+export type ReservationContact = { email?: string; phoneNumber?: string }
 
 // Availability for one edition, summed across the kommune's branches.
 // `reservable` is FBS's own verdict and is independent of the counts.
@@ -102,8 +127,8 @@ export type RenewalFailureReason = (typeof RENEWAL_FAILURE_REASONS)[number]
 
 // The digital entities describe what an app reasons about — a digital loan, a
 // reservation, a lending decision — not which service answered. Biblio
-// (WeDoBooks) is the only source today; a second one would be another named constructor
-// on the same entities, not a parallel service-prefixed set. "Digital" means
+// (WeDoBooks) and Publizon are the sources, each a named constructor on the
+// same entities rather than a parallel service-prefixed set. "Digital" means
 // read or listened to in a reader, as opposed to the physical materials FBS
 // lends out.
 
@@ -146,7 +171,10 @@ export type { DigitalLoanQuotaSplit } from "./entities/digital-loan-quota/digita
 export type { DigitalMaterial } from "./entities/digital-material"
 export type { DigitalReservation } from "./entities/digital-reservation"
 export type { DigitalReservationLimits } from "./entities/digital-reservation-limits"
-export type { DigitalSample } from "./entities/digital-sample"
+export type { DigitalRequestFailed } from "./entities/digital-request-failed"
+export type { DigitalSample } from "./entities/digital-sample/digital-sample"
+export type { DigitalSampleFile } from "./entities/digital-sample/digital-sample-file"
+export type { DigitalSampleInPlayer } from "./entities/digital-sample/digital-sample-in-player"
 export type { Fee } from "./entities/fee"
 export type {
   BranchHoldings,
@@ -155,7 +183,11 @@ export type {
   RecordHoldings,
 } from "./entities/holdings"
 export type { Loan } from "./entities/loan"
-export type { LoanDecision, LoanRequestResult } from "./entities/loan-decision"
+export type {
+  DigitalRequestResult,
+  LoanDecision,
+  LoanRequestResult,
+} from "./entities/loan-decision"
 export type { MaterialAvailability } from "./entities/material-availability"
 export type { Patron } from "./entities/patron"
 export type { RecordAvailabilityStatus, RecordsAvailability } from "./entities/records-availability"

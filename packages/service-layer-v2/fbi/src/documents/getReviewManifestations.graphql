@@ -1,0 +1,50 @@
+# The reviews of a work, as Review is built from - the fields React's
+# ManifestationReviewFields reads. The operation keeps React's name: Cypress
+# stubs FBI by operation name.
+query getReviewManifestations($pid: [String!]!) {
+  manifestations(pid: $pid) {
+    pid
+    recordCreationDate
+    creators {
+      display
+    }
+    access {
+      __typename
+      ... on RetrieverService {
+        id
+      }
+      ... on AccessUrl {
+        url
+        origin
+      }
+    }
+    edition {
+      publicationYear {
+        display
+      }
+    }
+    hostPublication {
+      title
+    }
+    dateFirstEdition {
+      display
+    }
+    workYear {
+      display
+    }
+    review {
+      rating
+      reviewByLibrarians {
+        content
+        heading
+        type
+        manifestations {
+          pid
+          titles {
+            main
+          }
+        }
+      }
+    }
+  }
+}

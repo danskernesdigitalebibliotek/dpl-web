@@ -148,7 +148,7 @@ describe("withCatalogueDetailsForRequest", () => {
 
     const described = await withCatalogueDetailsForRequest(
       config,
-      Promise.resolve({ status: "loanable", loan: providerLoan }),
+      Promise.resolve({ failed: false, status: "loanable", loan: providerLoan }),
       providerLoan.materialId
     )
 
@@ -161,7 +161,7 @@ describe("withCatalogueDetailsForRequest", () => {
 
   // A request can be answered without a loan - an exceeded quota, say.
   it("passes a loanless decision through untouched", async () => {
-    const refused = { status: "quota_exceeded", loan: undefined }
+    const refused = { failed: false, status: "quota_exceeded", loan: undefined }
 
     expect(await withCatalogueDetailsForRequest(config, Promise.resolve(refused), "978")).toBe(
       refused

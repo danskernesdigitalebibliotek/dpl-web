@@ -1,0 +1,20 @@
+# The cover of each record, in every size.
+query GetCoversByPids($pids: [String!]!) {
+  manifestations(pid: $pids) {
+    pid
+    cover {
+      xSmall {
+        url
+      }
+      small {
+        url
+      }
+      medium {
+        url
+      }
+      large {
+        url
+      }
+    }
+  }
+}

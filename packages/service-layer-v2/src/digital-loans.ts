@@ -1,15 +1,33 @@
 import { createBiblioClient } from "../biblio/src"
+import { createPublizonClient } from "../publizon/src"
 import { withCatalogueDetails, withCatalogueDetailsForRequest } from "./catalogue"
+import { digitalProviderOf, readHoldings } from "./internal/digitalProvider"
 import { resolveBiblioConfig } from "./internal/resolveBiblioConfig"
-import type { DigitalLoan, LoanProvider, LoanRequestResult, ServiceLayerConfig } from "./types"
+import { resolvePublizonConfig } from "./internal/resolvePublizonConfig"
+import type { DigitalLoan, DigitalRequestResult, LoanProvider, ServiceLayerConfig } from "./types"
 
-// The endpoint returns active loans only. The cursor is carried through
-// untouched: nothing pages through loans yet, but the shape is the adapter's.
+// The patron's active loans with every provider they may hold one with - see
+// readHoldings. The cursor is Biblio's, carried through untouched: nothing
+// pages through loans yet, and Publizon does not page.
+async function readLoans(
+  config: ServiceLayerConfig
+): Promise<{ loans: DigitalLoan[]; nextCursor?: string }> {
+  let nextCursor: string | undefined
+  const loans = await readHoldings(config, {
+    biblio: async () => {
+      const page = await createBiblioClient(resolveBiblioConfig(config)).getLoans()
+      nextCursor = page.nextCursor
+      return page.loans
+    },
+    publizon: () => createPublizonClient(resolvePublizonConfig(config)).getLoans(),
+  })
+  return { loans, nextCursor }
+}
+
 export async function getDigitalLoans(
   config: ServiceLayerConfig
 ): Promise<{ loans: DigitalLoan[]; nextCursor?: string }> {
-  const biblio = createBiblioClient(resolveBiblioConfig(config))
-  const { loans, nextCursor } = await biblio.getLoans()
+  const { loans, nextCursor } = await readLoans(config)
 
   // A material id is the ISBN-13 the provider lends the material under, the
   // same key its metadata route takes.
@@ -34,21 +52,23 @@ export async function getDigitalMaterialHolding(
   config: ServiceLayerConfig,
   materialId: string
 ): Promise<DigitalLoan | null> {
-  const biblio = createBiblioClient(resolveBiblioConfig(config))
-  const { loans } = await biblio.getLoans()
+  const { loans } = await readLoans(config)
 
   return loans.find(loan => loan.materialId === materialId) ?? null
 }
 
-// Create a digital loan. The adapter can accept the request without creating a
-// loan - an exceeded quota, say - so the result only carries a loan when the
-// operation actually succeeded, and callers must check `loan`.
+// Create a digital loan with the library's provider. Biblio can accept the
+// request without creating a loan - an exceeded quota, say - and Publizon
+// refuses with a failed result, so callers must check `failed` and `loan`.
 export async function createDigitalLoan(
   config: ServiceLayerConfig,
   materialId: string
-): Promise<LoanRequestResult> {
-  const biblio = createBiblioClient(resolveBiblioConfig(config))
-  return withCatalogueDetailsForRequest(config, biblio.createLoan(materialId), materialId)
+): Promise<DigitalRequestResult> {
+  const request: Promise<DigitalRequestResult> =
+    digitalProviderOf(config) === "publizon"
+      ? createPublizonClient(resolvePublizonConfig(config)).createLoan(materialId)
+      : createBiblioClient(resolveBiblioConfig(config)).createLoan(materialId)
+  return withCatalogueDetailsForRequest(config, request, materialId)
 }
 
 /**

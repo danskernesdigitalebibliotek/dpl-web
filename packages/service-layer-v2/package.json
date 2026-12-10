@@ -14,6 +14,7 @@
   "scripts": {
     "codegen:fbs": "orval --config fbs/orval.config.ts",
     "codegen:biblio": "orval --config biblio/orval.config.ts",
+    "codegen:publizon": "orval --config publizon/orval.config.ts",
     "codegen:fbi": "graphql-codegen --config fbi/codegen.yml",
     "format:check": "prettier --check .",
     "format:write": "prettier --write .",
