@@ -5,7 +5,6 @@ import React, { useOptimistic, useRef, useState, useTransition } from "react"
 
 import {
   getManifestationLanguageCode,
-  getManifestationTitle,
   slideSelectOptionsFromMaterialTypes,
   sortManifestationsBySortPriority,
 } from "@/components/pages/workPageLayout/helper"
@@ -26,6 +25,7 @@ import {
   WorkFullWorkPageFragment,
 } from "@/lib/graphql/generated/fbi/graphql"
 import { hasCreators } from "@/lib/helpers/helper.creators"
+import { getManifestationTitle } from "@/lib/helpers/helper.manifestation"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 import { openModal } from "@/store/modal.store"
 

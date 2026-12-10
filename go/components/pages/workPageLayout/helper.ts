@@ -234,12 +234,6 @@ export const getDigitalReadUrl = (workId: string, loanId: string) =>
 export const getReadUrlForLoan = (workId: string, loan: { orderId?: string; loanId?: string }) =>
   loan.loanId ? getDigitalReadUrl(workId, loan.loanId) : getEbookReadUrl(workId, loan.orderId ?? "")
 
-// The title shown for a manifestation, the same on the work page and in work
-// teasers.
-export const getManifestationTitle = (
-  manifestation: Pick<ManifestationWorkPageFragment, "titles"> | undefined
-): string | undefined => manifestation?.titles?.main[0] ?? manifestation?.titles?.full[0]
-
 export type ManifestationLabelForm = "indefinite" | "definite"
 
 export const getManifestationLabel = (

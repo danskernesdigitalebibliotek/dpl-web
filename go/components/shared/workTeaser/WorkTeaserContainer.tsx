@@ -3,11 +3,11 @@
 import { useInView } from "framer-motion"
 import React, { useRef } from "react"
 
-import { getManifestationTitle } from "@/components/pages/workPageLayout/helper"
 import { getWorkCardMaterialTypes } from "@/components/shared/workCard/helper"
 import { usePreferredManifestation } from "@/hooks/usePreferredManifestation"
 import { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 import { isManifestationCostFree } from "@/lib/helpers/helper.costFree"
+import { getManifestationTitle } from "@/lib/helpers/helper.manifestation"
 
 import WorkTeaser, { TWorkTeaserProps } from "./WorkTeaser"
 import { getWorkTeaserProps } from "./helper"

@@ -14,3 +14,9 @@ export const findManifestationByPid = (
 ): ManifestationWorkPageFragment | undefined => {
   return work?.manifestations?.all?.find(m => m.pid === pid)
 }
+
+// The title shown for a manifestation, the same on the work page and in work
+// teasers.
+export const getManifestationTitle = (
+  manifestation: Pick<ManifestationWorkPageFragment, "titles"> | undefined
+): string | undefined => manifestation?.titles?.main[0] ?? manifestation?.titles?.full[0]
