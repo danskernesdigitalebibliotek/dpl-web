@@ -8,6 +8,7 @@ import { ReservationType } from "../types/reservation-type";
 // service-layer-v2's counterpart of list-mapper's mapDigitalReservationToReservationType,
 // which the lists of the other apps still call with service-layer v1 reservations.
 export const mapDigitalReservationToReservationType = ({
+  provider,
   id,
   materialId,
   createdDate,
@@ -30,5 +31,8 @@ export const mapDigitalReservationToReservationType = ({
   // Service layer reservations carry no title. It is resolved from the
   // material metadata by the same HOC that describes digital loans.
   title: null,
-  digitalReservationId: id
+  // Only Biblio's reservations are cancelled by their own id; leaving it out
+  // is what routes a Publizon one to Publizon, by material identifier, and
+  // what the reservation freeze recognises - see isPublizonReservation.
+  digitalReservationId: provider === "biblio" ? id : null
 });

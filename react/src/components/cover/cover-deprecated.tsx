@@ -14,7 +14,7 @@ import {
 } from "./helper";
 import { StaticCover } from "./static-cover";
 
-export type CoverProps = {
+export type CoverDeprecatedProps = {
   animate: boolean;
   size: FbiCoverImageSizeKey;
   displaySize?: DisplaySize;
@@ -30,7 +30,12 @@ export type CoverProps = {
   trackClick?: () => Promise<unknown>;
 };
 
-export const Cover = ({
+// Kept for the apps not yet on service-layer-v2 (search, series, loan-, fee-
+// and reservation-list, favourites, autosuggest, card lists, recommendation
+// …), and for its ISBN mode, which modal-details-header in reservation-list
+// uses. The material page uses Cover (./cover), which reads covers through
+// service-layer-v2. Remove once the last of these apps has moved to Cover.
+export const CoverDeprecated = ({
   url,
   alt,
   size,
@@ -43,7 +48,7 @@ export const Cover = ({
   shadow,
   linkAriaLabelledBy,
   trackClick
-}: CoverProps) => {
+}: CoverDeprecatedProps) => {
   const [imageLoaded, setImageLoaded] = useState<boolean>(false);
   const handleSetImageLoaded = useCallback(() => {
     setImageLoaded(true);

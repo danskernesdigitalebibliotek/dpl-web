@@ -1,11 +1,8 @@
 import { useUrls } from "./url";
 import { useModalButtonHandler } from "./modal";
 import { RequestStatus } from "./types/request";
-import { ApiResult, CreateLoanResult } from "../publizon/model";
 import { WorkId } from "./types/ids";
-import useBiblioAdapter from "./useBiblioAdapter";
 import useDigitalLoanRequests from "./useDigitalLoanRequests";
-import usePublizonLoanRequests from "./usePublizonLoanRequests";
 import invalidSwitchCase from "./helpers/invalid-switch-case";
 import { LoanRequestOutcome } from "./types/loan-requester";
 import {
@@ -19,9 +16,9 @@ type useOnlineInternalHandleLoanReservationType = {
   modalId: string;
   material: LoanableMaterial;
   setReservationStatus?: (status: RequestStatus) => void;
-  setLoanResponse?: (response: CreateLoanResult | null) => void;
+  setLoanExpirationDate?: (expirationDate: string | null) => void;
   setLoanStatus?: (status: RequestStatus) => void;
-  setReservationOrLoanErrorResponse?: (error: ApiResult) => void;
+  setPublizonErrorCode?: (code: number) => void;
   workId: WorkId;
   modalsToClose?: string[];
 };
@@ -35,35 +32,39 @@ const useOnlineInternalHandleLoanReservation = ({
   modalId,
   material,
   setReservationStatus,
-  setLoanResponse,
+  setLoanExpirationDate,
   setLoanStatus,
-  setReservationOrLoanErrorResponse,
+  setPublizonErrorCode,
   workId,
   modalsToClose
 }: useOnlineInternalHandleLoanReservationType) => {
   const u = useUrls();
   const authUrl = u("authUrl");
   const { openGuarded } = useModalButtonHandler();
-  const viaBiblioAdapter = useBiblioAdapter();
-
-  const digital = useDigitalLoanRequests({
+  const requester = useDigitalLoanRequests({
     workId,
     identifier: material.identifier
   });
-  const publizon = usePublizonLoanRequests({ workId });
-  const requester = viaBiblioAdapter ? digital : publizon;
 
-  const reportLoan = ({ status, loanResponse, error }: LoanRequestOutcome) => {
-    if (error) setReservationOrLoanErrorResponse?.(error);
-    // Null rather than left alone: the success modal reads this, and a
-    // redeemed offer has no expiration date to show yet.
-    if (status === "success") setLoanResponse?.(loanResponse ?? null);
-    setLoanStatus?.(status);
+  const reportError = (outcome: LoanRequestOutcome) => {
+    if (outcome.status === "error" && outcome.publizonErrorCode !== null) {
+      setPublizonErrorCode?.(outcome.publizonErrorCode);
+    }
   };
 
-  const reportReservation = ({ status, error }: LoanRequestOutcome) => {
-    if (error) setReservationOrLoanErrorResponse?.(error);
-    setReservationStatus?.(status);
+  const reportLoan = (outcome: LoanRequestOutcome) => {
+    reportError(outcome);
+    // Set even when null: the success modal reads this, and a redeemed offer
+    // has no expiration date to show yet.
+    if (outcome.status === "success") {
+      setLoanExpirationDate?.(outcome.expirationDate);
+    }
+    setLoanStatus?.(outcome.status);
+  };
+
+  const reportReservation = (outcome: LoanRequestOutcome) => {
+    reportError(outcome);
+    setReservationStatus?.(outcome.status);
   };
 
   const handleModalLoanReservation = () => {
@@ -75,7 +76,7 @@ const useOnlineInternalHandleLoanReservation = ({
         openGuarded({ authUrl, modalId, options: { modalsToClose } });
         break;
       case "accept-offer":
-        requester.acceptOffer?.(request.offerId, reportLoan);
+        requester.acceptOffer(request.offerId, reportLoan);
         break;
       case "loan":
         requester.loan(request.identifier, reportLoan);

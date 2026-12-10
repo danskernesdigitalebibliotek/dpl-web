@@ -11,7 +11,6 @@ import {
   readerUrl,
   sampleUrl
 } from "../../../reader-player/helper";
-import useBiblioAdapter from "../../../../core/utils/useBiblioAdapter";
 import LinkButton from "../../../Buttons/LinkButton";
 import { Button } from "../../../Buttons/Button";
 import { RequestStatus } from "../../../../core/utils/types/request";
@@ -20,7 +19,6 @@ import DeleteReservationModal, {
 } from "../../../../apps/reservation-list/modal/delete-reservation/delete-reservation-modal";
 import { ReservationType } from "../../../../core/utils/types/reservation-type";
 import useOnlineInternalHandleLoanReservation from "../../../../core/utils/useOnlineInternalHandleLoanReservation";
-import { ApiResult, CreateLoanResult } from "../../../../core/publizon/model";
 import { onlineInternalModalIdForRecord } from "../../../reservation/online-internal-modal-id";
 import { WorkId } from "../../../../core/utils/types/ids";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
@@ -41,9 +39,9 @@ type MaterialButtonsOnlineInternalType = {
   dataCy?: string;
   openModal: boolean;
   setReservationStatus?: (status: RequestStatus) => void;
-  setLoanResponse?: (response: CreateLoanResult | null) => void;
+  setLoanExpirationDate?: (expirationDate: string | null) => void;
   setLoanStatus?: (status: RequestStatus) => void;
-  setReservationOrLoanErrorResponse?: (error: ApiResult) => void;
+  setPublizonErrorCode?: (code: number) => void;
   workId: WorkId;
   isEditionPicker?: boolean;
 };
@@ -54,15 +52,14 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
   dataCy = "material-button-online-internal",
   openModal,
   setReservationStatus,
-  setLoanResponse,
+  setLoanExpirationDate,
   setLoanStatus,
-  setReservationOrLoanErrorResponse,
+  setPublizonErrorCode,
   workId,
   isEditionPicker = false
 }) => {
   const { track } = useEventStatistics();
   const t = useText();
-  const viaBiblioAdapter = useBiblioAdapter();
   const { open } = useModalButtonHandler();
   const canCancelReservation = useCanCancelReservation();
   const modalsToClose = useModalIdsToCloseForReservation();
@@ -78,7 +75,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
     canBeReserved,
     offerId,
     publizonReservationsClosed,
-    canBeSampled,
+    sample,
     reservation,
     isLoading
   } = useReaderPlayer(identifier);
@@ -89,9 +86,9 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
       modalId: onlineInternalModalIdForRecord(loanableManifestation),
       material: { identifier, canBeLoaned, canBeReserved, offerId },
       setReservationStatus,
-      setLoanResponse,
+      setLoanExpirationDate,
       setLoanStatus,
-      setReservationOrLoanErrorResponse,
+      setPublizonErrorCode,
       workId,
       modalsToClose: isEditionPicker ? modalsToClose : undefined
     });
@@ -249,7 +246,7 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
     if (isAlreadyLoaned) return "none";
     // Not every material has an excerpt - hiding the teaser beats opening an
     // empty reader or player.
-    if (!canBeSampled) return "none";
+    if (sample.kind === "none") return "none";
     return "offer";
   };
 
@@ -372,10 +369,10 @@ const MaterialButtonsOnlineInternal: FC<MaterialButtonsOnlineInternalType> = ({
     if (state === "loading") return <MaterialButtonLoading />;
     if (state !== "offer") return null;
 
-    // With the flag on the service layer answers samples and Publizon must not
-    // stand in. Audiobook samples play on the player page, like digital loans
-    // - see DigitalReaderPlayer for why not a modal.
-    if (viaBiblioAdapter) {
+    // Biblio's audiobook samples play on the player page, like its loans -
+    // see DigitalReaderPlayer for why not a modal. Publizon's play in its own
+    // player, in a modal.
+    if (sample.kind === "on-page") {
       return renderSampleLink("audiobook");
     }
 

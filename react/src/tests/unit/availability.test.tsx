@@ -15,14 +15,12 @@ import usePhysicalAvailabilityData from "../../components/availability-label/use
 import { useGetAvailabilityV3 } from "../../core/fbs/fbs";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useConfig } from "../../core/utils/config";
-import {
-  useGetV1LoanstatusIdentifier,
-  useGetV1ProductsIdentifier
-} from "../../core/publizon/publizon";
 import useOnlineAvailabilityData from "../../components/availability-label/useOnlineAvailabilityData";
-import { useDigitalLoanDecision } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
-import useBiblioAdapter from "../../core/utils/useBiblioAdapter";
-import { isAnonymous } from "../../core/utils/helpers/user";
+import {
+  type DigitalProvider,
+  useDigitalLoanDecision,
+  useServiceLayerConfig
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 vi.mock("../../core/fbs/fbs", () => ({
   useGetAvailabilityV3: vi.fn()
@@ -30,38 +28,18 @@ vi.mock("../../core/fbs/fbs", () => ({
 vi.mock("../../core/utils/config", () => ({
   useConfig: vi.fn()
 }));
-vi.mock("../../core/publizon/publizon", async () => {
-  const actual = (await vi.importActual("../../core/publizon/publizon")) ?? {};
-  return {
-    // No need for the ts check here.
-    // We want to partially mock the module and this is the way to do it.
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    ...actual,
-    useGetV1ProductsIdentifier: vi.fn(),
-    useGetV1LoanstatusIdentifier: vi.fn()
-  };
-});
-
-// Only the query is stubbed. isMaterialAvailable stays real - it is the
-// rule the hook is here to apply, and a copy of it in the test would
-// pass whatever the package does.
+// Only the query is stubbed: which provider answers, and by what rule, is
+// the package's to decide and test.
 vi.mock(
   "@danskernesdigitalebibliotek/dpl-service-layer-v2",
   async (importOriginal) => ({
     ...(await importOriginal<
       typeof import("@danskernesdigitalebibliotek/dpl-service-layer-v2")
     >()),
-    useDigitalLoanDecision: vi.fn()
+    useDigitalLoanDecision: vi.fn(),
+    useServiceLayerConfig: vi.fn()
   })
 );
-vi.mock("../../core/utils/useBiblioAdapter", () => ({
-  default: vi.fn()
-}));
-vi.mock("../../core/utils/helpers/user", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../core/utils/helpers/user")>()),
-  isAnonymous: vi.fn()
-}));
 
 describe("usePhysicalAvailability tests", () => {
   beforeAll(() => {
@@ -272,313 +250,99 @@ describe("usePhysicalAvailability tests", () => {
 
 describe("useOnlineAvailabilityData tests", () => {
   const mockedLoanDecision = vi.mocked(useDigitalLoanDecision);
-  const mockedFlag = vi.mocked(useBiblioAdapter);
-  const mockedIsAnonymous = vi.mocked(isAnonymous);
 
   const MATERIAL_ID = "9788794564076";
   const PUBLIZON_ID = publizonIdentifier(MATERIAL_ID);
 
-  const givenBiblioAnswers = (status: string) =>
+  const givenTheProviderAnswers = (
+    answer: Partial<ReturnType<typeof useDigitalLoanDecision>>
+  ) =>
     mockedLoanDecision.mockReturnValue({
-      data: { status },
-      isLoading: false
+      data: undefined,
+      isLoading: false,
+      isError: false,
+      ...answer
     } as unknown as ReturnType<typeof useDigitalLoanDecision>);
+
+  const givenTheLibraryLendsThrough = (provider: DigitalProvider) =>
+    vi.mocked(useServiceLayerConfig).mockReturnValue({
+      getDigitalProvider: () => provider
+    } as ReturnType<typeof useServiceLayerConfig>);
 
   const render = (
     identifier: PublizonIdentifier | null = PUBLIZON_ID,
     enabled = true
-  ) => renderHook(() => useOnlineAvailabilityData({ enabled, identifier }));
+  ) =>
+    renderHook(() => useOnlineAvailabilityData({ enabled, identifier })).result
+      .current;
 
   beforeEach(() => {
-    vi.useFakeTimers();
     // Without this, a "was it called with X" assertion can match a call from
     // an earlier test in this block.
     vi.clearAllMocks();
-
-    // Default to Biblio not being the lending provider, so Publizon
-    // answers - a library that has not enabled the feature flag.
-    mockedFlag.mockReturnValue(false);
-    mockedIsAnonymous.mockReturnValue(false);
-    mockedLoanDecision.mockReturnValue({
-      data: undefined,
-      isLoading: false
-    } as unknown as ReturnType<typeof useDigitalLoanDecision>);
-    // Publizon knows nothing until a test says otherwise.
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetV1ProductsIdentifier.mockReturnValue({
-      isLoading: false,
-      data: undefined
-    });
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetV1LoanstatusIdentifier.mockReturnValue({
-      isLoading: false,
-      data: undefined
-    });
+    givenTheProviderAnswers({});
+    givenTheLibraryLendsThrough("biblio");
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("If the useGetV1ProductsIdentifier service tells us that the material is NOT `costFree` (not a blue title) the Publizon product status should dictate the availability ", () => {
-    // The only Publizon product status that is NOT available is 5.
-
-    // Typescript does not understand our mocked hooks.
-    // So we gracefully ignore the errors:).
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetV1ProductsIdentifier.mockReturnValue({
-      isLoading: false,
-      data: {
-        product: {
-          costFree: false
-        }
-      }
+  it("Returns null statuses when the hook is not enabled", () => {
+    expect(render(PUBLIZON_ID, false)).toEqual({
+      isLoading: null,
+      isAvailable: null
     });
-
-    /**
-     * First test:
-     * Publizon product status: 4
-     */
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetV1LoanstatusIdentifier.mockReturnValue({
-      isLoading: false,
-      data: {
-        loanStatus: 4
-      }
-    });
-
-    const { result: firstResult } = render();
-
-    act(() => {
-      expect(firstResult.current).toEqual({
-        isLoading: false,
-        isAvailable: true
-      });
-    });
-    /**
-     * End first test.
-     */
-
-    /**
-     * Second test:
-     * Publizon product status: 5
-     */
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetV1LoanstatusIdentifier.mockReturnValue({
-      isLoading: false,
-      data: {
-        loanStatus: 5
-      }
-    });
-    const { result: secondResult } = render();
-
-    act(() => {
-      expect(secondResult.current).toEqual({
-        isLoading: false,
-        isAvailable: false
-      });
-    });
-    /**
-     * End second test.
-     */
-
-    /**
-     * Third test:
-     * Publizon product status: 2
-     */
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetV1LoanstatusIdentifier.mockReturnValue({
-      isLoading: false,
-      data: {
-        loanStatus: 2
-      }
-    });
-    const { result: thirdResult } = render();
-
-    act(() => {
-      expect(thirdResult.current).toEqual({
-        isLoading: false,
-        isAvailable: true
-      });
-    });
-    /**
-     * End third test.
-     */
-  });
-
-  it("Test that if the material is cost free nothing else matters", () => {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore-next-line
-    useGetV1ProductsIdentifier.mockReturnValue({
-      isLoading: false,
-      data: {
-        product: {
-          costFree: true
-        }
-      }
-    });
-
-    const { result } = render();
-
-    act(() => {
-      expect(result.current).toEqual({
-        isLoading: false,
-        isAvailable: true
-      });
-    });
-  });
-
-  it("Test that if the hook is not enabled it should return null statuses", () => {
-    const { result } = render(PUBLIZON_ID, false);
-
-    act(() => {
-      expect(result.current).toEqual({
-        isLoading: null,
-        isAvailable: null
-      });
-    });
-  });
-
-  it("Asks Publizon nothing about a material without a digital id", () => {
-    render(null);
-
-    expect(useGetV1ProductsIdentifier).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({ query: { enabled: false } })
-    );
-    expect(useGetV1LoanstatusIdentifier).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({ query: { enabled: false } })
-    );
-  });
-
-  it("Leaves Biblio alone at a library that has not switched", () => {
-    // The flag defaults to off in this block. Biblio is not merely ignored -
-    // the query is disabled, so nothing is asked of an adapter the library
-    // has not opted in to, and Publizon keeps answering.
-    render();
-
     expect(mockedLoanDecision).toHaveBeenCalledWith(MATERIAL_ID, {
       enabled: false
     });
-    expect(useGetV1ProductsIdentifier).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({ query: { enabled: true } })
-    );
   });
 
-  describe("once the library has switched to Biblio", () => {
-    beforeEach(() => {
-      mockedFlag.mockReturnValue(true);
+  it("Asks the library's provider about the material", () => {
+    render();
+
+    expect(mockedLoanDecision).toHaveBeenCalledWith(MATERIAL_ID, {
+      enabled: true
     });
+  });
 
-    it("Asks Biblio about the material", () => {
-      render();
+  it("Hands a material without a digital id to the provider hook as null", () => {
+    // The hook keeps a null id off the wire.
+    render(null);
 
-      expect(mockedLoanDecision).toHaveBeenCalledWith(MATERIAL_ID, {
-        enabled: true
+    expect(mockedLoanDecision).toHaveBeenCalledWith(null, { enabled: true });
+  });
+
+  it.each([true, false])(
+    "Lets the provider's decision dictate the availability (%s)",
+    (available) => {
+      givenTheProviderAnswers({
+        data: { status: "loanable", available } as never
       });
-    });
 
-    it("Leaves Biblio alone without an id to ask about", () => {
-      render(null);
+      expect(render()).toEqual({ isLoading: false, isAvailable: available });
+    }
+  );
 
-      // The query is still declared - hooks cannot be conditional - but it
-      // is disabled, so no request is made.
-      expect(mockedLoanDecision).toHaveBeenCalledWith(null, {
-        enabled: false
-      });
-    });
+  it("Shows a material as available while the answer is on its way", () => {
+    givenTheProviderAnswers({ isLoading: true });
 
-    it("Asks nobody for an anonymous visitor, who sees the material as available", () => {
-      // Biblio cannot be asked without a user, and Publizon must not stand
-      // in - so nobody answers and the online default applies.
-      mockedIsAnonymous.mockReturnValue(true);
+    expect(render()).toEqual({ isLoading: true, isAvailable: true });
+  });
 
-      const { result } = render();
+  it("Shows a material nobody is asked about as available", () => {
+    // An anonymous visitor at a Biblio library: the patron-scoped query never
+    // fires, and the online default applies.
+    expect(render().isAvailable).toBe(true);
+  });
 
-      expect(mockedLoanDecision).toHaveBeenCalledWith(MATERIAL_ID, {
-        enabled: false
-      });
-      expect(useGetV1ProductsIdentifier).toHaveBeenCalledWith(
-        expect.anything(),
-        expect.objectContaining({ query: { enabled: false } })
-      );
-      expect(useGetV1LoanstatusIdentifier).toHaveBeenCalledWith(
-        expect.anything(),
-        expect.objectContaining({
-          query: expect.objectContaining({ enabled: false })
-        })
-      );
-      expect(result.current.isAvailable).toBe(true);
-    });
+  it("Counts a decision Biblio failed to give as unavailable", () => {
+    givenTheProviderAnswers({ isError: true });
 
-    it("Lets Biblio dictate the availability", () => {
-      givenBiblioAnswers("reservable");
+    expect(render().isAvailable).toBe(false);
+  });
 
-      const { result } = render();
+  it("Leaves a material available when Publizon failed to answer", () => {
+    // What the label has always done for a Publizon library.
+    givenTheLibraryLendsThrough("publizon");
+    givenTheProviderAnswers({ isError: true });
 
-      act(() => {
-        expect(result.current.isAvailable).toBe(false);
-      });
-    });
-
-    it("Reads availability from the material, not from the user", () => {
-      // A spent quota describes the user; the material itself is still there.
-      givenBiblioAnswers("monthly_limit_exceeded");
-
-      expect(render().result.current.isAvailable).toBe(true);
-    });
-
-    it("Counts a loanable material as available", () => {
-      givenBiblioAnswers("loanable");
-
-      expect(render().result.current.isAvailable).toBe(true);
-    });
-
-    it("Keeps Publizon from answering at all", () => {
-      // Publizon would report the material as unavailable (status 5), but
-      // the library has switched provider, so its answer no longer applies
-      // - not even one already sitting in the query cache.
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore-next-line
-      useGetV1LoanstatusIdentifier.mockReturnValue({
-        isLoading: false,
-        data: { loanStatus: 5 }
-      });
-      mockedLoanDecision.mockReturnValue({
-        data: undefined,
-        isLoading: true
-      } as unknown as ReturnType<typeof useDigitalLoanDecision>);
-
-      const { result } = render();
-
-      act(() => {
-        // Online materials default to available while the answer is unknown.
-        // The loan attempt then fails visibly rather than going to Publizon.
-        expect(result.current.isAvailable).toBe(true);
-        // And the hook says the answer is still on its way.
-        expect(result.current.isLoading).toBe(true);
-      });
-    });
-
-    it("Counts a decision the adapter failed to give as unavailable", () => {
-      // A failed query has no data and is no longer loading; the label must
-      // not fall back to "available".
-      mockedLoanDecision.mockReturnValue({
-        data: undefined,
-        isLoading: false
-      } as unknown as ReturnType<typeof useDigitalLoanDecision>);
-
-      const { result } = render();
-
-      expect(result.current.isAvailable).toBe(false);
-    });
+    expect(render().isAvailable).toBe(true);
   });
 });

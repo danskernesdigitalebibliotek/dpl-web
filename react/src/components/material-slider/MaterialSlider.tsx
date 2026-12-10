@@ -3,9 +3,8 @@ import { useKeenSlider } from "keen-slider/react";
 import type { KeenSliderInstance } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import ArrowLong from "../atoms/icons/arrow/arrow-long";
-import ButtonFavourite, {
-  ButtonFavouriteId
-} from "../button-favourite/button-favourite";
+import ButtonFavouriteDeprecated from "../button-favourite/button-favourite-deprecated";
+import { ButtonFavouriteId } from "../button-favourite/button-favourite";
 import { StaticCover } from "../cover/static-cover";
 import { StaticRecommendedMaterial } from "../recommended-material/static-recommended-material";
 import { useText } from "../../core/utils/text";
@@ -181,7 +180,7 @@ const MaterialSlider: React.FC<MaterialSliderProps> = ({
                 />
               }
               favoriteButton={
-                <ButtonFavourite
+                <ButtonFavouriteDeprecated
                   title={item.title}
                   id={item.id}
                   addToListRequest={onFavorite}

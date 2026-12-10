@@ -3,12 +3,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, within } from "@testing-library/react";
 import MaterialAvailabilityTextOnline from "../../components/material/MaterialAvailabilityText/online/MaterialAvailabilityTextOnline";
 import {
-  useGetV1LibraryProfile,
-  useGetV1ProductsIdentifier,
-  useGetV1UserLoans
-} from "../../core/publizon/publizon";
-import useBiblioAdapter from "../../core/utils/useBiblioAdapter";
-import {
   useDigitalLoanDecision,
   useDigitalLoanQuotas
 } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
@@ -32,10 +26,8 @@ vi.mock(
  * The quota line under an online material - "you have borrowed X of Y
  * e-books this month".
  *
- * The numbers come from the service the user is actually borrowing against.
- * Once a library has enabled the adapter that is the adapter, so Publizon's
- * limits must not surface: they would describe a quota the user is no longer
- * spending.
+ * The numbers come from the library's provider through the service layer,
+ * which answers Biblio's and Publizon's quotas in the same shape.
  */
 
 const ISBN = "9788727319346";
@@ -61,44 +53,42 @@ vi.mock("../../core/utils/text", () => ({
     }
 }));
 
-vi.mock("../../core/publizon/publizon", () => ({
-  useGetV1LibraryProfile: vi.fn(),
-  useGetV1ProductsIdentifier: vi.fn(),
-  useGetV1UserLoans: vi.fn()
-}));
-
 vi.mock("../../core/utils/helpers/user", () => ({ isAnonymous: () => false }));
-vi.mock("../../core/utils/useBiblioAdapter", () => ({
-  default: vi.fn()
-}));
 // URLs are read from Redux, which has no provider here.
 vi.mock("../../core/utils/url", () => ({
   useUrls: () => () => new URL("https://example.com/advancedsearch")
 }));
 
+const quotasAre = (quotas: unknown[] | undefined) =>
+  vi.mocked(useDigitalLoanQuotas).mockReturnValue({
+    data: quotas
+  } as unknown as ReturnType<typeof useDigitalLoanQuotas>);
+
+// How the service layer answers a Publizon library: the concurrent limits
+// and counts under both periods.
 const publizonSays = (quotas: {
-  limit: number | undefined;
+  limit: number;
   borrowed: number;
   costFree?: boolean;
 }) => {
-  vi.mocked(useGetV1ProductsIdentifier).mockReturnValue({
-    data: { product: { costFree: quotas.costFree ?? false } }
-  } as unknown as ReturnType<typeof useGetV1ProductsIdentifier>);
-  vi.mocked(useGetV1LibraryProfile).mockReturnValue({
+  vi.mocked(useDigitalLoanDecision).mockReturnValue({
     data: {
-      maxConcurrentEbookLoansPerBorrower: quotas.limit,
-      maxConcurrentAudioLoansPerBorrower: quotas.limit
+      status: "loanable",
+      loanProvider: quotas.costFree ? "selection" : undefined
+    },
+    isLoading: false
+  } as unknown as ReturnType<typeof useDigitalLoanDecision>);
+  const both = { ebook: quotas.limit, audiobook: quotas.limit };
+  const borrowed = { ebook: quotas.borrowed, audiobook: quotas.borrowed };
+  quotasAre([
+    {
+      splitOnFormat: true,
+      maxLoans: both,
+      maxConcurrentLoans: both,
+      currentConcurrentLoans: borrowed,
+      currentMonthlyLoans: borrowed
     }
-  } as unknown as ReturnType<typeof useGetV1LibraryProfile>);
-  vi.mocked(useGetV1UserLoans).mockReturnValue({
-    data: {
-      userData: {
-        totalEbookLoans: quotas.borrowed,
-        totalAudioLoans: quotas.borrowed
-      },
-      loans: []
-    }
-  } as unknown as ReturnType<typeof useGetV1UserLoans>);
+  ]);
 };
 
 const renderText = (opensIn: "reader" | "player" = "reader") =>
@@ -114,19 +104,25 @@ const renderText = (opensIn: "reader" | "player" = "reader") =>
 describe("MaterialAvailabilityTextOnline", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(useDigitalLoanQuotas).mockReturnValue({
-      data: undefined
-    } as unknown as ReturnType<typeof useDigitalLoanQuotas>);
+    quotasAre(undefined);
     vi.mocked(useDigitalLoanDecision).mockReturnValue({
-      data: undefined
+      data: undefined,
+      isLoading: false
     } as unknown as ReturnType<typeof useDigitalLoanDecision>);
   });
 
-  describe("with the feature flag off", () => {
-    beforeEach(() => {
-      vi.mocked(useBiblioAdapter).mockReturnValue(false);
-    });
+  it("Shows nothing until the licence is known", () => {
+    // A cost-free material must not first show the quota it does not draw on.
+    publizonSays({ limit: 7, borrowed: 2 });
+    vi.mocked(useDigitalLoanDecision).mockReturnValue({
+      data: undefined,
+      isLoading: true
+    } as unknown as ReturnType<typeof useDigitalLoanDecision>);
 
+    expect(renderText().container.textContent).toBe("");
+  });
+
+  describe("at a Publizon library", () => {
     it("Shows Publizon's quota", () => {
       publizonSays({ limit: 7, borrowed: 2 });
 
@@ -176,11 +172,7 @@ describe("MaterialAvailabilityTextOnline", () => {
     );
   });
 
-  describe("with the feature flag on", () => {
-    beforeEach(() => {
-      vi.mocked(useBiblioAdapter).mockReturnValue(true);
-    });
-
+  describe("at a Biblio library", () => {
     const biblioLends = (loanProvider?: string) =>
       vi.mocked(useDigitalLoanDecision).mockReturnValue({
         data: { status: "loanable", loanProvider }
@@ -252,27 +244,8 @@ describe("MaterialAvailabilityTextOnline", () => {
           }
         ]
       } as unknown as ReturnType<typeof useDigitalLoanQuotas>);
-      // Publizon knows nothing about a material that lives in Biblio.
-      publizonSays({ limit: undefined, borrowed: 0 });
-      vi.mocked(useGetV1ProductsIdentifier).mockReturnValue({
-        data: undefined
-      } as unknown as ReturnType<typeof useGetV1ProductsIdentifier>);
-
       expect(renderText().container.textContent).toContain(
         "You have borrowed 3 of 10"
-      );
-    });
-
-    it("Never shows Publizon's limits, even when Publizon knows the material", () => {
-      // The user is no longer borrowing against these, so showing them would
-      // state a limit that does not apply.
-      vi.mocked(useDigitalLoanQuotas).mockReturnValue({
-        data: undefined
-      } as unknown as ReturnType<typeof useDigitalLoanQuotas>);
-      publizonSays({ limit: 7, borrowed: 2 });
-
-      expect(renderText().container.textContent).not.toContain(
-        "You have borrowed 2 of 7"
       );
     });
   });

@@ -1,16 +1,6 @@
-import { compact, first, groupBy, head, uniq, uniqBy } from "lodash";
+import { first, groupBy, head, uniq, uniqBy } from "lodash";
 import { UseQueryOptions } from "@tanstack/react-query";
-import { ListData } from "../../components/material/MaterialDetailsList";
-import {
-  hasCorrectAccessType,
-  isArticle
-} from "../../components/material/material-buttons/helper";
-import {
-  AccessTypeCodeEnum,
-  GeneralMaterialTypeCodeEnum,
-  IdentifierTypeEnum,
-  WorkTypeEnum
-} from "../../core/dbc-gateway/generated/graphql";
+import { GeneralMaterialTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import {
   getHoldingsLogisticsV1,
   useGetHoldingsLogisticsV1
@@ -18,28 +8,16 @@ import {
 import { HoldingsForBibliographicalRecordLogisticsV1 } from "../../core/fbs/model";
 import { UseConfigFunction } from "../../core/utils/config";
 import {
-  getIdFromUrlHash,
-  getUrlQueryParam,
-  HashPrefix
-} from "../../core/utils/helpers/url";
-import {
-  flattenCreators,
   getAllFaustIds,
   getMaterialType,
   orderManifestationsByYear
 } from "../../core/utils/helpers/general";
 import { constructModalId } from "../../core/utils/helpers/modal-helpers";
-import { UseTextFunction } from "../../core/utils/text";
 import { Manifestation, Work } from "../../core/utils/types/entities";
 import { FaustId } from "../../core/utils/types/ids";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import vitestData from "./__vitest_data__/helper";
 import { PublizonManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
-
-export const getWorkManifestation = (
-  work: Work,
-  type: keyof Work["manifestations"]
-) => work.manifestations[type];
 
 export const getManifestationsOrderByTypeAndYear = (
   manifestations: Manifestation[]
@@ -70,85 +48,8 @@ export const filterManifestationsByType = (
   manifestations: Manifestation[]
 ) => manifestations.filter((item) => getMaterialType([item]) === type);
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const getManifestationPlayingTime = (manifestation: Manifestation) => {
-  return "";
-  // TODO: solve missing playingTime.
-  // return manifestation.physicalDescription?.[0]?.playingTime ?? "";
-};
-
-export const getManifestationEdition = (manifestation: Manifestation) => {
-  return manifestation.edition?.summary ?? "";
-};
-
-export const getManifestationGenreAndForm = (manifestation: Manifestation) => {
-  return manifestation.genreAndForm.join(" / ") ?? "";
-};
-
-export const getManifestationPublisher = (manifestation: Manifestation) => {
-  return manifestation.publisher.join(" / ") ?? "";
-};
-
 export const getManifestationMaterialTypes = (manifestation: Manifestation) => {
   return manifestation.materialTypes?.[0].materialTypeSpecific?.display ?? "";
-};
-
-export const getManifestationNumberOfPages = (manifestation: Manifestation) => {
-  return manifestation.physicalDescription?.numberOfPages
-    ? String(manifestation.physicalDescription?.numberOfPages)
-    : "";
-};
-
-export const getManifestationAudience = (
-  manifestation: Manifestation,
-  t: UseTextFunction
-) => {
-  const generalAudience = manifestation.audience?.generalAudience[0] ?? "";
-  const agesDisplay = manifestation.audience?.ages[0]?.display ?? "";
-  const formattedAges = agesDisplay
-    ? t("detailsListAgeRangeText", {
-        placeholders: { "@ageRange": agesDisplay }
-      })
-    : "";
-
-  return generalAudience && formattedAges
-    ? `${generalAudience}, ${formattedAges}`
-    : generalAudience || formattedAges;
-};
-
-export const getManifestationChildrenOrAdults = (
-  manifestation: Manifestation
-) => {
-  return (
-    first(manifestation.audience?.childrenOrAdults)?.display ||
-    // This should never happen, so it's only for debugging.
-    `No 'childrenOrAdults' data available for ${manifestation.pid}`
-  );
-};
-
-export const getManifestationIsbn = (manifestation: Manifestation) => {
-  const isbnIdentifier = manifestation.identifiers?.find(
-    (identifier) => identifier.type === IdentifierTypeEnum.Isbn
-  );
-  return isbnIdentifier?.value ?? "";
-};
-
-export const getManifestationSource = (manifestation: Manifestation) => {
-  return manifestation.source ?? "";
-};
-
-export const getManifestationLanguages = (manifestation: Manifestation) => {
-  const { languages } = manifestation;
-
-  if (languages?.notes?.length) {
-    return languages.notes.join(", ");
-  }
-
-  // Return main languages if no notes or empty notes.
-  const mainLanguages = languages?.main
-    ?.map((language) => language.display)
-    .join(", ");
-  return mainLanguages ?? "";
 };
 
 export const getManifestationLanguageCode = (
@@ -171,20 +72,12 @@ export const getManifestationLanguageCode = (
   return undefined;
 };
 
-export const getWorkFirstEditionYear = (work: Work) => {
-  return work.workYear?.year ? String(work.workYear.year) : "";
-};
-
 export const getManifestationOriginalTitle = (manifestation: Manifestation) => {
   if (manifestation.titles?.original?.length) {
     return manifestation.titles.original.join(", ");
   }
   // No original title delivered — return empty so the details row is hidden
   return "";
-};
-
-export const materialContainsDanish = (work: Work) => {
-  return work.mainLanguages?.some(({ iso639Set1 }) => iso639Set1 === "da");
 };
 
 export const getManifestationTitle = ({ titles }: Manifestation): string => {
@@ -204,122 +97,6 @@ export const getManifestationTitle = ({ titles }: Manifestation): string => {
   return "Unknown title";
 };
 
-export const getManifestationContributors = (manifestation: Manifestation) => {
-  return (
-    manifestation.contributors
-      .map((contributor) => {
-        if (contributor.roles.length > 0) {
-          const roleNames = contributor.roles
-            .map((role) => role.function.singular)
-            .join(", ");
-          return `${contributor.display} (${roleNames})`;
-        }
-        return contributor.display;
-      })
-      .join(" / ") ?? ""
-  );
-};
-
-export const getManifestationAuthors = (manifestation: Manifestation) => {
-  return flattenCreators(manifestation.creators).join(", ") ?? "";
-};
-
-export const getManifestationNotes = (manifestation: Manifestation) => {
-  return manifestation.notes?.[0]?.display?.join(", ") ?? "";
-};
-
-export const getManifestationPhysicalDescription = (
-  manifestation: Manifestation
-) => {
-  return manifestation.physicalDescription?.summaryFull ?? "";
-};
-
-export const getManifestationHostPublication = (
-  manifestation: Manifestation
-) => {
-  return manifestation.hostPublication?.summary ?? "";
-};
-
-export const getDetailsListData = ({
-  manifestation,
-  work,
-  t
-}: {
-  manifestation: Manifestation | null;
-  work: Work;
-  t: UseTextFunction;
-}): ListData => {
-  const workFirstEditionYear = getWorkFirstEditionYear(work);
-  const fallBackManifestation = getWorkManifestation(
-    work,
-    "bestRepresentation"
-  ) as Manifestation;
-
-  return [
-    {
-      label: t("detailsListLanguageText"),
-      value: getManifestationLanguages(manifestation ?? fallBackManifestation)
-    },
-    {
-      label: t("detailsListPlayTimeText"),
-      value: getManifestationPlayingTime(manifestation ?? fallBackManifestation)
-    },
-    {
-      label: t("detailsListEditionText"),
-      value: getManifestationEdition(manifestation ?? fallBackManifestation)
-    },
-
-    {
-      label: t("detailsListOriginalTitleText"),
-      value: getManifestationOriginalTitle(
-        manifestation ?? fallBackManifestation
-      )
-    },
-    {
-      label: t("detailsListPublisherText"),
-      value: getManifestationPublisher(manifestation ?? fallBackManifestation)
-    },
-    {
-      label: t("detailsListFirstEditionYearText"),
-      value: workFirstEditionYear
-    },
-    {
-      label: t("detailsListTypeText"),
-      value: getManifestationMaterialTypes(
-        manifestation ?? fallBackManifestation
-      )
-    },
-    {
-      label: t("detailsListContributorsText"),
-      value: getManifestationContributors(
-        manifestation ?? fallBackManifestation
-      )
-    },
-    {
-      label: t("detailsListScopeText"),
-      value: getManifestationNumberOfPages(
-        manifestation ?? fallBackManifestation
-      )
-    },
-    {
-      label: t("detailsListAudienceText"),
-      value: getManifestationAudience(manifestation ?? fallBackManifestation, t)
-    },
-    {
-      label: t("detailsListPhysicalDescriptionText"),
-      value: getManifestationPhysicalDescription(
-        manifestation ?? fallBackManifestation
-      )
-    },
-    {
-      label: t("detailsListHostPublicationText"),
-      value: getManifestationHostPublication(
-        manifestation ?? fallBackManifestation
-      )
-    }
-  ];
-};
-
 export const getTotalHoldings = (
   holdings: HoldingsForBibliographicalRecordLogisticsV1[]
 ) => {
@@ -331,19 +108,6 @@ export const getTotalHoldings = (
       }, 0)
     );
   }, 0);
-};
-
-export const getRetrieverIds = (manifestations: Manifestation[]) => {
-  const retrieverIds = manifestations
-    .map((manifestation) =>
-      manifestation.access.map((currentAccess) => {
-        return currentAccess.__typename === "RetrieverService"
-          ? currentAccess.id
-          : null;
-      })
-    )
-    .flat();
-  return compact(retrieverIds);
 };
 
 export const divideManifestationsByMaterialType = (
@@ -367,56 +131,10 @@ export const divideManifestationsByMaterialType = (
     {}
   );
 
-export const getManifestationsWithMaterialType = (
-  manifestations: Manifestation[]
-) => {
-  return manifestations.filter((manifestation) => {
-    return manifestation.materialTypes.length > 0;
-  });
-};
-
 export const getFirstBookManifestation = (manifestations: Manifestation[]) => {
   const dividedManifestations =
     divideManifestationsByMaterialType(manifestations);
   return first(dividedManifestations[ManifestationMaterialType.book]) ?? null;
-};
-
-export const isABook = (manifestations: Manifestation[]) => {
-  return manifestations.some((manifestation) => {
-    return manifestation.materialTypes.some(
-      (materialType) =>
-        materialType.materialTypeSpecific.display.toLowerCase() ===
-        ManifestationMaterialType.book
-    );
-  });
-};
-
-export const getBestMaterialTypeForManifestation = (
-  manifestation: Manifestation
-) => {
-  if (isABook([manifestation])) {
-    return ManifestationMaterialType.book;
-  }
-  return manifestation.materialTypes[0].materialTypeSpecific.display;
-};
-
-export const getBestMaterialTypeForWork = (work: Work) => {
-  if (work.manifestations.bestRepresentation) {
-    return getBestMaterialTypeForManifestation(
-      work.manifestations.bestRepresentation
-    );
-  }
-  if (work.manifestations.latest) {
-    return getBestMaterialTypeForManifestation(work.manifestations.latest);
-  }
-  if (work.manifestations.first) {
-    return getBestMaterialTypeForManifestation(work.manifestations.first);
-  }
-  if (isABook(work.manifestations.all)) {
-    return ManifestationMaterialType.book;
-  }
-  return getManifestationsWithMaterialType(work.manifestations.all)[0]
-    .materialTypes[0].materialTypeSpecific.display;
 };
 
 export const reservationModalId = (faustIds: FaustId[]) => {
@@ -434,15 +152,6 @@ export const editionSwitchModalId = () => {
   return "edition-switch-modal";
 };
 
-export const getUniqueMovies = (relations: Work["relations"]) => {
-  const movies = relations.hasAdaptation.filter(
-    (item) => item.ownerWork.workTypes.includes(WorkTypeEnum.Movie)
-    // item.ownerWork.workTypeWorkTypeEnums.includes(WorkTypeEnum.Movie)
-  );
-
-  return uniqBy(movies, (item) => item.ownerWork.workId);
-};
-
 export const getDbcVerifiedSubjectsFirst = (subjects: Work["subjects"]) =>
   uniq([
     ...subjects.dbcVerified.map((item) => item.display),
@@ -458,11 +167,6 @@ export const getLocalAgencySubjects = (
       .filter((m) => agencyIds.some((id) => m.pid.startsWith(id)))
       .flatMap((m) => m.subjects?.all?.map((s) => s.display) ?? [])
   );
-
-export const isParallelReservation = (manifestations: Manifestation[]) =>
-  manifestations.length > 1 &&
-  hasCorrectAccessType(AccessTypeCodeEnum.Physical, manifestations) &&
-  !isArticle(manifestations);
 
 type BlacklistType = "availability" | "pickup" | "both";
 
@@ -615,19 +319,6 @@ export const getWorkTitle = (work: Work): string => {
 
   // titlePlusLanguage is only set for non-Danish works, e.g. "My Title (engelsk)".
   return titlePlusLanguage ?? fullTitle ?? originalTitle ?? "Unknown title";
-};
-
-export const getDisclosureOpenStatesFromUrl = () => {
-  const disclosureParam = getUrlQueryParam("disclosure");
-
-  const manifestationHash = getIdFromUrlHash(HashPrefix.MANIFESTATION);
-  const reviewHash = getIdFromUrlHash(HashPrefix.REVIEW);
-
-  return {
-    reviews: disclosureParam === "reviews" || !!reviewHash,
-    editions: disclosureParam === "editions" || !!manifestationHash,
-    details: disclosureParam === "details"
-  };
 };
 
 // ************** VITEST ***************

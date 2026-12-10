@@ -11,7 +11,6 @@ import useReaderPlayer from "../../core/utils/useReaderPlayer";
 import OnlineInternalModalUserListItems from "./OnlineInternalModalUserListItems";
 import MaterialButtonsOnlineInternal from "../material/material-buttons/online/MaterialButtonsOnlineInternal";
 import { onlineInternalModalIdForRecord } from "./online-internal-modal-id";
-import { ApiResult, CreateLoanResult } from "../../core/publizon/model";
 import { formatDate } from "../../core/utils/helpers/date";
 import { getPublizonErrorStatusText } from "../../core/utils/helpers/publizon";
 import { WorkId } from "../../core/utils/types/ids";
@@ -30,11 +29,12 @@ const OnlineInternalModalBody = ({
   const [loanStatus, setloanStatus] = useState<RequestStatus>("idle");
   const [reservationStatus, setReservationStatus] =
     useState<RequestStatus>("idle");
-  const [loanResponse, setLoanResponse] = useState<CreateLoanResult | null>(
+  const [loanExpirationDate, setLoanExpirationDate] = useState<string | null>(
     null
   );
-  const [reservationOrLoanErrorResponse, setReservationOrLoanErrorResponse] =
-    useState<ApiResult | null>(null);
+  const [publizonErrorCode, setPublizonErrorCode] = useState<number | null>(
+    null
+  );
 
   const { record } = loanableRecord;
   const manifestationType = getMaterialTypeOfRecords([record]);
@@ -54,14 +54,14 @@ const OnlineInternalModalBody = ({
         {/* Accepting an offer answers with the loan id only, so the
             expiration date is not always known - the loan succeeded either
             way, and the sentence about the date is simply left out. */}
-        {loanResponse?.expirationDateUtc && (
+        {loanExpirationDate && (
           <p
             data-cy="open-oprder-response-status-text"
             className="text-body-medium-regular pt-24 mb-24"
           >
             {t("onlineInternalSuccessLoanedText", {
               placeholders: {
-                "@expirationDate": formatDate(loanResponse.expirationDateUtc)
+                "@expirationDate": formatDate(loanExpirationDate)
               }
             })}
           </p>
@@ -121,8 +121,8 @@ const OnlineInternalModalBody = ({
           data-cy="open-oprder-response-status-text"
           className="text-body-medium-regular pt-24"
         >
-          {reservationOrLoanErrorResponse ? (
-            <>{getPublizonErrorStatusText(reservationOrLoanErrorResponse, t)}</>
+          {publizonErrorCode !== null ? (
+            <>{getPublizonErrorStatusText(publizonErrorCode, t)}</>
           ) : (
             <>{t("onlineInternalErrorsText")}</>
           )}
@@ -156,10 +156,8 @@ const OnlineInternalModalBody = ({
               loanableManifestation={loanableRecord}
               setReservationStatus={setReservationStatus}
               setLoanStatus={setloanStatus}
-              setLoanResponse={setLoanResponse}
-              setReservationOrLoanErrorResponse={
-                setReservationOrLoanErrorResponse
-              }
+              setLoanExpirationDate={setLoanExpirationDate}
+              setPublizonErrorCode={setPublizonErrorCode}
             />
           </div>
           {canBeReserved && (

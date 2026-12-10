@@ -1,7 +1,4 @@
-import {
-  CopyRequestStatusEnum,
-  PlaceCopyMutation
-} from "../../../core/dbc-gateway/generated/graphql";
+import { type CopyRequestStatus } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { UseTextFunction } from "../../../core/utils/text";
 import { Pid } from "../../../core/utils/types/ids";
 
@@ -15,21 +12,11 @@ export const constantCaseToTitleCase = (string: string) => {
     .join("");
 };
 
+// v2 only answers with statuses it knows, so each has a feedback text.
 export const getResponseMessage = (
-  articleResponse: PlaceCopyMutation | undefined,
+  status: CopyRequestStatus | undefined,
   t: UseTextFunction
-) => {
-  return articleResponse
-    ? Object.values(CopyRequestStatusEnum).reduce(
-        (acc: { [key: string]: string }, current) => {
-          return {
-            ...acc,
-            [current]: t(
-              `orderDigitalCopyFeedback${constantCaseToTitleCase(current)}Text`
-            )
-          };
-        },
-        {}
-      )[articleResponse.elba.placeCopyRequest.status]
+) =>
+  status
+    ? t(`orderDigitalCopyFeedback${constantCaseToTitleCase(status)}Text`)
     : null;
-};

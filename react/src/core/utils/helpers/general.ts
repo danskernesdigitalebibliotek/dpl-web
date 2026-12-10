@@ -12,10 +12,7 @@ import { FaustId, Pid } from "../types/ids";
 import { getUrlQueryParam } from "./url";
 import { LoanType } from "../types/loan-type";
 import { ListType } from "../types/list-type";
-import {
-  FictionNonfictionCodeEnum,
-  ManifestationReviewFieldsFragment
-} from "../../dbc-gateway/generated/graphql";
+import { FictionNonfictionCodeEnum } from "../../dbc-gateway/generated/graphql";
 import { FeeV2 } from "../../fbs/model/feeV2";
 import { ReservationType } from "../types/reservation-type";
 import { ManifestationMaterialType } from "../types/material-type";
@@ -25,7 +22,6 @@ import { formatCurrency } from "./currency";
 import {
   dateHasPassed,
   calculateDateYearsDifference,
-  formatShortDate,
   getUnixTimestamp
 } from "./date";
 
@@ -253,11 +249,6 @@ export const materialIsFiction = ({
 }: Work | Manifestation) =>
   fictionNonfiction?.code === FictionNonfictionCodeEnum.Fiction;
 
-export const materialFictionNonfictionIsNotSpecified = ({
-  fictionNonfiction
-}: Work | Manifestation) =>
-  fictionNonfiction?.code === FictionNonfictionCodeEnum.NotSpecified;
-
 export const getListItems = (list: ListType[], itemsShown: number) => {
   return [...list].splice(0, itemsShown);
 };
@@ -408,28 +399,6 @@ export const getAuthorNames = (
       .join(", ")} ${and ? `${and} ` : ""}${names.slice(-1)}`;
   }
   return returnContentString;
-};
-export const getPublicationName = (
-  hostPublication: { title: string } | null | undefined
-) => {
-  if (!hostPublication) {
-    return "";
-  }
-  return hostPublication.title;
-};
-
-export const getReviewRelease = (
-  dateFirstEdition: ManifestationReviewFieldsFragment["dateFirstEdition"],
-  workYear: ManifestationReviewFieldsFragment["workYear"],
-  edition: ManifestationReviewFieldsFragment["edition"],
-  recordCreationDate?: ManifestationReviewFieldsFragment["recordCreationDate"]
-) => {
-  return (
-    dateFirstEdition?.display ||
-    workYear?.display ||
-    edition?.publicationYear?.display ||
-    (recordCreationDate ? formatShortDate(recordCreationDate) : null)
-  );
 };
 
 // The rendered release year for search results is picked based on

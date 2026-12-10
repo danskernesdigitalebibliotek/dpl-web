@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import {
   type CreateReservationResult,
+  type SubmitOrderResult,
   type Work,
   type WorkRecord,
   useCreateReservation,
   useHoldings,
-  usePatron
+  usePatron,
+  useRecommendedWorkIds,
+  useSubmitOrder
 } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import Various from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import { useModalButtonHandler } from "../../core/utils/modal";
@@ -48,11 +51,6 @@ import PromoBar from "../promo-bar/PromoBar";
 import InstantLoan from "../instant-loan/InstantLoan";
 import { excludeBlacklistedBranches } from "../../core/utils/branches";
 import { InstantLoanConfigType } from "../../core/utils/types/instant-loan";
-import {
-  OpenOrderMutation,
-  useOpenOrderMutation,
-  useWorkRecommendationsQuery
-} from "../../core/dbc-gateway/generated/graphql";
 import ModalMessage from "../message/modal-message/ModalMessage";
 import configuration, { getConf } from "../../core/configuration";
 import useReservableFromAnotherLibrary from "../../core/utils/useReservableFromAnotherLibrary";
@@ -119,13 +117,13 @@ export const ReservationModalBody = ({
   const [reservationResult, setReservationResult] =
     useState<CreateReservationResult | null>(null);
   const [openOrderResponse, setOpenOrderResponse] =
-    useState<OpenOrderMutation | null>(null);
+    useState<SubmitOrderResult | null>(null);
   const [selectedBranch, setSelectedBranch] = useState<string | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<number | null>(null);
   const allPids = selectedRecords.map(({ pid }) => pid);
   const faustIds = getFaustIds(selectedRecords);
   const { mutate: mutateCreateReservation } = useCreateReservation();
-  const { mutate: mutateOpenOrder } = useOpenOrderMutation();
+  const { mutate: mutateOpenOrder } = useSubmitOrder();
   const { data: patron } = usePatron();
   const { data: holdingsData } = useHoldings(
     faustIds,
@@ -208,20 +206,16 @@ export const ReservationModalBody = ({
       // Save reservation to open order.
       mutateOpenOrder(
         {
-          input: {
-            pids: reservablePidsFromAnotherLibrary,
-            pickUpBranch: selectedBranch
-              ? removePrefixFromBranchId(selectedBranch)
-              : removePrefixFromBranchId(pickupBranchId),
-            expires: getFutureDateStringISO(
-              Number(selectedInterest ?? defaultInterestDaysForOpenOrder)
-            ),
-            userParameters: {
-              userId: id.toString(),
-              userName: name,
-              userMail: emailAddress
-            }
-          }
+          pids: reservablePidsFromAnotherLibrary,
+          pickUpBranch: selectedBranch
+            ? removePrefixFromBranchId(selectedBranch)
+            : removePrefixFromBranchId(pickupBranchId),
+          expires: getFutureDateStringISO(
+            Number(selectedInterest ?? defaultInterestDaysForOpenOrder)
+          ),
+          userId: id.toString(),
+          userName: name,
+          userMail: emailAddress
         },
         {
           onSuccess: (res) => {
@@ -360,7 +354,7 @@ export const ReservationModalBody = ({
           </div>
         </section>
       )}
-      {openOrderResponse?.submitOrder?.status && (
+      {openOrderResponse && (
         <ModalMessage
           title={t("openOrderResponseTitleText")}
           subTitle={record.title}
@@ -370,17 +364,12 @@ export const ReservationModalBody = ({
             dataCy: "reservation-success-close-button"
           }}
         >
-          {openOrderResponse.submitOrder.status && (
-            <p
-              data-cy="open-oprder-response-status-text"
-              className="text-body-medium-regular pt-24"
-            >
-              {translateOpenOrderStatus(
-                openOrderResponse.submitOrder?.status,
-                t
-              )}
-            </p>
-          )}
+          <p
+            data-cy="open-oprder-response-status-text"
+            className="text-body-medium-regular pt-24"
+          >
+            {translateOpenOrderStatus(openOrderResponse.status, t)}
+          </p>
         </ModalMessage>
       )}
       {reservationResult?.status === "success" && (
@@ -409,18 +398,8 @@ const Recommendations = (props: { work: Work }) => {
   const t = useText();
   const { pid } = props.work.bestRepresentation;
 
-  const { data: recommendationData } = useWorkRecommendationsQuery(
-    {
-      pid,
-      limit: 4
-    },
-    { enabled: !!pid }
-  );
-
-  const recommendations = recommendationData?.recommend.result ?? [];
-
-  const workIds = recommendations.map((recommendation) => {
-    return recommendation.work.workId;
+  const { data: workIds = [] } = useRecommendedWorkIds(pid, 4, {
+    enabled: !!pid
   });
 
   const materialProps = workIds.map((workId) => ({

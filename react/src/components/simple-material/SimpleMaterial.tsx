@@ -1,7 +1,7 @@
 import * as React from "react";
 import { FC } from "react";
-import ButtonFavourite from "../button-favourite/button-favourite";
-import { Cover } from "../cover/cover";
+import ButtonFavouriteDeprecated from "../button-favourite/button-favourite-deprecated";
+import { CoverDeprecated } from "../cover/cover-deprecated";
 import { getContributors, getWorkPid } from "../../core/utils/helpers/general";
 import { constructMaterialUrl } from "../../core/utils/helpers/url";
 import Link from "../atoms/links/Link";
@@ -50,10 +50,10 @@ const SimpleMaterial: FC<SimpleMaterialProps> = ({
       className={`simple-material ${bright ? " simple-material--bright" : ""}`}
     >
       <div className="simple-material__cover-container">
-        <Cover animate size="medium" ids={[manifestationPid]} />
+        <CoverDeprecated animate size="medium" ids={[manifestationPid]} />
       </div>
       <div className="simple-material__favourite">
-        <ButtonFavourite
+        <ButtonFavouriteDeprecated
           title={title}
           darkBackground={!bright}
           id={workId}

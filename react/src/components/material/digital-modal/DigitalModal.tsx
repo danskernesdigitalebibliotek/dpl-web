@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { usePatron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
-import { usePlaceCopyMutation } from "../../../core/dbc-gateway/generated/graphql";
+import {
+  usePatron,
+  usePlaceCopy
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { statistics } from "../../../core/statistics/statistics";
 import { useEventStatistics } from "../../../core/statistics/useStatistics";
 import Modal from "../../../core/utils/modal";
@@ -29,18 +31,13 @@ const DigitalModal: React.FunctionComponent<DigitalModalProps> = ({
     mutate: articleOrder,
     isPending: articleOrderLoading,
     data: articleResponse
-  } = usePlaceCopyMutation();
+  } = usePlaceCopy();
 
-  const responseMessage = getResponseMessage(articleResponse, t);
+  const responseMessage = getResponseMessage(articleResponse?.status, t);
 
   const orderDigitalCopy = (email: string) => {
     articleOrder(
-      {
-        input: {
-          pid,
-          userMail: email
-        }
-      },
+      { pid, userMail: email },
       {
         onSuccess: () => {
           // Track only if the reservation has been successfully saved.

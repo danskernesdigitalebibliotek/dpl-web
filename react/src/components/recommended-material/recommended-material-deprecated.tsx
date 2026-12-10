@@ -5,8 +5,8 @@ import {
   getManifestationBasedOnType
 } from "../../apps/material/helper";
 import RecommendedMaterialSkeleton from "./RecommendedMaterialSkeleton";
-import ButtonFavourite from "../../components/button-favourite/button-favourite";
-import { Cover } from "../../components/cover/cover";
+import ButtonFavouriteDeprecated from "../../components/button-favourite/button-favourite-deprecated";
+import { CoverDeprecated } from "../../components/cover/cover-deprecated";
 import { useGetMaterialQuery } from "../../core/dbc-gateway/generated/graphql";
 import {
   creatorsToString,
@@ -106,7 +106,7 @@ const RecommendedMaterialCompDeprecated: React.FC<RecommendedMaterialProps> = ({
         trackClick: trackData
       }}
       cover={
-        <Cover
+        <CoverDeprecated
           ids={[pid]}
           url={materialFullUrl}
           size="large"
@@ -117,7 +117,7 @@ const RecommendedMaterialCompDeprecated: React.FC<RecommendedMaterialProps> = ({
         />
       }
       favoriteButton={
-        <ButtonFavourite
+        <ButtonFavouriteDeprecated
           title={String(fullTitle)}
           id={wid}
           addToListRequest={addToListRequest}

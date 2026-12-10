@@ -2,8 +2,10 @@ import React from "react";
 import { render } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import RetrieverModal from "../../components/material/retriever/RetrieverModal";
-import { useGetRetrieverQuery } from "../../core/dbc-gateway/generated/graphql";
-import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import {
+  type WorkRecord,
+  useRetrieverArticle
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { Pid } from "../../core/utils/types/ids";
 
 /**
@@ -26,20 +28,9 @@ vi.mock("../../core/utils/modal", () => ({
   useIsModalOpen: (modalId: string) => openModalIds.includes(modalId)
 }));
 
-vi.mock("../../core/dbc-gateway/generated/graphql", () => ({
-  useGetRetrieverQuery: vi.fn()
-}));
-
-vi.mock("../../core/adgangsplatformen/useUserInfo", () => ({
-  default: () => ({ data: { attributes: {} }, isLoading: false })
-}));
-
-vi.mock("../../core/utils/helpers/userInfo", () => ({
-  isResident: () => true
-}));
-
-vi.mock("../../core/utils/helpers/user", () => ({
-  isAnonymous: () => false
+vi.mock("@danskernesdigitalebibliotek/dpl-service-layer-v2", () => ({
+  useRetrieverArticle: vi.fn(),
+  useIsResident: () => ({ data: true, isLoading: false })
 }));
 
 vi.mock("../../core/utils/config", () => ({
@@ -65,7 +56,7 @@ const renderModal = () =>
   );
 
 const askedForTheArticle = () => {
-  const calls = vi.mocked(useGetRetrieverQuery).mock.calls;
+  const calls = vi.mocked(useRetrieverArticle).mock.calls;
   const [, options] = calls[calls.length - 1];
   return (options as { enabled: boolean }).enabled;
 };
@@ -73,11 +64,11 @@ const askedForTheArticle = () => {
 describe("RetrieverModal article fetching", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(useGetRetrieverQuery).mockReturnValue({
+    vi.mocked(useRetrieverArticle).mockReturnValue({
       data: undefined,
       error: null,
       isLoading: false
-    } as unknown as ReturnType<typeof useGetRetrieverQuery>);
+    } as unknown as ReturnType<typeof useRetrieverArticle>);
   });
 
   it("leaves the article alone while the modal is closed", () => {

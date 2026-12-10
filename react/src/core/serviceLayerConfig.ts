@@ -5,6 +5,7 @@ import {
   serviceUrlKeys
 } from "./utils/reduxMiddleware/extractServiceBaseUrls";
 import { isAnonymous } from "./utils/helpers/user";
+import { store } from "./store";
 
 /**
  * How the service layer reaches our backends from inside a mounted app.
@@ -22,12 +23,27 @@ import { isAnonymous } from "./utils/helpers/user";
  */
 const serviceLayerUrlKeys = {
   ...serviceUrlKeys,
-  fbi: serviceUrlKeys.fbiLocal
+  fbi: serviceUrlKeys.fbiLocal,
+  // FBI's default profile: covers, recommendations and copy requests have
+  // always been asked there.
+  fbiDefault: serviceUrlKeys.fbi
 } as const;
+
+// Not a service base url: the app gets the whole address as a data attribute.
+const getUserinfoUrl = () => {
+  const url = store.getState().url.data.userinfoUrl;
+  if (typeof url !== "string" || !url) {
+    throw new Error("The url userinfoUrl is not defined");
+  }
+  return url;
+};
 
 // Typed by v2, whose backends are a superset of v1's, so v1 accepts it too.
 const getServiceLayerConfig = (): ServiceLayerConfig => ({
-  getBaseUrl: (api) => getServiceBaseUrl(serviceLayerUrlKeys[api]),
+  getBaseUrl: (api) =>
+    api === "userinfo"
+      ? getUserinfoUrl()
+      : getServiceBaseUrl(serviceLayerUrlKeys[api]),
   getAuthHeader: () => {
     const token = getToken(TOKEN_USER_KEY) ?? getToken(TOKEN_LIBRARY_KEY);
     if (!token) {
@@ -35,7 +51,13 @@ const getServiceLayerConfig = (): ServiceLayerConfig => ({
     }
     return `Bearer ${token}`;
   },
-  isPatronAuthenticated: !isAnonymous()
+  isPatronAuthenticated: !isAnonymous(),
+  // Per call, like the base urls: the flag reaches Redux with the app's data
+  // attributes, after this config is made. Read as useBiblioAdapter reads it.
+  getDigitalProvider: () =>
+    store.getState().config.data.useBiblioAdapterConfig === "1"
+      ? "biblio"
+      : "publizon"
 });
 
 export default getServiceLayerConfig;

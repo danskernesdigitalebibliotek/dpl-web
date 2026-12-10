@@ -1,10 +1,10 @@
 import * as React from "react";
-import { type Work } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
-
 import {
-  useComplexSearchWithPaginationQuery,
-  useWorkRecommendationsQuery
-} from "../../core/dbc-gateway/generated/graphql";
+  type Work,
+  useRecommendedWorkIds,
+  useSearchWorkIds
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+
 import { useText } from "../../core/utils/text";
 import MaterialGrid, {
   MaterialGridItemProps
@@ -14,8 +14,7 @@ import MaterialGridSkeleton from "../material-grid/MaterialGridSkeleton";
 import { first } from "lodash";
 import { FC, useEffect, useMemo, useState } from "react";
 import {
-  extractMaterialsFromComplexSearch,
-  extractMaterialsFromRecommendations,
+  toMaterialGridItems,
   getPreferredFallback,
   prepareCreatorCql
 } from "./helper";
@@ -42,37 +41,19 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
   const creatorCqlString = prepareCreatorCql(creators);
 
   const { data: recommendationData, isLoading: recommendationLoading } =
-    useWorkRecommendationsQuery(
-      {
-        pid,
-        limit: 8
-      },
-      { enabled: !!pid }
-    );
+    useRecommendedWorkIds(pid, 8, { enabled: !!pid });
 
-  const { data: creatorData, isLoading: creatorLoading } =
-    useComplexSearchWithPaginationQuery(
-      {
-        cql: creatorCqlString,
-        limit: 8,
-        offset: 0,
-        filters: {}
-      },
-      {
-        enabled: !!creatorCqlString
-      }
-    );
+  const { data: creatorData, isLoading: creatorLoading } = useSearchWorkIds(
+    creatorCqlString,
+    8,
+    { enabled: !!creatorCqlString }
+  );
 
-  const { data: seriesData, isLoading: seriesLoading } =
-    useComplexSearchWithPaginationQuery(
-      {
-        cql: `term.series='${seriesObject?.title}'`,
-        limit: 8,
-        offset: 0,
-        filters: {}
-      },
-      { enabled: !!seriesObject?.title }
-    );
+  const { data: seriesData, isLoading: seriesLoading } = useSearchWorkIds(
+    `term.series='${seriesObject?.title}'`,
+    8,
+    { enabled: !!seriesObject?.title }
+  );
 
   const [filter, setFilter] =
     useState<MaterialGridFilterType>("recommendation");
@@ -80,10 +61,9 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
   const allQueriesLoaded =
     !recommendationLoading && !creatorLoading && !seriesLoading;
 
-  const recommendationMaterials =
-    extractMaterialsFromRecommendations(recommendationData);
-  const seriesMaterials = extractMaterialsFromComplexSearch(seriesData);
-  const authorMaterials = extractMaterialsFromComplexSearch(creatorData);
+  const recommendationMaterials = toMaterialGridItems(recommendationData);
+  const seriesMaterials = toMaterialGridItems(seriesData);
+  const authorMaterials = toMaterialGridItems(creatorData);
 
   const options = useMemo<MaterialGridRelatedOption[]>(() => {
     if (!allQueriesLoaded) return [];

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "../../components/atoms/links/Link";
-import { Cover } from "../../components/cover/cover";
+import { CoverDeprecated } from "../../components/cover/cover-deprecated";
 import usePager from "../../components/result-pager/use-pager";
 import { useGetSeriesQuery } from "../../core/dbc-gateway/generated/graphql";
 import {
@@ -171,7 +171,12 @@ const Series: React.FC<SeriesProps> = ({ seriesId }) => {
           >
             {coverPids.map((pid) => (
               <div className="series-page__cover" key={pid}>
-                <Cover ids={[pid]} size="medium" animate={false} alt="" />
+                <CoverDeprecated
+                  ids={[pid]}
+                  size="medium"
+                  animate={false}
+                  alt=""
+                />
               </div>
             ))}
           </div>

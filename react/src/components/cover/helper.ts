@@ -1,4 +1,5 @@
 import { first } from "lodash";
+import type { Covers } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import type {
   Cover as GraphQLCover,
   Manifestation as GraphQLManifestation
@@ -85,6 +86,26 @@ export const getCoverUrl = ({
 
   // Everything else failed. We don't know what to do 🤷.
   return null;
+};
+
+/**
+ * The service-layer-v2 counterpart of getCoverUrl: the best representation's
+ * cover in this size, else the first one FBI answered with, as getCoverUrl does.
+ */
+export const pickCoverUrl = ({
+  covers,
+  bestRepresentation,
+  size
+}: {
+  covers: Covers | undefined;
+  bestRepresentation?: { pid: string };
+  size: FbiCoverImageSizeKey;
+}): string | null => {
+  const bestUrl =
+    bestRepresentation && covers?.[bestRepresentation.pid]?.[size];
+  // Covers keep FBI's answer order.
+  const firstUrl = Object.values(covers ?? {}).find((cover) => cover[size]);
+  return bestUrl || firstUrl?.[size] || null;
 };
 
 /**
@@ -190,6 +211,37 @@ if (import.meta.vitest) {
         size: "small"
       });
       expect(url).toBeNull();
+    });
+  });
+
+  describe("pickCoverUrl", () => {
+    const covers = {
+      a: { xSmall: null, small: "url-a", medium: null, large: null },
+      b: { xSmall: null, small: "url-b", medium: null, large: null },
+      c: { xSmall: null, small: null, medium: null, large: null }
+    };
+    it("picks the best representation's cover", () => {
+      expect(
+        pickCoverUrl({
+          covers,
+          bestRepresentation: { pid: "b" },
+          size: "small"
+        })
+      ).toBe("url-b");
+    });
+    it("falls back to the first cover FBI answered with in the size", () => {
+      expect(
+        pickCoverUrl({
+          covers,
+          bestRepresentation: { pid: "c" },
+          size: "small"
+        })
+      ).toBe("url-a");
+      expect(pickCoverUrl({ covers, size: "small" })).toBe("url-a");
+    });
+    it("is null without a cover in the size", () => {
+      expect(pickCoverUrl({ covers, size: "large" })).toBeNull();
+      expect(pickCoverUrl({ covers: undefined, size: "small" })).toBeNull();
     });
   });
 

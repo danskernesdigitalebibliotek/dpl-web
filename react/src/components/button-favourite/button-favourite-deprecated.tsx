@@ -8,20 +8,17 @@ import {
   useRemoveItem
 } from "../../core/material-list-api/material-list";
 import { useText } from "../../core/utils/text";
-import { Pid, WorkId } from "../../core/utils/types/ids";
 import { isAnonymous } from "../../core/utils/helpers/user";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
+import type { ButtonFavouriteProps } from "./button-favourite";
 
-export type ButtonFavouriteId = WorkId | Pid;
-export interface ButtonFavouriteProps {
-  id: ButtonFavouriteId;
-  darkBackground?: boolean;
-  addToListRequest: (id: ButtonFavouriteId) => void;
-  title: string;
-}
-
-const ButtonFavourite: React.FC<ButtonFavouriteProps> = ({
+// Kept for the apps not yet on service-layer-v2 (search, series, favourites
+// and card lists, material sliders, recommendation, SimpleMaterial …): it reads
+// and removes favourites through React's own material-list client. The
+// material page uses ButtonFavourite (./button-favourite), which goes through
+// service-layer-v2. Remove once the last of these has moved to ButtonFavourite.
+const ButtonFavouriteDeprecated: React.FC<ButtonFavouriteProps> = ({
   id,
   addToListRequest,
   darkBackground,
@@ -124,4 +121,4 @@ const ButtonFavourite: React.FC<ButtonFavouriteProps> = ({
   );
 };
 
-export default ButtonFavourite;
+export default ButtonFavouriteDeprecated;

@@ -4,6 +4,7 @@ import {
   type BranchHoldings,
   type CreateReservationInput,
   type Patron,
+  type SubmitOrderStatus,
   type WorkRecord
 } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { creatorsToString } from "../../core/utils/helpers/general";
@@ -11,10 +12,7 @@ import { newestFirst } from "../../core/utils/helpers/record";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import { ModalReservationFormTextType } from "./forms/helper";
 import invalidSwitchCase from "../../core/utils/helpers/invalid-switch-case";
-import {
-  FictionNonfictionCodeEnum,
-  SubmitOrderStatusEnum
-} from "../../core/dbc-gateway/generated/graphql";
+import { FictionNonfictionCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { Periods } from "./types";
 
 export const isConfigValueOne = (configValue: string | undefined | string[]) =>
@@ -229,38 +227,29 @@ export const removePrefixFromBranchId = (branchId: string) => {
 };
 
 export const translateOpenOrderStatus = (
-  status: SubmitOrderStatusEnum,
+  status: SubmitOrderStatus,
   t: UseTextFunction
 ) => {
-  const statusTextMap = {
-    [SubmitOrderStatusEnum.OwnedAccepted]: "openOrderStatusOwnedAcceptedText",
-    [SubmitOrderStatusEnum.AuthenticationError]:
-      "openOrderAuthenticationErrorText",
-    [SubmitOrderStatusEnum.BorchkUserBlockedByAgency]:
-      "openOrderUserBlockedByAgencyText",
-    [SubmitOrderStatusEnum.BorchkUserNotVerified]:
-      "openOrderUserNotVerifiedText",
-    [SubmitOrderStatusEnum.BorchkUserNoLongerExistOnAgency]:
+  const statusTextMap: Record<SubmitOrderStatus, string> = {
+    OWNED_ACCEPTED: "openOrderStatusOwnedAcceptedText",
+    AUTHENTICATION_ERROR: "openOrderAuthenticationErrorText",
+    BORCHK_USER_BLOCKED_BY_AGENCY: "openOrderUserBlockedByAgencyText",
+    BORCHK_USER_NOT_VERIFIED: "openOrderUserNotVerifiedText",
+    BORCHK_USER_NO_LONGER_EXIST_ON_AGENCY:
       "openOrderUserNoLongerExistOnAgencyText",
-    [SubmitOrderStatusEnum.InvalidOrder]: "openOrderInvalidOrderText",
-    [SubmitOrderStatusEnum.NotOwnedIllLoc]: "openOrderNotOwnedIllLocText",
-    [SubmitOrderStatusEnum.NotOwnedNoIllLoc]: "openOrderNotOwnedNoIllLocText",
-    [SubmitOrderStatusEnum.NotOwnedWrongIllMediumtype]:
-      "openOrderNotOwnedWrongIllMediumtypeText",
-    [SubmitOrderStatusEnum.NoServicerequester]:
-      "openOrderNoServicerequesterText",
-    [SubmitOrderStatusEnum.OrsError]: "openOrderOrsErrorText",
-    [SubmitOrderStatusEnum.OwnedOwnCatalogue]: "openOrderOwnedOwnCatalogueText",
-    [SubmitOrderStatusEnum.OwnedWrongMediumtype]:
-      "openOrderOwnedWrongMediumtypeText",
-    [SubmitOrderStatusEnum.ServiceUnavailable]:
-      "openOrderServiceUnavailableText",
-    [SubmitOrderStatusEnum.UnknownError]: "openOrderUnknownErrorText",
-    [SubmitOrderStatusEnum.UnknownPickupagency]:
-      "openOrderUnknownPickupagencyText",
-    [SubmitOrderStatusEnum.UnknownUser]: "openOrderUnknownUserText",
-    [SubmitOrderStatusEnum.ErrorMissingPincode]:
-      "openOrderErrorMissingPincodeText"
+    INVALID_ORDER: "openOrderInvalidOrderText",
+    NOT_OWNED_ILL_LOC: "openOrderNotOwnedIllLocText",
+    NOT_OWNED_NO_ILL_LOC: "openOrderNotOwnedNoIllLocText",
+    NOT_OWNED_WRONG_ILL_MEDIUMTYPE: "openOrderNotOwnedWrongIllMediumtypeText",
+    NO_SERVICEREQUESTER: "openOrderNoServicerequesterText",
+    ORS_ERROR: "openOrderOrsErrorText",
+    OWNED_OWN_CATALOGUE: "openOrderOwnedOwnCatalogueText",
+    OWNED_WRONG_MEDIUMTYPE: "openOrderOwnedWrongMediumtypeText",
+    SERVICE_UNAVAILABLE: "openOrderServiceUnavailableText",
+    UNKNOWN_ERROR: "openOrderUnknownErrorText",
+    UNKNOWN_PICKUPAGENCY: "openOrderUnknownPickupagencyText",
+    UNKNOWN_USER: "openOrderUnknownUserText",
+    ERROR_MISSING_PINCODE: "openOrderErrorMissingPincodeText"
   };
 
   return statusTextMap[status] ? t(statusTextMap[status]) : "";
