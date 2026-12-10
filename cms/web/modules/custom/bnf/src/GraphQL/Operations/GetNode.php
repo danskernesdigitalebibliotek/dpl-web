@@ -105,6 +105,24 @@ class GetNode extends \Spawnia\Sailor\Operation
                   showImages
                   contentReferenceUuids
                 }
+                ... on ParagraphContentTeasers {
+                  id
+                  underlinedTitle {
+                    __typename
+                    format
+                    value
+                  }
+                  showSubtitles
+                  verticalListing
+                  moreLink {
+                    __typename
+                    internal
+                    title
+                    url
+                    id
+                  }
+                  contentReferenceUuids
+                }
                 ... on ParagraphNavSpotsManual {
                   id
                   navSpotsContentUuids
@@ -390,6 +408,24 @@ class GetNode extends \Spawnia\Sailor\Operation
                   titleOptional: title
                   showSubtitles
                   showImages
+                  contentReferenceUuids
+                }
+                ... on ParagraphContentTeasers {
+                  id
+                  underlinedTitle {
+                    __typename
+                    format
+                    value
+                  }
+                  showSubtitles
+                  verticalListing
+                  moreLink {
+                    __typename
+                    internal
+                    title
+                    url
+                    id
+                  }
                   contentReferenceUuids
                 }
                 ... on ParagraphNavSpotsManual {
