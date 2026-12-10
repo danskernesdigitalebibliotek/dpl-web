@@ -12,7 +12,7 @@ import MaterialGrid, {
 import MaterialGridSkeleton from "../material-grid/MaterialGridSkeleton";
 
 import { first } from "lodash";
-import { FC, useEffect, useMemo, useState } from "react";
+import { FC, useMemo, useState } from "react";
 import { flattenCreators, getWorkPid } from "../../core/utils/helpers/general";
 import {
   extractMaterialsFromComplexSearch,
@@ -128,16 +128,14 @@ const MaterialGridRelated: FC<MaterialGridRelatedProps> = ({ work }) => {
     t
   ]);
 
-  useEffect(() => {
-    if (
-      allQueriesLoaded &&
-      !options.some((o) => o.value === filter) &&
-      options.length > 0
-    ) {
-      const fallback = getPreferredFallback(options);
-      if (fallback) setFilter(fallback);
-    }
-  }, [allQueriesLoaded, options, filter]);
+  if (
+    allQueriesLoaded &&
+    !options.some((o) => o.value === filter) &&
+    options.length > 0
+  ) {
+    const fallback = getPreferredFallback(options);
+    if (fallback) setFilter(fallback);
+  }
 
   const displayedMaterials =
     options.find((o) => o.value === filter)?.materials ?? [];
