@@ -1,6 +1,6 @@
 import React, { FC } from "react";
 import { WorkId } from "../../core/utils/types/ids";
-import { Cover } from "../../components/cover/cover";
+import { CoverDeprecated } from "../../components/cover/cover-deprecated";
 import MaterialSearchLoading from "./MaterialSearchLoading";
 import { flattenCreators } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
@@ -85,7 +85,7 @@ const MaterialSearchListResults: FC<MaterialSearchListResultsProps> = ({
                   placeholders: { "@title": `${work.titles.full}` }
                 })}
               >
-                <Cover
+                <CoverDeprecated
                   size="large"
                   displaySize="2xsmall"
                   ids={[work.manifestations.bestRepresentation.pid]}

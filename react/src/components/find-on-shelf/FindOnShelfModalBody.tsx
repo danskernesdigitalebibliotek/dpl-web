@@ -4,17 +4,16 @@ import { partition } from "lodash";
 import {
   isAnyManifestationAvailableOnBranch,
   totalAvailableMaterials,
-  totalBranchesHaveMaterial,
-  useGetHoldings
-} from "../../apps/material/helper";
+  totalBranchesHaveMaterial
+} from "../../apps/material/holdings";
 import {
-  convertPostIdToFaustId,
-  creatorsToString,
-  flattenCreators,
-  getManifestationsPids
-} from "../../core/utils/helpers/general";
+  type WorkRecord,
+  useHoldings
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { creatorsToString } from "../../core/utils/helpers/general";
+import { getFaustIds } from "../../core/utils/helpers/record";
+import { useExcludedBranches } from "../../core/utils/helpers/excluded-branches";
 import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
 import { ManifestationHoldings } from "./types";
 import Disclosure from "../Disclosures/disclosure";
 import FindOnShelfManifestationList from "./FindOnShelfManifestationList";
@@ -25,15 +24,15 @@ import DisclosureSummary from "../Disclosures/DisclosureSummary";
 import { isConfigValueOne } from "../reservation/helper";
 
 export interface FindOnShelfModalBodyProps {
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   workTitle: string;
-  authors: Work["creators"];
+  authors: readonly string[];
   selectedPeriodical: PeriodicalEdition | null;
   setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
 }
 
 const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
-  manifestations,
+  records,
   workTitle,
   authors,
   selectedPeriodical,
@@ -47,48 +46,41 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
     config("findOnShelfHideUnavailableHoldingsConfig")
   );
   const t = useText();
-  const pidArray = getManifestationsPids(manifestations);
-  const faustIdArray = pidArray.map((manifestationPid) =>
-    convertPostIdToFaustId(manifestationPid)
+  const excludedBranches = useExcludedBranches("availability");
+  const { data, isLoading } = useHoldings(
+    getFaustIds(records),
+    excludedBranches
   );
-  const { data, isLoading } = useGetHoldings({
-    faustIds: faustIdArray,
-    blacklist: "availability",
-    config
-  });
-  const author = creatorsToString(flattenCreators(authors), t);
-  const isPeriodical = manifestations.some((manifestation) => {
-    return manifestation.materialTypes.some((materialType) => {
-      return materialType.materialTypeSpecific.display === "tidsskrift";
-    });
-  });
+  const author = creatorsToString([...authors], t);
+  const isPeriodical = records.some((record) =>
+    record.hasMaterialType("tidsskrift")
+  );
 
-  if (!data || data.length < 1) {
+  if (!data || data.records.length < 1) {
     return null;
   }
 
   // Transforming holdings data & manifestation data so we can render it. The data
   // we get from services cannot be rendered in its raw form - doesn't match what
   // we are supposed to show on the page.
-  const pairedManifestationsWithBranches: ManifestationHoldings = data
-    .map((holdingsPerManifestation, index) => {
-      return holdingsPerManifestation.holdings.map((holding) => {
-        const manifestation = manifestations[index];
-        return { manifestation, holding };
-      });
-    })
-    .flat();
+  const pairedManifestationsWithBranches: ManifestationHoldings =
+    records.flatMap((record) =>
+      (data.get(record.faustId)?.branches ?? []).map((holding) => ({
+        record,
+        holding
+      }))
+    );
 
-  const allBranches = data
-    .map((item) => item.holdings.map((holding) => holding.branch.branchId))
-    .flat();
+  const allBranches = pairedManifestationsWithBranches.map(
+    ({ holding }) => holding.branchId
+  );
   const uniqueBranches = Array.from(new Set(allBranches));
   // Grouping pairedManifestationsWithBranches objects based on same branch
   // gives us the desired data structure that we can render.
   let finalData: ManifestationHoldings[] = uniqueBranches.map((branch) => {
     return pairedManifestationsWithBranches.filter(
       (manifestationWithBranch) => {
-        return manifestationWithBranch.holding.branch.branchId === branch;
+        return manifestationWithBranch.holding.branchId === branch;
       }
     );
   });
@@ -129,10 +121,7 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
     a: ManifestationHoldings,
     b: ManifestationHoldings
   ) {
-    return a[0].holding.branch.title.localeCompare(
-      b[0].holding.branch.title,
-      "da-DK"
-    );
+    return a[0].holding.title.localeCompare(b[0].holding.title, "da-DK");
   }
   const [availableManifestationHoldings, unavailableManifestationHoldings] =
     partition(finalData, isAnyManifestationAvailableOnBranch);
@@ -151,26 +140,15 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
   // be shown first independent of whether they're available.
   const finalDataMainBranchFirst = finalDataAlphabetical.sort(
     (manifestationHolding: ManifestationHoldings) => {
-      return manifestationHolding[0].holding.branch.branchId.endsWith("00")
-        ? -1
-        : 1;
+      return manifestationHolding[0].holding.branchId.endsWith("00") ? -1 : 1;
     }
   );
   // Due to the way the data is structured and that we need to assemble it from
   // two different sources, we need to filter out branches that are blacklisted
   // even though this already happened once when fetching one half of the data.
   const finalDataFilterOutBlacklistedBranches = finalDataMainBranchFirst.filter(
-    (libraryBranch: ManifestationHoldings) => {
-      const blacklistedBranches = config(
-        "blacklistedAvailabilityBranchesConfig",
-        {
-          transformer: "stringToArray"
-        }
-      );
-      return !blacklistedBranches.includes(
-        libraryBranch[0].holding.branch.branchId
-      );
-    }
+    (libraryBranch: ManifestationHoldings) =>
+      !excludedBranches.includes(libraryBranch[0].holding.branchId)
   );
 
   // Filter out holdings with 0 available items if the setting is enabled.
@@ -202,7 +180,7 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
       </h2>
       {isPeriodical && selectedPeriodical && (
         <FindOnShelfPeriodicalDropdowns
-          manifestationsHoldings={data}
+          branches={data.get(records[0].faustId)?.branches ?? []}
           setSelectedPeriodical={setSelectedPeriodical}
           selectedPeriodical={selectedPeriodical}
         />
@@ -220,12 +198,12 @@ const FindOnShelfModalBody: FC<FindOnShelfModalBodyProps> = ({
           {finalDataToShow.map((libraryBranch: ManifestationHoldings) => {
             return (
               <Disclosure
-                key={libraryBranch[0].holding.branch.branchId}
+                key={libraryBranch[0].holding.branchId}
                 open={findOnShelfDisclosuresIsOpen || finalData.length === 1}
                 dataCy="find-on-shelf-modal-body-disclosure"
                 summary={
                   <DisclosureSummary
-                    title={libraryBranch[0].holding.branch.title}
+                    title={libraryBranch[0].holding.title}
                     isAvailable={isAnyManifestationAvailableOnBranch(
                       libraryBranch
                     )}

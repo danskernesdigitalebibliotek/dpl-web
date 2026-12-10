@@ -3,9 +3,10 @@ import LocationIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/i
 import SubtitlesIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Subtitles.svg";
 import MessageIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Message.svg";
 import LoanHistoryIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/LoanHistory.svg";
+import { type Patron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useText } from "../../core/utils/text";
 import ReservationFormListItem from "./ReservationFormListItem";
-import { AgencyBranch, PatronV5 } from "../../core/fbs/model";
+import { AgencyBranch } from "../../core/fbs/model";
 import { useModalButtonHandler } from "../../core/utils/modal";
 import EmailModal from "./forms/EmailModal";
 import {
@@ -26,7 +27,7 @@ import { Periods } from "./types";
 import { RequestStatus } from "../../core/utils/types/request";
 
 export interface UserListItemsProps {
-  patron: PatronV5;
+  patron: Patron;
   branches: AgencyBranch[];
   selectedBranch: string | null;
   selectBranchHandler: (value: string) => void;
@@ -38,7 +39,7 @@ export interface UserListItemsProps {
 
 const UserListItems: FC<UserListItemsProps> = ({
   patron,
-  patron: { preferredPickupBranch, phoneNumber, emailAddress },
+  patron: { pickupBranchId, phoneNumber, emailAddress },
   branches,
   selectedBranch,
   selectBranchHandler,
@@ -68,7 +69,7 @@ const UserListItems: FC<UserListItemsProps> = ({
 
   const pickupBranch = selectedBranch
     ? getPreferredBranch(selectedBranch, branches)
-    : getPreferredBranch(preferredPickupBranch, branches);
+    : getPreferredBranch(pickupBranchId, branches);
 
   return (
     <>
@@ -90,7 +91,7 @@ const UserListItems: FC<UserListItemsProps> = ({
           />
         </>
       )}
-      {preferredPickupBranch && whitelistBranches && (
+      {pickupBranchId && whitelistBranches && (
         <>
           <ReservationFormListItem
             icon={LocationIcon}
@@ -101,7 +102,7 @@ const UserListItems: FC<UserListItemsProps> = ({
           />
           <PickupModal
             branches={whitelistBranches}
-            defaultBranch={selectedBranch ?? preferredPickupBranch}
+            defaultBranch={selectedBranch ?? pickupBranchId}
             selectBranchHandler={selectBranchHandler}
             reservationStatus={reservationStatus}
           />

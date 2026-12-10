@@ -1,27 +1,19 @@
 import * as React from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  getAvailablePriorityMaterialType,
-  getManifestationBasedOnType
-} from "../../apps/material/helper";
-import RecommendedMaterialSkeleton from "./RecommendedMaterialSkeleton";
+import { useWork } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import ButtonFavourite from "../../components/button-favourite/button-favourite";
 import { Cover } from "../../components/cover/cover";
-import { useGetMaterialQuery } from "../../core/dbc-gateway/generated/graphql";
-import {
-  creatorsToString,
-  flattenCreators
-} from "../../core/utils/helpers/general";
+import { creatorsToString } from "../../core/utils/helpers/general";
 import { constructMaterialUrl } from "../../core/utils/helpers/url";
 import { useText } from "../../core/utils/text";
-import { Work } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useUrls } from "../../core/utils/url";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
-import { StaticRecommendedMaterial } from "./static-recommended-material";
+import { UIRecommendedMaterial } from "./UIRecommendedMaterial";
 import { useAddFavorite } from "../button-favourite/useAddFavorite";
+import { getRecordBasedOnType } from "./helper";
 
 export type RecommendedMaterialProps = {
   wid: WorkId;
@@ -40,39 +32,27 @@ const RecommendedMaterialComp: React.FC<RecommendedMaterialProps> = ({
   const materialUrl = u("materialUrl");
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useGetMaterialQuery({
-    wid
-  });
+  const { data: work, isLoading } = useWork(wid);
 
   const addToListRequest = useAddFavorite({ app: "material", queryClient });
 
-  if (isLoading || !data?.work) {
-    return <RecommendedMaterialSkeleton partOfGrid={partOfGrid} />;
+  if (isLoading || !work) {
+    return <UIRecommendedMaterial kind="loading" partOfGrid={partOfGrid} />;
   }
 
-  const {
-    work: {
-      titles: { full: fullTitle },
-      creators
-    }
-  } = data;
+  const recordForDisplay = materialType
+    ? getRecordBasedOnType(work, materialType)
+    : work.bestRepresentation;
 
-  const work = data.work as Work;
-  const materialManifestationForDisplay = materialType
-    ? getManifestationBasedOnType(work, materialType)
-    : work.manifestations.bestRepresentation;
-
-  const { pid } = materialManifestationForDisplay;
-
-  const author = creatorsToString(flattenCreators(creators), t);
+  const author = creatorsToString([...work.creators], t);
 
   // Only add the type to the URL when the work actually has it; otherwise let
-  // the work page apply its normal logic. Reuse the manifestation already
-  // resolved for display instead of resolving it a second time.
-  const urlMaterialType = getAvailablePriorityMaterialType(
-    materialManifestationForDisplay,
-    materialType
-  );
+  // the work page apply its normal logic. getRecordBasedOnType falls back to
+  // the best representation, so a non-matching type means the work lacks it.
+  const urlMaterialType =
+    materialType && recordForDisplay.materialType === materialType
+      ? materialType
+      : undefined;
   const materialFullUrl = constructMaterialUrl(
     materialUrl,
     wid,
@@ -93,17 +73,16 @@ const RecommendedMaterialComp: React.FC<RecommendedMaterialProps> = ({
     });
 
   return (
-    <StaticRecommendedMaterial
-      title={fullTitle.join(", ")}
+    <UIRecommendedMaterial
+      kind="loaded"
+      partOfGrid={partOfGrid}
+      title={work.fullTitle}
       subtitle={author}
-      isPartOfGrid={partOfGrid}
-      linkProps={{
-        href: materialFullUrl,
-        trackClick: trackData
-      }}
+      href={materialFullUrl}
+      trackClick={trackData}
       cover={
         <Cover
-          ids={[pid]}
+          ids={[recordForDisplay.pid]}
           url={materialFullUrl}
           size="large"
           animate
@@ -114,7 +93,7 @@ const RecommendedMaterialComp: React.FC<RecommendedMaterialProps> = ({
       }
       favoriteButton={
         <ButtonFavourite
-          title={String(fullTitle)}
+          title={work.fullTitle}
           id={wid}
           addToListRequest={addToListRequest}
         />

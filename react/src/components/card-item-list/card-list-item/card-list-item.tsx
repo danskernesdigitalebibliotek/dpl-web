@@ -2,9 +2,9 @@ import React, { useCallback, useId } from "react";
 import { useText } from "../../../core/utils/text";
 import { WorkId } from "../../../core/utils/types/ids";
 import Arrow from "../../atoms/icons/arrow/arrow";
-import { AvailabilityLabels } from "../../availability-label/availability-labels";
-import ButtonFavourite from "../../button-favourite/button-favourite";
-import { CoverProps } from "../../cover/cover";
+import { AvailabilityLabelsDeprecated } from "../../availability-label/availability-labels-deprecated";
+import ButtonFavouriteDeprecated from "../../button-favourite/button-favourite-deprecated";
+import { CoverDeprecatedProps } from "../../cover/cover-deprecated";
 import Link from "../../atoms/links/Link";
 import {
   creatorsToString,
@@ -36,7 +36,7 @@ import { useAddFavorite } from "../../button-favourite/useAddFavorite";
 
 export interface CardListItemProps {
   item: Work;
-  coverTint: CoverProps["tint"];
+  coverTint: CoverDeprecatedProps["tint"];
   resultNumber: number;
   preferredId?: WorkId; // If this item is on the favorites list, there is a single
   // preferred ID - it needs to match the favorite item ID from useGetList("default")
@@ -135,7 +135,7 @@ const CardListItem: React.FC<CardListItemProps> = ({
       <div className="card-list-item__text">
         <div className="card-list-item__meta">
           {showItem && (
-            <ButtonFavourite
+            <ButtonFavouriteDeprecated
               title={title}
               id={preferredId || workId}
               addToListRequest={addToListRequest}
@@ -184,7 +184,7 @@ const CardListItem: React.FC<CardListItemProps> = ({
         data-cy="card-list-item-availability"
       >
         {showItem && (
-          <AvailabilityLabels
+          <AvailabilityLabelsDeprecated
             cursorPointer
             workId={workId}
             manifestations={manifestations}

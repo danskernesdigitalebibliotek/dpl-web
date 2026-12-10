@@ -53,3 +53,14 @@ describe("DigitalReservationLimits.createFromBiblioOrganizationConfigs", () => {
     ).toThrow()
   })
 })
+
+describe("DigitalReservationLimits.createFromPublizonLibraryProfile", () => {
+  it("reads the library's reservation ceilings per format", () => {
+    expect(
+      DigitalReservationLimits.createFromPublizonLibraryProfile({
+        maxConcurrentEbookReservationsPerBorrower: 3,
+        maxConcurrentAudioReservationsPerBorrower: 2,
+      })
+    ).toEqual({ ebook: 3, audiobook: 2 })
+  })
+})

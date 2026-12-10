@@ -1,12 +1,13 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback } from "react";
 import LoadIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Reload.svg";
 import { useQueryClient } from "@tanstack/react-query";
-import { IconFavourite } from "../icon-favourite/icon-favourite";
 import {
-  getGetListQueryKey,
-  useHasItem,
-  useRemoveItem
-} from "../../core/material-list-api/material-list";
+  useAddFavourite,
+  useIsFavourite,
+  useRemoveFavourite
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { IconFavourite } from "../icon-favourite/icon-favourite";
+import { getGetListQueryKey } from "../../core/material-list-api/material-list";
 import { useText } from "../../core/utils/text";
 import { Pid, WorkId } from "../../core/utils/types/ids";
 import { isAnonymous } from "../../core/utils/helpers/user";
@@ -17,6 +18,8 @@ export type ButtonFavouriteId = WorkId | Pid;
 export interface ButtonFavouriteProps {
   id: ButtonFavouriteId;
   darkBackground?: boolean;
+  // Only used without a patron: the guarded request stores the add and sends
+  // the user to log in. A logged-in patron's add goes through service-layer-v2.
   addToListRequest: (id: ButtonFavouriteId) => void;
   title: string;
 }
@@ -28,84 +31,61 @@ const ButtonFavourite: React.FC<ButtonFavouriteProps> = ({
   title
 }) => {
   const isUserAnonymous = isAnonymous();
-  const [fillState, setFillState] = useState<boolean>(false);
-  const [isLoadingHeart, setIsLoadingHeart] =
-    useState<boolean>(!isUserAnonymous);
   const t = useText();
-  const { mutate: hasItem } = useHasItem();
-  const { mutate: removeItem } = useRemoveItem();
   const { track } = useEventStatistics();
   const queryClient = useQueryClient();
+  // Keeps the favorites list of other apps (React's own client) up to date.
+  const invalidateList = () =>
+    queryClient.invalidateQueries({ queryKey: getGetListQueryKey("default") });
 
-  const listId = "default";
+  // A failed check shows an empty heart, as a material not on the list does.
+  const { data: isFavourite = false, isLoading } = useIsFavourite(id, {
+    enabled: !isUserAnonymous,
+    retry: false,
+    throwOnError: false
+  });
+  const add = useAddFavourite({
+    onSuccess: invalidateList,
+    throwOnError: false
+  });
+  const remove = useRemoveFavourite({
+    onSuccess: invalidateList,
+    throwOnError: false
+  });
 
-  useEffect(() => {
-    // Don't check favorites if user is not logged in
-    if (isUserAnonymous) {
-      setIsLoadingHeart(false);
-      return;
-    }
-
-    // The heart icon needs to change into a loading icon while the material
-    // is being removed from the favorite list
-    setIsLoadingHeart(true);
-    hasItem(
-      {
-        listId,
-        itemId: id
-      },
-      {
-        onSuccess: () => {
-          setFillState(true);
-          setIsLoadingHeart(false);
-        },
-        // The material list service will return response code 404 when a
-        // material is not on the patrons list. This is interpreted as an
-        // error by our client. Consequently we set
-        onError: () => {
-          setFillState(false);
-          setIsLoadingHeart(false);
-        }
-      }
-    );
-  }, [id, hasItem, isUserAnonymous]);
+  // Show the click's outcome while it is being saved.
+  let fill = isFavourite;
+  if (add.isPending) fill = true;
+  if (remove.isPending) fill = false;
 
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLButtonElement>) => {
-      if (fillState) {
-        setFillState(false);
-        removeItem(
-          { listId, itemId: id },
-          {
-            onSuccess: () => {
-              // Invalidate the query to remove any faved materials from favorites list
-              queryClient.invalidateQueries({
-                queryKey: getGetListQueryKey(listId)
-              });
-            }
-          }
-        );
+      if (fill) {
+        remove.mutate(id);
       } else {
         track("click", {
           id: statistics.addToFavorites.id,
           name: statistics.addToFavorites.name,
           trackedData: id
         });
-        addToListRequest(id);
-        setFillState(true);
+        if (isUserAnonymous) {
+          addToListRequest(id);
+        } else {
+          add.mutate(id);
+        }
       }
       // Prevent event from bubbling up. If other components includes the favourite button
       // this wont interfere with their click handler.
       e.stopPropagation();
     },
-    [addToListRequest, fillState, id, removeItem, track, queryClient]
+    [fill, id, remove, add, track, isUserAnonymous, addToListRequest]
   );
 
   return (
     <button
       type="button"
       aria-label={
-        fillState
+        fill
           ? t("removeFromFavoritesAriaLabelText", {
               placeholders: { "@title": title }
             })
@@ -116,9 +96,9 @@ const ButtonFavourite: React.FC<ButtonFavouriteProps> = ({
       onClick={handleClick}
       className="button-favourite"
     >
-      {isLoadingHeart && <img src={LoadIcon} alt={t("isLoadingHeartText")} />}
-      {!isLoadingHeart && (
-        <IconFavourite darkBackground={darkBackground} fill={fillState} />
+      {isLoading && <img src={LoadIcon} alt={t("isLoadingHeartText")} />}
+      {!isLoading && (
+        <IconFavourite darkBackground={darkBackground} fill={fill} />
       )}
     </button>
   );

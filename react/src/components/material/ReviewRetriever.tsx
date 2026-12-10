@@ -1,66 +1,37 @@
 import React from "react";
 import {
-  AccessUrl,
-  RetrieverService,
-  useGetRetrieverQuery
-} from "../../core/dbc-gateway/generated/graphql";
-import {
-  getAuthorNames,
-  getPublicationName,
-  getReviewRelease
-} from "../../core/utils/helpers/general";
+  type Review,
+  useRetrieverArticle
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import {
   createUrlHash,
   getCurrentLocation,
   HashPrefix,
-  isUrlValid,
   redirectToLoginAndBack
 } from "../../core/utils/helpers/url";
 import { useText } from "../../core/utils/text";
-import { ReviewManifestation } from "../../core/utils/types/entities";
 import { useUrls } from "../../core/utils/url";
 import { useScrollToLocation } from "../../core/utils/UseScrollToLocation";
 import { Button } from "../Buttons/Button";
 import ReviewHearts from "./ReviewHearts";
-import ReviewMetadata from "./ReviewMetadata";
+import ReviewMetadata, { getReviewMetadata } from "./ReviewMetadata";
 
 export interface ReviewRetrieverProps {
-  review: ReviewManifestation;
+  review: Extract<Review, { kind: "retriever" }>;
   dataCy?: string;
 }
 
 const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
-  review: {
-    recordCreationDate,
-    workYear,
-    dateFirstEdition,
-    access,
-    creators,
-    review,
-    edition,
-    hostPublication
-  },
+  review,
   dataCy = "review-retriever"
 }) => {
   const t = useText();
   const u = useUrls();
   const authUrl = u("authUrl");
 
-  const date = getReviewRelease(
-    dateFirstEdition,
-    workYear,
-    edition,
-    recordCreationDate
-  );
-  const authors = getAuthorNames(creators);
-  const publication = getPublicationName(hostPublication);
-  const retrieverAccess = access.filter(
-    (accessItem) => accessItem.__typename === "RetrieverService"
-  ) as Pick<RetrieverService, "id">[];
-  const retrieverId = retrieverAccess[0].id;
-  const { data, error, isLoading } = useGetRetrieverQuery({
-    id: retrieverId
-  });
+  const { authors, date, publication } = getReviewMetadata(review);
+  const { retrieverId, rating, links } = review;
+  const { data, error, isLoading } = useRetrieverArticle(retrieverId);
 
   const onClick = (reviewId: string) => {
     const returnUrl = new URL(getCurrentLocation());
@@ -76,11 +47,13 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
   if (!data) {
     return null;
   }
-  const { retriever } = data;
 
   const id = createUrlHash(HashPrefix.REVIEW, retrieverId);
+  const hearts = rating && (
+    <ReviewHearts score={rating.score} outOf={rating.outOf} />
+  );
 
-  if (retriever.error) {
+  if (data.kind === "error") {
     return (
       <li
         className="review text-small-caption"
@@ -95,9 +68,9 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
             publication={publication}
           />
         )}
-        {review?.rating && <ReviewHearts amountOfHearts={review.rating} />}
+        {hearts}
         <div className="review__headline mb-8">
-          {retriever.error === "BORROWER_NOT_LOGGED_IN" ? (
+          {data.error === "BORROWER_NOT_LOGGED_IN" ? (
             <Button
               label={t("loginToSeeReviewText")}
               buttonType="none"
@@ -117,10 +90,6 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
     );
   }
 
-  const accessUrls = access.filter(
-    (accessItem) => accessItem.__typename === "AccessUrl"
-  ) as Pick<AccessUrl, "origin" | "url">[];
-
   return (
     <li className="review text-small-caption" id={id} data-scroll-target={id}>
       {(authors || date || publication) && (
@@ -130,27 +99,26 @@ const ReviewRetriever: React.FC<ReviewRetrieverProps> = ({
           publication={publication}
         />
       )}
-      {review?.rating && <ReviewHearts amountOfHearts={review.rating} />}
-      {retriever.article?.headline && (
-        <h3 className="review__headline mb-8">{retriever.article.headline}</h3>
+      {hearts}
+      {data.headline && (
+        <h3 className="review__headline mb-8">{data.headline}</h3>
       )}
       {/* We consider Retriever to be a trustworthy source & decided not to
       sanitize the text data that we render as HTML. */}
-      {retriever.article?.fullTextHtml && (
+      {data.fullTextHtml && (
         <p
           className="review__body mb-8"
           // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: retriever.article?.fullTextHtml }}
+          dangerouslySetInnerHTML={{ __html: data.fullTextHtml }}
         />
       )}
-      {access.some((a) => a.__typename === "AccessUrl") &&
-        isUrlValid(accessUrls[0].url) && (
-          <ReviewMetadata
-            author={authors}
-            date={date}
-            url={new URL(accessUrls[0].url)}
-          />
-        )}
+      {links[0] && (
+        <ReviewMetadata
+          author={authors}
+          date={date}
+          url={new URL(links[0].url)}
+        />
+      )}
     </li>
   );
 };

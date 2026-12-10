@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import { Patron } from "./patron"
+import { Patron, fbsPatronUpdate } from "./patron"
 
 const fullPatronBody = {
   authenticateStatus: "VALID" as const,
   patron: {
+    patronId: 123,
     name: "Test User",
     preferredPickupBranch: "DK-761500",
     emailAddress: "user@example.com",
@@ -16,8 +17,10 @@ const fullPatronBody = {
 describe("Patron.createFromFbs", () => {
   it("maps a VALID patron to a Patron with isLocked=false and all contact fields", () => {
     expect(Patron.createFromFbs(fullPatronBody)).toEqual({
+      id: 123,
       name: "Test User",
       isLocked: false,
+      isBlocked: false,
       pickupBranchId: "DK-761500",
       emailAddress: "user@example.com",
       phoneNumber: "+4512345678",
@@ -32,8 +35,10 @@ describe("Patron.createFromFbs", () => {
         authenticateStatus: "LOANER_LOCKED_OUT",
       })
     ).toEqual({
+      id: 123,
       name: "Test User",
       isLocked: true,
+      isBlocked: false,
       pickupBranchId: "DK-761500",
       emailAddress: "user@example.com",
       phoneNumber: "+4512345678",
@@ -54,11 +59,13 @@ describe("Patron.createFromFbs", () => {
     expect(
       Patron.createFromFbs({
         authenticateStatus: "VALID",
-        patron: { preferredPickupBranch: "DK-761500" },
+        patron: { patronId: 123, preferredPickupBranch: "DK-761500" },
       })
     ).toEqual({
+      id: 123,
       name: undefined,
       isLocked: false,
+      isBlocked: false,
       pickupBranchId: "DK-761500",
       emailAddress: undefined,
       phoneNumber: undefined,
@@ -73,8 +80,10 @@ describe("Patron.createFromFbs", () => {
         patron: { ...fullPatronBody.patron, receiveSms: false },
       })
     ).toEqual({
+      id: 123,
       name: "Test User",
       isLocked: false,
+      isBlocked: false,
       pickupBranchId: "DK-761500",
       emailAddress: "user@example.com",
       phoneNumber: "+4512345678",
@@ -93,13 +102,46 @@ describe("Patron.createFromFbs", () => {
         },
       })
     ).toEqual({
+      id: 123,
       name: "Test User",
       isLocked: false,
+      isBlocked: false,
       pickupBranchId: "DK-761500",
       emailAddress: "user@example.com",
       phoneNumber: "+4512345678",
       receiveSms: true,
     })
+  })
+
+  it("maps the remaining settings through", () => {
+    expect(
+      Patron.createFromFbs({
+        ...fullPatronBody,
+        patron: {
+          ...fullPatronBody.patron,
+          receiveEmail: true,
+          receivePostalMail: false,
+          preferredLanguage: "da",
+        },
+      })
+    ).toMatchObject({ receiveEmail: true, receivePostalMail: false, preferredLanguage: "da" })
+  })
+
+  it("is blocked when blockStatus has an entry, not when it is empty or null", () => {
+    const withBlockStatus = (blockStatus: unknown) =>
+      Patron.createFromFbs({ ...fullPatronBody, patron: { ...fullPatronBody.patron, blockStatus } })
+
+    expect(
+      withBlockStatus([{ blockedReason: "U", blockedSince: "2026-01-01", message: "" }])?.isBlocked
+    ).toBe(true)
+    expect(withBlockStatus([])?.isBlocked).toBe(false)
+    expect(withBlockStatus(null)?.isBlocked).toBe(false)
+  })
+
+  it("throws when patronId is missing", () => {
+    expect(() =>
+      Patron.createFromFbs({ authenticateStatus: "VALID", patron: { preferredPickupBranch: "x" } })
+    ).toThrow()
   })
 
   it("throws on an unknown authenticateStatus", () => {
@@ -126,6 +168,7 @@ describe("Patron.createFromFbs", () => {
       Patron.createFromFbs({
         authenticateStatus: "VALID",
         patron: {
+          patronId: 123,
           name: "Test User",
           preferredPickupBranch: "DK-710117",
           emailAddress: null,
@@ -134,8 +177,10 @@ describe("Patron.createFromFbs", () => {
         },
       })
     ).toEqual({
+      id: 123,
       name: "Test User",
       isLocked: false,
+      isBlocked: false,
       pickupBranchId: "DK-710117",
       emailAddress: undefined,
       phoneNumber: undefined,
@@ -156,5 +201,66 @@ describe("Patron.createFromFbs", () => {
         patron: { ...fullPatronBody.patron, name: 42 },
       })
     ).toThrow()
+  })
+})
+
+describe("fbsPatronUpdate", () => {
+  const fbsPatron = {
+    authenticateStatus: "VALID",
+    patron: {
+      patronId: 123,
+      preferredPickupBranch: "DK-761500",
+      emailAddress: "user@example.com",
+      receiveEmail: true,
+      phoneNumber: "+4512345678",
+      receiveSms: false,
+      receivePostalMail: true,
+      guardianVisibility: true,
+      notificationProtocols: ["EMAIL"],
+    },
+  }
+
+  it("keeps every setting FBS sent and derives the V6 lists from them", () => {
+    expect(fbsPatronUpdate(fbsPatron, {})).toEqual({
+      patron: {
+        ...fbsPatron.patron,
+        emailAddresses: [{ emailAddress: "user@example.com", receiveNotification: true }],
+        phoneNumbers: [{ phoneNumber: "+4512345678", receiveNotification: false }],
+        guardianVisibility: false,
+      },
+    })
+  })
+
+  it("applies the changes, the pickup branch under FBS's name", () => {
+    expect(
+      fbsPatronUpdate(fbsPatron, {
+        pickupBranchId: "DK-710100",
+        receiveSms: true,
+        preferredLanguage: "en",
+      }).patron
+    ).toMatchObject({
+      preferredPickupBranch: "DK-710100",
+      preferredLanguage: "en",
+      phoneNumbers: [{ phoneNumber: "+4512345678", receiveNotification: true }],
+    })
+  })
+
+  it("ignores a change given as undefined rather than clearing the setting", () => {
+    expect(fbsPatronUpdate(fbsPatron, { emailAddress: undefined }).patron?.emailAddresses).toEqual([
+      { emailAddress: "user@example.com", receiveNotification: true },
+    ])
+  })
+
+  it("sends empty lists when the patron has no email or phone", () => {
+    const patron = { patronId: 1, preferredPickupBranch: "DK-761500" }
+    expect(fbsPatronUpdate({ authenticateStatus: "VALID", patron }, {}).patron).toMatchObject({
+      emailAddresses: [],
+      phoneNumbers: [],
+      receivePostalMail: false,
+    })
+  })
+
+  it("throws when FBS sent no patron", () => {
+    expect(() => fbsPatronUpdate({ authenticateStatus: "INVALID" }, {})).toThrow()
   })
 })

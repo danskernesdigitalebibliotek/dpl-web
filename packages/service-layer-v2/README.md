@@ -62,7 +62,7 @@ The OpenAPI spec is **not** vendored here. It lives at `/schemas/openapi/fbs-ada
 ## Design principles
 
 - **Composed functions own the public API.** Each exported function (e.g., `getPatron`) returns an entity. The name says what data you get, not which API it came from.
-- **Adapters are internal.** Per-service folders (`fbs/`, later `publizon/`) hold OpenAPI specs, generated types and clients. None of this leaks out of the package.
+- **Adapters are internal.** Per-service folders (`fbs/`, `biblio/`, `publizon/`, `fbi/`) hold OpenAPI specs, generated types and clients. None of this leaks out of the package.
 - **Generated API types stay internal.** Only hand-written entities (re-exported from `src/types.ts`) are public.
 - **Entities are minimal.** Only fields actually used by consumers. This decouples consumers from the full API schema.
 - **Config is injected per call** as a service-namespaced object, so each composed function declares exactly which upstreams it needs:

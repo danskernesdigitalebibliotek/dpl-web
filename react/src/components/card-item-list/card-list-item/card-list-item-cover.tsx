@@ -1,7 +1,10 @@
 import React from "react";
-import { Cover, CoverProps } from "../../cover/cover";
+import {
+  CoverDeprecated,
+  CoverDeprecatedProps
+} from "../../cover/cover-deprecated";
 
-type CardListItemCoverProps = Omit<CoverProps, "animate" | "size">;
+type CardListItemCoverProps = Omit<CoverDeprecatedProps, "animate" | "size">;
 const CardListItemCover: React.FC<CardListItemCoverProps> = ({
   ids,
   bestRepresentation,
@@ -11,7 +14,7 @@ const CardListItemCover: React.FC<CardListItemCoverProps> = ({
   linkAriaLabelledBy
 }) => {
   return (
-    <Cover
+    <CoverDeprecated
       animate
       ids={ids}
       bestRepresentation={bestRepresentation}

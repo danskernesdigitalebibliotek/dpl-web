@@ -1,9 +1,29 @@
 import { CatalogueDetails } from "../../src/entities/catalogue-details"
+import { Covers } from "../../src/entities/cover"
+import { PlaceCopyResult, SubmitOrderResult } from "../../src/entities/order-result"
+import { RetrieverArticle } from "../../src/entities/retriever-article"
+import { Review } from "../../src/entities/review"
+import type { WorkId } from "../../src/entities/work"
+import { recommendedWorkIdsFromFbi, searchWorkIdsFromFbi } from "../../src/entities/work-ids"
 import {
   CatalogueDetailsByIsbnDocument,
   type CatalogueDetailsByIsbnQueryVariables,
+  ComplexSearchWithPaginationDocument,
+  type ComplexSearchWithPaginationQueryVariables,
+  GetCoversByPidsDocument,
+  type GetCoversByPidsQueryVariables,
+  GetRetrieverDocument,
+  type GetRetrieverQueryVariables,
+  GetReviewManifestationsDocument,
+  type GetReviewManifestationsQueryVariables,
+  OpenOrderDocument,
+  type OpenOrderMutationVariables,
+  PlaceCopyDocument,
+  type PlaceCopyMutationVariables,
   WorkByIdDocument,
   type WorkByIdQueryVariables,
+  WorkRecommendationsDocument,
+  type WorkRecommendationsQueryVariables,
 } from "./generated/graphql"
 import type { FbiConfig } from "./types"
 
@@ -93,6 +113,51 @@ export function createFbiClient(config: FbiConfig) {
     getWork: async (workId: string): Promise<unknown> => {
       const variables: WorkByIdQueryVariables = { wid: workId }
       return request(WorkByIdDocument.toString(), variables)
+    },
+
+    getReviews: async (pids: string[]): Promise<Review[]> => {
+      if (pids.length === 0) return []
+      const variables: GetReviewManifestationsQueryVariables = { pid: pids }
+      return Review.createFromFbi(
+        await request(GetReviewManifestationsDocument.toString(), variables)
+      )
+    },
+
+    getRetrieverArticle: async (id: string): Promise<RetrieverArticle> => {
+      const variables: GetRetrieverQueryVariables = { id }
+      return RetrieverArticle.createFromFbi(
+        await request(GetRetrieverDocument.toString(), variables)
+      )
+    },
+
+    submitOrder: async (input: OpenOrderMutationVariables["input"]): Promise<SubmitOrderResult> => {
+      const variables: OpenOrderMutationVariables = { input }
+      return SubmitOrderResult.createFromFbi(await request(OpenOrderDocument.toString(), variables))
+    },
+
+    placeCopy: async (input: PlaceCopyMutationVariables["input"]): Promise<PlaceCopyResult> => {
+      const variables: PlaceCopyMutationVariables = { input }
+      return PlaceCopyResult.createFromFbi(await request(PlaceCopyDocument.toString(), variables))
+    },
+
+    getRecommendedWorkIds: async (pid: string, limit: number): Promise<WorkId[]> => {
+      const variables: WorkRecommendationsQueryVariables = { pid, limit }
+      return recommendedWorkIdsFromFbi(
+        await request(WorkRecommendationsDocument.toString(), variables)
+      )
+    },
+
+    searchWorkIds: async (cql: string, limit: number): Promise<WorkId[]> => {
+      const variables: ComplexSearchWithPaginationQueryVariables = { cql, offset: 0, limit }
+      return searchWorkIdsFromFbi(
+        await request(ComplexSearchWithPaginationDocument.toString(), variables)
+      )
+    },
+
+    getCovers: async (pids: string[]): Promise<Covers> => {
+      if (pids.length === 0) return {}
+      const variables: GetCoversByPidsQueryVariables = { pids }
+      return Covers.createFromFbi(await request(GetCoversByPidsDocument.toString(), variables))
     },
   }
 }

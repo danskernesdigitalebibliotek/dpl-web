@@ -1,13 +1,9 @@
-import React, { useId, FC, useState } from "react";
-import clsx from "clsx";
-import ExpandIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/ExpandMore.svg";
+import React, { useId, FC } from "react";
+import type { WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { AvailabilityLabel } from "../availability-label/availability-label";
 import { Cover } from "../cover/cover";
-import {
-  convertPostIdToFaustId,
-  creatorsToString,
-  flattenCreators
-} from "../../core/utils/helpers/general";
+import { creatorsToString } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
 import MaterialDetailsList, { ListData } from "./MaterialDetailsList";
 import MaterialButtons from "./material-buttons/MaterialButtons";
@@ -15,200 +11,155 @@ import { resolveMaterialButtonsType } from "./material-buttons/resolveMaterialBu
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
 import CopyLink from "../copy-link/CopyLink";
 import MaterialContents from "./MaterialContents/MaterialContents";
-import { Manifestation } from "../../core/utils/types/entities";
-import { WorkId } from "../../core/utils/types/ids";
+import { UIMaterialMainfestationItem } from "./UIMaterialMainfestationItem";
 import {
-  getManifestationAudience,
-  getManifestationAuthors,
-  getManifestationContributors,
-  getManifestationEdition,
-  getManifestationGenreAndForm,
-  getManifestationIsbn,
-  getManifestationLanguageCode,
-  getManifestationLanguages,
-  getManifestationMaterialTypes,
-  getManifestationNotes,
-  getManifestationNumberOfPages,
-  getManifestationOriginalTitle,
-  getManifestationPhysicalDescription,
-  getManifestationPublisher,
-  getManifestationSource,
-  getManifestationTitle
-} from "../../apps/material/helper";
+  FaustId,
+  PublizonIdentifier,
+  WorkId
+} from "../../core/utils/types/ids";
+import {
+  getRecordAudience,
+  getRecordContributors,
+  getRecordLanguageCode,
+  getRecordLanguages,
+  getRecordNumberOfPages,
+  getRecordTitle
+} from "../../apps/material/details-list-data";
 import {
   getCurrentUrlWithHash,
   createUrlHash,
   getIdFromUrlHash,
   HashPrefix
 } from "../../core/utils/helpers/url";
-import { getPublizonIdentifier } from "../../core/utils/helpers/digital-loanable-manifestation";
 
 export interface MaterialMainfestationItemProps {
-  manifestation: Manifestation;
+  record: WorkRecord;
   workId: WorkId;
   isEditionPicker?: boolean;
 }
 
 const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
-  manifestation: { materialTypes, pid, creators, edition },
-  manifestation,
+  record,
   workId,
   isEditionPicker = false
 }) => {
+  const { pid } = record;
   const mainfestationTitleId = useId();
   const t = useText();
-  const buttonsType = resolveMaterialButtonsType([manifestation]);
-  const shouldOpenDetails = getIdFromUrlHash(HashPrefix.MANIFESTATION) === pid;
-  const [isOpen, setIsOpen] = useState(shouldOpenDetails);
-  const faustId = convertPostIdToFaustId(pid);
-  const author = creatorsToString(flattenCreators(creators), t);
-
-  const languageCode = getManifestationLanguageCode([manifestation]);
+  const buttonsType = resolveMaterialButtonsType([record]);
+  const faustId = record.faustId as FaustId;
 
   const detailsListData: ListData = [
     {
       label: t("detailsListTypeText"),
-      value: getManifestationMaterialTypes(manifestation)
+      value: record.materialType
     },
     {
       label: t("detailsListLanguageText"),
-      value: getManifestationLanguages(manifestation)
+      value: getRecordLanguages(record)
     },
     {
       label: t("detailsListGenreAndFormText"),
-      value: getManifestationGenreAndForm(manifestation)
+      value: record.genreAndForm.join(" / ")
     },
     {
       label: t("detailsListContributorsText"),
-      value: getManifestationContributors(manifestation)
+      value: getRecordContributors(record)
     },
     {
       label: t("detailsListOriginalTitleText"),
-      value: getManifestationOriginalTitle(manifestation)
+      value: record.originalTitles.join(", ")
     },
     {
       label: t("detailsListIsbnText"),
-      value: getManifestationIsbn(manifestation)
+      value: record.isbns[0] ?? ""
     },
     {
       label: t("detailsListEditionText"),
-      value: getManifestationEdition(manifestation)
+      value: record.edition ?? ""
     },
     {
       label: t("detailsListScopeText"),
-      value: getManifestationNumberOfPages(manifestation)
+      value: getRecordNumberOfPages(record)
     },
     {
       label: t("detailsListPublisherText"),
-      value: getManifestationPublisher(manifestation)
+      value: record.publishers.join(" / ")
     },
     {
       label: t("detailsListAudienceText"),
-      value: getManifestationAudience(manifestation, t)
+      value: getRecordAudience(record, t)
     },
     {
       label: t("detailsListAuthorsText"),
-      value: getManifestationAuthors(manifestation)
+      value: record.creators.join(", ")
     },
     {
       label: t("detailsListPhysicalDescriptionText"),
-      value: getManifestationPhysicalDescription(manifestation)
+      value: record.physicalDescription ?? ""
     },
     {
       label: t("detailsListNotesText"),
-      value: getManifestationNotes(manifestation)
+      value: record.notes[0]?.join(", ") ?? ""
     },
     {
       label: t("detailsListSourceText"),
-      value: getManifestationSource(manifestation)
+      value: [...record.source]
     }
   ];
 
-  const accessTypesCodes = manifestation.accessTypes.map((item) => item.code);
   const detailsId = `material-details-${pid}`;
   const manifestationId = createUrlHash(HashPrefix.MANIFESTATION, pid);
 
   return (
-    <div
-      className={clsx("material-manifestation-item", {
-        "material-manifestation-item--no-side-margins": isEditionPicker
-      })}
-      id={manifestationId}
-      data-scroll-target={manifestationId}
-    >
-      <div className="material-manifestation-item__availability">
+    <UIMaterialMainfestationItem
+      itemId={manifestationId}
+      titleId={mainfestationTitleId}
+      title={getRecordTitle(record)}
+      languageCode={getRecordLanguageCode([record])}
+      byText={t("materialHeaderAuthorByText")}
+      author={creatorsToString([...record.creators], t)}
+      publicationYear={record.publicationYearDisplay}
+      detailsToggleText={t("detailsOfTheMaterialText")}
+      detailsId={detailsId}
+      initiallyOpen={getIdFromUrlHash(HashPrefix.MANIFESTATION) === pid}
+      isEditionPicker={isEditionPicker}
+      availabilityLabel={
         <AvailabilityLabel
           key={`${faustId}-material-manifestation-item`}
-          manifestText={materialTypes[0]?.materialTypeSpecific.display}
+          manifestText={record.materialType}
           faustIds={[faustId]}
-          identifier={getPublizonIdentifier(manifestation)}
-          accessTypes={accessTypesCodes}
+          identifier={record.publizonId as PublizonIdentifier | null}
+          accessTypes={[...record.accessTypes] as AccessTypeCodeEnum[]}
           isVisualOnly
         />
-      </div>
-      <div className="material-manifestation-item__cover">
-        <Cover ids={[pid]} size="small" animate={false} />
-      </div>
-      <div className="material-manifestation-item__text">
-        <h3
-          lang={languageCode}
-          id={mainfestationTitleId}
-          className="material-manifestation-item__title text-header-h4"
-        >
-          {getManifestationTitle(manifestation)}
-        </h3>
-        <p className="text-small-caption">
-          {t("materialHeaderAuthorByText")} {author}
-          {edition?.publicationYear?.display &&
-            ` (${edition.publicationYear.display})`}
-        </p>
-
-        <div
-          className={`material-manifestation-item__details ${
-            isOpen ? "expanded" : ""
-          }`}
-          onClick={() => {
-            setIsOpen(!isOpen);
-          }}
-          onKeyPress={() => {
-            setIsOpen(!isOpen);
-          }}
-          role="button"
-          tabIndex={0}
-          aria-controls={detailsId}
-          aria-expanded={isOpen}
-        >
-          <p className="link-tag text-small-caption">
-            {t("detailsOfTheMaterialText")}
-          </p>
-          <img src={ExpandIcon} alt="" />
-        </div>
-        {isOpen && (
-          <>
-            <MaterialDetailsList
-              id={detailsId}
-              className="mt-24"
-              data={detailsListData}
-            />
-            {manifestation.contents && (
-              <div className="mt-24">
-                <MaterialContents contents={manifestation.contents} />
-              </div>
-            )}
-            <CopyLink
-              label={t("copyLinkToEditionText")}
-              url={getCurrentUrlWithHash(manifestationId)}
-              className="mt-24 mb-24"
-            />
-          </>
-        )}
-      </div>
-      <div className="material-manifestation-item__buttons">
-        {buttonsType ? (
+      }
+      cover={<Cover ids={[pid]} size="small" animate={false} />}
+      details={
+        <>
+          <MaterialDetailsList
+            id={detailsId}
+            className="mt-24"
+            data={detailsListData}
+          />
+          {record.contents.length > 0 && (
+            <div className="mt-24">
+              <MaterialContents contents={record.contents} />
+            </div>
+          )}
+          <CopyLink
+            label={t("copyLinkToEditionText")}
+            url={getCurrentUrlWithHash(manifestationId)}
+            className="mt-24 mb-24"
+          />
+        </>
+      }
+      buttons={
+        buttonsType ? (
           <MaterialButtons
             type={buttonsType}
             isSpecificManifestation
-            manifestations={[manifestation]}
+            records={[record]}
             size="small"
             workId={workId}
             materialTitleId={mainfestationTitleId}
@@ -216,9 +167,9 @@ const MaterialMainfestationItem: FC<MaterialMainfestationItemProps> = ({
           />
         ) : (
           <MaterialUnavailableNotice variant="compact" />
-        )}
-      </div>
-    </div>
+        )
+      }
+    />
   );
 };
 

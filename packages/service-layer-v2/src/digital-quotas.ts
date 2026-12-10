@@ -1,10 +1,17 @@
 import { createBiblioClient } from "../biblio/src"
+import { createPublizonClient } from "../publizon/src"
+import { digitalProviderOf } from "./internal/digitalProvider"
 import { resolveBiblioConfig } from "./internal/resolveBiblioConfig"
+import { resolvePublizonConfig } from "./internal/resolvePublizonConfig"
 import type { DigitalLoanQuota, DigitalReservationLimits, ServiceLayerConfig } from "./types"
 
+// The library's provider's quotas - the ones the patron borrows against.
 export async function getDigitalLoanQuotas(
   config: ServiceLayerConfig
 ): Promise<DigitalLoanQuota[]> {
+  if (digitalProviderOf(config) === "publizon") {
+    return [await createPublizonClient(resolvePublizonConfig(config)).getLoanQuota()]
+  }
   const biblio = createBiblioClient(resolveBiblioConfig(config))
   return biblio.getLoanQuotas()
 }
@@ -23,8 +30,9 @@ export type QuotaUsage = {
  * or split them per format.
  *
  * Cost-free loans draw on no quota and the adapter's counters already exclude
- * them (confirmed by WeDoBooks), so unlike the Publizon path nothing is
- * subtracted here.
+ * them (confirmed by WeDoBooks). Publizon's subscription loans are subtracted
+ * when its quota is read - see DigitalLoanQuota.createFromPublizon - so a
+ * Publizon library gets the same numbers through here, under both periods.
  */
 export const getDigitalLoanQuota = ({
   quotas,
@@ -70,6 +78,9 @@ export const getDigitalLoanQuota = ({
 export async function getDigitalReservationLimits(
   config: ServiceLayerConfig
 ): Promise<DigitalReservationLimits | null> {
+  if (digitalProviderOf(config) === "publizon") {
+    return createPublizonClient(resolvePublizonConfig(config)).getReservationLimits()
+  }
   const biblio = createBiblioClient(resolveBiblioConfig(config))
   return biblio.getReservationLimits()
 }

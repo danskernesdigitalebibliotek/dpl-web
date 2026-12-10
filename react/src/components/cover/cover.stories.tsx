@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Cover } from "./cover";
+import { CoverDeprecated } from "./cover-deprecated";
 import { getCurrentLocation } from "../../core/utils/helpers/url";
 import { withUrls } from "../../core/utils/url";
 import serviceUrlArgs, {
@@ -13,9 +13,9 @@ import globalConfigArgs, {
   argTypes as globalConfigArgTypes
 } from "../../core/storybook/globalConfigArgs";
 
-const meta: Meta<typeof Cover> = {
+const meta: Meta<typeof CoverDeprecated> = {
   title: "Components / Cover",
-  component: Cover,
+  component: CoverDeprecated,
   argTypes: {
     ...serviceUrlArgTypes,
     ...globalTextArgTypes,
@@ -55,11 +55,11 @@ const meta: Meta<typeof Cover> = {
 
 export default meta;
 
-type Story = StoryObj<typeof Cover>;
+type Story = StoryObj<typeof CoverDeprecated>;
 
 export const NoIds: Story = {
   render: (args) => {
-    const WrappedCover = withUrls(Cover);
+    const WrappedCover = withUrls(CoverDeprecated);
     return <WrappedCover {...args} />;
   }
 };
@@ -69,7 +69,7 @@ export const WithPid: Story = {
     ids: ["870970-basis:53292968"]
   },
   render: (args) => {
-    const WrappedCover = withUrls(Cover);
+    const WrappedCover = withUrls(CoverDeprecated);
     return <WrappedCover {...args} />;
   }
 };
@@ -78,7 +78,7 @@ export const MultiplePids: Story = {
     ids: ["870970-basis:06373674", "870970-basis:53292968"]
   },
   render: (args) => {
-    const WrappedCover = withUrls(Cover);
+    const WrappedCover = withUrls(CoverDeprecated);
     return <WrappedCover {...args} />;
   }
 };
@@ -89,7 +89,7 @@ export const WithIsbn: Story = {
     idType: "isbn"
   },
   render: (args) => {
-    const WrappedCover = withUrls(Cover);
+    const WrappedCover = withUrls(CoverDeprecated);
     return <WrappedCover {...args} />;
   }
 };

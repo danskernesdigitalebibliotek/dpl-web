@@ -1,34 +1,28 @@
 import { first, partition } from "lodash";
 import {
-  AccessTypeCodeEnum,
-  LinkStatusEnum
-} from "../../../../core/dbc-gateway/generated/graphql";
+  type RecordAccess,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { LinkStatusEnum } from "../../../../core/dbc-gateway/generated/graphql";
 import { isUrlValid } from "../../../../core/utils/helpers/url";
-import { Manifestation } from "../../../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../../../core/utils/types/material-type";
 import {
-  hasCorrectAccess,
-  hasCorrectAccessType,
-  hasCorrectMaterialType,
+  DigitalLoanableRecord,
+  getDigitalLoanableRecord,
+  hasAccess,
+  hasAccessType,
+  hasMaterialType,
   isArticle
-} from "../helper";
-import {
-  DigitalLoanableManifestation,
-  getDigitalLoanableManifestation
-} from "../../../../core/utils/helpers/digital-loanable-manifestation";
+} from "../../../../core/utils/helpers/record";
 
-type ManifestationAccess = Manifestation["access"][number];
-type ManifestationAccessUrl = Extract<
-  ManifestationAccess,
-  { __typename: "AccessUrl" }
->;
+type RecordAccessUrl = Extract<RecordAccess, { type: "url" }>;
 
 /**
- * The online button a set of manifestations resolves to.
+ * The online button a set of records resolves to.
  *
  * - `internal`: an e-book or audiobook loaned through eReolen. Opens the
  *   in-app reader or player rather than leaving the site, and carries the
- *   manifestation it lends so the buttons and the availability text act on it.
+ *   record it lends so the buttons and the availability text act on it.
  * - `external`: a link out to another service, e.g. Filmstriben or
  *   eReolen Global. Carries the access url to link to.
  * - `digital-article`: an article ordered through the Digital Article
@@ -36,31 +30,29 @@ type ManifestationAccessUrl = Extract<
  * - `retriever-article`: an article read in the Retriever archive.
  */
 export type OnlineButtonType =
-  | { type: "internal"; loanableManifestation: DigitalLoanableManifestation }
-  | { type: "external"; access: ManifestationAccessUrl }
+  | { type: "internal"; loanableRecord: DigitalLoanableRecord }
+  | { type: "external"; access: RecordAccessUrl }
   | { type: "digital-article" }
   | { type: "retriever-article" };
 
-const isActiveAccessUrl = (
-  access: ManifestationAccess
-): access is ManifestationAccessUrl =>
-  access.__typename === "AccessUrl" && access.status === LinkStatusEnum.Ok;
+const isActiveAccessUrl = (access: RecordAccess): access is RecordAccessUrl =>
+  access.type === "url" && access.status === LinkStatusEnum.Ok;
 
 /**
  * Picks the access url to link to, preferring DBC Webarkiv over other origins.
  */
-const findActiveAccessUrl = (manifestations: Manifestation[]) => {
-  const manifestation = first(manifestations);
+const findActiveAccessUrl = (records: readonly WorkRecord[]) => {
+  const record = first(records);
   const [validAccessUrls, invalidAccessUrls] = partition(
-    (manifestation?.access ?? []).filter(isActiveAccessUrl),
-    (accessUrl: ManifestationAccessUrl) => isUrlValid(accessUrl.url)
+    (record?.access ?? []).filter(isActiveAccessUrl),
+    (accessUrl: RecordAccessUrl) => isUrlValid(accessUrl.url)
   );
 
   // Invalid URLs are skipped and logged.
   invalidAccessUrls.forEach(({ origin, url }) => {
     // eslint-disable-next-line no-console
     console.error("AccessUrl is invalid", {
-      pid: manifestation?.pid,
+      pid: record?.pid,
       origin,
       url
     });
@@ -77,41 +69,40 @@ const findActiveAccessUrl = (manifestations: Manifestation[]) => {
  * or it has a DigitalArticleService access and is an article. This way we avoid
  * showing both physical and online action buttons at once.
  */
-const hasOnlineAccess = (manifestations: Manifestation[]) =>
-  hasCorrectAccessType(AccessTypeCodeEnum.Online, manifestations) ||
-  (hasCorrectAccess("DigitalArticleService", manifestations) &&
-    isArticle(manifestations));
+const hasOnlineAccess = (records: readonly WorkRecord[]) =>
+  hasAccessType("ONLINE", records) ||
+  (hasAccess("digitalArticle", records) && isArticle(records));
 
 /**
- * Decides which online button, if any, the given manifestations support.
+ * Decides which online button, if any, the given records support.
  */
 export const resolveOnlineButtonType = (
-  manifestations: Manifestation[]
+  records: readonly WorkRecord[]
 ): OnlineButtonType | null => {
-  if (!hasOnlineAccess(manifestations)) {
+  if (!hasOnlineAccess(records)) {
     return null;
   }
 
-  const loanableManifestation = getDigitalLoanableManifestation(manifestations);
-  if (loanableManifestation) {
-    return { type: "internal", loanableManifestation };
+  const loanableRecord = getDigitalLoanableRecord(records);
+  if (loanableRecord) {
+    return { type: "internal", loanableRecord };
   }
 
   // External access, e.g. Filmstriben or eReolen Global.
-  if (hasCorrectAccess("AccessUrl", manifestations)) {
-    const access = findActiveAccessUrl(manifestations);
+  if (hasAccess("url", records)) {
+    const access = findActiveAccessUrl(records);
 
     return access ? { type: "external", access } : null;
   }
 
   if (
-    hasCorrectAccess("DigitalArticleService", manifestations) &&
-    hasCorrectMaterialType(ManifestationMaterialType.article, manifestations)
+    hasAccess("digitalArticle", records) &&
+    hasMaterialType(ManifestationMaterialType.article, records)
   ) {
     return { type: "digital-article" };
   }
 
-  if (hasCorrectAccess("RetrieverService", manifestations)) {
+  if (hasAccess("retriever", records)) {
     return { type: "retriever-article" };
   }
 

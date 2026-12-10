@@ -15,6 +15,11 @@ tasks:
     cmds:
       - pnpm run codegen:biblio
 
+  codegen:publizon:
+    desc: Regenerate the internal Publizon adapter from /schemas/openapi/publizon-adapter.yaml
+    cmds:
+      - pnpm run codegen:publizon
+
   codegen:fbi:
     desc: Regenerate the internal FBI adapter from /schemas/graphql/dbc-fbi.graphql
     cmds:

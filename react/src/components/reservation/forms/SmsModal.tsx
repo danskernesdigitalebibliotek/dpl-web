@@ -1,13 +1,13 @@
 import React from "react";
-import { PatronV5 } from "../../../core/fbs/model";
+import { type Patron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useText } from "../../../core/utils/text";
 import ModalReservationFormText from "./ModalReservationFormText";
 
 export interface SmsModalProps {
-  patron: PatronV5;
+  patron: Patron;
 }
 
-const SmsModal = ({ patron, patron: { phoneNumber } }: SmsModalProps) => {
+const SmsModal = ({ patron: { phoneNumber } }: SmsModalProps) => {
   const t = useText();
   return (
     <ModalReservationFormText
@@ -21,7 +21,6 @@ const SmsModal = ({ patron, patron: { phoneNumber } }: SmsModalProps) => {
         label: t("modalReservationFormSmsInputFieldLabelText"),
         description: t("modalReservationFormSmsInputFieldDescriptionText")
       }}
-      patron={patron}
     />
   );
 };

@@ -129,6 +129,7 @@ describe("createBiblioClient.getSample", () => {
       headers: { authorization: "Bearer abc" },
     })
     expect(result).toEqual({
+      provider: "biblio",
       format: "epub",
       url: "https://storage.example/samples/9788711234567.epub?signature=abc",
     })
@@ -169,6 +170,7 @@ const loanBody = {
 }
 
 const mappedLoan = {
+  provider: "biblio",
   id: "loan-1",
   materialId: "9788711234567",
   materialType: "ebook",
@@ -241,6 +243,7 @@ describe("createBiblioClient.getLoanDecision", () => {
     )
     expect(result).toEqual({
       status: "loanable",
+      available: true,
       unavailableReason: undefined,
       lendingBlockReason: undefined,
     })
@@ -333,6 +336,7 @@ describe("createBiblioClient reservations", () => {
     await expect(buildClient().getReservations()).resolves.toEqual({
       reservations: [
         {
+          provider: "biblio",
           id: "res-1",
           materialId: "9788711234567",
           materialType: "audiobook",

@@ -1,11 +1,11 @@
 import * as React from "react";
 import { FC } from "react";
 import { useText } from "../../core/utils/text";
-import { Manifestation } from "../../core/utils/types/entities";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { getFindOnShelfLocationText } from "./helper";
 
 export interface FindOnShelfManifestationListItemProps {
-  shelfmark: Manifestation["shelfmark"];
+  shelfmark: WorkRecord["shelfmark"];
   locationArray: string[];
   title: string;
   publicationYear: string | null;

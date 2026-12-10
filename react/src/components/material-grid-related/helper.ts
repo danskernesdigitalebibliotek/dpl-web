@@ -1,7 +1,4 @@
-import {
-  WorkRecommendationsQuery,
-  ComplexSearchWithPaginationQuery
-} from "../../core/dbc-gateway/generated/graphql";
+import { type WorkId as WorkIdV2 } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { WorkId } from "../../core/utils/types/ids";
 import { MaterialGridItemProps } from "../material-grid/MaterialGrid";
 import {
@@ -9,26 +6,15 @@ import {
   MaterialGridFilterType
 } from "./MaterialGridRelated.types";
 
-export function prepareCreatorCql(creators: string[]): string {
+export function prepareCreatorCql(creators: readonly string[]): string {
   if (creators.length === 0) return "";
   return creators.map((name) => `term.creator='${name}'`).join(" OR ");
 }
 
-export function extractMaterialsFromRecommendations(
-  data?: WorkRecommendationsQuery
+export function toMaterialGridItems(
+  workIds: readonly WorkIdV2[] = []
 ): MaterialGridItemProps[] {
-  if (!data?.recommend?.result) return [];
-  return data.recommend.result.map(({ work }) => ({
-    wid: work.workId as WorkId
-  }));
-}
-export function extractMaterialsFromComplexSearch(
-  data?: ComplexSearchWithPaginationQuery
-): MaterialGridItemProps[] {
-  if (!data?.complexSearch?.works) return [];
-  return data.complexSearch.works.map((work) => ({
-    wid: work.workId as WorkId
-  }));
+  return workIds.map((workId) => ({ wid: workId as WorkId }));
 }
 export function getPreferredFallback(
   options: MaterialGridFilterOption[]

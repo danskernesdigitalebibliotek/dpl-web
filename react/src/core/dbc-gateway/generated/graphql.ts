@@ -1,10 +1,5 @@
 import { DocumentTypeDecoration } from "@graphql-typed-document-node/core";
-import {
-  useQuery,
-  useMutation,
-  UseQueryOptions,
-  UseMutationOptions
-} from "@tanstack/react-query";
+import { useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { fetcher } from "../graphql-fetcher";
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
@@ -5604,102 +5599,6 @@ export type GetMaterialGloballyQuery = {
   } | null;
 };
 
-export type GetRetrieverQueryVariables = Exact<{
-  id: Scalars["String"]["input"];
-}>;
-
-export type GetRetrieverQuery = {
-  __typename?: "Query";
-  retriever: {
-    __typename?: "RetrieverResponse";
-    error?: RetrieverErrorEnum | null;
-    article?: {
-      __typename?: "RetrieverArticle";
-      headline?: string | null;
-      subHeadline?: string | null;
-      publishingDate?: string | null;
-      sourceName?: string | null;
-      fullTextHtml?: string | null;
-    } | null;
-  };
-};
-
-export type GetReviewManifestationsQueryVariables = Exact<{
-  pid: Array<Scalars["String"]["input"]> | Scalars["String"]["input"];
-}>;
-
-export type GetReviewManifestationsQuery = {
-  __typename?: "Query";
-  manifestations: Array<{
-    __typename?: "Manifestation";
-    pid: string;
-    recordCreationDate: string;
-    creators: Array<
-      | { __typename?: "Corporation"; display: string }
-      | { __typename?: "Person"; display: string }
-    >;
-    access: Array<
-      | { __typename: "AccessUrl"; url: string; origin: string }
-      | { __typename: "DigitalArticleService"; issn: string }
-      | { __typename: "Ereol" }
-      | { __typename: "InfomediaService" }
-      | { __typename: "InterLibraryLoan" }
-      | { __typename: "Publizon" }
-      | { __typename: "RetrieverService"; id: string }
-    >;
-    edition?: {
-      __typename?: "Edition";
-      publicationYear?: {
-        __typename?: "PublicationYear";
-        display: string;
-      } | null;
-    } | null;
-    hostPublication?: {
-      __typename?: "HostPublication";
-      title: string;
-      issue?: string | null;
-    } | null;
-    physicalDescription?: {
-      __typename?: "PhysicalUnitDescription";
-      summaryFull?: string | null;
-    } | null;
-    dateFirstEdition?: {
-      __typename?: "PublicationYear";
-      display: string;
-    } | null;
-    workYear?: { __typename?: "PublicationYear"; display: string } | null;
-    review?: {
-      __typename?: "ManifestationReview";
-      rating?: string | null;
-      reviewByLibrarians?: Array<{
-        __typename?: "ReviewElement";
-        content?: string | null;
-        heading?: string | null;
-        type?: ReviewElementTypeEnum | null;
-        manifestations?: Array<{
-          __typename?: "Manifestation";
-          pid: string;
-          titles: { __typename?: "ManifestationTitles"; main: Array<string> };
-        } | null> | null;
-      } | null> | null;
-    } | null;
-  } | null>;
-};
-
-export type OpenOrderMutationVariables = Exact<{
-  input: SubmitOrderInput;
-}>;
-
-export type OpenOrderMutation = {
-  __typename?: "Mutation";
-  submitOrder?: {
-    __typename?: "SubmitOrder";
-    status: SubmitOrderStatusEnum;
-    message?: string | null;
-    orderId?: string | null;
-  } | null;
-};
-
 export type RecommendFromFaustQueryVariables = Exact<{
   faust: Scalars["String"]["input"];
   limit: Scalars["Int"]["input"];
@@ -8371,45 +8270,6 @@ export type GetBestRepresentationPidByIsbnQuery = {
         bestRepresentation: { __typename?: "Manifestation"; pid: string };
       };
     }>;
-  };
-};
-
-export type WorkRecommendationsQueryVariables = Exact<{
-  pid: Scalars["String"]["input"];
-  limit: Scalars["Int"]["input"];
-}>;
-
-export type WorkRecommendationsQuery = {
-  __typename?: "Query";
-  recommend: {
-    __typename?: "RecommendationResponse";
-    result: Array<{
-      __typename?: "Recommendation";
-      work: {
-        __typename?: "Work";
-        workId: string;
-        titles: { __typename?: "WorkTitles"; main: Array<string> };
-        creators: Array<
-          | { __typename?: "Corporation"; display: string }
-          | { __typename?: "Person"; display: string }
-        >;
-      };
-    }>;
-  };
-};
-
-export type PlaceCopyMutationVariables = Exact<{
-  input: CopyRequestInput;
-}>;
-
-export type PlaceCopyMutation = {
-  __typename?: "Mutation";
-  elba: {
-    __typename?: "ElbaServices";
-    placeCopyRequest: {
-      __typename?: "CopyRequestResponse";
-      status: CopyRequestStatusEnum;
-    };
   };
 };
 
@@ -12848,165 +12708,6 @@ export const useGetMaterialGloballyQuery = <
   });
 };
 
-export const GetRetrieverDocument = new TypedDocumentString(`
-    query getRetriever($id: String!) {
-  retriever(id: $id) {
-    error
-    article {
-      headline
-      subHeadline
-      publishingDate
-      sourceName
-      fullTextHtml
-    }
-  }
-}
-    `);
-
-export const useGetRetrieverQuery = <
-  TData = GetRetrieverQuery,
-  TError = unknown
->(
-  variables: GetRetrieverQueryVariables,
-  options?: Omit<
-    UseQueryOptions<GetRetrieverQuery, TError, TData>,
-    "queryKey"
-  > & {
-    queryKey?: UseQueryOptions<GetRetrieverQuery, TError, TData>["queryKey"];
-  }
-) => {
-  return useQuery<GetRetrieverQuery, TError, TData>({
-    queryKey: ["getRetriever", variables],
-    queryFn: fetcher<GetRetrieverQuery, GetRetrieverQueryVariables>(
-      GetRetrieverDocument,
-      variables
-    ),
-    ...options
-  });
-};
-
-export const GetReviewManifestationsDocument = new TypedDocumentString(`
-    query getReviewManifestations($pid: [String!]!) {
-  manifestations(pid: $pid) {
-    ...ManifestationReviewFields
-  }
-}
-    fragment ManifestationReviewFields on Manifestation {
-  pid
-  recordCreationDate
-  creators {
-    display
-  }
-  access {
-    __typename
-    ... on RetrieverService {
-      id
-    }
-    ... on DigitalArticleService {
-      issn
-    }
-    ... on AccessUrl {
-      url
-      origin
-    }
-  }
-  edition {
-    publicationYear {
-      display
-    }
-  }
-  hostPublication {
-    title
-    issue
-  }
-  creators {
-    display
-  }
-  physicalDescription {
-    summaryFull
-  }
-  dateFirstEdition {
-    display
-  }
-  workYear {
-    display
-  }
-  review {
-    rating
-    reviewByLibrarians {
-      content
-      heading
-      type
-      manifestations {
-        pid
-        titles {
-          main
-        }
-      }
-    }
-  }
-}`);
-
-export const useGetReviewManifestationsQuery = <
-  TData = GetReviewManifestationsQuery,
-  TError = unknown
->(
-  variables: GetReviewManifestationsQueryVariables,
-  options?: Omit<
-    UseQueryOptions<GetReviewManifestationsQuery, TError, TData>,
-    "queryKey"
-  > & {
-    queryKey?: UseQueryOptions<
-      GetReviewManifestationsQuery,
-      TError,
-      TData
-    >["queryKey"];
-  }
-) => {
-  return useQuery<GetReviewManifestationsQuery, TError, TData>({
-    queryKey: ["getReviewManifestations", variables],
-    queryFn: fetcher<
-      GetReviewManifestationsQuery,
-      GetReviewManifestationsQueryVariables
-    >(GetReviewManifestationsDocument, variables),
-    ...options
-  });
-};
-
-export const OpenOrderDocument = new TypedDocumentString(`
-    mutation openOrder($input: SubmitOrderInput!) {
-  submitOrder(input: $input, dryRun: false) {
-    status
-    message
-    orderId
-  }
-}
-    `);
-
-export const useOpenOrderMutation = <TError = unknown, TContext = unknown>(
-  options?: UseMutationOptions<
-    OpenOrderMutation,
-    TError,
-    OpenOrderMutationVariables,
-    TContext
-  >
-) => {
-  return useMutation<
-    OpenOrderMutation,
-    TError,
-    OpenOrderMutationVariables,
-    TContext
-  >({
-    mutationKey: ["openOrder"],
-    mutationFn: (variables?: OpenOrderMutationVariables) =>
-      fetcher<OpenOrderMutation, OpenOrderMutationVariables>(
-        OpenOrderDocument,
-        variables
-      )(),
-    ...options
-  });
-};
-
 export const RecommendFromFaustDocument = new TypedDocumentString(`
     query recommendFromFaust($faust: String!, $limit: Int!) {
   recommend(faust: $faust, limit: $limit) {
@@ -14308,84 +14009,6 @@ export const useGetBestRepresentationPidByIsbnQuery = <
   });
 };
 
-export const WorkRecommendationsDocument = new TypedDocumentString(`
-    query WorkRecommendations($pid: String!, $limit: Int!) {
-  recommend(pid: $pid, limit: $limit) {
-    result {
-      work {
-        workId
-        titles {
-          main
-        }
-        creators {
-          display
-        }
-      }
-    }
-  }
-}
-    `);
-
-export const useWorkRecommendationsQuery = <
-  TData = WorkRecommendationsQuery,
-  TError = unknown
->(
-  variables: WorkRecommendationsQueryVariables,
-  options?: Omit<
-    UseQueryOptions<WorkRecommendationsQuery, TError, TData>,
-    "queryKey"
-  > & {
-    queryKey?: UseQueryOptions<
-      WorkRecommendationsQuery,
-      TError,
-      TData
-    >["queryKey"];
-  }
-) => {
-  return useQuery<WorkRecommendationsQuery, TError, TData>({
-    queryKey: ["WorkRecommendations", variables],
-    queryFn: fetcher<
-      WorkRecommendationsQuery,
-      WorkRecommendationsQueryVariables
-    >(WorkRecommendationsDocument, variables),
-    ...options
-  });
-};
-
-export const PlaceCopyDocument = new TypedDocumentString(`
-    mutation placeCopy($input: CopyRequestInput!) {
-  elba {
-    placeCopyRequest(input: $input) {
-      status
-    }
-  }
-}
-    `);
-
-export const usePlaceCopyMutation = <TError = unknown, TContext = unknown>(
-  options?: UseMutationOptions<
-    PlaceCopyMutation,
-    TError,
-    PlaceCopyMutationVariables,
-    TContext
-  >
-) => {
-  return useMutation<
-    PlaceCopyMutation,
-    TError,
-    PlaceCopyMutationVariables,
-    TContext
-  >({
-    mutationKey: ["placeCopy"],
-    mutationFn: (variables?: PlaceCopyMutationVariables) =>
-      fetcher<PlaceCopyMutation, PlaceCopyMutationVariables>(
-        PlaceCopyDocument,
-        variables
-      )(),
-    ...options
-  });
-};
-
 export const operationNames = {
   Query: {
     complexFacetSearch: "complexFacetSearch" as const,
@@ -14403,8 +14026,6 @@ export const operationNames = {
       "getManifestationViaBestRepresentationByFaust" as const,
     getMaterial: "getMaterial" as const,
     getMaterialGlobally: "getMaterialGlobally" as const,
-    getRetriever: "getRetriever" as const,
-    getReviewManifestations: "getReviewManifestations" as const,
     recommendFromFaust: "recommendFromFaust" as const,
     searchFacet: "searchFacet" as const,
     searchWithPagination: "searchWithPagination" as const,
@@ -14415,12 +14036,7 @@ export const operationNames = {
     getSeries: "getSeries" as const,
     suggestionsFromQueryString: "suggestionsFromQueryString" as const,
     GetCoversByPids: "GetCoversByPids" as const,
-    GetBestRepresentationPidByIsbn: "GetBestRepresentationPidByIsbn" as const,
-    WorkRecommendations: "WorkRecommendations" as const
-  },
-  Mutation: {
-    openOrder: "openOrder" as const,
-    placeCopy: "placeCopy" as const
+    GetBestRepresentationPidByIsbn: "GetBestRepresentationPidByIsbn" as const
   },
   Fragment: {
     DashboardBlueRecommendationWork: "DashboardBlueRecommendationWork" as const,

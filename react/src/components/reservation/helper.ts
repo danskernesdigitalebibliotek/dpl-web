@@ -1,23 +1,18 @@
 import { UseTextFunction } from "../../core/utils/text";
+import { AgencyBranch } from "../../core/fbs/model";
 import {
-  AgencyBranch,
-  CreateReservation,
-  CreateReservationBatchV2,
-  HoldingsLogisticsV1
-} from "../../core/fbs/model";
-import {
-  convertPostIdToFaustId,
-  creatorsToString,
-  flattenCreators,
-  getLatestManifestation,
-  getManifestationPublicationYear,
-  materialIsFiction
-} from "../../core/utils/helpers/general";
-import { Manifestation, Patron } from "../../core/utils/types/entities";
+  type BranchHoldings,
+  type CreateReservationInput,
+  type Patron,
+  type SubmitOrderStatus,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { creatorsToString } from "../../core/utils/helpers/general";
+import { newestFirst } from "../../core/utils/helpers/record";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import { ModalReservationFormTextType } from "./forms/helper";
 import invalidSwitchCase from "../../core/utils/helpers/invalid-switch-case";
-import { SubmitOrderStatusEnum } from "../../core/dbc-gateway/generated/graphql";
+import { FictionNonfictionCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { Periods } from "./types";
 
 export const isConfigValueOne = (configValue: string | undefined | string[]) =>
@@ -57,102 +52,55 @@ export const getNoInterestAfter = (
   return `${days} ${t("daysText")}`;
 };
 
-type Periodical = Pick<
-  PeriodicalEdition,
-  "volumeNumber" | "volumeYear" | "volume"
->;
-
-const constructReservation = ({
-  manifestation: { pid },
-  pickupBranch,
-  expiryDate,
-  periodical
-}: {
-  manifestation: Manifestation;
-  pickupBranch?: string;
-  expiryDate?: string;
-  periodical?: Periodical;
-}): CreateReservation => {
-  const faustId = convertPostIdToFaustId(pid);
-
-  return {
-    recordId: faustId,
-    ...(pickupBranch ? { pickupBranch } : {}),
-    ...(expiryDate ? { expiryDate } : {}),
-    ...(periodical ? { periodical } : {})
-  };
-};
-
-const constructReservations = ({
-  manifestations,
-  pickupBranch,
-  expiryDate,
-  periodical
-}: {
-  manifestations: Manifestation[];
-  pickupBranch?: string;
-  expiryDate?: string;
-  periodical?: Periodical;
-}): CreateReservation[] =>
-  manifestations.map((manifestation) =>
-    constructReservation({
-      manifestation,
-      pickupBranch,
-      expiryDate,
-      periodical
-    })
-  );
+const isFiction = (record: WorkRecord) =>
+  record.fictionNonfictionCode === FictionNonfictionCodeEnum.Fiction;
 
 export const constructReservationData = ({
-  manifestations,
+  records,
   selectedBranch,
   expiryDate,
   periodical
 }: {
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   selectedBranch: string | null;
   expiryDate: string | null;
   periodical: PeriodicalEdition | null;
-}): CreateReservationBatchV2 => {
-  return {
-    reservations: constructReservations({
-      manifestations,
-      ...(selectedBranch ? { pickupBranch: selectedBranch } : {}),
-      ...(expiryDate ? { expiryDate } : {}),
-      ...(periodical
-        ? {
-            periodical: {
-              volume: periodical.volume,
-              volumeNumber: periodical.volumeNumber,
-              volumeYear: periodical.volumeYear
-            }
+}): CreateReservationInput => ({
+  records: records.map(({ faustId }) => ({
+    recordId: faustId,
+    ...(periodical
+      ? {
+          periodical: {
+            volume: periodical.volume,
+            volumeNumber: periodical.volumeNumber,
+            volumeYear: periodical.volumeYear
           }
-        : {})
-    }),
-    ...(manifestations.length > 1 ? { type: "parallel" } : {})
-  };
-};
+        }
+      : {})
+  })),
+  ...(selectedBranch ? { pickupBranchId: selectedBranch } : {}),
+  ...(expiryDate ? { expiryDate } : {})
+});
 
 export const getAuthorLine = (
-  manifestation: Manifestation | undefined,
+  record: WorkRecord | undefined,
   t: UseTextFunction
 ) => {
-  // Manifestation may be undefined if it is retrieved from an array which might
+  // The record may be undefined if it is retrieved from an array which might
   // be empty.
-  if (manifestation === undefined) {
+  if (record === undefined) {
     // This should never happen. Therefore, it’s not translated.
     return [t("materialHeaderAuthorByText"), "Unknown"].join(" ");
   }
 
-  const { creators } = manifestation;
-  const publicationYear = getManifestationPublicationYear(manifestation);
-  const author = creatorsToString(flattenCreators(creators), t) || null;
+  const publicationYear = record.publicationYearDisplay;
+  const author = creatorsToString([...record.creators], t) || null;
 
   let year = "";
   if (publicationYear) {
     year = publicationYear;
   }
-  if (materialIsFiction(manifestation)) {
+  if (isFiction(record)) {
     year = `(${t("materialHeaderAllEditionsText")})`;
   }
   return !author
@@ -161,25 +109,25 @@ export const getAuthorLine = (
 };
 
 export const getManifestationsToReserve = (
-  reservableManifestations: Manifestation[],
+  reservableRecords: readonly WorkRecord[],
   isPeriodical?: boolean
-) => {
+): readonly WorkRecord[] => {
   if (isPeriodical) {
     // Specific issues of periodical works usually don't have multiple
     // manifestations - eg. there only is one version of Vogue January 2023.
-    return reservableManifestations;
+    return reservableRecords;
   }
-  if (!reservableManifestations || reservableManifestations.length < 1) {
+  if (!reservableRecords || reservableRecords.length < 1) {
     return [];
   }
   // Newer nonfiction-work's editions have updated more accurate content, so we
   // want to always reserve the latest edition.
-  if (!materialIsFiction(reservableManifestations[0])) {
-    return [getLatestManifestation(reservableManifestations)];
+  if (!isFiction(reservableRecords[0])) {
+    return [newestFirst(reservableRecords)[0]];
   }
   // Fictional work editions don't change content, only appearance, and so we can
   // reserve whichever one of the reservable manifestations will be home soonest.
-  return reservableManifestations;
+  return reservableRecords;
 };
 
 export const getReservationModalTypeTranslation = (
@@ -209,55 +157,54 @@ export const getReservationModalTypeTranslation = (
   }
 };
 
-export const consolidatedHoldings = (branchHoldings: HoldingsLogisticsV1[]) => {
-  const processedBranches = new Map<
-    string,
-    Pick<HoldingsLogisticsV1, "branch" | "materials">
-  >();
+export const consolidatedHoldings = (
+  branchHoldings: readonly BranchHoldings[]
+) => {
+  const processedBranches = new Map<string, BranchHoldings>();
 
-  branchHoldings.forEach(({ branch, materials }) => {
-    const { branchId } = branch;
-
-    const storedBranch = processedBranches.get(branchId);
-    if (storedBranch) {
-      processedBranches.set(branchId, {
-        branch,
-        materials: [...materials, ...storedBranch.materials]
-      });
-      return;
-    }
-
-    processedBranches.set(branchId, { branch, materials });
+  branchHoldings.forEach((branch) => {
+    const storedBranch = processedBranches.get(branch.branchId);
+    processedBranches.set(
+      branch.branchId,
+      storedBranch
+        ? {
+            ...branch,
+            materials: [...branch.materials, ...storedBranch.materials]
+          }
+        : branch
+    );
   });
 
   return [...processedBranches.values()];
 };
 
 export const getInstantLoanBranchHoldings = (
-  branchHoldings: HoldingsLogisticsV1[],
+  branchHoldings: readonly BranchHoldings[],
   whitelist: AgencyBranch[],
   instantLoanStrings: string[]
-) => {
+): BranchHoldings[] => {
   const whitelistBranchIds = whitelist.map(({ branchId }) => branchId);
   // 1. Filter holdings by branch on whitelist
-  const filteredBranchHoldings = branchHoldings.filter(({ branch }) =>
-    whitelistBranchIds.includes(branch.branchId)
+  const filteredBranchHoldings = branchHoldings.filter(({ branchId }) =>
+    whitelistBranchIds.includes(branchId)
   );
   // 2. Filter materials on holdings for instant loans / Filter holdings by empty materials (presence of instant loans)
   const filteredMaterials = consolidatedHoldings(filteredBranchHoldings)
-    .map(({ branch, materials }) => {
-      const filtered = materials.filter(({ materialGroup, available }) => {
-        // if a material group name contains any of the instant loan strings
-        // and is available, it is an instant loan.
-        return (
-          instantLoanStrings.some(
-            (instantLoanString) =>
-              instantLoanString.trim() === materialGroup.name.trim()
-          ) && available
-        );
-      });
+    .map((branch) => {
+      const filtered = branch.materials.filter(
+        ({ materialGroupName, available }) => {
+          // if a material group name contains any of the instant loan strings
+          // and is available, it is an instant loan.
+          return (
+            instantLoanStrings.some(
+              (instantLoanString) =>
+                instantLoanString.trim() === materialGroupName?.trim()
+            ) && available
+          );
+        }
+      );
 
-      return { branch, materials: filtered };
+      return { ...branch, materials: filtered };
     })
     .filter(({ materials }) => materials.length > 0);
 
@@ -266,7 +213,7 @@ export const getInstantLoanBranchHoldings = (
 };
 
 export const getInstantLoanBranchHoldingsAboveThreshold = (
-  instantLoanBranchHoldings: HoldingsLogisticsV1[],
+  instantLoanBranchHoldings: readonly BranchHoldings[],
   instantLoanThresholdConfig: string | null
 ) =>
   instantLoanBranchHoldings.filter(
@@ -280,38 +227,29 @@ export const removePrefixFromBranchId = (branchId: string) => {
 };
 
 export const translateOpenOrderStatus = (
-  status: SubmitOrderStatusEnum,
+  status: SubmitOrderStatus,
   t: UseTextFunction
 ) => {
-  const statusTextMap = {
-    [SubmitOrderStatusEnum.OwnedAccepted]: "openOrderStatusOwnedAcceptedText",
-    [SubmitOrderStatusEnum.AuthenticationError]:
-      "openOrderAuthenticationErrorText",
-    [SubmitOrderStatusEnum.BorchkUserBlockedByAgency]:
-      "openOrderUserBlockedByAgencyText",
-    [SubmitOrderStatusEnum.BorchkUserNotVerified]:
-      "openOrderUserNotVerifiedText",
-    [SubmitOrderStatusEnum.BorchkUserNoLongerExistOnAgency]:
+  const statusTextMap: Record<SubmitOrderStatus, string> = {
+    OWNED_ACCEPTED: "openOrderStatusOwnedAcceptedText",
+    AUTHENTICATION_ERROR: "openOrderAuthenticationErrorText",
+    BORCHK_USER_BLOCKED_BY_AGENCY: "openOrderUserBlockedByAgencyText",
+    BORCHK_USER_NOT_VERIFIED: "openOrderUserNotVerifiedText",
+    BORCHK_USER_NO_LONGER_EXIST_ON_AGENCY:
       "openOrderUserNoLongerExistOnAgencyText",
-    [SubmitOrderStatusEnum.InvalidOrder]: "openOrderInvalidOrderText",
-    [SubmitOrderStatusEnum.NotOwnedIllLoc]: "openOrderNotOwnedIllLocText",
-    [SubmitOrderStatusEnum.NotOwnedNoIllLoc]: "openOrderNotOwnedNoIllLocText",
-    [SubmitOrderStatusEnum.NotOwnedWrongIllMediumtype]:
-      "openOrderNotOwnedWrongIllMediumtypeText",
-    [SubmitOrderStatusEnum.NoServicerequester]:
-      "openOrderNoServicerequesterText",
-    [SubmitOrderStatusEnum.OrsError]: "openOrderOrsErrorText",
-    [SubmitOrderStatusEnum.OwnedOwnCatalogue]: "openOrderOwnedOwnCatalogueText",
-    [SubmitOrderStatusEnum.OwnedWrongMediumtype]:
-      "openOrderOwnedWrongMediumtypeText",
-    [SubmitOrderStatusEnum.ServiceUnavailable]:
-      "openOrderServiceUnavailableText",
-    [SubmitOrderStatusEnum.UnknownError]: "openOrderUnknownErrorText",
-    [SubmitOrderStatusEnum.UnknownPickupagency]:
-      "openOrderUnknownPickupagencyText",
-    [SubmitOrderStatusEnum.UnknownUser]: "openOrderUnknownUserText",
-    [SubmitOrderStatusEnum.ErrorMissingPincode]:
-      "openOrderErrorMissingPincodeText"
+    INVALID_ORDER: "openOrderInvalidOrderText",
+    NOT_OWNED_ILL_LOC: "openOrderNotOwnedIllLocText",
+    NOT_OWNED_NO_ILL_LOC: "openOrderNotOwnedNoIllLocText",
+    NOT_OWNED_WRONG_ILL_MEDIUMTYPE: "openOrderNotOwnedWrongIllMediumtypeText",
+    NO_SERVICEREQUESTER: "openOrderNoServicerequesterText",
+    ORS_ERROR: "openOrderOrsErrorText",
+    OWNED_OWN_CATALOGUE: "openOrderOwnedOwnCatalogueText",
+    OWNED_WRONG_MEDIUMTYPE: "openOrderOwnedWrongMediumtypeText",
+    SERVICE_UNAVAILABLE: "openOrderServiceUnavailableText",
+    UNKNOWN_ERROR: "openOrderUnknownErrorText",
+    UNKNOWN_PICKUPAGENCY: "openOrderUnknownPickupagencyText",
+    UNKNOWN_USER: "openOrderUnknownUserText",
+    ERROR_MISSING_PINCODE: "openOrderErrorMissingPincodeText"
   };
 
   return statusTextMap[status] ? t(statusTextMap[status]) : "";

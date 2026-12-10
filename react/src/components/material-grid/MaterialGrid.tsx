@@ -1,10 +1,9 @@
-import clsx from "clsx";
 import * as React from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { WorkId } from "../../core/utils/types/ids";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
-import MaterialListItem from "../card-item-list/MaterialListItem";
-import RecommendedMaterial from "../../apps/recommended-material/RecommendedMaterial";
+import { UIMaterialGrid } from "./UIMaterialGrid";
+import RecommendedMaterial from "../recommended-material/recommended-material";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
 import { useText } from "../../core/utils/text";
@@ -39,16 +38,8 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
   useShowAllButton = false
 }) => {
   const t = useText();
-  const firstNewItemRef = React.useRef<HTMLLIElement>(null);
   const { track } = useEventStatistics();
   const [expanded, setExpanded] = useState(false);
-
-  // Focus on the first new item when the user clicks the "Show all" button
-  useEffect(() => {
-    if (expanded) {
-      firstNewItemRef.current?.focus();
-    }
-  }, [expanded]);
 
   function handleShowAllMaterials() {
     // Tracked under the same Mapp event (47) as material clicks so DDF can see
@@ -68,51 +59,38 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
     return null;
   }
 
-  const titleClasses = clsx("material-grid__title", {
-    "material-grid__title--no-description": !description
-  });
+  const canShowMore =
+    useShowAllButton && materials.length > initialMaximumDisplay;
+
   return (
-    <div className="material-grid">
-      {(title || description) && (
-        <div className="material-grid__text-wrapper">
-          {title && <h2 className={titleClasses}>{title}</h2>}
-          {description && (
-            <p className="material-grid__description">{description}</p>
-          )}
-        </div>
-      )}
-      <ul className="material-grid__items">
-        {materials
-          .slice(0, expanded ? maxAmount : initialMaximumDisplay)
-          .map((material, index) => {
-            const { wid, materialType } = material;
-            return (
-              <MaterialListItem
-                key={wid}
-                ref={index === initialMaximumDisplay ? firstNewItemRef : null}
-              >
-                <RecommendedMaterial
-                  partOfGrid
-                  wid={wid}
-                  materialType={materialType}
-                />
-              </MaterialListItem>
-            );
-          })}
-      </ul>
-      {useShowAllButton &&
-        !expanded &&
-        materials.length > initialMaximumDisplay && (
-          <button
-            className="material-grid__show-more btn-primary btn-outline btn-medium"
-            data-show-more
-            type="button"
-            onClick={() => handleShowAllMaterials()}
-          >
-            {t("buttonText")}
-          </button>
-        )}
-    </div>
+    <UIMaterialGrid
+      title={title ?? null}
+      description={description ?? null}
+      items={materials
+        .slice(0, expanded ? maxAmount : initialMaximumDisplay)
+        .map(({ wid, materialType }) => ({
+          key: wid,
+          content: (
+            <RecommendedMaterial
+              partOfGrid
+              wid={wid}
+              materialType={materialType}
+            />
+          )
+        }))}
+      firstNewItemIndex={initialMaximumDisplay}
+      showAll={
+        expanded
+          ? { kind: "expanded" }
+          : canShowMore
+            ? {
+                kind: "button",
+                label: t("buttonText"),
+                onClick: handleShowAllMaterials
+              }
+            : { kind: "hidden" }
+      }
+    />
   );
 };
 export default MaterialGrid;

@@ -1,82 +1,84 @@
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
-  getAvailability,
-  filterManifestationsByType
-} from "../../apps/material/helper";
-import { convertPostIdToFaustId, getAllFaustIds } from "./helpers/general";
-import { Manifestation } from "./types/entities";
-import { useConfig } from "./config";
+  type WorkRecord,
+  recordsAvailabilityQuery,
+  useServiceLayerConfig
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { getFaustIds } from "./helpers/record";
+import { useExcludedBranches } from "./helpers/excluded-branches";
+import { getMaterialTypeOfRecords } from "../../components/material/helper";
 
 const UseReservableManifestations = ({
-  manifestations,
+  records,
   type
 }: {
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   type?: string;
 }) => {
-  const config = useConfig();
-  const faustIds = getAllFaustIds(manifestations);
+  const queryClient = useQueryClient();
+  const config = useServiceLayerConfig();
+  const excludedBranches = useExcludedBranches("availability");
+  const faustIds = getFaustIds(records);
 
   const [reservableManifestations, setReservableManifestations] = useState<
-    Manifestation[] | null
+    WorkRecord[] | null
   >(null);
   const [unReservableManifestations, setUnReservableManifestations] = useState<
-    Manifestation[] | null
+    WorkRecord[] | null
   >(null);
 
   useEffect(() => {
     if (
-      !manifestations.length ||
+      !records.length ||
       reservableManifestations ||
       unReservableManifestations
     ) {
       return;
     }
 
-    const fetchAvailability = async (m: Manifestation[]) => {
+    const fetchAvailability = async (m: readonly WorkRecord[]) => {
       // Fetch availability data.
-      const data = await getAvailability({ faustIds, config });
+      const { records: data } = await queryClient.fetchQuery(
+        recordsAvailabilityQuery(config, faustIds, excludedBranches)
+      );
 
       // If we for some reason do not get any data, we return empty arrays.
       if (!data) {
         return { reservable: [], unReservable: [] };
       }
 
-      // If type is set, filter the manifestations by the type.
+      // If type is set, filter the records by the type.
       // Otherwise leave as is.
-      const filterableManifestations = type
-        ? filterManifestationsByType(type, m)
+      const filterableRecords = type
+        ? m.filter((record) => getMaterialTypeOfRecords([record]) === type)
         : m;
-      // Get manifestations that are reservable.
-      const reservable = filterableManifestations.filter((manifestation) =>
-        data.some(
-          (item) =>
-            item.reservable &&
-            item.recordId === convertPostIdToFaustId(manifestation.pid)
-        )
+      // Get records that are reservable.
+      const reservable = filterableRecords.filter((record) =>
+        data.some((item) => item.reservable && item.recordId === record.faustId)
       );
-      // Get manifestations that are unReservable.
-      const unReservable = filterableManifestations.filter((manifestation) =>
+      // Get records that are unReservable.
+      const unReservable = filterableRecords.filter((record) =>
         data.some(
-          (item) =>
-            !item.reservable &&
-            item.recordId === convertPostIdToFaustId(manifestation.pid)
+          (item) => !item.reservable && item.recordId === record.faustId
         )
       );
       return { reservable, unReservable };
     };
 
-    fetchAvailability(manifestations).then(({ reservable, unReservable }) => {
+    fetchAvailability(records).then(({ reservable, unReservable }) => {
       setReservableManifestations(reservable);
       setUnReservableManifestations(unReservable);
     });
   }, [
-    manifestations,
+    records,
     faustIds,
     type,
     reservableManifestations,
     unReservableManifestations,
-    config
+    queryClient,
+    config,
+    excludedBranches
   ]);
 
   return {

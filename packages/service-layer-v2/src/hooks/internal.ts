@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-query"
 
 import { useServiceLayerConfig } from "../context/ServiceLayerContext"
+import { digitalProviderOf } from "../internal/digitalProvider"
 import type { ServiceLayerConfig } from "../types"
 
 export type DigitalQueryOptions<TData, TKey extends QueryKey> = Omit<
@@ -22,6 +23,11 @@ export type DigitalQueryOptions<TData, TKey extends QueryKey> = Omit<
 // a Unilogin user — see canUseDigitalLoans on ServiceLayerConfig).
 export const canUseDigitalLoans = (config: ServiceLayerConfig): boolean =>
   config.canUseDigitalLoans ?? config.isPatronAuthenticated ?? true
+
+// Publizon answers what a material's loan decision is for a library token,
+// so a visitor gets one too; Biblio's can-loan is patron-scoped.
+export const isDecisionPatronScoped = (config: ServiceLayerConfig): boolean =>
+  digitalProviderOf(config) === "biblio"
 
 // Shared mechanics of every digital query hook. Patron-scoped queries never
 // fire without a borrowing session, whatever the consumer's `enabled` says,
@@ -37,33 +43,35 @@ export const useDigitalQuery = <TData, TKey extends QueryKey>({
 }: {
   query: (config: ServiceLayerConfig) => UseQueryOptions<TData, Error, TData, TKey>
   options?: DigitalQueryOptions<TData, TKey>
-  patronScoped?: boolean
+  // A function when it depends on the library's provider.
+  patronScoped?: boolean | ((config: ServiceLayerConfig) => boolean)
   requires?: boolean
 }): UseQueryResult<TData, Error> => {
   const config = useServiceLayerConfig()
   const { enabled = true, ...restOptions } = options ?? {}
+  const isPatronScoped = typeof patronScoped === "function" ? patronScoped(config) : patronScoped
   return useQuery({
     ...query(config),
     ...restOptions,
-    enabled: (!patronScoped || canUseDigitalLoans(config)) && enabled && requires,
+    enabled: (!isPatronScoped || canUseDigitalLoans(config)) && enabled && requires,
   })
 }
 
-export type DigitalMutationOptions<TResult> = Omit<
-  UseMutationOptions<TResult, Error, string>,
+export type DigitalMutationOptions<TResult, TVariables = string> = Omit<
+  UseMutationOptions<TResult, Error, TVariables>,
   "mutationFn"
 >
 
-// The shared shape of every digital mutation hook: the adapter operations all
-// take the config plus a single id, so the hooks only differ in which
-// operation they bind.
-export const useDigitalMutation = <TResult>(
-  mutate: (config: ServiceLayerConfig, id: string) => Promise<TResult>,
-  options?: DigitalMutationOptions<TResult>
-): UseMutationResult<TResult, Error, string> => {
+// The shared shape of every digital mutation hook: the operations take the
+// config plus their variables - a single id for most - so the hooks only
+// differ in which operation they bind.
+export const useDigitalMutation = <TResult, TVariables = string>(
+  mutate: (config: ServiceLayerConfig, variables: TVariables) => Promise<TResult>,
+  options?: DigitalMutationOptions<TResult, TVariables>
+): UseMutationResult<TResult, Error, TVariables> => {
   const config = useServiceLayerConfig()
   return useMutation({
-    mutationFn: id => mutate(config, id),
+    mutationFn: variables => mutate(config, variables),
     ...options,
   })
 }

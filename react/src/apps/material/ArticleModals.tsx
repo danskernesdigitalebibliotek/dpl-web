@@ -1,16 +1,17 @@
 import React from "react";
+import {
+  type Patron,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import DigitalModal from "../../components/material/digital-modal/DigitalModal";
 import RetrieverModal from "../../components/material/retriever/RetrieverModal";
-import { hasCorrectAccess } from "../../components/material/material-buttons/helper";
-import { PatronV5 } from "../../core/fbs/model";
-import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
-import { Manifestation } from "../../core/utils/types/entities";
+import { isAnonymous } from "../../core/utils/helpers/user";
 import { WorkId } from "../../core/utils/types/ids";
-import { getRetrieverIds } from "./helper";
+import { hasAccess } from "../../core/utils/helpers/record";
 
 export interface ArticleModalsProps {
-  patron: PatronV5 | undefined;
-  manifestation: Manifestation;
+  patron: Patron | undefined;
+  record: WorkRecord;
   workId: WorkId;
 }
 
@@ -18,30 +19,27 @@ export interface ArticleModalsProps {
 // offers one needs a modal of its own to open.
 const ArticleModals: React.FC<ArticleModalsProps> = ({
   patron,
-  manifestation,
+  record,
   workId
 }) => {
-  const isUserBlocked = !!(patron && isBlocked(patron));
+  const isUserBlocked = !!patron?.isBlocked;
 
   if (isAnonymous() || isUserBlocked) {
     return null;
   }
 
-  const [retrieverId] = getRetrieverIds([manifestation]);
-  const hasDigitalArticleAccess = hasCorrectAccess("DigitalArticleService", [
-    manifestation
-  ]);
+  const [retrieverId] = record.access.flatMap((access) =>
+    access.type === "retriever" ? [access.id] : []
+  );
+  const hasDigitalArticleAccess = hasAccess("digitalArticle", [record]);
 
   return (
     <>
       {retrieverId && (
-        <RetrieverModal
-          manifestation={manifestation}
-          retrieverId={retrieverId}
-        />
+        <RetrieverModal record={record} retrieverId={retrieverId} />
       )}
       {hasDigitalArticleAccess && (
-        <DigitalModal pid={manifestation.pid} workId={workId} />
+        <DigitalModal pid={record.pid} workId={workId} />
       )}
     </>
   );

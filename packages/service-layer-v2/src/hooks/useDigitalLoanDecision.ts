@@ -7,13 +7,13 @@ import {
   type digitalLoanDecisionQueryKey,
 } from "../queries/digital-loan-decision"
 import type { LoanDecision } from "../types"
-import { type DigitalQueryOptions, useDigitalQuery } from "./internal"
+import { type DigitalQueryOptions, isDecisionPatronScoped, useDigitalQuery } from "./internal"
 
 /**
- * Whether the user can borrow a material through the Biblio adapter.
+ * Whether the user can borrow a material from the library's provider.
  *
- * Patron-scoped: the adapter answers 403 to a library token, so the hook
- * refuses to ask without a patron.
+ * Patron-scoped on Biblio: the adapter answers 403 to a library token, so the
+ * hook refuses to ask without a patron. Publizon answers a visitor too.
  */
 export const useDigitalLoanDecision = (
   materialId: string | null,
@@ -22,5 +22,6 @@ export const useDigitalLoanDecision = (
   useDigitalQuery({
     query: config => digitalLoanDecisionQuery(config, materialId),
     options,
+    patronScoped: isDecisionPatronScoped,
     requires: Boolean(materialId),
   })

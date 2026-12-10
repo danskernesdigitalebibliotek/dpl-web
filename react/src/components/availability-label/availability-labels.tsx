@@ -1,87 +1,70 @@
 import React from "react";
 import {
-  getAllFaustIds,
-  getMaterialType,
-  getMaterialTypes
-} from "../../core/utils/helpers/general";
-import {
-  constructMaterialUrl,
-  setQueryParametersInUrl
-} from "../../core/utils/helpers/url";
-import { WorkId } from "../../core/utils/types/ids";
+  type Work,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { constructMaterialUrl } from "../../core/utils/helpers/url";
 import { useUrls } from "../../core/utils/url";
 import { AvailabilityLabel } from "./availability-label";
-import { Manifestation } from "../../core/utils/types/entities";
-import { divideManifestationsByMaterialType } from "../../apps/material/helper";
-import { getPublizonManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
+import { UIAvailabilityLabels } from "./UIAvailabilityLabels";
+import {
+  getFaustIds,
+  getPublizonRecord
+} from "../../core/utils/helpers/record";
+import { getMaterialTypeOfRecords } from "../material/helper";
+import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 
 export interface AvailabilityLabelsProps {
-  manifestations: Manifestation[];
-  workId: WorkId;
-  selectedManifestations?: Manifestation[];
-  setSelectedManifestations?: (manifestations: Manifestation[]) => void;
-  cursorPointer?: boolean;
+  work: Work;
+  selectedRecords: readonly WorkRecord[];
+  onSelectRecords: (records: readonly WorkRecord[]) => void;
 }
+
 export const AvailabilityLabels: React.FC<AvailabilityLabelsProps> = ({
-  manifestations,
-  workId,
-  selectedManifestations,
-  setSelectedManifestations,
-  cursorPointer = false
+  work,
+  selectedRecords,
+  onSelectRecords
 }) => {
   const u = useUrls();
   const materialUrl = u("materialUrl");
-  const allMaterialTypes = getMaterialTypes(manifestations);
-  const manifestationsByMaterialType =
-    divideManifestationsByMaterialType(manifestations);
+  const recordsByMaterialType = [...work.recordsByMaterialType];
+  const selectedMaterialType = getMaterialTypeOfRecords(selectedRecords);
 
-  // Map over the distinct material types and assign manifestations of that type to each label
-  return (
-    <>
-      {allMaterialTypes.map((materialType) => {
-        const isTheOnlyLabel = allMaterialTypes.length === 1;
-        const manifestationsOfMaterialType =
-          manifestationsByMaterialType[materialType];
-        const faustIds = getAllFaustIds(manifestationsOfMaterialType).sort();
-        // The provider's answer about the lent edition, whether or not our
-        // reader or player can open its type.
-        const identifier =
-          getPublizonManifestation(manifestationsOfMaterialType)?.identifier ??
-          null;
-        const url = constructMaterialUrl(materialUrl, workId, materialType);
-        const accessTypesCodes = manifestationsOfMaterialType
-          .map((manifest) =>
-            manifest.accessTypes.map((accessType) => accessType.code)
-          )
-          .flat();
+  // Map over the distinct material types and assign records of that type to each label
+  const labels = recordsByMaterialType.map(
+    ([materialType, recordsOfMaterialType]) => {
+      const faustIds = getFaustIds(recordsOfMaterialType).sort();
+      // The provider's answer about the lent edition, whether or not our
+      // reader or player can open its type.
+      const identifier =
+        getPublizonRecord(recordsOfMaterialType)?.identifier ?? null;
 
-        return (
+      return {
+        key: faustIds.join("-"),
+        label: (
           <AvailabilityLabel
-            key={faustIds.join("-")}
-            url={url}
-            cursorPointer={cursorPointer}
+            url={constructMaterialUrl(materialUrl, work.id, materialType)}
+            cursorPointer
             faustIds={faustIds}
             manifestText={materialType}
-            accessTypes={accessTypesCodes}
-            selected={
-              selectedManifestations &&
-              materialType === getMaterialType(selectedManifestations)
+            // The codes are FBI's AccessTypeCode values, kept as strings in v2.
+            accessTypes={
+              recordsOfMaterialType.flatMap(
+                ({ accessTypes }) => accessTypes
+              ) as AccessTypeCodeEnum[]
             }
-            handleSelectManifestation={
-              setSelectedManifestations
-                ? () => {
-                    setSelectedManifestations(manifestationsOfMaterialType);
-                    setQueryParametersInUrl({
-                      type: materialType
-                    });
-                  }
-                : undefined
+            selected={materialType === selectedMaterialType}
+            // The material page keeps the selected type in the url.
+            handleSelectManifestation={() =>
+              onSelectRecords(recordsOfMaterialType)
             }
             identifier={identifier}
-            isVisualOnly={isTheOnlyLabel}
+            isVisualOnly={recordsByMaterialType.length === 1}
           />
-        );
-      })}
-    </>
+        )
+      };
+    }
   );
+
+  return <UIAvailabilityLabels labels={labels} />;
 };

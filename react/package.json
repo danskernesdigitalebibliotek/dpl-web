@@ -126,6 +126,7 @@
   "dependencies": {
     "@danskernesdigitalebibliotek/dpl-design-system": "workspace:*",
     "@danskernesdigitalebibliotek/dpl-service-layer": "workspace:*",
+    "@danskernesdigitalebibliotek/dpl-service-layer-v2": "workspace:*",
     "@danskernesdigitalebibliotek/dpl-wedobooks": "workspace:*",
     "@fullcalendar/react": "^7.1.5",
     "@hammzj/cypress-page-object": "^2.3.0",

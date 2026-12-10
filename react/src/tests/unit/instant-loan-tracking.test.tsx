@@ -4,8 +4,10 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import InstantLoan from "../../components/instant-loan/InstantLoan";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
-import { Manifestation } from "../../core/utils/types/entities";
-import { HoldingsLogisticsV1 } from "../../core/fbs/model";
+import {
+  type BranchHoldings,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 vi.mock("../../core/statistics/useStatistics", () => ({
   useEventStatistics: vi.fn()
@@ -21,14 +23,14 @@ vi.mock("../../components/instant-loan/InstantLoanBranch", () => ({
 
 const pid = "870970-basis:12345678";
 
-const manifestation = {
+const record = {
   pid,
-  materialTypes: [{ materialTypeSpecific: { display: "bog" } }]
-} as unknown as Manifestation;
+  materialType: "bog"
+} as unknown as WorkRecord;
 
 const branchHoldings = [
-  { branch: { branchId: "1" }, materials: [] }
-] as unknown as HoldingsLogisticsV1[];
+  { branchId: "1", materials: [] }
+] as unknown as BranchHoldings[];
 
 describe("InstantLoan tracking", () => {
   afterEach(() => {
@@ -41,10 +43,7 @@ describe("InstantLoan tracking", () => {
     vi.mocked(useEventStatistics).mockReturnValue({ track });
 
     render(
-      <InstantLoan
-        manifestation={manifestation}
-        instantLoanBranchHoldings={branchHoldings}
-      />
+      <InstantLoan record={record} instantLoanBranchHoldings={branchHoldings} />
     );
 
     expect(track).not.toHaveBeenCalled();

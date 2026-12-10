@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from "react";
-import { Cover } from "../../components/cover/cover";
+import { CoverDeprecated } from "../../components/cover/cover-deprecated";
 import {
   creatorsToString,
   flattenCreators
@@ -81,7 +81,7 @@ const MaterialSearchPreview: FC<MaterialSearchPreviewProps> = ({
   return (
     <div className="material-search__preview">
       <div className="material-search__preview-material">
-        <Cover
+        <CoverDeprecated
           ids={[materialForDisplay.pid]}
           size="large"
           displaySize="small"

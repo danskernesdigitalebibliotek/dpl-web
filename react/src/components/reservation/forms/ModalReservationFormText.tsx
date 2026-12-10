@@ -1,6 +1,6 @@
 import { isEqual } from "lodash";
 import React, { memo, useState } from "react";
-import { PatronV5 } from "../../../core/fbs/model";
+import { useUpdatePatron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { stringifyValue } from "../../../core/utils/helpers/general";
 import Modal, { useModalButtonHandler } from "../../../core/utils/modal";
 import { useText, UseTextFunction } from "../../../core/utils/text";
@@ -11,7 +11,6 @@ import {
   saveText
 } from "./helper";
 import ReservationForm from "./ReservationForm";
-import useSavePatron from "../../../core/utils/useSavePatron";
 import TextInput from "../../forms/input/TextInput";
 
 export interface ModalReservationFormTextProps {
@@ -25,7 +24,6 @@ export interface ModalReservationFormTextProps {
     description: string;
     label: string;
   };
-  patron: PatronV5;
 }
 
 const modalProps = (
@@ -45,25 +43,19 @@ const ModalReservationFormText = ({
   type,
   defaultText,
   header,
-  inputField,
-  patron
+  inputField
 }: ModalReservationFormTextProps) => {
   const { close } = useModalButtonHandler();
   const t = useText();
   const [text, setText] = useState<string>(stringifyValue(defaultText));
-  const { savePatron } = useSavePatron({
-    patron,
-    fetchHandlers: {
-      savePatron: {
-        onSuccess: () => {
-          close(modalReservationFormId(type));
-        },
-        // If an error occurred make sure to reset the text to the old value.
-        onError: () => {
-          setText(stringifyValue(defaultText));
-          close(modalReservationFormId(type));
-        }
-      }
+  const { mutate: updatePatron } = useUpdatePatron({
+    onSuccess: () => {
+      close(modalReservationFormId(type));
+    },
+    // If an error occurred make sure to reset the text to the old value.
+    onError: () => {
+      setText(stringifyValue(defaultText));
+      close(modalReservationFormId(type));
     }
   });
   const onChange = (input: string) => {
@@ -74,8 +66,7 @@ const ModalReservationFormText = ({
       type,
       changedText: text,
       savedText: defaultText,
-      patron,
-      savePatron
+      updatePatron
     });
   };
   const { modalId, screenReaderModalDescriptionText, closeModalAriaLabelText } =

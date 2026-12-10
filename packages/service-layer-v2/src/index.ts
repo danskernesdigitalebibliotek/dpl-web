@@ -2,6 +2,13 @@
 export type {
   ApiId,
   Patron,
+  PatronChanges,
+  RecordsAvailability,
+  RecordAvailabilityStatus,
+  Holdings,
+  RecordHoldings,
+  BranchHoldings,
+  HoldingsMaterial,
   MaterialAvailability,
   RecordAvailability,
   ServiceLayerConfig,
@@ -23,16 +30,35 @@ export { RESERVATION_FAILURE_REASONS, RENEWAL_FAILURE_REASONS } from "./types"
 
 // Entities — domain classes.
 export { Work } from "./entities/work"
-export type { WorkId } from "./entities/work"
+export type { Adaptation, Catalogue, CodeAndName, WorkId, WorkSeries } from "./entities/work"
+export type { LibrarianReview, Review, ReviewLink, ReviewRating } from "./entities/review"
+export type { RetrieverArticle, RetrieverError } from "./entities/retriever-article"
+export type {
+  CopyRequestStatus,
+  PlaceCopyResult,
+  SubmitOrderResult,
+  SubmitOrderStatus,
+} from "./entities/order-result"
+export type { Cover, Covers } from "./entities/cover"
+export type { PlaceCopyInput, SubmitOrderInput } from "./orders"
 export { WorkRecord } from "./entities/work-record"
-export type { Pid } from "./entities/work-record"
+export type {
+  ContentsEntry,
+  ContentsSection,
+  Language,
+  Pid,
+  RecordAccess,
+} from "./entities/work-record"
 
 // React provider — wraps an app subtree and supplies config to the hooks.
 export { ServiceLayerProvider, useServiceLayerConfig } from "./context/ServiceLayerContext"
 
 // React hooks — fetch + lifecycle. Require ServiceLayerProvider above in the tree.
 export { usePatron } from "./hooks/usePatron"
+export { useUpdatePatron } from "./hooks/useUpdatePatron"
 export { useMaterialAvailability } from "./hooks/useMaterialAvailability"
+export { useRecordsAvailability } from "./hooks/useRecordsAvailability"
+export { useHoldings } from "./hooks/useHoldings"
 export { useReservations } from "./hooks/useReservations"
 export { useCreateReservation } from "./hooks/useCreateReservation"
 export { useDeleteReservation } from "./hooks/useDeleteReservation"
@@ -40,33 +66,60 @@ export { useLoans } from "./hooks/useLoans"
 export { useFees } from "./hooks/useFees"
 export { useRenewLoans } from "./hooks/useRenewLoans"
 export { useWork } from "./hooks/useWork"
+export { useReviews } from "./hooks/useReviews"
+export { useRetrieverArticle } from "./hooks/useRetrieverArticle"
+export { useSubmitOrder } from "./hooks/useSubmitOrder"
+export { usePlaceCopy } from "./hooks/usePlaceCopy"
+export { useRecommendedWorkIds } from "./hooks/useRecommendedWorkIds"
+export { useSearchWorkIds } from "./hooks/useSearchWorkIds"
+export { useCovers } from "./hooks/useCovers"
+export { useIsResident } from "./hooks/useIsResident"
+export { useIsFavourite } from "./hooks/useIsFavourite"
+export { useAddFavourite } from "./hooks/useAddFavourite"
+export { useRemoveFavourite } from "./hooks/useRemoveFavourite"
+export { useProxiedUrl } from "./hooks/useProxiedUrl"
 
 // queryOptions factories — for prefetchQuery / setQueryData in non-hook contexts.
 export { patronQuery } from "./queries/patron"
-export { materialAvailabilityQuery } from "./queries/availability"
+export { materialAvailabilityQuery, recordsAvailabilityQuery } from "./queries/availability"
+export { holdingsQuery } from "./queries/holdings"
 export { reservationsQuery } from "./queries/reservations"
 export { loansQuery } from "./queries/loans"
 export { feesQuery } from "./queries/fees"
 export { workQuery } from "./queries/work"
+export { reviewsQuery, retrieverArticleQuery } from "./queries/reviews"
+export { recommendedWorkIdsQuery, searchWorkIdsQuery } from "./queries/related-works"
+export { coversQuery } from "./queries/covers"
+export { isResidentQuery } from "./queries/residency"
+export { isFavouriteQuery } from "./queries/favourites"
+export { proxiedUrlQuery } from "./queries/proxied-url"
 
 // Query keys — for cache mutations (tests, stories, setQueryData).
 export { patronQueryKey } from "./queries/patron"
-export { materialAvailabilityQueryKey } from "./queries/availability"
+export { materialAvailabilityQueryKey, recordsAvailabilityQueryKey } from "./queries/availability"
+export { holdingsQueryKey } from "./queries/holdings"
 export { reservationsQueryKey } from "./queries/reservations"
 export { loansQueryKey } from "./queries/loans"
 export { feesQueryKey } from "./queries/fees"
 export { workQueryKey } from "./queries/work"
+export { reviewsQueryKey, retrieverArticleQueryKey } from "./queries/reviews"
+export { recommendedWorkIdsQueryKey, searchWorkIdsQueryKey } from "./queries/related-works"
+export { coversQueryKey } from "./queries/covers"
+export { isResidentQueryKey } from "./queries/residency"
+export { isFavouriteQueryKey } from "./queries/favourites"
+export { proxiedUrlQueryKey } from "./queries/proxied-url"
 
 // Imperative fetchers — for non-react-query contexts (e.g. baking patron name into session).
-export { getPatron } from "./patron"
-export { getMaterialAvailability } from "./availability"
+export { getPatron, updatePatron } from "./patron"
+export { getMaterialAvailability, getRecordsAvailability } from "./availability"
+export { getHoldings } from "./holdings"
 export { createReservation } from "./reservation"
 export { getReservations, deleteReservation } from "./reservations"
 export { getLoans, renewLoans } from "./loans"
 export { getFees } from "./fees"
 
-// Biblio adapter — the digital-materials provider behind the CMS feature flag.
-// Only what the apps consume is exported: hooks, the predicates reading their
+// Digital lending — Biblio and Publizon, routed by the library's provider (see
+// ServiceLayerConfig.getDigitalProvider). Only what the apps consume is exported: hooks, the predicates reading their
 // answers, the query keys they invalidate, and the reader's query. The raw
 // functions stay internal until something server-side needs them.
 export {
@@ -101,6 +154,12 @@ export { useDigitalSample } from "./hooks/useDigitalSample"
 export { useDigitalSupportId } from "./hooks/useDigitalSupportId"
 export type { QuotaUsage } from "./digital-quotas"
 export type {
+  DigitalProvider,
+  DigitalRequestFailed,
+  DigitalRequestResult,
+  DigitalSampleFile,
+  DigitalSampleInPlayer,
+  ReservationContact,
   DigitalMaterial,
   MaterialType,
   LoanProvider,
@@ -110,6 +169,8 @@ export type {
   LoanDecisionStatus,
   LoanRequestResult,
   DigitalLoanQuota,
+  DigitalLoanQuotaCombined,
+  DigitalLoanQuotaSplit,
   DigitalReservationLimits,
   DigitalSample,
   DigitalSampleFormat,

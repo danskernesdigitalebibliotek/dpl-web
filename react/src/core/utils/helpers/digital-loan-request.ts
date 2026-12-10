@@ -1,9 +1,9 @@
-import {
+import type {
   DigitalLoan,
-  LoanRequestResult
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
-import { ReservationInput } from "../../publizon/model";
-import { Patron } from "../types/entities";
+  LoanRequestResult,
+  Patron,
+  ReservationContact
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { PublizonIdentifier } from "../types/ids";
 import { ReaderPlayerState } from "../types/reader-player-state";
 import { formatDanishPhoneNumber } from "./general";
@@ -51,17 +51,17 @@ export const resolveLoanReservationRequest = ({
 };
 
 /** The adapter answers 200 even when it refuses, e.g. on a spent quota. */
-export const loanWasCreated = (
-  result: LoanRequestResult
-): result is LoanRequestResult & { loan: DigitalLoan } => Boolean(result.loan);
+export const loanWasCreated = <T extends Pick<LoanRequestResult, "loan">>(
+  result: T
+): result is T & { loan: DigitalLoan } => Boolean(result.loan);
 
 /**
- * Who Publizon notifies about the reservation. The adapter needs none of this -
- * it derives the user from the token.
+ * Who Publizon notifies about the reservation. Biblio needs none of this - it
+ * derives the user from the token.
  */
 export const publizonReservationContact = (
-  patron: Patron
-): ReservationInput => {
+  patron: Pick<Patron, "emailAddress" | "phoneNumber">
+): ReservationContact => {
   const { emailAddress, phoneNumber } = patron;
   return {
     ...(emailAddress && { email: emailAddress }),

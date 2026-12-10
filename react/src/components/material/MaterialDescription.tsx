@@ -1,10 +1,11 @@
 import React from "react";
+import type { Work } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import {
   getUniqueMovies,
-  getDbcVerifiedSubjectsFirst,
+  getVerifiedSubjectsFirst,
   getLocalAgencySubjects,
-  materialContainsDanish
-} from "../../apps/material/helper";
+  workContainsDanish
+} from "../../apps/material/description";
 import {
   constructDK5SearchUrl,
   constructGenreAndFormSearchUrl,
@@ -15,20 +16,13 @@ import {
 import { constructAdvancedSearchSubjectUrl } from "../../core/advanced-search/url";
 import { useConfig } from "../../core/utils/config";
 import { useText } from "../../core/utils/text";
-import { Work } from "../../core/utils/types/entities";
-import { Pid, WorkId } from "../../core/utils/types/ids";
 import { useUrls } from "../../core/utils/url";
-import HorizontalTermLine from "../horizontal-term-line/HorizontalTermLine";
-import {
-  materialIsFiction,
-  materialFictionNonfictionIsNotSpecified
-} from "../../core/utils/helpers/general";
 import SeriesList from "../card-item-list/card-list-item/series-list";
 import MaterialContents from "./MaterialContents/MaterialContents";
 import ButtonShare from "../button-share/button-share";
+import { UIMaterialDescription } from "./UIMaterialDescription";
 
 export interface MaterialDescriptionProps {
-  pid: Pid;
   work: Work;
 }
 
@@ -40,15 +34,7 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work }) => {
   const advancedSearchUrl = u("advancedSearchUrl");
   const materialUrl = u("materialUrl");
   const seriesUrl = u("seriesUrl");
-  const {
-    fictionNonfiction,
-    series,
-    subjects,
-    relations,
-    dk5MainEntry,
-    genreAndForm,
-    manifestations
-  } = work;
+  const { fictionNonfiction, series, dk5, genreAndForm } = work;
 
   const { enabled: showShareButtons } = config<{ enabled: boolean }>(
     "shareConfig",
@@ -61,11 +47,10 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work }) => {
     transformer: "stringToArray"
   });
 
-  const isFiction = materialIsFiction(work);
+  const { isFiction } = work;
 
   // Show DK5 for all non-fiction works OR fiction works in non-Danish languages
-  const shouldShowDk5 =
-    !isFiction || (isFiction && !materialContainsDanish(work));
+  const shouldShowDk5 = !isFiction || (isFiction && !workContainsDanish(work));
 
   const seriesMembersList =
     (series &&
@@ -73,21 +58,18 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work }) => {
         // TODO: Since the series has changed it structure and can have multiple members
         // we need to double check if we can only look at the first member entry.
         return {
-          url: constructMaterialUrl(materialUrl, member.work.workId as WorkId),
-          term: member.work.titles.main[0]
+          url: constructMaterialUrl(materialUrl, member.workId),
+          term: member.title
         };
       })) ??
     [];
 
-  const dbcSubjects = getDbcVerifiedSubjectsFirst(subjects).map((item) => ({
+  const dbcSubjects = getVerifiedSubjectsFirst(work).map((item) => ({
     url: constructSubjectSearchUrl(searchUrl, item),
     term: item
   }));
 
-  const localSubjects = getLocalAgencySubjects(
-    manifestations.all,
-    localSubjectsAgencyIds
-  )
+  const localSubjects = getLocalAgencySubjects(work, localSubjectsAgencyIds)
     .filter((item) => !dbcSubjects.some((dbc) => dbc.term === item))
     .map((item) => ({
       url: constructAdvancedSearchSubjectUrl(advancedSearchUrl, item),
@@ -101,91 +83,74 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work }) => {
     term: item
   }));
 
-  const filmAdaptationsList = getUniqueMovies(relations).map((item) => {
+  const filmAdaptationsList = getUniqueMovies(work).map((item) => {
     return {
-      url: constructMaterialUrl(materialUrl, item.ownerWork.workId as WorkId),
-      term: item.ownerWork.titles.main[0]
+      url: constructMaterialUrl(materialUrl, item.workId),
+      term: item.title
     };
   });
 
   const fictionNonfictionList =
-    fictionNonfiction && !materialFictionNonfictionIsNotSpecified(work)
+    fictionNonfiction && fictionNonfiction.code !== "NOT_SPECIFIED"
       ? [
           {
-            url: constructSearchUrl(searchUrl, fictionNonfiction.display),
-            term: fictionNonfiction.display
+            url: constructSearchUrl(searchUrl, fictionNonfiction.name),
+            term: fictionNonfiction.name
           }
         ]
       : [];
 
-  const bestRepresentationContents =
-    work.manifestations.bestRepresentation?.contents;
-
   return (
-    <section className="material-description" data-cy="material-description">
-      <>
-        {!!work.abstract?.length && (
-          <>
-            <h2 className="material-description__heading">
-              {t("descriptionHeadlineText")}
-            </h2>
-            {work.abstract.map((line, index) => (
-              <p key={index} className="material-description__content">
-                {line}
-              </p>
-            ))}
-          </>
-        )}
-        {bestRepresentationContents && (
-          <MaterialContents contents={bestRepresentationContents} />
-        )}
-        <div className="material-description__links">
-          {shouldShowDk5 && dk5MainEntry && (
-            <HorizontalTermLine
-              title={t("subjectNumberText")}
-              linkList={[
+    <UIMaterialDescription
+      headline={t("descriptionHeadlineText")}
+      abstract={work.abstract}
+      contents={
+        <MaterialContents contents={work.bestRepresentation.contents} />
+      }
+      dk5={{
+        title: t("subjectNumberText"),
+        linkList:
+          shouldShowDk5 && dk5
+            ? [
                 {
-                  url: constructDK5SearchUrl(searchUrl, dk5MainEntry.code),
-                  term: dk5MainEntry.display
+                  url: constructDK5SearchUrl(searchUrl, dk5.code),
+                  term: dk5.name
                 }
-              ]}
-            />
-          )}
-          <SeriesList
-            series={series}
-            searchUrl={searchUrl}
-            seriesUrl={seriesUrl}
-            t={t}
-            dataCy="material-description-series"
-          />
-          <HorizontalTermLine
-            title={t("inSameSeriesText")}
-            linkList={seriesMembersList}
-            dataCy="material-description-series-members"
-          />
-          <HorizontalTermLine
-            title={t("genreAndFormText")}
-            linkList={genreAndFormList}
-          />
-          <HorizontalTermLine
-            title={t("identifierText")}
-            linkList={subjectsList}
-            dataCy="material-description-identifier"
-          />
-          <HorizontalTermLine
-            title={t("fictionNonfictionText")}
-            linkList={fictionNonfictionList}
-            dataCy="material-description-fiction-nonfiction"
-          />
-          <HorizontalTermLine
-            title={t("filmAdaptationsText")}
-            linkList={filmAdaptationsList}
-            dataCy="material-description-film-adaptations"
-          />
-        </div>
-        {showShareButtons && <ButtonShare className="mt-64" />}
-      </>
-    </section>
+              ]
+            : []
+      }}
+      series={
+        <SeriesList
+          series={series.map(({ id, title, numberInSeries }) => ({
+            seriesId: id,
+            title,
+            numberInSeries
+          }))}
+          searchUrl={searchUrl}
+          seriesUrl={seriesUrl}
+          t={t}
+          dataCy="material-description-series"
+        />
+      }
+      seriesMembers={{
+        title: t("inSameSeriesText"),
+        linkList: seriesMembersList
+      }}
+      genreAndForm={{
+        title: t("genreAndFormText"),
+        linkList: genreAndFormList
+      }}
+      subjects={{ title: t("identifierText"), linkList: subjectsList }}
+      fictionNonfiction={{
+        title: t("fictionNonfictionText"),
+        linkList: fictionNonfictionList
+      }}
+      filmAdaptations={{
+        title: t("filmAdaptationsText"),
+        linkList: filmAdaptationsList
+      }}
+      shareButton={showShareButtons && <ButtonShare className="mt-64" />}
+    />
   );
 };
 

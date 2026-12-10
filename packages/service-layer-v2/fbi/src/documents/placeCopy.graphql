@@ -1,0 +1,8 @@
+# An order for a digital copy of an article.
+mutation placeCopy($input: CopyRequestInput!) {
+  elba {
+    placeCopyRequest(input: $input) {
+      status
+    }
+  }
+}

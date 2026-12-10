@@ -1,12 +1,8 @@
-import {
-  ApiResult,
-  FileExtensionType,
-  LoanListResult
-} from "../../publizon/model";
+import { FileExtensionType, LoanListResult } from "../../publizon/model";
 import { UseTextFunction } from "../text";
 
 export const getPublizonErrorStatusText = (
-  error: ApiResult,
+  code: number,
   t: UseTextFunction
 ): string => {
   const statusMessages: { [key: number]: string } = {
@@ -38,11 +34,8 @@ export const getPublizonErrorStatusText = (
     148: `${t("publizonErrorStatusAnUnexpectedErrorOccurredText")} (#148)`
   };
 
-  // Return the matching error text or a generic unknown error if code is missing
-  return (
-    (error?.code && statusMessages[error.code]) ||
-    t("publizonErrorStatusUnknownErrorText")
-  );
+  // Return the matching error text or a generic unknown error for any other code
+  return statusMessages[code] || t("publizonErrorStatusUnknownErrorText");
 };
 
 // These two functions is basically pure guesses from Gemini. It's not

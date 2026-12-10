@@ -1,5 +1,4 @@
-import { PatronV5 } from "../../../core/fbs/model";
-import useSavePatron from "../../../core/utils/useSavePatron";
+import { type PatronChanges } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 export type ModalReservationFormTextType =
   "email" | "sms" | "pickup" | "interestPeriod";
@@ -7,45 +6,19 @@ export type ModalReservationFormTextType =
 export const modalReservationFormId = (type: ModalReservationFormTextType) =>
   `modal-reservation-form-${type}`;
 
+// Only the changed fields: v2 merges them with the patron FBS has.
 export const constructPatronSaveData = ({
   type,
-  value,
-  patron: {
-    preferredPickupBranch,
-    preferredLanguage,
-    receiveSms,
-    receivePostalMail,
-    receiveEmail,
-    emailAddress,
-    phoneNumber
-  }
+  value
 }: {
   type: string;
   value: string;
-  patron: PatronV5;
-}) => {
-  const defaultData = {
-    preferredPickupBranch,
-    preferredLanguage,
-    receiveSms,
-    receivePostalMail,
-    receiveEmail,
-    emailAddress,
-    phoneNumber
-  };
+}): PatronChanges | null => {
   switch (type) {
     case "email":
-      return {
-        ...defaultData,
-        emailAddress: value,
-        receiveEmail: true
-      };
+      return { emailAddress: value, receiveEmail: true };
     case "sms":
-      return {
-        ...defaultData,
-        phoneNumber: value,
-        receiveSms: true
-      };
+      return { phoneNumber: value, receiveSms: true };
     default:
       return null;
   }
@@ -55,22 +28,19 @@ type SaveText = {
   type: ModalReservationFormTextType;
   changedText: string;
   savedText?: string;
-  patron: PatronV5;
-  savePatron: ReturnType<typeof useSavePatron>["savePatron"];
+  updatePatron: (changes: PatronChanges) => void;
 };
 
 export const saveText = ({
   type,
   changedText,
   savedText,
-  patron,
-  savePatron
+  updatePatron
 }: SaveText) => {
   const textDiffers = changedText !== savedText;
   const updatedPatronData = constructPatronSaveData({
     type,
-    value: changedText,
-    patron
+    value: changedText
   });
 
   // If we cannot construct the updated patron data we do not want to save anything.
@@ -83,7 +53,7 @@ export const saveText = ({
   }
 
   // Update patron data.
-  savePatron(updatedPatronData);
+  updatePatron(updatedPatronData);
 };
 
 export function modalReservationFormSelectTypeIsInterestPeriod(

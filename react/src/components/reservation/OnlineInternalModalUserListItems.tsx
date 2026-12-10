@@ -1,9 +1,9 @@
 import React, { FC } from "react";
 import SubtitlesIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Subtitles.svg";
 import MessageIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Message.svg";
+import { type Patron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useText } from "../../core/utils/text";
 import ReservationFormListItem from "./ReservationFormListItem";
-import { PatronV5 } from "../../core/fbs/model";
 import { useModalButtonHandler } from "../../core/utils/modal";
 import EmailModal from "./forms/EmailModal";
 import {
@@ -18,7 +18,7 @@ import { isConfigValueOne } from "./helper";
 import { RequestStatus } from "../../core/utils/types/request";
 
 export interface OnlineInternalModalUserListItemsProps {
-  patron: PatronV5;
+  patron: Patron;
   reservationStatus: RequestStatus;
 }
 

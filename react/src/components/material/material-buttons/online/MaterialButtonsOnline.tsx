@@ -3,30 +3,31 @@ import { FC } from "react";
 import { statistics } from "../../../../core/statistics/statistics";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
 import { ButtonSize } from "../../../../core/utils/types/button";
-import { Manifestation } from "../../../../core/utils/types/entities";
+import {
+  type WorkRecord,
+  usePatron
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { WorkId } from "../../../../core/utils/types/ids";
 import MaterialButtonOnlineDigitalArticle from "./MaterialButtonOnlineDigitalArticle";
 import MaterialButtonOnlineExternal from "./MaterialButtonOnlineExternal";
 import MaterialButtonOnlineRetrieverArticle from "./MaterialButtonOnlineRetrieverArticle";
 import MaterialButtonsOnlineInternal from "./MaterialButtonsOnlineInternal";
-import { isBlocked } from "../../../../core/utils/helpers/user";
-import { usePatronData } from "../../../../core/utils/helpers/usePatronData";
 import MaterialButtonUserBlocked from "../generic/MaterialButtonUserBlocked";
 import { OnlineButtonType } from "./resolveOnlineButtonType";
 
 export interface MaterialButtonsOnlineProps {
   type: OnlineButtonType;
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   size?: ButtonSize;
   workId: WorkId;
   dataCy?: string;
-  ariaLabelledBy: string;
+  ariaLabelledBy?: string;
   isEditionPicker?: boolean;
 }
 
 const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
   type,
-  manifestations,
+  records,
   size,
   workId,
   dataCy = "material-buttons-online",
@@ -34,10 +35,10 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
   isEditionPicker = false
 }) => {
   const { track } = useEventStatistics();
-  const { data: userData } = usePatronData();
+  const { data: patron } = usePatron();
   // The article modals are only rendered for a patron who is not blocked, so
   // without this the button would be live with nothing behind it.
-  const isUserBlocked = !!(userData?.patron && isBlocked(userData.patron));
+  const isUserBlocked = patron?.isBlocked ?? false;
   const trackOnlineView = () => {
     return track("click", {
       id: statistics.onlineReservation.id,
@@ -52,7 +53,7 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
         <MaterialButtonsOnlineInternal
           openModal
           size={size}
-          loanableManifestation={type.loanableManifestation}
+          loanableManifestation={type.loanableRecord}
           dataCy={`${dataCy}-internal`}
           workId={workId}
           isEditionPicker={isEditionPicker}
@@ -68,7 +69,7 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
           origin={origin}
           size={size}
           trackOnlineView={trackOnlineView}
-          manifestations={manifestations}
+          records={records}
           dataCy={`${dataCy}-external`}
           ariaLabelledBy={ariaLabelledBy}
         />
@@ -82,7 +83,7 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
 
       return (
         <MaterialButtonOnlineDigitalArticle
-          pid={manifestations[0].pid}
+          pid={records[0].pid}
           size={size}
           dataCy={`${dataCy}-digital-article`}
         />
@@ -96,7 +97,7 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
       return (
         <MaterialButtonOnlineRetrieverArticle
           size={size}
-          manifestations={manifestations}
+          records={records}
           trackOnlineView={trackOnlineView}
           dataCy={`${dataCy}-retriever-article`}
         />

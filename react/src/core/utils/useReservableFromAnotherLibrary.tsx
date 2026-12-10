@@ -1,34 +1,34 @@
-import { useConfig } from "./config";
-import { getAllFaustIds } from "./helpers/general";
-import { useGetHoldings } from "../../apps/material/helper";
-import { Manifestation } from "./types/entities";
+import {
+  type WorkRecord,
+  useHoldings
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { getFaustIds } from "./helpers/record";
+import { useExcludedBranches } from "./helpers/excluded-branches";
 import { Pid } from "./types/ids";
 
 const useReservableFromAnotherLibrary = (
-  manifestations: Manifestation[]
+  records: readonly WorkRecord[]
 ): {
   reservablePidsFromAnotherLibrary: Pid[];
   materialIsReservableFromAnotherLibrary: boolean;
 } => {
-  const config = useConfig();
-  const { data: holdingsData } = useGetHoldings({
-    faustIds: getAllFaustIds(manifestations),
-    blacklist: "availability",
-    config
-  });
+  const { data: holdingsData } = useHoldings(
+    getFaustIds(records),
+    useExcludedBranches("availability")
+  );
 
   // If there is no holdings data or if there are holdings that are reservable, we return an empty array.
   // Because we use the array length to determine if we should show the button or not.
-  if (holdingsData?.some(({ reservable }) => reservable === true)) {
+  if (holdingsData?.records.some(({ reservable }) => reservable)) {
     return {
       reservablePidsFromAnotherLibrary: [],
       materialIsReservableFromAnotherLibrary: false
     };
   }
 
-  const reservablePidsFromAnotherLibrary = manifestations
-    .filter(({ catalogueCodes }) =>
-      catalogueCodes?.otherCatalogues.some((code) => code.startsWith("OVE"))
+  const reservablePidsFromAnotherLibrary = records
+    .filter(({ otherCatalogues }) =>
+      otherCatalogues.some((code) => code.startsWith("OVE"))
     )
     .map(({ pid }) => pid);
 

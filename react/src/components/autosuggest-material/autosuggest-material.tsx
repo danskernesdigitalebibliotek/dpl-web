@@ -3,7 +3,7 @@ import React from "react";
 import clsx from "clsx";
 import { useText } from "../../core/utils/text";
 import { Suggestion, Suggestions } from "../../core/utils/types/autosuggest";
-import { Cover } from "../cover/cover";
+import { CoverDeprecated } from "../cover/cover-deprecated";
 import {
   creatorsToString,
   flattenCreators,
@@ -73,7 +73,7 @@ const AutosuggestMaterial: React.FC<AutosuggestMaterialProps> = ({
             data-cy={dataCy}
           >
             <div className="autosuggest__material-card">
-              <Cover
+              <CoverDeprecated
                 animate
                 size="xSmall"
                 ids={coverPids}

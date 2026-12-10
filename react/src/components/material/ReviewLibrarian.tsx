@@ -1,41 +1,20 @@
 import React from "react";
-import {
-  getAuthorNames,
-  getPublicationName,
-  getReviewRelease
-} from "../../core/utils/helpers/general";
-import { ReviewManifestation } from "../../core/utils/types/entities";
-import ReviewMetadata from "./ReviewMetadata";
+import { type Review } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import ReviewMetadata, { getReviewMetadata } from "./ReviewMetadata";
 import { createUrlHash, HashPrefix } from "../../core/utils/helpers/url";
 
 export interface ReviewLibrarianProps {
-  review: ReviewManifestation;
+  review: Extract<Review, { kind: "librarian" }>;
   dataCy?: string;
 }
 
 const ReviewLibrarian: React.FC<ReviewLibrarianProps> = ({
-  review: {
-    pid,
-    recordCreationDate,
-    workYear,
-    dateFirstEdition,
-    creators,
-    review,
-    edition,
-    hostPublication
-  },
+  review,
   dataCy = "review-librarian"
 }) => {
-  const date = getReviewRelease(
-    dateFirstEdition,
-    workYear,
-    edition,
-    recordCreationDate
-  );
-  const authors = getAuthorNames(creators);
-  const publication = getPublicationName(hostPublication);
+  const { authors, date, publication } = getReviewMetadata(review);
 
-  const id = createUrlHash(HashPrefix.REVIEW, pid);
+  const id = createUrlHash(HashPrefix.REVIEW, review.pid);
 
   return (
     <li
@@ -52,23 +31,20 @@ const ReviewLibrarian: React.FC<ReviewLibrarianProps> = ({
           isLibrarian={true}
         />
       )}
-      {review?.reviewByLibrarians &&
-        review.reviewByLibrarians.map((librarianReview) => {
-          return (
-            <>
-              {librarianReview?.heading && (
-                <h3 className="review__headline mb-8">
-                  {librarianReview.heading}
-                </h3>
-              )}
-              {librarianReview?.content && (
-                <div className="review__body mb-8">
-                  {librarianReview.content}
-                </div>
-              )}
-            </>
-          );
-        })}
+      {review.librarianReviews.map((librarianReview, index) => {
+        return (
+          <React.Fragment key={index}>
+            {librarianReview.heading && (
+              <h3 className="review__headline mb-8">
+                {librarianReview.heading}
+              </h3>
+            )}
+            {librarianReview.content && (
+              <div className="review__body mb-8">{librarianReview.content}</div>
+            )}
+          </React.Fragment>
+        );
+      })}
     </li>
   );
 };

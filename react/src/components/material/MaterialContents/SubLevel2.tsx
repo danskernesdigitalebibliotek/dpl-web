@@ -9,9 +9,9 @@ interface SubLevel2Props {
 export const SubLevel2: React.FC<SubLevel2Props> = ({ item }) => (
   <li className="material-content__item material-content__item--level-3">
     <div className="material-content__item-content">
-      <span className="material-content__title">{item.title.display}</span>
+      <span className="material-content__title">{item.title}</span>
       <EntryDetails
-        contributors={item.contributors ?? undefined}
+        contributors={item.contributors}
         playingTime={item.playingTime}
       />
     </div>

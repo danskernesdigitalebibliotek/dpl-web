@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { usePlaceCopyMutation } from "../../../core/dbc-gateway/generated/graphql";
+import {
+  usePatron,
+  usePlaceCopy
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { statistics } from "../../../core/statistics/statistics";
 import { useEventStatistics } from "../../../core/statistics/useStatistics";
 import Modal from "../../../core/utils/modal";
@@ -9,7 +12,6 @@ import DigitalModalBody from "./DigitalModalBody";
 import DigitalModalFeedback from "./DigitalModalFeedback";
 import { createDigitalModalId, getResponseMessage } from "./helper";
 import { isAnonymous } from "../../../core/utils/helpers/user";
-import { usePatronData } from "../../../core/utils/helpers/usePatronData";
 
 type DigitalModalProps = {
   pid: Pid;
@@ -29,18 +31,13 @@ const DigitalModal: React.FunctionComponent<DigitalModalProps> = ({
     mutate: articleOrder,
     isPending: articleOrderLoading,
     data: articleResponse
-  } = usePlaceCopyMutation();
+  } = usePlaceCopy();
 
-  const responseMessage = getResponseMessage(articleResponse, t);
+  const responseMessage = getResponseMessage(articleResponse?.status, t);
 
   const orderDigitalCopy = (email: string) => {
     articleOrder(
-      {
-        input: {
-          pid,
-          userMail: email
-        }
-      },
+      { pid, userMail: email },
       {
         onSuccess: () => {
           // Track only if the reservation has been successfully saved.
@@ -55,16 +52,12 @@ const DigitalModal: React.FunctionComponent<DigitalModalProps> = ({
   };
 
   // Pre fill the email field with the patron's email or set it to an empty string
-  const { data: patronData } = usePatronData();
+  const { data: patron, isSuccess: isPatronLoaded } = usePatron();
 
   useEffect(() => {
-    if (!patronData) return;
-    if (patronData.patron?.emailAddress) {
-      setUserEmail(patronData.patron.emailAddress);
-      return;
-    }
-    setUserEmail("");
-  }, [patronData]);
+    if (!isPatronLoaded) return;
+    setUserEmail(patron?.emailAddress ?? "");
+  }, [isPatronLoaded, patron]);
 
   if (isAnonymous()) {
     return null;

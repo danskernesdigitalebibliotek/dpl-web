@@ -1,6 +1,20 @@
 import React from "react";
+import { type Review } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import LinkNoStyle from "../atoms/links/LinkNoStyle";
 import { useText } from "../../core/utils/text";
+import { getAuthorNames } from "../../core/utils/helpers/general";
+import { formatShortDate } from "../../core/utils/helpers/date";
+
+// The record's creation date stands in when FBI gives no date of its own.
+export const getReviewMetadata = (review: Review) => ({
+  authors: getAuthorNames(review.authors.map((display) => ({ display }))),
+  date:
+    review.date ||
+    (review.recordCreationDate
+      ? formatShortDate(review.recordCreationDate)
+      : null),
+  publication: review.publication
+});
 
 export interface ReviewMetadataProps {
   author?: string | null;

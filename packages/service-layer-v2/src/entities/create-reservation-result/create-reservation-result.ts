@@ -37,14 +37,21 @@ export type CreateReservationResult = CreateReservationSuccess | CreateReservati
 // A union has no class to hang its constructor on, so it lives here.
 export const CreateReservationResult = {
   createFromFbsAddReservations(fbsResponse: unknown): CreateReservationResult {
-    const parsed = ReservationResponseSchema.parse(fbsResponse)
-    const first = parsed.reservationResults[0]
+    const { success, reservationResults: results } = ReservationResponseSchema.parse(fbsResponse)
+    const first = results[0]
     if (!first) {
       throw new Error("FBS reservation response contained no results")
     }
 
-    return parsed.success && first.reservationDetails
-      ? CreateReservationSuccess.createFromFbs(first.recordId, first.reservationDetails)
-      : CreateReservationFailed.createFromFbs(first)
+    const reserved = results.find(result => result.reservationDetails)
+    if (success && reserved?.reservationDetails) {
+      return CreateReservationSuccess.createFromFbs(reserved.recordId, reserved.reservationDetails)
+    }
+    // One record of a parallel reservation already reserved means the patron
+    // already holds a reservation for the work.
+    const alreadyReserved = results.find(
+      result => result.result.toLowerCase() === "already_reserved"
+    )
+    return CreateReservationFailed.createFromFbs(alreadyReserved ?? first)
   },
 }

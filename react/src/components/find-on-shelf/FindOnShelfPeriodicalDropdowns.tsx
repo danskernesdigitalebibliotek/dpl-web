@@ -1,7 +1,7 @@
 import * as React from "react";
 import { FC, useState } from "react";
 import Dropdown from "../Dropdown/Dropdown";
-import { HoldingsForBibliographicalRecordLogisticsV1 } from "../../core/fbs/model";
+import { type BranchHoldings } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import {
   PeriodicalEdition,
   makePeriodicalEditionsFromHoldings,
@@ -14,20 +14,18 @@ import { groupObjectArrayByProperty } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
 
 export interface FindOnShelfPeriodicalDropdownProps {
-  manifestationsHoldings: HoldingsForBibliographicalRecordLogisticsV1[];
+  branches: readonly BranchHoldings[];
   setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
   selectedPeriodical: PeriodicalEdition;
 }
 
 const FindOnShelfPeriodicalDropdown: FC<FindOnShelfPeriodicalDropdownProps> = ({
-  manifestationsHoldings,
+  branches,
   setSelectedPeriodical,
   selectedPeriodical
 }) => {
   const t = useText();
-  const periodicalEditionsBase = makePeriodicalEditionsFromHoldings(
-    manifestationsHoldings[0].holdings
-  );
+  const periodicalEditionsBase = makePeriodicalEditionsFromHoldings(branches);
   const groupedPeriodicalEditionsBase = groupObjectArrayByProperty(
     periodicalEditionsBase,
     "volumeYear"
