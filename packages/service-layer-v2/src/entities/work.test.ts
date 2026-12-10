@@ -202,9 +202,13 @@ describe("Work's editions", () => {
     },
   })!
 
-  it("groups records by material type", () => {
-    expect([...work.recordsByMaterialType.keys()]).toEqual(["lydbog (cd)", "bog"])
-    expect(work.recordsByMaterialType.get("bog")).toHaveLength(3)
+  it("groups records by material type, newest first", () => {
+    expect([...work.recordsByMaterialType.keys()]).toEqual(["bog", "lydbog (cd)"])
+    expect(work.recordsByMaterialType.get("bog")?.map(record => record.pid)).toEqual([
+      "870970-basis:4",
+      "870970-basis:3",
+      "870970-basis:2",
+    ])
   })
 
   it("orders editions by type, then newest first, then by edition number", () => {

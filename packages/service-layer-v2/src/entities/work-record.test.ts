@@ -80,4 +80,19 @@ describe("WorkRecord", () => {
     expect(edition.materialType).toBe("")
     expect(edition.audience).toEqual({ general: [], ages: [], childrenOrAdults: [] })
   })
+
+  it("shows all main titles, else all original ones", () => {
+    expect(record({ titles: { main: ["Disc 1", "Episodes 1-3"] } }).displayTitle).toBe(
+      "Disc 1, Episodes 1-3"
+    )
+    expect(record({ titles: { main: [], original: ["Jaws", "Part 1"] } }).displayTitle).toBe(
+      "Jaws, Part 1"
+    )
+  })
+
+  it("takes the year from its display form when FBI sends no number", () => {
+    const edition = (display: string) => ({ summary: "", publicationYear: { display, year: null } })
+    expect(record({ edition: edition("2019-2021") }).publicationYear).toBe(2019)
+    expect(record({ edition: edition("ukendt") }).publicationYear).toBeNull()
+  })
 })

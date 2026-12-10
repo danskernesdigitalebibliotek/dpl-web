@@ -6,6 +6,7 @@ import {
   FbiRecordSchema,
   type Language,
   LanguageSchema,
+  type Pid,
   PidSchema,
   WorkRecord,
   list,
@@ -139,6 +140,8 @@ export class Work {
   /** The title to show, "" when FBI has none. */
   readonly title: string
   readonly originalTitle: string | null
+  /** All of FBI's full titles as one, "" when none. */
+  readonly fullTitle: string
   /** One paragraph per element. */
   readonly abstract: readonly string[]
   readonly creators: readonly string[]
@@ -153,7 +156,7 @@ export class Work {
   readonly verifiedSubjects: readonly string[]
   readonly fictionNonfiction: CodeAndName | null
   readonly dk5: CodeAndName | null
-  readonly reviewPids: readonly string[]
+  readonly reviewPids: readonly Pid[]
   readonly adaptations: readonly Adaptation[]
   readonly records: readonly WorkRecord[]
   /** The record that best represents the work, e.g. for its cover. */
@@ -169,6 +172,7 @@ export class Work {
     this.catalogue = catalogue
     this.title = displayTitle(work)
     this.originalTitle = work.titles.original[0] ?? null
+    this.fullTitle = work.titles.full.join(", ")
     this.abstract = work.abstract
     this.creators = work.creators.map(({ display }) => display)
     this.genreAndForm = work.genreAndForm
@@ -215,9 +219,13 @@ export class Work {
   }
 
   /** Records by their first material type; records without one are left out. */
+  /**
+   * The records by first material type. Types and records go newest first, the
+   * order the material page has always shown its labels and reserved in.
+   */
   get recordsByMaterialType(): ReadonlyMap<string, readonly WorkRecord[]> {
     const byType = new Map<string, WorkRecord[]>()
-    for (const record of this.records) {
+    for (const record of this.recordsNewestFirst) {
       if (!record.materialType) continue
       byType.set(record.materialType, [...(byType.get(record.materialType) ?? []), record])
     }
@@ -233,18 +241,23 @@ export class Work {
     return best.isBook ? "bog" : best.materialType
   }
 
-  /**
-   * The editions grouped by material type in alphabetical order, newest
-   * first within a type. Editions from the same year go by edition number.
-   */
-  get editions(): readonly WorkRecord[] {
-    const newestFirst = [...this.records].sort(
+  /** Newest first; editions from the same year go by edition number. */
+  private get recordsNewestFirst(): readonly WorkRecord[] {
+    return [...this.records].sort(
       (a, b) =>
         (b.publicationYear ?? 0) - (a.publicationYear ?? 0) ||
         (a.editionNumber !== null && b.editionNumber !== null
           ? b.editionNumber - a.editionNumber
           : 0)
     )
+  }
+
+  /**
+   * The editions grouped by material type in alphabetical order, newest
+   * first within a type. Editions from the same year go by edition number.
+   */
+  get editions(): readonly WorkRecord[] {
+    const newestFirst = this.recordsNewestFirst
     const type = (record: WorkRecord) => record.materialType || "unknown"
     return [...new Set(newestFirst.map(type))]
       .sort()

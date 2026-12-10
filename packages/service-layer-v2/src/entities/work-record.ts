@@ -206,6 +206,8 @@ export class WorkRecord {
   /** The main title, "" when FBI has none. */
   readonly title: string
   readonly originalTitle: string | null
+  readonly mainTitles: readonly string[]
+  readonly originalTitles: readonly string[]
   readonly creators: readonly string[]
   readonly contributors: readonly { readonly name: string; readonly roles: readonly string[] }[]
   /** Specific material types, e.g. "bog" or "lydbog (online)". */
@@ -243,6 +245,8 @@ export class WorkRecord {
     this.pid = record.pid
     this.title = record.titles.main[0] ?? ""
     this.originalTitle = record.titles.original[0] ?? null
+    this.mainTitles = record.titles.main
+    this.originalTitles = record.titles.original
     this.creators = record.creators.map(({ display }) => display)
     this.contributors = record.contributors.map(({ display, roles }) => ({
       name: display,
@@ -257,7 +261,10 @@ export class WorkRecord {
     this.languages = record.languages?.main ?? []
     this.languageNotes = record.languages?.notes ?? []
     this.edition = record.edition?.summary || null
-    this.publicationYear = record.edition?.publicationYear?.year ?? null
+    // The page used to sort by the shown year, so it stands in when FBI sends no number.
+    const yearShown = Number.parseInt(record.edition?.publicationYear?.display ?? "", 10)
+    this.publicationYear =
+      record.edition?.publicationYear?.year ?? (Number.isNaN(yearShown) ? null : yearShown)
     this.publicationYearDisplay = record.edition?.publicationYear?.display || null
     this.publishers = record.publisher
     this.genreAndForm = record.genreAndForm
@@ -289,6 +296,14 @@ export class WorkRecord {
 
   static createFromFbi(record: FbiRecord): WorkRecord {
     return new WorkRecord(record)
+  }
+
+  /**
+   * The title to show for this edition: its main titles, which are translated
+   * and name e.g. the season and disc, else its original ones. "" when none.
+   */
+  get displayTitle(): string {
+    return this.mainTitles.join(", ") || this.originalTitles.join(", ")
   }
 
   /** The first specific material type, "" when FBI has none. */
