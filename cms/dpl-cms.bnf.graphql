@@ -665,7 +665,6 @@ type ParagraphContentTeasers implements ParagraphInterface {
   showSubtitles: Boolean
   status: Boolean!
   underlinedTitle: Text
-  verticalListing: Boolean
 }
 
 union ParagraphContentTeasersContentReferencesUnion = NodeArticle | NodeGoArticle | NodeGoCategory | NodeGoPage | NodePage

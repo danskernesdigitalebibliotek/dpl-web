@@ -75,7 +75,6 @@ class ParagraphContentTeasersMapperTest extends BnfMapperImportReferenceTestBase
         value: 'Jul på <u>bibliotekerne</u>',
       ),
       showSubtitles: TRUE,
-      verticalListing: TRUE,
       moreLink: $link,
       contentReferenceUuids: ['content-uuid-1', 'content-uuid-2'],
     );
@@ -87,7 +86,6 @@ class ParagraphContentTeasersMapperTest extends BnfMapperImportReferenceTestBase
         'format' => 'underlined_title',
       ],
       'field_show_subtitles' => TRUE,
-      'field_vertical_listing' => TRUE,
       'field_more_link' => $mappedLink,
       'field_content_references' => [
         ['target_id' => '1', 'target_type' => 'node'],
@@ -106,7 +104,6 @@ class ParagraphContentTeasersMapperTest extends BnfMapperImportReferenceTestBase
       id: 'content-teasers-id',
       underlinedTitle: NULL,
       showSubtitles: FALSE,
-      verticalListing: FALSE,
       moreLink: NULL,
       contentReferenceUuids: [],
     );
@@ -118,7 +115,6 @@ class ParagraphContentTeasersMapperTest extends BnfMapperImportReferenceTestBase
         'format' => '',
       ],
       'field_show_subtitles' => FALSE,
-      'field_vertical_listing' => FALSE,
       'field_more_link' => [],
       'field_content_references' => [],
     ])->willReturn($this->entityProphecy)->shouldBeCalled();

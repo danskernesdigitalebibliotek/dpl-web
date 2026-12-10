@@ -60,7 +60,6 @@ class ParagraphContentTeasersMapper extends BnfMapperImportReferencePluginBase {
         'format' => $object->underlinedTitle->format ?? '',
       ],
       'field_show_subtitles' => $object->showSubtitles,
-      'field_vertical_listing' => $object->verticalListing,
       'field_more_link' => $moreLink,
       'field_content_references' => $references,
     ]);

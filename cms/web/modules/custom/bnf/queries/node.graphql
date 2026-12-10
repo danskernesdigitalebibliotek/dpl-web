@@ -72,7 +72,6 @@ query GetNode($id: ID!) {
             value
           }
           showSubtitles
-          verticalListing
           moreLink {
             internal
             title
@@ -348,7 +347,6 @@ query GetNode($id: ID!) {
             value
           }
           showSubtitles
-          verticalListing
           moreLink {
             internal
             title
