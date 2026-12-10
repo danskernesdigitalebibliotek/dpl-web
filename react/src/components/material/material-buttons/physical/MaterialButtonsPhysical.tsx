@@ -1,7 +1,10 @@
 import React from "react";
-import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import {
+  type WorkRecord,
+  usePatron,
+  useRecordsAvailability
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { getFaustIds } from "../../../../core/utils/helpers/record";
-import { isBlocked } from "../../../../core/utils/helpers/user";
 import { ButtonSize } from "../../../../core/utils/types/button";
 import UseReservableManifestations from "../../../../core/utils/UseReservableManifestations";
 import MaterialButtonUserBlocked from "../generic/MaterialButtonUserBlocked";
@@ -9,9 +12,7 @@ import MaterialButtonReservePhysical from "./MaterialButtonPhysical";
 import MaterialButtonLoading from "../generic/MaterialButtonLoading";
 import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
 import { useText } from "../../../../core/utils/text";
-import { usePatronData } from "../../../../core/utils/helpers/usePatronData";
-import useGetAvailability from "../../../../core/utils/useGetAvailability";
-import { useConfig } from "../../../../core/utils/config";
+import { useExcludedBranches } from "../../../../core/utils/helpers/excluded-branches";
 import { getMaterialTypeOfRecords } from "../../helper";
 
 export interface MaterialButtonsPhysicalProps {
@@ -30,22 +31,21 @@ const MaterialButtonsPhysical: React.FC<MaterialButtonsPhysicalProps> = ({
   isEditionPicker = false
 }) => {
   const t = useText();
-  const config = useConfig();
   const faustIds = getFaustIds(records);
   const pids = records.map(({ pid }) => pid);
   // We extract loading of Availability here, as it isn't possible within
-  // UseReservableManifestations. React query uses cached version of the data
-  // so we can determine if the request inside UseReservableManifestations is
-  // loading this way.
-  const { isLoading: isLoadingAvailability } = useGetAvailability({
+  // UseReservableManifestations. Both read the same query, so we can
+  // determine if the request inside UseReservableManifestations is loading
+  // this way.
+  const { isLoading: isLoadingAvailability } = useRecordsAvailability(
     faustIds,
-    config
-  });
+    useExcludedBranches("availability")
+  );
   const { reservableManifestations } = UseReservableManifestations({
     records
   });
-  const { data: userData, isLoading } = usePatronData();
-  const isUserBlocked = userData?.patron ? isBlocked(userData.patron) : false;
+  const { data: patron, isLoading } = usePatron();
+  const isUserBlocked = patron?.isBlocked ?? false;
 
   if (isLoading || isLoadingAvailability) {
     return <MaterialButtonLoading classNames="reserve-button" />;

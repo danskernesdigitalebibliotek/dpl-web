@@ -4,8 +4,10 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import InstantLoan from "../../components/instant-loan/InstantLoan";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
-import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
-import { HoldingsLogisticsV1 } from "../../core/fbs/model";
+import {
+  type BranchHoldings,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 vi.mock("../../core/statistics/useStatistics", () => ({
   useEventStatistics: vi.fn()
@@ -27,8 +29,8 @@ const record = {
 } as unknown as WorkRecord;
 
 const branchHoldings = [
-  { branch: { branchId: "1" }, materials: [] }
-] as unknown as HoldingsLogisticsV1[];
+  { branchId: "1", materials: [] }
+] as unknown as BranchHoldings[];
 
 describe("InstantLoan tracking", () => {
   afterEach(() => {

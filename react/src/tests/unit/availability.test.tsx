@@ -11,7 +11,7 @@ import {
 import { act } from "react";
 import { PublizonIdentifier } from "../../core/utils/types/ids";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
-import usePhysicalAvailabilityData from "../../components/availability-label/usePhysicalAvailabilityData";
+import usePhysicalAvailabilityData from "../../components/availability-label/usePhysicalAvailabilityDataDeprecated";
 import { useGetAvailabilityV3 } from "../../core/fbs/fbs";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useConfig } from "../../core/utils/config";
@@ -20,7 +20,7 @@ import {
   useGetV1ProductsIdentifier
 } from "../../core/publizon/publizon";
 import useOnlineAvailabilityData from "../../components/availability-label/useOnlineAvailabilityData";
-import { useDigitalLoanDecision } from "@danskernesdigitalebibliotek/dpl-service-layer";
+import { useDigitalLoanDecision } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import useBiblioAdapter from "../../core/utils/useBiblioAdapter";
 import { isAnonymous } from "../../core/utils/helpers/user";
 
@@ -47,10 +47,10 @@ vi.mock("../../core/publizon/publizon", async () => {
 // rule the hook is here to apply, and a copy of it in the test would
 // pass whatever the package does.
 vi.mock(
-  "@danskernesdigitalebibliotek/dpl-service-layer",
+  "@danskernesdigitalebibliotek/dpl-service-layer-v2",
   async (importOriginal) => ({
     ...(await importOriginal<
-      typeof import("@danskernesdigitalebibliotek/dpl-service-layer")
+      typeof import("@danskernesdigitalebibliotek/dpl-service-layer-v2")
     >()),
     useDigitalLoanDecision: vi.fn()
   })

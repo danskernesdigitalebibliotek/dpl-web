@@ -3,14 +3,15 @@ import { FC } from "react";
 import { statistics } from "../../../../core/statistics/statistics";
 import { useEventStatistics } from "../../../../core/statistics/useStatistics";
 import { ButtonSize } from "../../../../core/utils/types/button";
-import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import {
+  type WorkRecord,
+  usePatron
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { WorkId } from "../../../../core/utils/types/ids";
 import MaterialButtonOnlineDigitalArticle from "./MaterialButtonOnlineDigitalArticle";
 import MaterialButtonOnlineExternal from "./MaterialButtonOnlineExternal";
 import MaterialButtonOnlineRetrieverArticle from "./MaterialButtonOnlineRetrieverArticle";
 import MaterialButtonsOnlineInternal from "./MaterialButtonsOnlineInternal";
-import { isBlocked } from "../../../../core/utils/helpers/user";
-import { usePatronData } from "../../../../core/utils/helpers/usePatronData";
 import MaterialButtonUserBlocked from "../generic/MaterialButtonUserBlocked";
 import { OnlineButtonType } from "./resolveOnlineButtonType";
 
@@ -34,10 +35,10 @@ const MaterialButtonsOnline: FC<MaterialButtonsOnlineProps> = ({
   isEditionPicker = false
 }) => {
   const { track } = useEventStatistics();
-  const { data: userData } = usePatronData();
+  const { data: patron } = usePatron();
   // The article modals are only rendered for a patron who is not blocked, so
   // without this the button would be live with nothing behind it.
-  const isUserBlocked = !!(userData?.patron && isBlocked(userData.patron));
+  const isUserBlocked = patron?.isBlocked ?? false;
   const trackOnlineView = () => {
     return track("click", {
       id: statistics.onlineReservation.id,

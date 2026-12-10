@@ -16,7 +16,12 @@ import { isAnonymous } from "../../core/utils/helpers/user";
  * library has switched, Publizon when it has not - never both. Falling back
  * to Publizon would offer a loan the library has decided not to make.
  */
-const useOnlineAvailabilityData = ({
+
+// Deprecated: asks service-layer v1. Kept for useAvailabilityDataDeprecated;
+// the material page uses useOnlineAvailabilityData
+// (./useOnlineAvailabilityData), which asks service-layer-v2. Remove together
+// with useAvailabilityDataDeprecated.
+const useOnlineAvailabilityDataDeprecated = ({
   enabled,
   identifier
 }: {
@@ -93,4 +98,4 @@ const useOnlineAvailabilityData = ({
   };
 };
 
-export default useOnlineAvailabilityData;
+export default useOnlineAvailabilityDataDeprecated;

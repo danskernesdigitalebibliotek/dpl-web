@@ -11,17 +11,17 @@ import useBiblioAdapter from "../../core/utils/useBiblioAdapter";
 import {
   useDigitalLoanDecision,
   useDigitalLoanQuotas
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { ComplexSearchFacetsEnum } from "../../core/dbc-gateway/generated/graphql";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
 
 // Only the hooks under test are stubbed; the rest of the package stays
 // real, so pure helpers keep behaving as they do in production.
 vi.mock(
-  "@danskernesdigitalebibliotek/dpl-service-layer",
+  "@danskernesdigitalebibliotek/dpl-service-layer-v2",
   async (importOriginal) => ({
     ...(await importOriginal<
-      typeof import("@danskernesdigitalebibliotek/dpl-service-layer")
+      typeof import("@danskernesdigitalebibliotek/dpl-service-layer-v2")
     >()),
     useDigitalLoanDecision: vi.fn(),
     useDigitalLoanQuotas: vi.fn()

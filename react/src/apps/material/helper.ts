@@ -1,6 +1,5 @@
 import { compact, first, groupBy, head, uniq, uniqBy } from "lodash";
 import { UseQueryOptions } from "@tanstack/react-query";
-import { ManifestationHoldings } from "../../components/find-on-shelf/types";
 import { ListData } from "../../components/material/MaterialDetailsList";
 import {
   hasCorrectAccessType,
@@ -13,14 +12,10 @@ import {
   WorkTypeEnum
 } from "../../core/dbc-gateway/generated/graphql";
 import {
-  getAvailabilityV3,
   getHoldingsLogisticsV1,
   useGetHoldingsLogisticsV1
 } from "../../core/fbs/fbs";
-import {
-  HoldingsForBibliographicalRecordLogisticsV1,
-  HoldingsLogisticsV1
-} from "../../core/fbs/model";
+import { HoldingsForBibliographicalRecordLogisticsV1 } from "../../core/fbs/model";
 import { UseConfigFunction } from "../../core/utils/config";
 import {
   getIdFromUrlHash,
@@ -338,38 +333,6 @@ export const getTotalHoldings = (
   }, 0);
 };
 
-export const getTotalReservations = (
-  holdings: HoldingsForBibliographicalRecordLogisticsV1[]
-) => {
-  return holdings.reduce((acc, curr) => {
-    return acc + curr.reservations;
-  }, 0);
-};
-
-export const totalAvailableMaterials = (
-  materials: HoldingsLogisticsV1["materials"]
-) => {
-  return materials.reduce((acc, curr) => (curr.available ? acc + 1 : acc), 0);
-};
-
-export const isAnyManifestationAvailableOnBranch = (
-  libraryBranches: ManifestationHoldings
-) => {
-  return libraryBranches.some((libraryBranch) => {
-    return libraryBranch.holding.materials.some((material) => {
-      return material.available;
-    });
-  });
-};
-
-export const totalBranchesHaveMaterial = (
-  manifestationHoldings: ManifestationHoldings[]
-) => {
-  return manifestationHoldings.filter((branchManifestationHoldings) => {
-    return isAnyManifestationAvailableOnBranch(branchManifestationHoldings);
-  }).length;
-};
-
 export const getRetrieverIds = (manifestations: Manifestation[]) => {
   const retrieverIds = manifestations
     .map((manifestation) =>
@@ -556,15 +519,6 @@ export const getBlacklistedQueryArgs = (
     ])
   };
 };
-
-export const getAvailability = async ({
-  faustIds,
-  config
-}: {
-  faustIds: FaustId[];
-  config: UseConfigFunction;
-}) =>
-  getAvailabilityV3(getBlacklistedQueryArgs(faustIds, config, "availability"));
 
 export const useGetHoldings = ({
   faustIds,

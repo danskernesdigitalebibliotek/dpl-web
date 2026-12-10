@@ -1,10 +1,14 @@
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { FaustId, PublizonIdentifier } from "../../core/utils/types/ids";
 import { isOnline } from "./helper";
-import useOnlineAvailabilityData from "./useOnlineAvailabilityData";
-import usePhysicalAvailabilityData from "./usePhysicalAvailabilityData";
+import useOnlineAvailabilityDataDeprecated from "./useOnlineAvailabilityDataDeprecated";
+import usePhysicalAvailabilityDataDeprecated from "./usePhysicalAvailabilityDataDeprecated";
 
-const useAvailabilityData = ({
+// Deprecated: asks FBS and service-layer v1. Kept for
+// AvailabilityLabelDeprecated; the material page uses useAvailabilityData
+// (./useAvailabilityData), which asks service-layer-v2. Remove together with
+// AvailabilityLabelDeprecated.
+const useAvailabilityDataDeprecated = ({
   accessTypes,
   faustIds,
   manifestText,
@@ -17,12 +21,12 @@ const useAvailabilityData = ({
   identifier: PublizonIdentifier | null;
   enabled?: boolean;
 }) => {
-  const availabilityOnline = useOnlineAvailabilityData({
+  const availabilityOnline = useOnlineAvailabilityDataDeprecated({
     enabled: isOnline(accessTypes) && enabled,
     identifier
   });
 
-  const availabilityPhysical = usePhysicalAvailabilityData({
+  const availabilityPhysical = usePhysicalAvailabilityDataDeprecated({
     enabled: !isOnline(accessTypes) && enabled,
     faustIds,
     manifestText
@@ -35,4 +39,4 @@ const useAvailabilityData = ({
   return availabilityPhysical;
 };
 
-export default useAvailabilityData;
+export default useAvailabilityDataDeprecated;

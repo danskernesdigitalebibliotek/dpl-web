@@ -1,14 +1,13 @@
 import { UseTextFunction } from "../../core/utils/text";
+import { AgencyBranch } from "../../core/fbs/model";
 import {
-  AgencyBranch,
-  CreateReservation,
-  CreateReservationBatchV2,
-  HoldingsLogisticsV1
-} from "../../core/fbs/model";
-import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+  type BranchHoldings,
+  type CreateReservationInput,
+  type Patron,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { creatorsToString } from "../../core/utils/helpers/general";
 import { newestFirst } from "../../core/utils/helpers/record";
-import { Patron } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import { ModalReservationFormTextType } from "./forms/helper";
 import invalidSwitchCase from "../../core/utils/helpers/invalid-switch-case";
@@ -55,52 +54,8 @@ export const getNoInterestAfter = (
   return `${days} ${t("daysText")}`;
 };
 
-type Periodical = Pick<
-  PeriodicalEdition,
-  "volumeNumber" | "volumeYear" | "volume"
->;
-
 const isFiction = (record: WorkRecord) =>
   record.fictionNonfictionCode === FictionNonfictionCodeEnum.Fiction;
-
-const constructReservation = ({
-  record: { faustId },
-  pickupBranch,
-  expiryDate,
-  periodical
-}: {
-  record: WorkRecord;
-  pickupBranch?: string;
-  expiryDate?: string;
-  periodical?: Periodical;
-}): CreateReservation => {
-  return {
-    recordId: faustId,
-    ...(pickupBranch ? { pickupBranch } : {}),
-    ...(expiryDate ? { expiryDate } : {}),
-    ...(periodical ? { periodical } : {})
-  };
-};
-
-const constructReservations = ({
-  records,
-  pickupBranch,
-  expiryDate,
-  periodical
-}: {
-  records: readonly WorkRecord[];
-  pickupBranch?: string;
-  expiryDate?: string;
-  periodical?: Periodical;
-}): CreateReservation[] =>
-  records.map((record) =>
-    constructReservation({
-      record,
-      pickupBranch,
-      expiryDate,
-      periodical
-    })
-  );
 
 export const constructReservationData = ({
   records,
@@ -112,25 +67,22 @@ export const constructReservationData = ({
   selectedBranch: string | null;
   expiryDate: string | null;
   periodical: PeriodicalEdition | null;
-}): CreateReservationBatchV2 => {
-  return {
-    reservations: constructReservations({
-      records,
-      ...(selectedBranch ? { pickupBranch: selectedBranch } : {}),
-      ...(expiryDate ? { expiryDate } : {}),
-      ...(periodical
-        ? {
-            periodical: {
-              volume: periodical.volume,
-              volumeNumber: periodical.volumeNumber,
-              volumeYear: periodical.volumeYear
-            }
+}): CreateReservationInput => ({
+  records: records.map(({ faustId }) => ({
+    recordId: faustId,
+    ...(periodical
+      ? {
+          periodical: {
+            volume: periodical.volume,
+            volumeNumber: periodical.volumeNumber,
+            volumeYear: periodical.volumeYear
           }
-        : {})
-    }),
-    ...(records.length > 1 ? { type: "parallel" } : {})
-  };
-};
+        }
+      : {})
+  })),
+  ...(selectedBranch ? { pickupBranchId: selectedBranch } : {}),
+  ...(expiryDate ? { expiryDate } : {})
+});
 
 export const getAuthorLine = (
   record: WorkRecord | undefined,
@@ -207,55 +159,54 @@ export const getReservationModalTypeTranslation = (
   }
 };
 
-export const consolidatedHoldings = (branchHoldings: HoldingsLogisticsV1[]) => {
-  const processedBranches = new Map<
-    string,
-    Pick<HoldingsLogisticsV1, "branch" | "materials">
-  >();
+export const consolidatedHoldings = (
+  branchHoldings: readonly BranchHoldings[]
+) => {
+  const processedBranches = new Map<string, BranchHoldings>();
 
-  branchHoldings.forEach(({ branch, materials }) => {
-    const { branchId } = branch;
-
-    const storedBranch = processedBranches.get(branchId);
-    if (storedBranch) {
-      processedBranches.set(branchId, {
-        branch,
-        materials: [...materials, ...storedBranch.materials]
-      });
-      return;
-    }
-
-    processedBranches.set(branchId, { branch, materials });
+  branchHoldings.forEach((branch) => {
+    const storedBranch = processedBranches.get(branch.branchId);
+    processedBranches.set(
+      branch.branchId,
+      storedBranch
+        ? {
+            ...branch,
+            materials: [...branch.materials, ...storedBranch.materials]
+          }
+        : branch
+    );
   });
 
   return [...processedBranches.values()];
 };
 
 export const getInstantLoanBranchHoldings = (
-  branchHoldings: HoldingsLogisticsV1[],
+  branchHoldings: readonly BranchHoldings[],
   whitelist: AgencyBranch[],
   instantLoanStrings: string[]
-) => {
+): BranchHoldings[] => {
   const whitelistBranchIds = whitelist.map(({ branchId }) => branchId);
   // 1. Filter holdings by branch on whitelist
-  const filteredBranchHoldings = branchHoldings.filter(({ branch }) =>
-    whitelistBranchIds.includes(branch.branchId)
+  const filteredBranchHoldings = branchHoldings.filter(({ branchId }) =>
+    whitelistBranchIds.includes(branchId)
   );
   // 2. Filter materials on holdings for instant loans / Filter holdings by empty materials (presence of instant loans)
   const filteredMaterials = consolidatedHoldings(filteredBranchHoldings)
-    .map(({ branch, materials }) => {
-      const filtered = materials.filter(({ materialGroup, available }) => {
-        // if a material group name contains any of the instant loan strings
-        // and is available, it is an instant loan.
-        return (
-          instantLoanStrings.some(
-            (instantLoanString) =>
-              instantLoanString.trim() === materialGroup.name.trim()
-          ) && available
-        );
-      });
+    .map((branch) => {
+      const filtered = branch.materials.filter(
+        ({ materialGroupName, available }) => {
+          // if a material group name contains any of the instant loan strings
+          // and is available, it is an instant loan.
+          return (
+            instantLoanStrings.some(
+              (instantLoanString) =>
+                instantLoanString.trim() === materialGroupName?.trim()
+            ) && available
+          );
+        }
+      );
 
-      return { branch, materials: filtered };
+      return { ...branch, materials: filtered };
     })
     .filter(({ materials }) => materials.length > 0);
 
@@ -264,7 +215,7 @@ export const getInstantLoanBranchHoldings = (
 };
 
 export const getInstantLoanBranchHoldingsAboveThreshold = (
-  instantLoanBranchHoldings: HoldingsLogisticsV1[],
+  instantLoanBranchHoldings: readonly BranchHoldings[],
   instantLoanThresholdConfig: string | null
 ) =>
   instantLoanBranchHoldings.filter(

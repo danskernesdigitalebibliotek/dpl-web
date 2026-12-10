@@ -5,14 +5,14 @@ import {
   type DigitalLoan,
   type DigitalReservation,
   type DigitalSample
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import useDigitalReaderPlayerState from "../../core/utils/useDigitalReaderPlayerState";
 import {
   useDigitalLoanDecision,
   useDigitalMaterialHolding,
   useDigitalReservations,
   useDigitalSample
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { isAnonymous } from "../../core/utils/helpers/user";
 import { PublizonIdentifier } from "../../core/utils/types/ids";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
@@ -20,10 +20,10 @@ import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
 // Only the hooks under test are stubbed; the rest of the package stays
 // real, so pure helpers keep behaving as they do in production.
 vi.mock(
-  "@danskernesdigitalebibliotek/dpl-service-layer",
+  "@danskernesdigitalebibliotek/dpl-service-layer-v2",
   async (importOriginal) => ({
     ...(await importOriginal<
-      typeof import("@danskernesdigitalebibliotek/dpl-service-layer")
+      typeof import("@danskernesdigitalebibliotek/dpl-service-layer-v2")
     >()),
     useDigitalLoanDecision: vi.fn(),
     useDigitalMaterialHolding: vi.fn(),
@@ -51,7 +51,7 @@ const RESERVATION_ID = "e5b4bbd1-6d63-4a24-9a25-2f0f4e9b1f11";
 const OFFER_ID = "9a1c7f30-4d62-4e18-b5a7-2c8e6f0b3d94";
 
 const loan: DigitalLoan = {
-  loanId: LOAN_ID,
+  id: LOAN_ID,
   materialId: IDENTIFIER,
   materialType: "ebook",
   startDate: "2022-10-19T08:15:00.000Z",
@@ -70,7 +70,7 @@ const sample: DigitalSample = {
 };
 
 const reservation: DigitalReservation = {
-  reservationId: RESERVATION_ID,
+  id: RESERVATION_ID,
   materialId: IDENTIFIER,
   materialType: "ebook",
   createdDate: "2022-10-19T06:32:30.000Z",

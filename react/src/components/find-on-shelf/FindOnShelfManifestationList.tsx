@@ -1,6 +1,6 @@
 import * as React from "react";
 import { FC } from "react";
-import { totalAvailableMaterials } from "../../apps/material/helper";
+import { totalAvailableMaterials } from "../../apps/material/holdings";
 import { useText } from "../../core/utils/text";
 import { ManifestationHoldings } from "./types";
 import FindOnShelfManifestationListItem from "./FindOnShelfManifestationListItem";
@@ -22,7 +22,7 @@ const FindOnShelfManifestationList: FC<FindOnShelfManifestationListProps> = ({
       aria-label={t("findOnShelfTableDescriptionText", {
         placeholders: {
           "@work": libraryBranchHoldings[0].record.title,
-          "@branch": libraryBranchHoldings[0].holding.branch.title
+          "@branch": libraryBranchHoldings[0].holding.title
         }
       })}
     >
@@ -50,7 +50,7 @@ const FindOnShelfManifestationList: FC<FindOnShelfManifestationListProps> = ({
             numberAvailable={totalAvailableMaterials(
               branchHolding.holding.materials
             )}
-            key={branchHolding.holding.branch.branchId}
+            key={branchHolding.holding.branchId}
           />
         );
       })}

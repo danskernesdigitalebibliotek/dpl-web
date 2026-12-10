@@ -1,153 +1,48 @@
-import { AgencyBranch, HoldingsLogisticsV1 } from "../../../core/fbs/model";
+import { type BranchHoldings } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { AgencyBranch } from "../../../core/fbs/model";
 
-const branchHoldings: HoldingsLogisticsV1[] = [
-  {
-    branch: {
-      branchId: "DK-775140",
-      title: "Åby"
-    },
-    materials: [
-      {
-        itemNumber: "000",
-        available: true,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am supposed to be matched",
-          description: undefined
-        }
-      },
-      {
-        itemNumber: "000",
-        available: false,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am supposed to be matched", // But am not available
-          description: undefined
-        }
-      },
-      {
-        itemNumber: "000",
-        available: false,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am NOT supposed to be matched",
-          description: "I am NOT supposed to be matched" // Description is optional and can be undefined
-        }
-      }
-    ]
-  },
-  {
-    branch: {
-      branchId: "DK-775149",
-      title: "Sabro"
-    },
-    materials: [
-      {
-        itemNumber: "000",
-        available: true,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am supposed to be matched",
-          description: undefined
-        }
-      },
-      {
-        itemNumber: "000",
-        available: false,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am also supposed to be matched",
-          description: undefined
-        }
-      },
-      {
-        itemNumber: "000",
-        available: false,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am NOT supposed to be matched",
-          description: undefined
-        }
-      }
-    ]
-  },
-  {
-    branch: {
-      branchId: "DK-775147",
-      title: "Hasle"
-    },
-    materials: [
-      {
-        itemNumber: "5385203006",
-        available: true,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am supposed to be matched",
-          description: undefined
-        }
-      },
-      {
-        itemNumber: "5387007409",
-        available: true,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am also supposed to be matched",
-          description: "I am also supposed to be matched" // Description is optional and can be undefined
-        }
-      }
-    ]
-  },
-  {
-    branch: {
-      branchId: "DK-775162",
-      title: "Hjortshøj"
-    },
-    materials: [
-      {
-        itemNumber: "000",
-        available: false,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am NOT supposed to be matched",
-          description: undefined
-        }
-      }
-    ]
-  },
-  {
-    branch: {
-      branchId: "DK-775100",
-      title: "Andeby"
-    },
-    materials: [
-      {
-        itemNumber: "5385203006",
-        available: true,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am supposed to be matched",
-          description: undefined
-        }
-      }
-    ]
-  },
-  {
-    branch: {
-      branchId: "DK-775140",
-      title: "Åby"
-    },
-    materials: [
-      {
-        itemNumber: "000",
-        available: true,
-        periodical: undefined,
-        materialGroup: {
-          name: "I am supposed to be matched",
-          description: undefined
-        }
-      }
-    ]
-  }
+const material = (
+  materialGroupName: string,
+  available: boolean,
+  itemNumber = "000"
+) => ({ itemNumber, available, materialGroupName, periodical: null });
+
+const branch = (
+  branchId: string,
+  title: string,
+  materials: BranchHoldings["materials"]
+): BranchHoldings => ({
+  branchId,
+  title,
+  department: null,
+  location: null,
+  sublocation: null,
+  logisticsPlacement: [],
+  materials
+});
+
+const branchHoldings: BranchHoldings[] = [
+  branch("DK-775140", "Åby", [
+    material("I am supposed to be matched", true),
+    material("I am supposed to be matched", false), // But am not available
+    material("I am NOT supposed to be matched", false)
+  ]),
+  branch("DK-775149", "Sabro", [
+    material("I am supposed to be matched", true),
+    material("I am also supposed to be matched", false),
+    material("I am NOT supposed to be matched", false)
+  ]),
+  branch("DK-775147", "Hasle", [
+    material("I am supposed to be matched", true, "5385203006"),
+    material("I am also supposed to be matched", true, "5387007409")
+  ]),
+  branch("DK-775162", "Hjortshøj", [
+    material("I am NOT supposed to be matched", false)
+  ]),
+  branch("DK-775100", "Andeby", [
+    material("I am supposed to be matched", true, "5385203006")
+  ]),
+  branch("DK-775140", "Åby", [material("I am supposed to be matched", true)])
 ];
 const whitelist: AgencyBranch[] = [
   {

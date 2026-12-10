@@ -1,0 +1,85 @@
+import React from "react";
+import { useDeepCompareEffect } from "react-use";
+import { useText } from "../../core/utils/text";
+import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
+import { statistics } from "../../core/statistics/statistics";
+import { FaustId, PublizonIdentifier } from "../../core/utils/types/ids";
+import useAvailabilityData from "./useAvailabilityData";
+import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
+import {
+  UIAvailabilityLabel,
+  UIAvailabilityLabelAction
+} from "./UIAvailabilityLabel";
+
+export interface AvailabilityLabelProps {
+  manifestText: string;
+  accessTypes: AccessTypeCodeEnum[];
+  selected?: boolean;
+  url?: URL;
+  faustIds: FaustId[];
+  handleSelectManifestation?: () => void | undefined;
+  cursorPointer?: boolean;
+  dataCy?: string;
+  // The same identifier the loan buttons use, so both ask about the same
+  // edition and share one request.
+  identifier: PublizonIdentifier | null;
+  isVisualOnly?: boolean;
+}
+
+export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
+  manifestText,
+  accessTypes,
+  selected = false,
+  url,
+  faustIds,
+  handleSelectManifestation,
+  cursorPointer = false,
+  dataCy = "availability-label",
+  identifier,
+  isVisualOnly
+}) => {
+  const { collectPageStatistics } = useCollectPageStatistics();
+  const t = useText();
+
+  const { isLoading, isAvailable } = useAvailabilityData({
+    accessTypes,
+    faustIds,
+    identifier,
+    manifestText
+  });
+
+  const availabilityText = isAvailable
+    ? t("availabilityAvailableText")
+    : t("availabilityUnavailableText");
+
+  useDeepCompareEffect(() => {
+    // Track material availability (status) if the button is active - also meaning
+    // it is displayed on the material page and represent the active manifestation
+    // material type
+    if (selected && !isLoading) {
+      collectPageStatistics({
+        ...statistics.materialStatus,
+        trackedData: availabilityText
+      });
+    }
+  }, [availabilityText, collectPageStatistics, faustIds, isLoading, selected]);
+
+  const getAction = (): UIAvailabilityLabelAction => {
+    if (isVisualOnly) return { kind: "visual" };
+    if (url && !handleSelectManifestation) return { kind: "link", url };
+    return { kind: "button", onClick: handleSelectManifestation };
+  };
+
+  return (
+    <UIAvailabilityLabel
+      manifestText={manifestText}
+      availabilityText={availabilityText}
+      isLoading={!!isLoading}
+      isAvailable={!!isAvailable}
+      selected={selected}
+      cursorPointer={cursorPointer}
+      dataCy={dataCy}
+      action={getAction()}
+    />
+  );
+};

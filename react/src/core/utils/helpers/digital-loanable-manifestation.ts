@@ -1,4 +1,4 @@
-import { OpensInType } from "@danskernesdigitalebibliotek/dpl-service-layer";
+import { OpensInType } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { IdentifierTypeEnum } from "../../dbc-gateway/generated/graphql";
 import { Manifestation } from "../types/entities";
 import { PublizonIdentifier } from "../types/ids";

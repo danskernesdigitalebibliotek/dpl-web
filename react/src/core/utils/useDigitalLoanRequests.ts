@@ -5,7 +5,7 @@ import {
   useDigitalAcceptOffer,
   useDigitalCreateLoan,
   useDigitalCreateReservation
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import useLoanReservationTracking from "../statistics/useLoanReservationTracking";
 import {
   awaitReadBack,

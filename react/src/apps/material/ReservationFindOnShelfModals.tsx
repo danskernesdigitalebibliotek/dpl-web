@@ -1,16 +1,16 @@
 import React from "react";
 import {
+  type Patron,
   type Work,
   type WorkRecord
 } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import ReservationModal from "../../components/reservation/ReservationModal";
 import FindOnShelfModal from "../../components/find-on-shelf/FindOnShelfModal";
-import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
-import { PatronV5 } from "../../core/fbs/model";
+import { isAnonymous } from "../../core/utils/helpers/user";
 import { PeriodicalEdition } from "../../components/material/periodical/helper";
 
 export interface ReservationFindOnShelfModalsProps {
-  patron: PatronV5 | undefined;
+  patron: Patron | undefined;
   records: readonly WorkRecord[];
   selectedPeriodical: PeriodicalEdition | null;
   setSelectedPeriodical: React.Dispatch<
@@ -22,7 +22,7 @@ export interface ReservationFindOnShelfModalsProps {
 const ReservationFindOnShelfModals: React.FC<
   ReservationFindOnShelfModalsProps
 > = ({ patron, records, selectedPeriodical, setSelectedPeriodical, work }) => {
-  const isUserBlocked = !!(patron && isBlocked(patron));
+  const isUserBlocked = !!patron?.isBlocked;
   const title = records.length > 1 ? work.title : records[0].displayTitle;
   const authors = records.length > 1 ? work.creators : records[0].creators;
 

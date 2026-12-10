@@ -3,7 +3,11 @@ import { FaustId } from "../../core/utils/types/ids";
 import useGetAvailability from "../../core/utils/useGetAvailability";
 import { isArticleByLabelText } from "./helper";
 
-const usePhysicalAvailabilityData = ({
+// Deprecated: asks FBS directly. Kept for useAvailabilityDataDeprecated; the
+// material page uses usePhysicalAvailabilityData
+// (./usePhysicalAvailabilityData), which asks service-layer-v2. Remove together
+// with useAvailabilityDataDeprecated.
+const usePhysicalAvailabilityDataDeprecated = ({
   enabled,
   faustIds,
   manifestText
@@ -69,4 +73,4 @@ const usePhysicalAvailabilityData = ({
   };
 };
 
-export default usePhysicalAvailabilityData;
+export default usePhysicalAvailabilityDataDeprecated;

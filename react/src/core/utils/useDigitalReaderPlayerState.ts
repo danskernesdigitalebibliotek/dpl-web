@@ -5,8 +5,8 @@ import {
   useDigitalMaterialHolding,
   useDigitalReservations,
   useDigitalSample
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
-import { mapDigitalReservationToReservationType } from "./helpers/list-mapper";
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { mapDigitalReservationToReservationType } from "./helpers/digital-reservation-mapper";
 import { isAnonymous } from "./helpers/user";
 import {
   ReaderPlayerState,
@@ -93,11 +93,11 @@ const useDigitalReaderPlayerState = ({
     // usePublizonReservationsClosed.
     publizonReservationsClosed: false,
     // The service layer's loan id plays the same role as Publizon's order id.
-    orderId: loan?.loanId ?? null,
+    orderId: loan?.id ?? null,
     // Mapped rather than passed through so cancelling routes correctly: the
     // mapping is what carries the adapter's own reservation id.
     reservation: queuedReservation
-      ? mapDigitalReservationToReservationType([queuedReservation])[0]
+      ? mapDigitalReservationToReservationType(queuedReservation)
       : null,
     offerId,
     // The excerpt itself answers this, not the lending decision: a material

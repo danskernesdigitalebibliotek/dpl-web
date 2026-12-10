@@ -29,6 +29,10 @@ export type RecommendedMaterialProps = {
   partOfGrid?: boolean;
 };
 
+// Deprecated: reads its work with FBI's getMaterial. Kept for the
+// recommendation and recommended-material apps and MaterialGridDeprecated; the
+// material page uses RecommendedMaterial (./recommended-material), which reads
+// service-layer-v2. Remove once those apps move to it.
 const RecommendedMaterialCompDeprecated: React.FC<RecommendedMaterialProps> = ({
   wid,
   materialType,

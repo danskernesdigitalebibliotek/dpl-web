@@ -10,7 +10,7 @@ import {
 } from "../../core/utils/helpers/url";
 import { WorkId } from "../../core/utils/types/ids";
 import { useUrls } from "../../core/utils/url";
-import { AvailabilityLabel } from "./availability-label";
+import { AvailabilityLabelDeprecated } from "./availability-label-deprecated";
 import { Manifestation } from "../../core/utils/types/entities";
 import { divideManifestationsByMaterialType } from "../../apps/material/helper";
 import { getPublizonManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
@@ -22,6 +22,11 @@ export interface AvailabilityLabelsDeprecatedProps {
   setSelectedManifestations?: (manifestations: Manifestation[]) => void;
   cursorPointer?: boolean;
 }
+
+// Deprecated: reads FBI manifestations. Kept for search-result and favorites-
+// list (through card-list-item) and series; the material page uses
+// AvailabilityLabels (./availability-labels), which reads service-layer-v2.
+// Remove once those apps read their works from service-layer-v2.
 export const AvailabilityLabelsDeprecated: React.FC<
   AvailabilityLabelsDeprecatedProps
 > = ({
@@ -58,7 +63,7 @@ export const AvailabilityLabelsDeprecated: React.FC<
           .flat();
 
         return (
-          <AvailabilityLabel
+          <AvailabilityLabelDeprecated
             key={faustIds.join("-")}
             url={url}
             cursorPointer={cursorPointer}

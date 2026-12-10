@@ -1,39 +1,38 @@
 import { useState } from "react";
 import { useDeepCompareEffect } from "react-use";
 import {
+  type RecordAvailabilityStatus,
   type Work,
-  type WorkRecord
+  type WorkRecord,
+  useRecordsAvailability
 } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
-import { AvailabilityV3 } from "../../core/fbs/model";
 import { Pid } from "../../core/utils/types/ids";
-import { useConfig } from "../../core/utils/config";
-import useGetAvailability from "../../core/utils/useGetAvailability";
 import { getFaustIds } from "../../core/utils/helpers/record";
+import { useExcludedBranches } from "../../core/utils/helpers/excluded-branches";
 
 type RecordWithAvailability = {
   record: WorkRecord;
-  availabilityRemote: AvailabilityV3;
+  availability: RecordAvailabilityStatus;
 };
 
 const useAlternativeAvailableManifestation = (
   work: Work,
   currentManifestationPids: Pid[]
 ) => {
-  const config = useConfig();
   const [isOtherManifestationPreferred, setIsOtherManifestationPreferred] =
     useState(false);
   const [otherManifestationPreferred, setOtherManifestationPreferred] =
     useState<RecordWithAvailability | null>(null);
 
   const faustIds = getFaustIds(work.records);
-  const { data: availabilityData } = useGetAvailability({
+  const { data: availabilityData } = useRecordsAvailability(
     faustIds,
-    config
-  });
+    useExcludedBranches("availability")
+  );
 
   useDeepCompareEffect(() => {
     if (availabilityData) {
-      const reservableData = availabilityData.filter(
+      const reservableData = availabilityData.records.filter(
         (manifestation) => manifestation.reservable
       );
 
@@ -57,7 +56,7 @@ const useAlternativeAvailableManifestation = (
         setIsOtherManifestationPreferred(true);
         setOtherManifestationPreferred({
           record: leastReservedRecord,
-          availabilityRemote: leastReservedData
+          availability: leastReservedData
         });
       }
     }

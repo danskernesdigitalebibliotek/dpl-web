@@ -1,35 +1,30 @@
 import React, { useState } from "react";
 import {
+  type CreateReservationResult,
   type Work,
-  type WorkRecord
+  type WorkRecord,
+  useCreateReservation,
+  useHoldings,
+  usePatron
 } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import Various from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
-import { useQueryClient } from "@tanstack/react-query";
 import { useModalButtonHandler } from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
 import { Cover } from "../cover/cover";
 import ReservationFormListItem from "./ReservationFormListItem";
-import {
-  AgencyBranch,
-  HoldingsForBibliographicalRecordLogisticsV1,
-  ReservationResponseV2
-} from "../../core/fbs/model";
+import { AgencyBranch } from "../../core/fbs/model";
 import UserListItems from "./UserListItems";
 import ReservationSucces from "./ReservationSucces";
 import ReservationError from "./ReservationError";
 import {
-  getTotalHoldings,
-  getTotalReservations,
   reservationModalId,
-  editionSwitchModalId,
-  useGetHoldings
+  editionSwitchModalId
 } from "../../apps/material/helper";
 import {
-  getGetHoldingsLogisticsV1QueryKey,
-  useAddReservationsV2
-} from "../../core/fbs/fbs";
-import { AuthenticatedPatron } from "../../core/utils/types/entities";
+  getTotalHoldings,
+  getTotalReservations
+} from "../../apps/material/holdings";
 import {
   canSubmitOpenOrderReservation,
   getPreferredBranch,
@@ -61,7 +56,6 @@ import {
 import ModalMessage from "../message/modal-message/ModalMessage";
 import configuration, { getConf } from "../../core/configuration";
 import useReservableFromAnotherLibrary from "../../core/utils/useReservableFromAnotherLibrary";
-import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { Periods } from "./types";
 import { RequestStatus } from "../../core/utils/types/request";
 import {
@@ -71,6 +65,7 @@ import {
 import MaterialGrid from "../material-grid/MaterialGrid";
 import { WorkId } from "../../core/utils/types/ids";
 import { getFaustIds } from "../../core/utils/helpers/record";
+import { useExcludedBranches } from "../../core/utils/helpers/excluded-branches";
 import { getMaterialTypeOfRecords } from "../material/helper";
 
 type ReservationModalProps = {
@@ -121,23 +116,21 @@ export const ReservationModalBody = ({
       records: selectedRecords,
       type: mainManifestationType
     });
-  const queryClient = useQueryClient();
-  const [reservationResponse, setReservationResponse] =
-    useState<ReservationResponseV2 | null>(null);
+  const [reservationResult, setReservationResult] =
+    useState<CreateReservationResult | null>(null);
   const [openOrderResponse, setOpenOrderResponse] =
     useState<OpenOrderMutation | null>(null);
   const [selectedBranch, setSelectedBranch] = useState<string | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<number | null>(null);
   const allPids = selectedRecords.map(({ pid }) => pid);
   const faustIds = getFaustIds(selectedRecords);
-  const { mutate: mutateAddReservations } = useAddReservationsV2();
+  const { mutate: mutateCreateReservation } = useCreateReservation();
   const { mutate: mutateOpenOrder } = useOpenOrderMutation();
-  const userResponse = usePatronData();
-  const holdingsResponse = useGetHoldings({
+  const { data: patron } = usePatron();
+  const { data: holdingsData } = useHoldings(
     faustIds,
-    config,
-    blacklist: "availability"
-  });
+    useExcludedBranches("availability")
+  );
   const { track } = useEventStatistics();
   const { otherManifestationPreferred } = useAlternativeAvailableManifestation(
     work,
@@ -155,16 +148,11 @@ export const ReservationModalBody = ({
   } = useReservableFromAnotherLibrary(selectedRecords);
 
   // If we don't have all data for displaying the view render nothing.
-  if (!userResponse.data || !holdingsResponse.data) {
+  if (!patron || !holdingsData) {
     return null;
   }
-  const { data: userData } = userResponse as { data: AuthenticatedPatron };
-  const { data: holdingsData } = holdingsResponse as {
-    data: HoldingsForBibliographicalRecordLogisticsV1[];
-  };
   const holdings = getTotalHoldings(holdingsData);
   const reservations = getTotalReservations(holdingsData);
-  const { patron } = userData;
   const authorLine = getAuthorLine(selectedRecords[0], t);
   const interestPeriods = config<Periods>("interestPeriodsConfig", {
     transformer: "jsonParse"
@@ -174,7 +162,7 @@ export const ReservationModalBody = ({
   const expiryDate = getFutureDateString(interestPeriod);
   const materialType = getMaterialTypeOfRecords(selectedRecords);
 
-  const userHasEmail = Boolean(patron?.emailAddress);
+  const userHasEmail = Boolean(patron.emailAddress);
 
   const canSubmitFbs =
     recordsToReserve.length && !materialIsReservableFromAnotherLibrary;
@@ -187,9 +175,10 @@ export const ReservationModalBody = ({
     if (canSubmitFbs) {
       setReservationStatus("pending");
       // Save reservation to FBS.
-      mutateAddReservations(
+      mutateCreateReservation(
         {
-          data: constructReservationData({
+          workId: work.id,
+          ...constructReservationData({
             records: recordsToReserve,
             selectedBranch,
             expiryDate,
@@ -206,22 +195,16 @@ export const ReservationModalBody = ({
               trackedData: `${work.id} ${materialType}`
             });
             // This state is used to show the success or error modal.
-            setReservationResponse(res);
-            // Because after a successful reservation the holdings (reservations) are updated.
-            queryClient.invalidateQueries({
-              queryKey: getGetHoldingsLogisticsV1QueryKey({
-                recordid: faustIds
-              })
-            });
+            setReservationResult(res);
           },
           onError: () => {
             setReservationStatus("error");
           }
         }
       );
-    } else if (canSubmitOpenOrder && patron) {
+    } else if (canSubmitOpenOrder) {
       setReservationStatus("pending");
-      const { patronId, name, emailAddress, preferredPickupBranch } = patron;
+      const { id, name, emailAddress, pickupBranchId } = patron;
       // Save reservation to open order.
       mutateOpenOrder(
         {
@@ -229,12 +212,12 @@ export const ReservationModalBody = ({
             pids: reservablePidsFromAnotherLibrary,
             pickUpBranch: selectedBranch
               ? removePrefixFromBranchId(selectedBranch)
-              : removePrefixFromBranchId(preferredPickupBranch),
+              : removePrefixFromBranchId(pickupBranchId),
             expires: getFutureDateStringISO(
               Number(selectedInterest ?? defaultInterestDaysForOpenOrder)
             ),
             userParameters: {
-              userId: patronId.toString(),
+              userId: id.toString(),
               userName: name,
               userMail: emailAddress
             }
@@ -253,10 +236,6 @@ export const ReservationModalBody = ({
     }
   };
 
-  const reservationSuccess = reservationResponse?.success || false;
-  const reservationResults = reservationResponse?.reservationResults;
-  const reservationDetails =
-    reservationResponse?.reservationResults[0]?.reservationDetails;
   const record = recordsToReserve[0] || selectedRecords[0];
   const editionText =
     !work.isFiction || recordsToReserve.length === 1
@@ -264,7 +243,7 @@ export const ReservationModalBody = ({
       : t("firstAvailableEditionText");
 
   const instantLoanBranchHoldings = getInstantLoanBranchHoldings(
-    holdingsData[0].holdings,
+    holdingsData.get(faustIds[0])?.branches ?? [],
     whitelistBranches,
     instantLoanMatchStrings ?? []
   );
@@ -285,7 +264,7 @@ export const ReservationModalBody = ({
 
   return (
     <>
-      {!reservationResults && !openOrderResponse && (
+      {!reservationResult && !openOrderResponse && (
         <section className="reservation-modal">
           <header className="reservation-modal-header">
             <Cover ids={[record.pid]} size="medium" animate />
@@ -357,29 +336,26 @@ export const ReservationModalBody = ({
                         getAuthorLine(otherManifestationPreferred.record, t) ??
                         "",
                       "@reservations":
-                        otherManifestationPreferred.availabilityRemote
-                          .reservations
+                        otherManifestationPreferred.availability.reservations
                     }
                   })}
                 />
               )}
-              {patron && (
-                <UserListItems
-                  whitelistBranches={whitelistBranches}
-                  patron={patron}
-                  branches={branches}
-                  selectedBranch={selectedBranch}
-                  selectBranchHandler={setSelectedBranch}
-                  selectedInterest={
-                    materialIsReservableFromAnotherLibrary &&
-                    selectedInterest === null
-                      ? Number(defaultInterestDaysForOpenOrder)
-                      : selectedInterest
-                  }
-                  setSelectedInterest={setSelectedInterest}
-                  reservationStatus={reservationStatus}
-                />
-              )}
+              <UserListItems
+                whitelistBranches={whitelistBranches}
+                patron={patron}
+                branches={branches}
+                selectedBranch={selectedBranch}
+                selectBranchHandler={setSelectedBranch}
+                selectedInterest={
+                  materialIsReservableFromAnotherLibrary &&
+                  selectedInterest === null
+                    ? Number(defaultInterestDaysForOpenOrder)
+                    : selectedInterest
+                }
+                setSelectedInterest={setSelectedInterest}
+                reservationStatus={reservationStatus}
+              />
             </div>
           </div>
         </section>
@@ -407,22 +383,22 @@ export const ReservationModalBody = ({
           )}
         </ModalMessage>
       )}
-      {reservationSuccess && reservationDetails && (
+      {reservationResult?.status === "success" && (
         <ReservationSucces
           title={record.displayTitle}
           preferredPickupBranch={getPreferredBranch(
-            reservationDetails.pickupBranch,
+            reservationResult.pickupBranchId,
             branches
           )}
           holdings={holdings}
-          numberInQueue={reservationDetails.numberInQueue}
+          numberInQueue={reservationResult.numberInQueue}
           recommendations={<Recommendations work={work} />}
         />
       )}
-      {!reservationSuccess && reservationResults && (
+      {reservationResult?.status === "failed" && (
         <ReservationError
-          reservationResults={reservationResults}
-          setReservationResponse={setReservationResponse}
+          reason={reservationResult.reason}
+          onClose={() => setReservationResult(null)}
         />
       )}
     </>

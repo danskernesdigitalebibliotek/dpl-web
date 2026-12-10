@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { canSubmitOpenOrderReservation } from "../../components/reservation/helper";
-import { Patron } from "../../core/utils/types/entities";
+import { type Patron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 const patronWithEmail = {
   emailAddress: "user@example.com"

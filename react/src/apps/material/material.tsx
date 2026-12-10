@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { useQueryState } from "nuqs";
 import { useDeepCompareEffect, useUpdateEffect } from "react-use";
 import {
+  usePatron,
   useWork,
   type WorkRecord
 } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
@@ -26,7 +27,6 @@ import {
   hasAccessType,
   isArticle
 } from "../../core/utils/helpers/record";
-import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { useText } from "../../core/utils/text";
 import { WorkId } from "../../core/utils/types/ids";
 import { useEditionSwitch } from "../../core/utils/useEditionSwitch";
@@ -57,7 +57,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
   const [selectedPeriodical, setSelectedPeriodical] =
     useState<PeriodicalEdition | null>(null);
   const { data: work, isLoading } = useWork(wid);
-  const { data: userData } = usePatronData();
+  const { data: patron } = usePatron();
   const { updatePageStatistics } = usePageStatistics();
   const { collectPageStatistics } = useCollectPageStatistics();
   // The material type shown, kept in the URL so a link opens the same one.
@@ -167,25 +167,21 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
                 <OnlineInternalModal workId={wid} record={record} />
               ) : (
                 <ReservationFindOnShelfModals
-                  patron={userData?.patron}
+                  patron={patron}
                   records={[record]}
                   selectedPeriodical={selectedPeriodical}
                   work={work}
                   setSelectedPeriodical={setSelectedPeriodical}
                 />
               )}
-              <ArticleModals
-                patron={userData?.patron}
-                record={record}
-                workId={wid}
-              />
+              <ArticleModals patron={patron} record={record} workId={wid} />
             </React.Fragment>
           ))}
           {/* Only create a main version of "reservation" & "find on shelf" modal for physical materials with multiple editions.
         Online materials lead to external links, or to same modals as are created for singular editions. */}
           {isParallelReservation(selectedRecords) && (
             <ReservationFindOnShelfModals
-              patron={userData?.patron}
+              patron={patron}
               records={selectedRecords}
               selectedPeriodical={selectedPeriodical}
               work={work}

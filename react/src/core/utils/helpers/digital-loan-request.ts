@@ -1,7 +1,7 @@
 import {
   DigitalLoan,
   LoanRequestResult
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { ReservationInput } from "../../publizon/model";
 import { Patron } from "../types/entities";
 import { PublizonIdentifier } from "../types/ids";

@@ -1,14 +1,16 @@
 import React from "react";
-import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import {
+  type Patron,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import DigitalModal from "../../components/material/digital-modal/DigitalModal";
 import RetrieverModal from "../../components/material/retriever/RetrieverModal";
-import { PatronV5 } from "../../core/fbs/model";
-import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
+import { isAnonymous } from "../../core/utils/helpers/user";
 import { WorkId } from "../../core/utils/types/ids";
 import { hasAccess } from "../../core/utils/helpers/record";
 
 export interface ArticleModalsProps {
-  patron: PatronV5 | undefined;
+  patron: Patron | undefined;
   record: WorkRecord;
   workId: WorkId;
 }
@@ -20,7 +22,7 @@ const ArticleModals: React.FC<ArticleModalsProps> = ({
   record,
   workId
 }) => {
-  const isUserBlocked = !!(patron && isBlocked(patron));
+  const isUserBlocked = !!patron?.isBlocked;
 
   if (isAnonymous() || isUserBlocked) {
     return null;

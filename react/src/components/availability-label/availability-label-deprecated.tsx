@@ -7,10 +7,10 @@ import { statistics } from "../../core/statistics/statistics";
 import { getParentAvailabilityLabelClass } from "./helper";
 import AvailabilityLabelInside from "./availability-label-inside";
 import { FaustId, PublizonIdentifier } from "../../core/utils/types/ids";
-import useAvailabilityData from "./useAvailabilityData";
+import useAvailabilityDataDeprecated from "./useAvailabilityDataDeprecated";
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 
-export interface AvailabilityLabelProps {
+export interface AvailabilityLabelDeprecatedProps {
   manifestText: string;
   accessTypes: AccessTypeCodeEnum[];
   selected?: boolean;
@@ -25,7 +25,14 @@ export interface AvailabilityLabelProps {
   isVisualOnly?: boolean;
 }
 
-export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
+// Deprecated: asks FBS and service-layer v1 for availability. Kept for
+// AvailabilityLabelsDeprecated, used by search-result and favorites-list
+// (through card-list-item) and series; the material page uses AvailabilityLabel
+// (./availability-label), which asks service-layer-v2. Remove together with
+// AvailabilityLabelsDeprecated.
+export const AvailabilityLabelDeprecated: React.FC<
+  AvailabilityLabelDeprecatedProps
+> = ({
   manifestText,
   accessTypes,
   selected = false,
@@ -40,7 +47,7 @@ export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
   const { collectPageStatistics } = useCollectPageStatistics();
   const t = useText();
 
-  const { isLoading, isAvailable } = useAvailabilityData({
+  const { isLoading, isAvailable } = useAvailabilityDataDeprecated({
     accessTypes,
     faustIds,
     identifier,

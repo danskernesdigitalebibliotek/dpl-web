@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
-import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
-import { getAvailability } from "../../apps/material/helper";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  type WorkRecord,
+  recordsAvailabilityQuery,
+  useServiceLayerConfig
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { getFaustIds } from "./helpers/record";
-import { useConfig } from "./config";
+import { useExcludedBranches } from "./helpers/excluded-branches";
 import { getMaterialTypeOfRecords } from "../../components/material/helper";
 
 const UseReservableManifestations = ({
@@ -12,7 +16,9 @@ const UseReservableManifestations = ({
   records: readonly WorkRecord[];
   type?: string;
 }) => {
-  const config = useConfig();
+  const queryClient = useQueryClient();
+  const config = useServiceLayerConfig();
+  const excludedBranches = useExcludedBranches("availability");
   const faustIds = getFaustIds(records);
 
   const [reservableManifestations, setReservableManifestations] = useState<
@@ -33,7 +39,9 @@ const UseReservableManifestations = ({
 
     const fetchAvailability = async (m: readonly WorkRecord[]) => {
       // Fetch availability data.
-      const data = await getAvailability({ faustIds, config });
+      const { records: data } = await queryClient.fetchQuery(
+        recordsAvailabilityQuery(config, faustIds, excludedBranches)
+      );
 
       // If we for some reason do not get any data, we return empty arrays.
       if (!data) {
@@ -68,7 +76,9 @@ const UseReservableManifestations = ({
     type,
     reservableManifestations,
     unReservableManifestations,
-    config
+    queryClient,
+    config,
+    excludedBranches
   ]);
 
   return {

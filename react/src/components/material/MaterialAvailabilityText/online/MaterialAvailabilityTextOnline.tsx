@@ -13,7 +13,7 @@ import {
   isCostFreeLoan,
   useDigitalLoanDecision,
   useDigitalLoanQuotas
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import useBiblioAdapter from "../../../../core/utils/useBiblioAdapter";
 import { hasValue } from "../../../../core/utils/helpers/has-value";
 import { constructAdvancedSearchUrl } from "../../../../core/advanced-search/url";

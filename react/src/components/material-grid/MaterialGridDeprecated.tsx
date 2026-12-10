@@ -31,6 +31,10 @@ const defaultIncrement: number = 4;
 // add a safeguard here.
 const maxAmount: number = 100;
 
+// Deprecated: its tiles read their works with FBI's getMaterial. Kept for the
+// material-grid apps (automatic, link-automatic, manual); the material page
+// uses MaterialGrid (./MaterialGrid), whose tiles read service-layer-v2. Remove
+// once those apps move to MaterialGrid.
 const MaterialGridDeprecated: React.FC<MaterialGridProps> = ({
   materials,
   title,

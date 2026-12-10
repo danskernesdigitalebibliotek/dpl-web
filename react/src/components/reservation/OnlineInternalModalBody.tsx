@@ -1,10 +1,10 @@
 import React, { useState } from "react";
+import { usePatron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useText } from "../../core/utils/text";
 import { Cover } from "../cover/cover";
 import { getAuthorLine } from "./helper";
 import { getMaterialTypeOfRecords } from "../material/helper";
 import ModalMessage from "../message/modal-message/ModalMessage";
-import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { RequestStatus } from "../../core/utils/types/request";
 import MaterialAvailabilityTextOnline from "../material/MaterialAvailabilityText/online/MaterialAvailabilityTextOnline";
 import useReaderPlayer from "../../core/utils/useReaderPlayer";
@@ -40,7 +40,7 @@ const OnlineInternalModalBody = ({
   const manifestationType = getMaterialTypeOfRecords([record]);
   const authorLine = getAuthorLine(record, t);
 
-  const { data: userData } = usePatronData();
+  const { data: patron } = usePatron();
   const { canBeReserved } = useReaderPlayer(loanableRecord.identifier);
 
   if (loanStatus === "success") {
@@ -165,9 +165,9 @@ const OnlineInternalModalBody = ({
           {canBeReserved && (
             <>
               <div className="reservation-modal-list">
-                {userData?.patron && (
+                {patron && (
                   <OnlineInternalModalUserListItems
-                    patron={userData.patron}
+                    patron={patron}
                     reservationStatus={reservationStatus}
                   />
                 )}
