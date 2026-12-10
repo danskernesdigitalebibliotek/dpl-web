@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { usePlaceCopyMutation } from "../../../core/dbc-gateway/generated/graphql";
 import { statistics } from "../../../core/statistics/statistics";
 import { useEventStatistics } from "../../../core/statistics/useStatistics";
@@ -22,7 +22,6 @@ const DigitalModal: React.FunctionComponent<DigitalModalProps> = ({
 }) => {
   const modalId = createDigitalModalId(pid);
   const t = useText();
-  const [userEmail, setUserEmail] = useState<string | null>(null);
   const { track } = useEventStatistics();
 
   const {
@@ -57,14 +56,7 @@ const DigitalModal: React.FunctionComponent<DigitalModalProps> = ({
   // Pre fill the email field with the patron's email or set it to an empty string
   const { data: patronData } = usePatronData();
 
-  useEffect(() => {
-    if (!patronData) return;
-    if (patronData.patron?.emailAddress) {
-      setUserEmail(patronData.patron.emailAddress);
-      return;
-    }
-    setUserEmail("");
-  }, [patronData]);
+  const userEmail = patronData ? patronData.patron?.emailAddress || "" : null;
 
   if (isAnonymous()) {
     return null;

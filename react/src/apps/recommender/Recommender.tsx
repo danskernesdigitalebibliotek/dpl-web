@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from "react";
+import React, { FC } from "react";
 import {
   sortByLoanDate,
   sortByReservationDate
@@ -11,12 +11,6 @@ import useReservations from "../../core/utils/useReservations";
 import useLoans from "../../core/utils/useLoans";
 
 const Recommender: FC = () => {
-  const [loanForRecommender, setLoanForRecommender] = useState<LoanType | null>(
-    null
-  );
-  const [reservationForRecommender, setReservationForRecommender] =
-    useState<ReservationType | null>(null);
-
   const {
     fbs: { loans: physicalLoans, isLoading: fbsLoansLoading }
   } = useLoans();
@@ -28,21 +22,10 @@ const Recommender: FC = () => {
     }
   } = useReservations();
 
-  useEffect(() => {
-    if (physicalLoans !== null) {
-      const newestLoan = sortByLoanDate(physicalLoans).reverse();
-      if (newestLoan.length > 0) {
-        setLoanForRecommender(newestLoan[0]);
-      }
-    }
-    if (physicalReservations !== null) {
-      const newestReservation =
-        sortByReservationDate(physicalReservations).reverse();
-      if (newestReservation.length > 0) {
-        setReservationForRecommender(newestReservation[0]);
-      }
-    }
-  }, [physicalLoans, physicalReservations, setLoanForRecommender]);
+  const loanForRecommender: LoanType | null =
+    sortByLoanDate(physicalLoans).reverse()[0] ?? null;
+  const reservationForRecommender: ReservationType | null =
+    sortByReservationDate(physicalReservations).reverse()[0] ?? null;
 
   const stillLoading = fbsReservationsLoading || fbsLoansLoading;
 

@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from "react";
+import React, { FC } from "react";
 import profileIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/basic/icon-profile.svg";
 import { useQueryClient } from "@tanstack/react-query";
 import { performLogout } from "../../../core/utils/helpers/logout";
@@ -16,7 +16,6 @@ import useReservations from "../../../core/utils/useReservations";
 import useLoans from "../../../core/utils/useLoans";
 import { usePatronData } from "../../../core/utils/helpers/usePatronData";
 import { Button } from "../../../components/Buttons/Button";
-import { AuthenticatedPatron } from "../../../core/utils/types/entities";
 
 interface MenuLoggedInContentProps {
   pageSize: number;
@@ -46,23 +45,6 @@ const MenuLoggedInContent: FC<MenuLoggedInContentProps> = ({ pageSize }) => {
       transformer: "jsonParse"
     }
   );
-  const [userData, setUserData] = useState<
-    AuthenticatedPatron | null | undefined
-  >();
-  const [feeCount, setFeeCount] = useState<number>(0);
-
-  // Set user data
-  useEffect(() => {
-    setUserData(patronData);
-  }, [patronData]);
-
-  // Set count of fees.
-  useEffect(() => {
-    if (fbsFees) {
-      setFeeCount(fbsFees.length);
-    }
-  }, [fbsFees]);
-
   const showNotifications =
     loans.all.overdue.length !== 0 ||
     loans.all.soonOverdue.length !== 0 ||
@@ -83,7 +65,7 @@ const MenuLoggedInContent: FC<MenuLoggedInContentProps> = ({ pageSize }) => {
             className="modal-header__name text-header-h4"
             data-cy="menu-patron-name"
           >
-            {userData?.patron?.name}
+            {patronData?.patron?.name}
           </div>
           <Link
             href={userProfileUrl}
@@ -113,7 +95,7 @@ const MenuLoggedInContent: FC<MenuLoggedInContentProps> = ({ pageSize }) => {
                 menuNavigationItem={menuNavigationItem}
                 loansCount={loans.all.loans.length}
                 reservationCount={reservations.all.reservations.length}
-                feeCount={feeCount}
+                feeCount={fbsFees?.length ?? 0}
               />
             ))}
           </ul>

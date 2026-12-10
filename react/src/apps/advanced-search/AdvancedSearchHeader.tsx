@@ -70,7 +70,7 @@ const AdvancedSearchHeader: React.FC<AdvancedSearchHeaderProps> = ({
     useState<AdvancedSearchQuery>(
       searchObject || structuredClone(initialAdvancedSearchQuery)
     );
-  const [previewCql, setPreviewCql] = useState<string>(searchQuery || "");
+  const [prevSearchObject, setPrevSearchObject] = useState(searchObject);
   const [rawCql, setRawCql] = useState<string>("");
   const [focusedRow, setFocusedRow] = useState<number | null>(null);
   const { updatePageStatistics } = usePageStatistics();
@@ -82,15 +82,19 @@ const AdvancedSearchHeader: React.FC<AdvancedSearchHeaderProps> = ({
 
   // If a new search object is passed in, override the internal state to reflect
   // the updated values in the state.
-  useEffect(() => {
-    if (searchObject === null) return;
-    setInternalSearchObject(searchObject);
-  }, [searchObject]);
+  if (searchObject !== prevSearchObject) {
+    setPrevSearchObject(searchObject);
+    if (searchObject !== null) {
+      setInternalSearchObject(searchObject);
+    }
+  }
 
-  useEffect(() => {
-    const cql = translateSearchObjectToCql(internalSearchObject);
-    setPreviewCql(cql);
-  }, [internalSearchObject]);
+  // Once a CQL query without a search object is passed in, stay in CQL mode.
+  if (isFormMode && searchQuery && !searchObject) {
+    setIsFormMode(false);
+  }
+
+  const previewCql = translateSearchObjectToCql(internalSearchObject);
 
   const reset = () => {
     setSearchObject(structuredClone(initialAdvancedSearchQuery));
@@ -129,25 +133,12 @@ const AdvancedSearchHeader: React.FC<AdvancedSearchHeaderProps> = ({
       scrollToResults();
     }, 500);
   };
-  const [isSearchButtonDisabled, setIsSearchButtonDisabled] =
-    useState<boolean>(true);
+  const isSearchButtonDisabled = shouldAdvancedSearchButtonBeDisabled(
+    isFormMode,
+    internalSearchObject,
+    rawCql
+  );
   const translatedCql = previewCql || searchQuery || "";
-
-  useEffect(() => {
-    if (searchQuery && !searchObject) {
-      setIsFormMode(false);
-    }
-  }, [searchObject, searchQuery]);
-
-  useEffect(() => {
-    setIsSearchButtonDisabled(
-      shouldAdvancedSearchButtonBeDisabled(
-        isFormMode,
-        internalSearchObject,
-        rawCql
-      )
-    );
-  }, [internalSearchObject, rawCql, isFormMode]);
 
   useEffect(() => {
     if (!isFormMode) {

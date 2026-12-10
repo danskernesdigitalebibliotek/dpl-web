@@ -1,4 +1,4 @@
-import React, { FC, useCallback, useState, useEffect, useId } from "react";
+import React, { FC, useCallback, useState, useId } from "react";
 import Link from "../../../../components/atoms/links/Link";
 import Modal, { useModalButtonHandler } from "../../../../core/utils/modal";
 import { useText } from "../../../../core/utils/text";
@@ -37,8 +37,22 @@ const PauseReservation: FC<PauseReservationProps> = ({ id, user }) => {
   });
   const saveFormId = useId();
   const currentDate = getTodayDate();
-  const [startDate, setStartDate] = useState<string>(currentDate);
-  const [endDate, setEndDate] = useState<string>("");
+  const onHoldFrom = user?.onHold?.from;
+  const onHoldTo = user?.onHold?.to;
+  const [startDate, setStartDate] = useState<string>(onHoldFrom || currentDate);
+  const [endDate, setEndDate] = useState<string>(onHoldTo || "");
+  const [prevOnHoldFrom, setPrevOnHoldFrom] = useState(onHoldFrom);
+  const [prevOnHoldTo, setPrevOnHoldTo] = useState(onHoldTo);
+  if (onHoldFrom !== prevOnHoldFrom || onHoldTo !== prevOnHoldTo) {
+    setPrevOnHoldFrom(onHoldFrom);
+    setPrevOnHoldTo(onHoldTo);
+    if (onHoldFrom) {
+      setStartDate(onHoldFrom);
+    }
+    if (onHoldTo) {
+      setEndDate(onHoldTo);
+    }
+  }
   const pauseActive = user?.onHold?.from && user?.onHold?.to;
 
   const saveDates = useCallback(
@@ -63,15 +77,6 @@ const PauseReservation: FC<PauseReservationProps> = ({ id, user }) => {
     setEndDate("");
     saveDates();
   }, [currentDate, saveDates]);
-
-  useEffect(() => {
-    if (user?.onHold?.from) {
-      setStartDate(user.onHold.from);
-    }
-    if (user?.onHold?.to) {
-      setEndDate(user.onHold.to);
-    }
-  }, [user?.onHold?.from, user?.onHold?.to]);
 
   return (
     <Modal

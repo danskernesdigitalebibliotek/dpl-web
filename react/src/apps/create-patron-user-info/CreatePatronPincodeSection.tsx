@@ -1,4 +1,4 @@
-import React, { useEffect, useState, FC } from "react";
+import React, { useState, FC } from "react";
 import { useConfig } from "../../core/utils/config";
 import { useText } from "../../core/utils/text";
 import TextInput from "../../components/forms/input/TextInput";
@@ -19,47 +19,50 @@ const PincodePatronSection: FC<PincodeSectionProps> = ({
 
   const pincodeLengthMin = parseInt(config("pincodeLengthMinConfig"), 10);
   const pincodeLengthMax = parseInt(config("pincodeLengthMaxConfig"), 10);
-  const [pincodeValidation, setPincodeValidation] = useState<string>();
   const [pincode, setPincode] = useState<string>("");
   const [confirmPincode, setConfirmPincode] = useState<string>("");
 
-  useEffect(() => {
-    // Set pincode to null, so it is only saved if it is validated
-    changePincode(null);
-    setPincodeValidation("");
-    if (pincode && confirmPincode) {
-      if (
-        pincode.length > pincodeLengthMax ||
-        pincode.length < pincodeLengthMin
-      ) {
-        setIsPinValid(false);
-        setPincodeValidation(
-          t("patronPagePincodeTooShortValidationText", {
-            placeholders: {
-              "@pincodeLengthMin": pincodeLengthMin,
-              "@pincodeLengthMax": pincodeLengthMax
-            }
-          })
-        );
-        return;
-      }
-      if (pincode !== confirmPincode) {
-        setIsPinValid(false);
-        setPincodeValidation(t("patronPagePincodesNotTheSameText"));
-        return;
-      }
-      setIsPinValid(true);
-      changePincode(confirmPincode);
+  const getPincodeStatus = (newPincode: string, newConfirmPincode: string) => {
+    if (!newPincode || !newConfirmPincode) {
+      return "incomplete";
     }
-  }, [
-    setIsPinValid,
-    changePincode,
-    confirmPincode,
-    pincode,
-    pincodeLengthMax,
-    pincodeLengthMin,
-    t
-  ]);
+    if (
+      newPincode.length > pincodeLengthMax ||
+      newPincode.length < pincodeLengthMin
+    ) {
+      return "invalidLength";
+    }
+    if (newPincode !== newConfirmPincode) {
+      return "notTheSame";
+    }
+    return "valid";
+  };
+
+  const pincodeStatus = getPincodeStatus(pincode, confirmPincode);
+  let pincodeValidation = "";
+  if (pincodeStatus === "invalidLength") {
+    pincodeValidation = t("patronPagePincodeTooShortValidationText", {
+      placeholders: {
+        "@pincodeLengthMin": pincodeLengthMin,
+        "@pincodeLengthMax": pincodeLengthMax
+      }
+    });
+  }
+  if (pincodeStatus === "notTheSame") {
+    pincodeValidation = t("patronPagePincodesNotTheSameText");
+  }
+
+  const updatePincodes = (newPincode: string, newConfirmPincode: string) => {
+    setPincode(newPincode);
+    setConfirmPincode(newConfirmPincode);
+    const newStatus = getPincodeStatus(newPincode, newConfirmPincode);
+    // Only a validated pincode is passed on to be saved.
+    changePincode(newStatus === "valid" ? newConfirmPincode : null);
+    // Validity is kept while a field is empty, as nothing can be checked.
+    if (newStatus !== "incomplete") {
+      setIsPinValid(newStatus === "valid");
+    }
+  };
 
   return (
     <section data-cy="pincode-section" className="create-patron-page__row">
@@ -71,7 +74,7 @@ const PincodePatronSection: FC<PincodeSectionProps> = ({
           pattern="[0-9]*"
           required={required}
           inputmode="numeric"
-          onChange={(newPin) => setPincode(newPin)}
+          onChange={(newPin) => updatePincodes(newPin, confirmPincode)}
           value={pincode}
           label={t("patronPagePincodeLabelText")}
           validation={pincodeValidation}
@@ -84,7 +87,7 @@ const PincodePatronSection: FC<PincodeSectionProps> = ({
           required={required}
           inputmode="numeric"
           type="password"
-          onChange={(newPin) => setConfirmPincode(newPin)}
+          onChange={(newPin) => updatePincodes(pincode, newPin)}
           value={confirmPincode}
           label={t("patronPageConfirmPincodeLabelText")}
           description={t("pincodeSectionDescriptionText")}

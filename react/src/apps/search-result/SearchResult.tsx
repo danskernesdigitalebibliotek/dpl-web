@@ -226,12 +226,11 @@ const SearchResult: React.FC<SearchResultProps> = ({ q, pageSize }) => {
     );
   }, [data, zeroHitsSearchUrl, q, facetsFromUrl]);
 
-  // Keep the previous hitcount while a changed search is loading.
-  useEffect(() => {
-    if (data) {
-      setHitCount(data.search.hitcount);
-    }
-  }, [data]);
+  // Keep the previous hitcount while a changed search is loading. Kept in
+  // state as the pager needs it before the pages are fetched.
+  if (data && data.search.hitcount !== hitcount) {
+    setHitCount(data.search.hitcount);
+  }
 
   useSearchResultTracking({ q, hitcount });
 

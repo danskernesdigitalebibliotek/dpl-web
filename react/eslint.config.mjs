@@ -31,7 +31,7 @@ export default [
   },
   react.configs.flat.recommended,
   js.configs.recommended,
-  reactHooksConfigs["recommended-latest"],
+  reactHooksConfigs.flat["recommended-latest"],
   ...tsPlugin.configs["flat/recommended"],
   cypressPlugin.configs.recommended,
   importFlatConfigs.recommended,

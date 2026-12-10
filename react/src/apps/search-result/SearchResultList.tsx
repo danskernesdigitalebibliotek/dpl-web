@@ -1,6 +1,5 @@
 import React, { Fragment, memo, useEffect, useRef } from "react";
 import clsx from "clsx";
-import { usePrevious } from "react-use";
 import useRestoreScrollToListItem from "../../core/utils/useRestoreScrollToListItem";
 import { getCoverTint } from "../../core/utils/helpers/general";
 import { Work } from "../../core/utils/types/entities";
@@ -46,12 +45,13 @@ const SearchResultList: React.FC<SearchResultListProps> = ({
 
   // Focus the first item of a page loaded with the pager. Not when the list
   // mounts on a later page, e.g. restored from the URL.
-  const previousPage = usePrevious(page);
+  const previousPage = useRef(page);
   const shouldFocusNewPage = useRef(false);
-  if (previousPage !== undefined && page > previousPage) {
-    shouldFocusNewPage.current = true;
-  }
   useEffect(() => {
+    if (page > previousPage.current) {
+      shouldFocusNewPage.current = true;
+    }
+    previousPage.current = page;
     if (shouldFocusNewPage.current && lastItemRef.current) {
       lastItemRef.current.focus();
       shouldFocusNewPage.current = false;

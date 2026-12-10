@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useGetRetrieverQuery } from "../../../core/dbc-gateway/generated/graphql";
 import Modal, { useIsModalOpen } from "../../../core/utils/modal";
 import { useText } from "../../../core/utils/text";
@@ -28,18 +28,13 @@ const RetrieverModal: React.FunctionComponent<RetrieverModalProps> = ({
 }) => {
   const t = useText();
   const config = useConfig();
-  const [shouldFetchData, setShouldFetchData] = useState(false);
   const { data: userInfo, isLoading: isLoadingUserInfo } = useUserInfo({
     enabled: !isAnonymous()
   });
   const siteAgencyId = config("agencyIdConfig");
 
-  useEffect(() => {
-    if (userInfo && siteAgencyId) {
-      const userIsResident = isResident(userInfo, siteAgencyId);
-      setShouldFetchData(userIsResident);
-    }
-  }, [userInfo, siteAgencyId]);
+  const shouldFetchData =
+    !!userInfo && !!siteAgencyId && isResident(userInfo, siteAgencyId);
 
   const modalId = retrieverModalId(manifestation.pid);
   const isModalOpen = useIsModalOpen(modalId);

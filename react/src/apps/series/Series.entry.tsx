@@ -55,7 +55,9 @@ export interface SeriesEntryProps
 // here and the one in Series.tsx have to agree.
 const SeriesEntry: React.FC<SeriesEntryProps> = ({ seriesId }) => (
   <GuardedApp app="series">
-    <Series seriesId={seriesId} />
+    {/* A new series id (only possible via a Storybook control) starts the
+        loaded pages over. */}
+    <Series key={seriesId} seriesId={seriesId} />
   </GuardedApp>
 );
 

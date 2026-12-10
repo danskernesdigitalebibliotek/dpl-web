@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, Mock, vi } from "vitest";
 import useRestoreScrollToListItem from "../../core/utils/useRestoreScrollToListItem";
@@ -13,7 +13,10 @@ type ListProps = { isReady: boolean; enabled?: boolean };
 let rememberItem: (itemId: string) => void;
 const List = ({ isReady, enabled }: ListProps) => {
   const listRef = useRef<HTMLUListElement>(null);
-  rememberItem = useRestoreScrollToListItem({ listRef, isReady, enabled });
+  const remember = useRestoreScrollToListItem({ listRef, isReady, enabled });
+  useEffect(() => {
+    rememberItem = remember;
+  });
   return (
     <ul ref={listRef}>
       {["work-1", "work-2"].map((id) => (
