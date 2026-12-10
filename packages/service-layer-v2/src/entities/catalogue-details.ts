@@ -1,0 +1,74 @@
+import { z } from "zod"
+
+import type { CatalogueDetailsByIsbnQuery } from "../../fbi/src/generated/graphql"
+import type { SchemaAccepts } from "./contract"
+
+// zod strips unknown keys, so added FBI fields do not break parsing.
+const SearchResponseSchema = z.object({
+  complexSearch: z.object({
+    errorMessage: z.string().nullish(),
+    works: z.array(
+      z.object({
+        titles: z.object({ full: z.array(z.string()) }),
+        creators: z.array(z.object({ display: z.string() })),
+        manifestations: z.object({
+          all: z.array(
+            z.object({
+              identifiers: z.array(z.object({ type: z.string(), value: z.string() })),
+            })
+          ),
+        }),
+      })
+    ),
+  }),
+})
+
+type _CatalogueDetailsByIsbnContract = SchemaAccepts<
+  typeof SearchResponseSchema,
+  CatalogueDetailsByIsbnQuery
+>
+
+/**
+ * How the catalogue describes a material. It exists to correct the fields on
+ * the entities the apps already read - see ADR-004.
+ */
+export class CatalogueDetails {
+  private constructor(
+    readonly title: string,
+    readonly authors: readonly string[]
+  ) {}
+
+  /**
+   * Catalogue details for each of `isbns` the search found a work for, so a
+   * caller looks up by the ISBN it asked about without knowing which
+   * manifestation answered. An ISBN the catalogue does not know is absent, as
+   * is a work with no title - there is nothing to correct with.
+   */
+  static createFromFbiSearch(fbiResponse: unknown, isbns: string[]): Map<string, CatalogueDetails> {
+    const { complexSearch } = SearchResponseSchema.parse(fbiResponse)
+    if (complexSearch.errorMessage) {
+      throw new Error(`FBI rejected the catalogue search: ${complexSearch.errorMessage}`)
+    }
+
+    const requested = new Set(isbns)
+    const byIsbn = new Map<string, CatalogueDetails>()
+
+    for (const work of complexSearch.works) {
+      const title = work.titles.full[0]
+      if (!title) continue
+
+      const details = new CatalogueDetails(
+        title,
+        work.creators.map(({ display }) => display)
+      )
+      // A work is matched through any of its editions, so it answers for
+      // whichever of the requested ISBNs it carries.
+      work.manifestations.all
+        .flatMap(({ identifiers }) => identifiers)
+        .filter(({ type, value }) => type === "ISBN" && requested.has(value))
+        .forEach(({ value }) => byIsbn.set(value, details))
+    }
+
+    return byIsbn
+  }
+}

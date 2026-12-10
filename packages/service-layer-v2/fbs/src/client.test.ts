@@ -42,7 +42,7 @@ describe("createFbsClient.getPatron", () => {
     vi.unstubAllGlobals()
   })
 
-  it("fetches the patron endpoint with the auth header and returns the mapped DTO", async () => {
+  it("fetches the patron endpoint with the auth header and returns the entity", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse(validPatronBody))
 
     const result = await buildClient().getPatron()
@@ -110,7 +110,7 @@ describe("createFbsClient.getMaterialAvailability", () => {
     expect(result).toEqual({ totalCopies: 0, reservationCount: 0, records: {} })
   })
 
-  it("fetches with repeated recordid query params and returns the aggregated DTO", async () => {
+  it("fetches with repeated recordid query params and returns the aggregated entity", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse(validHoldingsBody))
 
     const result = await buildClient().getMaterialAvailability(["12345678", "87654321"])
@@ -323,7 +323,7 @@ describe("createFbsClient.getReservations", () => {
     })
     expect(result).toEqual([
       {
-        reservationId: 42,
+        id: 42,
         recordId: "12345678",
         pickupBranchId: "DK-761500",
         numberInQueue: 3,
@@ -376,7 +376,7 @@ describe("createFbsClient.getLoans", () => {
     })
     expect(result).toEqual([
       {
-        loanId: 42,
+        id: 42,
         recordId: "12345678",
         dueDate: "2026-07-16",
         loanDate: "2026-06-16",
@@ -430,7 +430,7 @@ describe("createFbsClient.getFees", () => {
     })
     expect(result).toEqual([
       {
-        feeId: 7,
+        id: 7,
         amount: 58,
         creationDate: "2026-06-01",
         dueDate: "2026-07-01",
@@ -516,7 +516,7 @@ describe("createFbsClient.renewLoans", () => {
     })
     expect(result).toEqual([
       {
-        loanId: 42,
+        id: 42,
         recordId: "12345678",
         dueDate: "2026-08-16",
         renewed: true,
@@ -535,7 +535,7 @@ describe("createFbsClient.renewLoans", () => {
     )
 
     await expect(buildClient().renewLoans([1])).resolves.toEqual([
-      { loanId: 1, recordId: "1", dueDate: "2026-07-01", renewed: false, reason: "deniedReserved" },
+      { id: 1, recordId: "1", dueDate: "2026-07-01", renewed: false, reason: "deniedReserved" },
     ])
   })
 

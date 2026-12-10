@@ -44,7 +44,7 @@ describe("getDigitalMaterialHolding", () => {
     )
 
     expect(await getDigitalMaterialHolding(config, "9788758859668")).toMatchObject({
-      loanId: "loan-9788758859668",
+      id: "loan-9788758859668",
       materialId: "9788758859668",
     })
   })

@@ -21,6 +21,12 @@ export type {
 
 export { RESERVATION_FAILURE_REASONS, RENEWAL_FAILURE_REASONS } from "./types"
 
+// Entities — domain classes.
+export { Work } from "./entities/work"
+export type { WorkId } from "./entities/work"
+export { WorkRecord } from "./entities/work-record"
+export type { Pid } from "./entities/work-record"
+
 // React provider — wraps an app subtree and supplies config to the hooks.
 export { ServiceLayerProvider, useServiceLayerConfig } from "./context/ServiceLayerContext"
 
@@ -33,6 +39,7 @@ export { useDeleteReservation } from "./hooks/useDeleteReservation"
 export { useLoans } from "./hooks/useLoans"
 export { useFees } from "./hooks/useFees"
 export { useRenewLoans } from "./hooks/useRenewLoans"
+export { useWork } from "./hooks/useWork"
 
 // queryOptions factories — for prefetchQuery / setQueryData in non-hook contexts.
 export { patronQuery } from "./queries/patron"
@@ -40,6 +47,7 @@ export { materialAvailabilityQuery } from "./queries/availability"
 export { reservationsQuery } from "./queries/reservations"
 export { loansQuery } from "./queries/loans"
 export { feesQuery } from "./queries/fees"
+export { workQuery } from "./queries/work"
 
 // Query keys — for cache mutations (tests, stories, setQueryData).
 export { patronQueryKey } from "./queries/patron"
@@ -47,6 +55,7 @@ export { materialAvailabilityQueryKey } from "./queries/availability"
 export { reservationsQueryKey } from "./queries/reservations"
 export { loansQueryKey } from "./queries/loans"
 export { feesQueryKey } from "./queries/fees"
+export { workQueryKey } from "./queries/work"
 
 // Imperative fetchers — for non-react-query contexts (e.g. baking patron name into session).
 export { getPatron } from "./patron"

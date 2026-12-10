@@ -13,13 +13,13 @@ packages/service-layer-v2/
   vitest.config.ts
   src/                        # public composed layer
     index.ts                  # public exports (the only surface consumers touch)
-    types.ts                  # domain DTOs (PatronInfo, AuthenticatedPatronInfo, ...)
+    types.ts                  # domain types; re-exports the entities (Patron, Loan, ...)
+    entities/                 # entities: classes that parse their own source data
     patron.ts                 # composed functions (getPatron, ...)
   fbs/                        # internal adapter for FBS
     orval.config.ts           # input points at /schemas/openapi/fbs-adapter.yaml
     src/
       generated/              # Orval output (internal, never exported)
-      mappers/                # Raw FBS -> domain DTOs
       client.ts               # createFbsClient — internal
       types.ts                # FbsConfig — internal
       index.ts                # internal entry for the adapter
@@ -29,7 +29,6 @@ packages/service-layer-v2/
       documents/              # The .graphql operations this adapter sends
       generated/              # graphql-codegen output — do not edit,
                               #   published as ./fbi/contract for consumers' tests
-      mappers/                # Raw FBI -> domain DTOs (zod)
       client.ts               # createFbiClient — internal
       types.ts                # FbiConfig — internal
       index.ts                # internal entry for the adapter
@@ -44,7 +43,8 @@ from whichever profile a given consumer queries. Run it with `pnpm codegen:fbi`.
 It follows [ADR-003](../../docs/architecture/adr-003-service-layer-validation-boundary.md)
 like the other adapters: the generated output is the typed reference for the
 contract, not the transport. `client.ts` posts the generated document itself,
-and `mappers/` validate the answer with zod — held to the generated operation
+and the entity it returns validates the answer with zod in a named constructor
+(`CatalogueDetails.createFromFbiSearch` in `src/entities/`) — held to the generated operation
 type by a compile-time check, so a regenerated document that no longer fits the
 schema breaks the build instead of failing in production.
 
@@ -61,17 +61,17 @@ The OpenAPI spec is **not** vendored here. It lives at `/schemas/openapi/fbs-ada
 
 ## Design principles
 
-- **Composed functions own the public API.** Each exported function (e.g., `getPatron`) returns a domain DTO. The name says what data you get, not which API it came from.
-- **Adapters are internal.** Per-service folders (`fbs/`, later `publizon/`) hold OpenAPI specs, generated types, mappers, and clients. None of this leaks out of the package.
-- **Generated API types stay internal.** Only hand-written domain DTOs (in `src/types.ts`) are public.
-- **Domain DTOs are minimal.** Only fields actually used by consumers. This decouples consumers from the full API schema.
+- **Composed functions own the public API.** Each exported function (e.g., `getPatron`) returns an entity. The name says what data you get, not which API it came from.
+- **Adapters are internal.** Per-service folders (`fbs/`, later `publizon/`) hold OpenAPI specs, generated types and clients. None of this leaks out of the package.
+- **Generated API types stay internal.** Only hand-written entities (re-exported from `src/types.ts`) are public.
+- **Entities are minimal.** Only fields actually used by consumers. This decouples consumers from the full API schema.
 - **Config is injected per call** as a service-namespaced object, so each composed function declares exactly which upstreams it needs:
   ```ts
   getPatron({ fbs: {...} })
   // future:
   getAllLoans({ fbs: {...}, publizon: {...} })
   ```
-- **When an API version changes, only the mapper changes.** Domain DTOs and consumer code remain stable.
+- **When an API version changes, only the entity's named constructor changes.** Entity fields and consumer code remain stable.
 
 ## Available scripts
 
@@ -120,18 +120,18 @@ const patron = await getPatron({
 ## How to add a new composed function
 
 1. Decide which adapter(s) it needs.
-2. Write/extend the relevant adapter client(s) under `<adapter>/src/client.ts` and mapper(s) under `<adapter>/src/mappers/`. Each mapper file exports a single `parseAndMap…(raw: unknown)` function that runs a co-located zod schema and returns the domain DTO. The client calls that function after the `response.ok` check.
-3. Define or extend the domain DTO in `src/types.ts`. Domain DTOs are strictly minimal — a field only lives here if a consumer reads it. The PR that adds a field must also add the call site that reads it.
+2. Write/extend the relevant adapter client(s) under `<adapter>/src/client.ts`, and the entity under `src/entities/`. The entity parses its source in a named constructor (e.g. `Patron.createFromFbs(raw: unknown)`) that runs a co-located zod schema. Hold the schema to the adapter's generated contract with `SchemaAccepts` (see `src/entities/contract.ts`), so a regenerated client it no longer accepts fails to compile. The client calls it after the `response.ok` check and returns the entity. Entities hold data in `readonly` fields and nothing else, so they can be sent between server and browser as plain objects. When a source can answer in more than one shape (e.g. renewed or not), write one class per variant in a directory named after the union, with the union's `createFrom*` on a same-named object (see `entities/renewed-loan/`).
+3. Re-export the entity type from `src/types.ts`. Entities are strictly minimal — a field only lives here if a consumer reads it. The PR that adds a field must also add the call site that reads it.
 4. Add the composed function in `src/<domain>.ts` (or a new file). Its config parameter declares only the adapters it uses.
 5. Re-export from `src/index.ts`.
 6. Tests:
-   - Mapper + schema: pass raw shapes through `parseAndMap…` and assert the mapped DTO; cover the "bogus shape throws" case.
+   - Entity + schema: pass raw shapes through the named constructor and assert the entity's fields; cover the "bogus shape throws" case.
    - Client method: mock `fetch` and cover happy path, non-2xx, shape mismatch, and both sync and async auth-header callbacks.
-   - Composed functions get their own tests only when they actually compose (i.e. read from more than one adapter). Pass-throughs are covered by the client + mapper tests.
+   - Composed functions get their own tests only when they actually compose (i.e. read from more than one adapter). Pass-throughs are covered by the client + entity tests.
 
 ## How to add a new upstream adapter (e.g., publizon)
 
-1. Create `publizon/` next to `fbs/` with the same shape (`orval.config.ts` + `src/{client,types,mappers,generated}.ts`). The OpenAPI spec lives at `/schemas/openapi/<api>-adapter.yaml`, not inside the adapter folder — `orval.config.ts` points at it via a relative path.
+1. Create `publizon/` next to `fbs/` with the same shape (`orval.config.ts` + `src/{client,types,generated}.ts`). The OpenAPI spec lives at `/schemas/openapi/<api>-adapter.yaml`, not inside the adapter folder — `orval.config.ts` points at it via a relative path.
 2. Run codegen for the new adapter (add a `codegen:publizon` script).
-3. Domain DTOs go in the package-level `src/types.ts`, not the adapter.
+3. Entities go in the package-level `src/entities/`, not the adapter.
 4. Compose data in `src/<domain>.ts` — combine `fbs` and `publizon` as needed.

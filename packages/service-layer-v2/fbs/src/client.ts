@@ -1,13 +1,11 @@
-import type {
-  CreateReservationInput,
-  CreateReservationResult,
-  Fee,
-  Loan,
-  MaterialAvailability,
-  Patron,
-  RenewedLoan,
-  Reservation,
-} from "../../src/types"
+import { CreateReservationResult } from "../../src/entities/create-reservation-result/create-reservation-result"
+import { Fee } from "../../src/entities/fee"
+import { Loan } from "../../src/entities/loan"
+import { MaterialAvailability } from "../../src/entities/material-availability"
+import { Patron } from "../../src/entities/patron"
+import { RenewedLoan } from "../../src/entities/renewed-loan/renewed-loan"
+import { Reservation } from "../../src/entities/reservation"
+import type { CreateReservationInput } from "../../src/types"
 import {
   getAddReservationsV2Url,
   getDeleteReservationsUrl,
@@ -19,13 +17,6 @@ import {
   getRenewLoansV2Url,
 } from "./generated/fbs"
 import type { CreateReservationBatchV2 } from "./generated/model/createReservationBatchV2"
-import { parseAndMapAvailability } from "./mappers/availability.mapper"
-import { parseAndMapFees } from "./mappers/fees.mapper"
-import { parseAndMapLoans } from "./mappers/loans.mapper"
-import { parseAndMapPatron } from "./mappers/patron.mapper"
-import { parseAndMapRenewedLoans } from "./mappers/renewedLoans.mapper"
-import { parseAndMapReservation } from "./mappers/reservation.mapper"
-import { parseAndMapReservations } from "./mappers/reservations.mapper"
 import type { FbsConfig } from "./types"
 
 export function createFbsClient(config: FbsConfig) {
@@ -39,8 +30,8 @@ export function createFbsClient(config: FbsConfig) {
       if (!response.ok) {
         throw new Error(`FBS getPatron failed: ${response.status} ${response.statusText}`)
       }
-      const raw: unknown = await response.json()
-      return parseAndMapPatron(raw)
+      const jsonResponse: unknown = await response.json()
+      return Patron.createFromFbs(jsonResponse)
     },
 
     getMaterialAvailability: async (
@@ -64,8 +55,8 @@ export function createFbsClient(config: FbsConfig) {
           `FBS getMaterialAvailability failed: ${response.status} ${response.statusText}`
         )
       }
-      const raw: unknown = await response.json()
-      return parseAndMapAvailability(raw)
+      const jsonResponse: unknown = await response.json()
+      return MaterialAvailability.createFromFbsHoldings(jsonResponse)
     },
 
     createReservation: async (input: CreateReservationInput): Promise<CreateReservationResult> => {
@@ -87,12 +78,12 @@ export function createFbsClient(config: FbsConfig) {
         },
         body: JSON.stringify(body),
       })
-      const raw: unknown = await response.json().catch(() => undefined)
+      const jsonResponse: unknown = await response.json().catch(() => undefined)
 
       // FBS may report failures (e.g. already_reserved) with a non-2xx status
       // but a structured body. Map the body first; only throw if it isn't one.
       try {
-        return parseAndMapReservation(raw)
+        return CreateReservationResult.createFromFbsAddReservations(jsonResponse)
       } catch (parseError) {
         if (!response.ok) {
           throw new Error(
@@ -113,8 +104,8 @@ export function createFbsClient(config: FbsConfig) {
       if (!response.ok) {
         throw new Error(`FBS getReservations failed: ${response.status} ${response.statusText}`)
       }
-      const raw: unknown = await response.json()
-      return parseAndMapReservations(raw)
+      const jsonResponse: unknown = await response.json()
+      return Reservation.createFromFbsReservations(jsonResponse)
     },
 
     getFees: async (): Promise<Fee[]> => {
@@ -132,8 +123,8 @@ export function createFbsClient(config: FbsConfig) {
       if (!response.ok) {
         throw new Error(`FBS getFees failed: ${response.status} ${response.statusText}`)
       }
-      const raw: unknown = await response.json()
-      return parseAndMapFees(raw)
+      const jsonResponse: unknown = await response.json()
+      return Fee.createFromFbsFees(jsonResponse)
     },
 
     getLoans: async (): Promise<Loan[]> => {
@@ -145,8 +136,8 @@ export function createFbsClient(config: FbsConfig) {
       if (!response.ok) {
         throw new Error(`FBS getLoans failed: ${response.status} ${response.statusText}`)
       }
-      const raw: unknown = await response.json()
-      return parseAndMapLoans(raw)
+      const jsonResponse: unknown = await response.json()
+      return Loan.createFromFbsLoans(jsonResponse)
     },
 
     renewLoans: async (loanIds: number[]): Promise<RenewedLoan[]> => {
@@ -165,8 +156,8 @@ export function createFbsClient(config: FbsConfig) {
       if (!response.ok) {
         throw new Error(`FBS renewLoans failed: ${response.status} ${response.statusText}`)
       }
-      const raw: unknown = await response.json()
-      return parseAndMapRenewedLoans(raw)
+      const jsonResponse: unknown = await response.json()
+      return RenewedLoan.createFromFbsRenewedLoans(jsonResponse)
     },
 
     deleteReservation: async (reservationId: number): Promise<void> => {

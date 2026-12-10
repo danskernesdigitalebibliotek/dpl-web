@@ -1,6 +1,10 @@
-import { type CatalogueDetails, createFbiClient } from "../fbi/src"
+import { createFbiClient } from "../fbi/src"
+import type { CatalogueDetails } from "./entities/catalogue-details"
 import { resolveFbiConfig } from "./internal/resolveFbiConfig"
 import type { ServiceLayerConfig } from "./types"
+
+// The fields the catalogue corrects.
+type Correctable = Pick<CatalogueDetails, "title" | "authors">
 
 /**
  * What the catalogue calls these ISBNs - see ADR-004. The correction improves
@@ -41,7 +45,7 @@ async function search(
 }
 
 /** Takes the catalogue's description of an item, field by field. */
-export function applyCatalogue<T extends CatalogueDetails>(
+export function applyCatalogue<T extends Correctable>(
   item: T,
   details: CatalogueDetails | undefined
 ): T {
@@ -60,12 +64,14 @@ export function applyCatalogue<T extends CatalogueDetails>(
 
 /**
  * A loan request's own loan, described like a listed one. Every function that
- * hands back a LoanRequestResult goes through here, so the DTO means the same
+ * hands back a LoanRequestResult goes through here, so the loan means the same
  * thing whichever one produced it.
  */
-export async function withCatalogueDetailsForRequest<
-  T extends { loan: CatalogueDetails | undefined },
->(config: ServiceLayerConfig, request: Promise<T>, isbn: string): Promise<T> {
+export async function withCatalogueDetailsForRequest<T extends { loan: Correctable | undefined }>(
+  config: ServiceLayerConfig,
+  request: Promise<T>,
+  isbn: string
+): Promise<T> {
   const [result, catalogue] = await Promise.all([request, lookupCatalogue(config, [isbn])])
 
   return result.loan
@@ -74,7 +80,7 @@ export async function withCatalogueDetailsForRequest<
 }
 
 /** The two above over a whole list, in one search. */
-export async function withCatalogueDetails<T extends CatalogueDetails>(
+export async function withCatalogueDetails<T extends Correctable>(
   config: ServiceLayerConfig,
   items: T[],
   isbnOf: (item: T) => string

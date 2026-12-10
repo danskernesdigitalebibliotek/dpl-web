@@ -21,7 +21,7 @@ export const catalogueWork = (title: string, authors: string[], isbns: string[])
   },
 })
 
-/** The search result the FBI mapper parses. */
+/** The search result CatalogueDetails.createFromFbiSearch parses. */
 export const catalogueSearchResult = (works: unknown[]) => ({
   complexSearch: { works },
 })

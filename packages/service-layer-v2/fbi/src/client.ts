@@ -1,8 +1,10 @@
+import { CatalogueDetails } from "../../src/entities/catalogue-details"
 import {
   CatalogueDetailsByIsbnDocument,
   type CatalogueDetailsByIsbnQueryVariables,
+  WorkByIdDocument,
+  type WorkByIdQueryVariables,
 } from "./generated/graphql"
-import { type CatalogueDetails, parseAndMapCatalogueDetails } from "./mappers/catalogue.mapper"
 import type { FbiConfig } from "./types"
 
 // FBI caps a complexSearch page at 100 works. The page is counted in works,
@@ -82,9 +84,15 @@ export function createFbiClient(config: FbiConfig) {
         cql: isbnCql(searchable),
         limit: MAX_WORKS,
       }
-      const raw = await request(CatalogueDetailsByIsbnDocument.toString(), variables)
+      const response = await request(CatalogueDetailsByIsbnDocument.toString(), variables)
 
-      return parseAndMapCatalogueDetails(raw, searchable)
+      return CatalogueDetails.createFromFbiSearch(response, searchable)
+    },
+
+    /** FBI's raw workById answer, for Work.createFromFbi to parse. */
+    getWork: async (workId: string): Promise<unknown> => {
+      const variables: WorkByIdQueryVariables = { wid: workId }
+      return request(WorkByIdDocument.toString(), variables)
     },
   }
 }

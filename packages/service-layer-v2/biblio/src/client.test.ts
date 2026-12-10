@@ -32,7 +32,7 @@ describe("createBiblioClient.getMetadata", () => {
     vi.unstubAllGlobals()
   })
 
-  it("fetches the metadata endpoint with the auth header and returns the mapped DTO", async () => {
+  it("fetches the metadata endpoint with the auth header and returns the entity", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse(ebookBody))
 
     const result = await buildClient().getMetadata("9788711234567")
@@ -169,7 +169,7 @@ const loanBody = {
 }
 
 const mappedLoan = {
-  loanId: "loan-1",
+  id: "loan-1",
   materialId: "9788711234567",
   materialType: "ebook",
   startDate: "2026-08-01T10:00:00Z",
@@ -333,7 +333,7 @@ describe("createBiblioClient reservations", () => {
     await expect(buildClient().getReservations()).resolves.toEqual({
       reservations: [
         {
-          reservationId: "res-1",
+          id: "res-1",
           materialId: "9788711234567",
           materialType: "audiobook",
           createdDate: "2026-08-01T10:00:00Z",

@@ -1,14 +1,11 @@
-import type {
-  DigitalLoan,
-  DigitalLoanQuota,
-  DigitalMaterial,
-  DigitalReservation,
-  DigitalReservationLimits,
-  DigitalSample,
-  LoanDecision,
-  LoanRequestResult,
-  ReaderSignInToken,
-} from "../../src/types"
+import { DigitalLoan } from "../../src/entities/digital-loan"
+import { DigitalLoanQuota } from "../../src/entities/digital-loan-quota/digital-loan-quota"
+import { DigitalMaterial } from "../../src/entities/digital-material"
+import { DigitalReservation } from "../../src/entities/digital-reservation"
+import { DigitalReservationLimits } from "../../src/entities/digital-reservation-limits"
+import { DigitalSample } from "../../src/entities/digital-sample"
+import { LoanDecision, LoanRequestResult } from "../../src/entities/loan-decision"
+import { ReaderSignInToken } from "../../src/entities/reader-sign-in-token"
 import {
   getAcceptReservationOfferForAuthenticatedUserUrl,
   getCanLoanForAuthenticatedUserUrl,
@@ -24,21 +21,6 @@ import {
   getGetSupportIdForAuthenticatedUserUrl,
   getRequestLoanForAuthenticatedUserUrl,
 } from "./generated/biblio"
-import {
-  parseAndMapLoanDecision,
-  parseAndMapLoanRequestResult,
-} from "./mappers/loan-decision.mapper"
-import { parseAndMapLoans } from "./mappers/loan.mapper"
-import { parseAndMapMetadata } from "./mappers/metadata.mapper"
-import { parseAndMapReservationLimits } from "./mappers/organization-configs.mapper"
-import { parseAndMapLoanQuotas } from "./mappers/quotas.mapper"
-import {
-  parseAndMapAcceptReservationOffer,
-  parseAndMapReservations,
-  parseDeleteReservation,
-} from "./mappers/reservation.mapper"
-import { parseAndMapSample } from "./mappers/sample.mapper"
-import { parseAndMapSignInToken, parseAndMapSupportId } from "./mappers/user.mapper"
 import type { BiblioConfig } from "./types"
 
 // The adapter pages loans and reservations at 25 unless asked for more. To
@@ -91,16 +73,16 @@ export function createBiblioClient(config: BiblioConfig) {
     // A 404 means Biblio does not know the ISBN; returned as `undefined` so
     // callers can use it as a provider probe.
     getMetadata: async (isbn: string): Promise<DigitalMaterial | undefined> => {
-      const raw = await request({
+      const response = await request({
         method: "GET",
         // The generated helpers do not encode path parameters.
         path: getGetMetadataByMaterialIdUrl(encodeURIComponent(isbn)),
         allowNotFound: true,
       })
-      if (raw === undefined) {
+      if (response === undefined) {
         return undefined
       }
-      return parseAndMapMetadata(raw)
+      return DigitalMaterial.createFromBiblioMetadata(response)
     },
 
     // A promotional excerpt, for anyone - the adapter takes a
@@ -115,22 +97,22 @@ export function createBiblioClient(config: BiblioConfig) {
     // failure too - swallowing it would hide a token the adapter no longer
     // accepts behind "this material has no excerpt", on every site at once.
     getSample: async (materialId: string): Promise<DigitalSample | undefined> => {
-      const raw = await request({
+      const response = await request({
         method: "GET",
         // The generated helpers do not encode path parameters.
         path: getGetSampleUrl(encodeURIComponent(materialId)),
         allowNotFound: true,
       })
-      if (raw === undefined) {
+      if (response === undefined) {
         return undefined
       }
-      return parseAndMapSample(raw)
+      return DigitalSample.createFromBiblio(response)
     },
 
     getLoans: async (
       params?: PageParams & { active?: boolean }
     ): Promise<{ loans: DigitalLoan[]; nextCursor?: string }> => {
-      const raw = await request({
+      const response = await request({
         method: "GET",
         path: getGetLoansForAuthenticatedUserUrl({
           active: params?.active,
@@ -138,7 +120,7 @@ export function createBiblioClient(config: BiblioConfig) {
           cursor: params?.cursor,
         }),
       })
-      return parseAndMapLoans(raw)
+      return DigitalLoan.createFromBiblioLoans(response)
     },
 
     // Whether the patron can loan the material right now, and if not, why:
@@ -146,69 +128,72 @@ export function createBiblioClient(config: BiblioConfig) {
     // WeDoBooks has not provisioned a material the catalogue lists, which should
     // not happen, so it fails like any other error.
     getLoanDecision: async (materialId: string): Promise<LoanDecision> => {
-      const raw = await request({
+      const response = await request({
         method: "GET",
         path: getCanLoanForAuthenticatedUserUrl({ material_id: materialId }),
       })
-      return parseAndMapLoanDecision(raw)
+      return LoanDecision.createFromBiblioCanLoan(response)
     },
 
     createLoan: async (materialId: string): Promise<LoanRequestResult> => {
-      const raw = await request({
+      const response = await request({
         method: "POST",
         path: getRequestLoanForAuthenticatedUserUrl(),
         body: { material_id: materialId },
       })
-      return parseAndMapLoanRequestResult(raw)
+      return LoanRequestResult.createFromBiblioLoanRequest(response)
     },
 
     getReservations: async (
       params?: PageParams
     ): Promise<{ reservations: DigitalReservation[]; nextCursor?: string }> => {
-      const raw = await request({
+      const response = await request({
         method: "GET",
         path: getGetReservationsForAuthenticatedUserUrl({
           limit: params?.limit ?? LIST_PAGE_SIZE,
           cursor: params?.cursor,
         }),
       })
-      return parseAndMapReservations(raw)
+      return DigitalReservation.createFromBiblioReservations(response)
     },
 
     createReservation: async (materialId: string): Promise<LoanRequestResult> => {
-      const raw = await request({
+      const response = await request({
         method: "POST",
         path: getCreateReservationForAuthenticatedUserUrl(),
         body: { material_id: materialId },
       })
-      return parseAndMapLoanRequestResult(raw)
+      return LoanRequestResult.createFromBiblioLoanRequest(response)
     },
 
     deleteReservation: async (reservationId: string): Promise<boolean> => {
-      const raw = await request({
+      const response = await request({
         method: "DELETE",
         path: getDeleteReservationForAuthenticatedUserUrl(encodeURIComponent(reservationId)),
       })
-      return parseDeleteReservation(raw)
+      return DigitalReservation.isDeletedInBiblio(response)
     },
 
     // Accept (redeem) a reservation offer as a loan.
     acceptReservationOffer: async (
       offerId: string
     ): Promise<{ success: boolean; loanId?: string }> => {
-      const raw = await request({
+      const response = await request({
         method: "POST",
         path: getAcceptReservationOfferForAuthenticatedUserUrl(),
         body: { offer_id: offerId },
       })
-      return parseAndMapAcceptReservationOffer(raw)
+      return DigitalReservation.acceptedOfferFromBiblio(response)
     },
 
     // Loan quotas per organization - the equivalent of the quota part of
     // Publizon's library profile.
     getLoanQuotas: async (): Promise<DigitalLoanQuota[]> => {
-      const raw = await request({ method: "GET", path: getGetLoanQuotasForAuthenticatedUserUrl() })
-      return parseAndMapLoanQuotas(raw)
+      const response = await request({
+        method: "GET",
+        path: getGetLoanQuotasForAuthenticatedUserUrl(),
+      })
+      return DigitalLoanQuota.createFromBiblioLoanQuotas(response)
     },
 
     // How many reservations the patron's organization lets them hold at once -
@@ -216,25 +201,28 @@ export function createBiblioClient(config: BiblioConfig) {
     // the Biblio quotas do not carry. Without an id the adapter resolves the
     // organization from the patron's municipality.
     getReservationLimits: async (): Promise<DigitalReservationLimits | null> => {
-      const raw = await request({ method: "GET", path: getGetOrganizationConfigsUrl() })
-      return parseAndMapReservationLimits(raw)
+      const response = await request({ method: "GET", path: getGetOrganizationConfigsUrl() })
+      return DigitalReservationLimits.createFromBiblioOrganizationConfigs(response) ?? null
     },
 
     // Stable identifier the user can hand to support - the equivalent of
     // Publizon's friendly card number.
     getSupportId: async (): Promise<string> => {
-      const raw = await request({ method: "GET", path: getGetSupportIdForAuthenticatedUserUrl() })
-      return parseAndMapSupportId(raw)
+      const response = await request({
+        method: "GET",
+        path: getGetSupportIdForAuthenticatedUserUrl(),
+      })
+      return ReaderSignInToken.supportIdFromBiblio(response)
     },
 
     // Custom token for the WeDoBooks SDK's users.signIn() used by the
     // reader/player.
     createSignInToken: async (): Promise<ReaderSignInToken> => {
-      const raw = await request({
+      const response = await request({
         method: "POST",
         path: getCreateSignInTokenForAuthenticatedUserUrl(),
       })
-      return parseAndMapSignInToken(raw)
+      return ReaderSignInToken.createFromBiblio(response)
     },
   }
 }

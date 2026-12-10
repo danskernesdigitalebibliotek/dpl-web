@@ -1,0 +1,84 @@
+import { describe, expect, it } from "vitest"
+
+import { Work } from "./work"
+
+const fbiRecord = {
+  pid: "870970-basis:12345678",
+  titles: { main: ["Harry Potter og De Vises Sten"] },
+  creators: [{ display: "J. K. Rowling" }],
+  materialTypes: [{ materialTypeSpecific: { display: "bog" } }],
+  edition: { publicationYear: { year: 1998 } },
+  identifiers: [
+    { type: "ISBN", value: "9788702012345" },
+    { type: "FAUST", value: "12345678" },
+  ],
+}
+
+const fbiWork = {
+  workId: "work-of:870970-basis:12345678",
+  titles: {
+    full: ["Harry Potter og De Vises Sten"],
+    original: ["Harry Potter and the Philosopher's Stone"],
+  },
+  abstract: null,
+  creators: [{ display: "J. K. Rowling" }, { display: "Hanna Lützen" }],
+  genreAndForm: ["fantasy"],
+  workYear: { year: 1997 },
+  manifestations: { all: [fbiRecord] },
+}
+
+describe("Work.createFromFbi", () => {
+  it("maps FBI's work and its records to our shape", () => {
+    const work = Work.createFromFbi({ work: fbiWork })
+    expect(work).toMatchObject({
+      id: "work-of:870970-basis:12345678",
+      title: "Harry Potter og De Vises Sten",
+      originalTitle: "Harry Potter and the Philosopher's Stone",
+      abstract: null,
+      creators: ["J. K. Rowling", "Hanna Lützen"],
+      genreAndForm: ["fantasy"],
+      firstPublishedYear: 1997,
+    })
+    expect(work?.records).toHaveLength(1)
+    expect(work?.records[0]).toMatchObject({
+      pid: "870970-basis:12345678",
+      title: "Harry Potter og De Vises Sten",
+      creators: ["J. K. Rowling"],
+      materialType: "bog",
+      publicationYear: 1998,
+    })
+  })
+
+  it("names the first creator as primary", () => {
+    expect(Work.createFromFbi({ work: fbiWork })?.primaryCreator).toBe("J. K. Rowling")
+    expect(Work.createFromFbi({ work: { ...fbiWork, creators: [] } })?.primaryCreator).toBeNull()
+  })
+
+  it("rejects a work without records", () => {
+    expect(() => Work.createFromFbi({ work: { ...fbiWork, manifestations: { all: [] } } })).toThrow(
+      /has no records/
+    )
+  })
+
+  it("keeps only ISBNs among a record's identifiers", () => {
+    expect(Work.createFromFbi({ work: fbiWork })?.records[0].isbns).toEqual(["9788702012345"])
+  })
+
+  it("is null when FBI knows no work by that id", () => {
+    expect(Work.createFromFbi({ work: null })).toBeNull()
+  })
+
+  it("ignores fields FBI adds beyond what the query asked for", () => {
+    expect(Work.createFromFbi({ work: { ...fbiWork, dk5MainEntry: { code: "86" } } })?.title).toBe(
+      "Harry Potter og De Vises Sten"
+    )
+  })
+
+  it("throws when the id is not a work id", () => {
+    expect(() => Work.createFromFbi({ work: { ...fbiWork, workId: "12345678" } })).toThrow()
+  })
+
+  it("throws when the response is not a work answer at all", () => {
+    expect(() => Work.createFromFbi({ data: null })).toThrow()
+  })
+})
