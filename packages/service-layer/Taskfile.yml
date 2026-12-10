@@ -15,6 +15,11 @@ tasks:
     cmds:
       - pnpm run codegen:biblio
 
+  codegen:material-list:
+    desc: Regenerate the internal material-list adapter from /schemas/openapi/material-list.yaml
+    cmds:
+      - pnpm run codegen:material-list
+
   codegen:fbi:
     desc: Regenerate the internal FBI adapter from /schemas/graphql/dbc-fbi.graphql
     cmds:
