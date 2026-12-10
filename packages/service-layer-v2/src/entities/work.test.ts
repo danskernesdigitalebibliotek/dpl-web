@@ -23,6 +23,7 @@ const fbiWork = {
   abstract: null,
   creators: [{ display: "J. K. Rowling" }, { display: "Hanna Lützen" }],
   genreAndForm: ["fantasy"],
+  materialTypes: [{ materialTypeGeneral: { code: "BOOKS" } }],
   workYear: { year: 1997 },
   manifestations: { all: [fbiRecord] },
 }
@@ -32,6 +33,7 @@ describe("Work.createFromFbi", () => {
     const work = Work.createFromFbi({ work: fbiWork })
     expect(work).toMatchObject({
       id: "work-of:870970-basis:12345678",
+      catalogue: "local",
       title: "Harry Potter og De Vises Sten",
       originalTitle: "Harry Potter and the Philosopher's Stone",
       abstract: null,
@@ -80,5 +82,37 @@ describe("Work.createFromFbi", () => {
 
   it("throws when the response is not a work answer at all", () => {
     expect(() => Work.createFromFbi({ data: null })).toThrow()
+  })
+
+  it("remembers the catalogue the work came from", () => {
+    expect(Work.createFromFbi({ work: fbiWork }, "global")?.catalogue).toBe("global")
+  })
+})
+
+describe("Work.title", () => {
+  const titleOf = (titles: object, code = "BOOKS") =>
+    Work.createFromFbi({
+      work: { ...fbiWork, titles, materialTypes: [{ materialTypeGeneral: { code } }] },
+    })?.title
+
+  it("joins all full titles", () => {
+    expect(titleOf({ full: ["Del 1", "Del 2"] })).toBe("Del 1, Del 2")
+  })
+
+  it("names the language of a non-Danish work", () => {
+    expect(titleOf({ full: ["My Title"], titlePlusLanguage: "My Title (engelsk)" })).toBe(
+      "My Title (engelsk)"
+    )
+  })
+
+  it("uses the full title of a film, which already names its season or disc", () => {
+    expect(
+      titleOf({ full: ["Season 1, disc 2"], titlePlusLanguage: "Season 1 (engelsk)" }, "FILMS")
+    ).toBe("Season 1, disc 2")
+  })
+
+  it("falls back to the original title, then to nothing", () => {
+    expect(titleOf({ full: [], original: ["Original"] })).toBe("Original")
+    expect(titleOf({ full: [] })).toBe("")
   })
 })

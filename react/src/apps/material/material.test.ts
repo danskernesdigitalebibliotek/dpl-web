@@ -1,6 +1,12 @@
 import { FbiCoverUrlPattern } from "../../../cypress/fixtures/fixture.types";
 
 describe("Material", () => {
+  // A library page always has a library token, and service-layer-v2 asks FBI
+  // with it: without one it refuses to send the request.
+  beforeEach(() => {
+    cy.createFakeLibrarySession();
+  });
+
   it("Renders a title", () => {
     cy.interceptGraphql({
       operationName: "getMaterial",

@@ -1,4 +1,5 @@
 import React, { useId } from "react";
+import { type Work } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useDeepCompareEffect } from "react-use";
 import {
   convertPostIdToFaustId,
@@ -16,14 +17,14 @@ import MaterialButtons from "./material-buttons/MaterialButtons";
 import { resolveMaterialButtonsType } from "./material-buttons/resolveMaterialButtonsType";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
 import MaterialPeriodical from "./periodical/MaterialPeriodical";
-import { Manifestation, Work } from "../../core/utils/types/entities";
+import {
+  Manifestation,
+  Work as WorkRemote
+} from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "./periodical/helper";
 import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
-import {
-  getManifestationLanguageCode,
-  getWorkTitle
-} from "../../apps/material/helper";
+import { getManifestationLanguageCode } from "../../apps/material/helper";
 import { isPeriodical, shouldShowMaterialAvailabilityText } from "./helper";
 import { first } from "lodash";
 import { hasCorrectMaterialType } from "./material-buttons/helper";
@@ -33,6 +34,7 @@ import { useAddFavorite } from "../button-favourite/useAddFavorite";
 interface MaterialHeaderProps {
   wid: WorkId;
   work: Work;
+  workRemote: WorkRemote;
   selectedManifestations: Manifestation[];
   setSelectedManifestations: (manifestations: Manifestation[]) => void;
   selectedPeriodical: PeriodicalEdition | null;
@@ -43,12 +45,12 @@ interface MaterialHeaderProps {
 }
 
 const MaterialHeader: React.FC<MaterialHeaderProps> = ({
-  work: {
-    creators,
+  work,
+  workRemote: {
     manifestations: { all: manifestations, bestRepresentation },
     workId: wid
   },
-  work,
+  workRemote,
   selectedManifestations,
   setSelectedManifestations,
   selectedPeriodical,
@@ -59,8 +61,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
 }) => {
   const materialTitleId = useId();
   const addToListRequest = useAddFavorite({ app: "material" });
-  const title = getWorkTitle(work);
-  const pid = getWorkPid(work);
+  const title = work.title || "Unknown title";
+  const pid = getWorkPid(workRemote);
   const coverPids = getManifestationsPids(selectedManifestations);
   const { collectPageStatistics } = useCollectPageStatistics();
   // This is used to track whether the user is changing between material types or just clicking the same button over
@@ -123,13 +125,13 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
           className="material-header__content"
         >
           <ButtonFavourite
-            title={String(title)}
+            title={title}
             id={wid}
             addToListRequest={addToListRequest}
           />
           <MaterialHeaderText
-            title={String(title)}
-            creators={creators}
+            title={title}
+            creators={work.creators}
             languageCode={languageCode}
             materialTitleId={materialTitleId}
           />

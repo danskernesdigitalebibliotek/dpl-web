@@ -6,6 +6,23 @@ type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] }
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> =
   T | { [P in keyof T]?: P extends " $fragmentName" | "__typename" ? T[P] : never }
+export type GeneralMaterialTypeCodeEnum =
+  | "ARTICLES"
+  | "AUDIO_BOOKS"
+  | "BOARD_GAMES"
+  | "BOOKS"
+  | "COMICS"
+  | "COMPUTER_GAMES"
+  | "EBOOKS"
+  | "FILMS"
+  | "IMAGE_MATERIALS"
+  | "MUSIC"
+  | "NEWSPAPER_JOURNALS"
+  | "OTHER"
+  | "PODCASTS"
+  | "SHEET_MUSIC"
+  | "TV_SERIES"
+
 export type IdentifierTypeEnum =
   | "BARCODE"
   | "DOI"
@@ -47,8 +64,13 @@ export type WorkByIdQuery = {
     workId: string
     abstract: Array<string> | null
     genreAndForm: Array<string>
-    titles: { full: Array<string>; original: Array<string> | null }
+    titles: {
+      full: Array<string>
+      original: Array<string> | null
+      titlePlusLanguage: string | null
+    }
     creators: Array<{ display: string } | { display: string }>
+    materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum } }>
     workYear: { year: number | null } | null
     manifestations: {
       all: Array<{
@@ -115,10 +137,16 @@ export const WorkByIdDocument = new TypedDocumentString(`
     titles {
       full
       original
+      titlePlusLanguage
     }
     abstract
     creators {
       display
+    }
+    materialTypes {
+      materialTypeGeneral {
+        code
+      }
     }
     genreAndForm
     workYear {

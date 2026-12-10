@@ -14,6 +14,12 @@ import {
 } from "../../../cypress/intercepts/fbs/fbs";
 
 describe("Material Page Object Test", () => {
+  // A library page always has a library token, and service-layer-v2 asks FBI
+  // with it: without one it refuses to send the request.
+  beforeEach(() => {
+    cy.createFakeLibrarySession();
+  });
+
   let materialPage: MaterialPage;
 
   beforeEach(() => {

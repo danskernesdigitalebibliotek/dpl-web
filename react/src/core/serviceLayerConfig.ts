@@ -1,4 +1,4 @@
-import { type ServiceLayerConfig } from "@danskernesdigitalebibliotek/dpl-service-layer";
+import { type ServiceLayerConfig } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { getToken, TOKEN_USER_KEY, TOKEN_LIBRARY_KEY } from "./token";
 import {
   getServiceBaseUrl,
@@ -25,6 +25,7 @@ const serviceLayerUrlKeys = {
   fbi: serviceUrlKeys.fbiLocal
 } as const;
 
+// Typed by v2, whose backends are a superset of v1's, so v1 accepts it too.
 const getServiceLayerConfig = (): ServiceLayerConfig => ({
   getBaseUrl: (api) => getServiceBaseUrl(serviceLayerUrlKeys[api]),
   getAuthHeader: () => {

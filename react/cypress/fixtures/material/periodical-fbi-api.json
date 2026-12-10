@@ -45,6 +45,7 @@
             "publisher": ["Egmont Magasiner"],
             "identifiers": [
               {
+                "type": "ISSN",
                 "value": "0002-6506"
               }
             ],
@@ -140,6 +141,7 @@
           "publisher": ["Egmont Magasiner"],
           "identifiers": [
             {
+              "type": "ISSN",
               "value": "0002-6506"
             }
           ],
@@ -234,6 +236,7 @@
           "publisher": ["Egmont Magasiner"],
           "identifiers": [
             {
+              "type": "ISSN",
               "value": "0002-6506"
             }
           ],

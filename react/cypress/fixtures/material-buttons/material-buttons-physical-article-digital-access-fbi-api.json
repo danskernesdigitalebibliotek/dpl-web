@@ -45,6 +45,7 @@
             "publisher": ["Spiegel-Verlag"],
             "identifiers": [
               {
+                "type": "ISSN",
                 "value": "0038-7452"
               }
             ],
@@ -152,6 +153,7 @@
           "publisher": ["Spiegel-Verlag"],
           "identifiers": [
             {
+              "type": "ISSN",
               "value": "0038-7452"
             }
           ],
@@ -258,6 +260,7 @@
           "publisher": ["Spiegel-Verlag"],
           "identifiers": [
             {
+              "type": "ISSN",
               "value": "0038-7452"
             }
           ],

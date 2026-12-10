@@ -7,7 +7,7 @@ import type {
 
 // Backends this package knows how to talk to. Apps never name these in
 // hook calls — only in the resolvers they implement on ServiceLayerConfig.
-export type ApiId = "fbs" | "biblio" | "fbi"
+export type ApiId = "fbs" | "biblio" | "fbi" | "fbiGlobal"
 
 export type ServiceLayerConfig = {
   getBaseUrl: (api: ApiId) => string

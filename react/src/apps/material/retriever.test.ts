@@ -1,6 +1,12 @@
 const coverUrlPattern = /^https:\/\/res\.cloudinary\.com\/.*\.(jpg|jpeg|png)$/;
 
 describe("Material - Retriever", () => {
+  // A library page always has a library token, and service-layer-v2 asks FBI
+  // with it: without one it refuses to send the request.
+  beforeEach(() => {
+    cy.createFakeLibrarySession();
+  });
+
   beforeEach(() => {
     cy.interceptGraphql({
       operationName: "GetCoversByPids",

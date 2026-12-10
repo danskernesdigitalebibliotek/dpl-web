@@ -2,6 +2,7 @@ import CreateIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/ico
 import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Receipt.svg";
 import VariousIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import React, { useEffect, useState } from "react";
+import { useWork } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useDeepCompareEffect, useUpdateEffect } from "react-use";
 import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
 import MaterialDescription from "../../components/material/MaterialDescription";
@@ -23,7 +24,10 @@ import {
 } from "../../core/utils/helpers/url";
 import { usePatronData } from "../../core/utils/helpers/usePatronData";
 import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
+import {
+  Manifestation,
+  Work as WorkRemote
+} from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
 import { useGetWork } from "../../core/utils/useGetWork";
 import { useEditionSwitch } from "../../core/utils/useEditionSwitch";
@@ -57,7 +61,8 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
   >(null);
   const [selectedPeriodical, setSelectedPeriodical] =
     useState<PeriodicalEdition | null>(null);
-  const { data, isLoading, workType } = useGetWork(wid);
+  const { data, isLoading } = useGetWork(wid);
+  const { data: work, isLoading: isWorkLoading } = useWork(wid);
   const { data: userData } = usePatronData();
   const { updatePageStatistics } = usePageStatistics();
   const { collectPageStatistics } = useCollectPageStatistics();
@@ -111,11 +116,11 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
 
   useEffect(() => {
     if (!data?.work) return;
-    const { work } = data as { work: Work };
+    const { work: workRemote } = data as { work: WorkRemote };
 
     const urlType = getUrlQueryParam("type");
     const manifestationsByMaterialType = divideManifestationsByMaterialType(
-      work.manifestations.all
+      workRemote.manifestations.all
     );
 
     const urlTypeIsPresentInManifestations =
@@ -126,7 +131,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
       setSelectedManifestations(manifestationsByMaterialType[urlType]);
     } else {
       // Otherwise, fallback to the best material type for the work
-      const bestMaterialType = getBestMaterialTypeForWork(work);
+      const bestMaterialType = getBestMaterialTypeForWork(workRemote);
       setSelectedManifestations(manifestationsByMaterialType[bestMaterialType]);
       setQueryParametersInUrl({ type: bestMaterialType });
     }
@@ -147,24 +152,30 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
     }
   );
 
-  useScrollToLocation([data?.work, isAvailabilityLoading]);
+  useScrollToLocation([data?.work, work, isAvailabilityLoading]);
 
-  if (isLoading || !data?.work || !selectedManifestations) {
+  if (
+    isLoading ||
+    isWorkLoading ||
+    !data?.work ||
+    !work ||
+    !selectedManifestations
+  ) {
     return <MaterialSkeleton />;
   }
 
   const {
-    work,
+    work: workRemote,
     work: {
       manifestations: { all: manifestations },
       relations: { hasReview }
     }
-  } = data as { work: Work };
+  } = data as { work: WorkRemote };
 
-  const pid = getWorkPid(work);
+  const pid = getWorkPid(workRemote);
   const detailsListData = getDetailsListData({
     manifestation: selectedManifestations[0],
-    work,
+    work: workRemote,
     t
   });
 
@@ -174,11 +185,12 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
         <MaterialHeader
           wid={wid}
           work={work}
+          workRemote={workRemote}
           selectedManifestations={selectedManifestations}
           setSelectedManifestations={setSelectedManifestations}
           selectedPeriodical={selectedPeriodical}
           selectPeriodicalHandler={setSelectedPeriodical}
-          isGlobalMaterial={workType === "global"}
+          isGlobalMaterial={work.catalogue === "global"}
           isAvailable={isAvailable}
         >
           {manifestations.map((manifestation) => (
@@ -195,7 +207,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
                   patron={userData?.patron}
                   manifestations={[manifestation]}
                   selectedPeriodical={selectedPeriodical}
-                  work={work}
+                  work={workRemote}
                   setSelectedPeriodical={setSelectedPeriodical}
                 />
               )}
@@ -213,21 +225,21 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
               patron={userData?.patron}
               manifestations={selectedManifestations}
               selectedPeriodical={selectedPeriodical}
-              work={work}
+              work={workRemote}
               setSelectedPeriodical={setSelectedPeriodical}
             />
           )}
           <EditionSwitchModal
-            work={work}
+            work={workRemote}
             workId={wid}
             handleReserveFirstAvailable={handleReserveFirstAvailable}
           />
         </MaterialHeader>
-        <MaterialDescription pid={pid} work={work} />
+        <MaterialDescription pid={pid} work={workRemote} />
         <div className="disclosure-section">
           {/* Since we cannot trust the editions for global manifestations */}
           {/* we limit them to only occur if the loaded work is global */}
-          {workType === "local" && (
+          {work.catalogue === "local" && (
             <MaterialDisclosure
               title={`${t("editionsText")} (${manifestations.length})`}
               icon={VariousIcon}
@@ -272,11 +284,9 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
           )}
         </div>
       </section>
-      {work && (
-        <section>
-          <MaterialGridRelated work={work} />
-        </section>
-      )}
+      <section>
+        <MaterialGridRelated work={workRemote} />
+      </section>
     </>
   );
 };

@@ -5,10 +5,16 @@ query workById($wid: String!) {
     titles {
       full
       original
+      titlePlusLanguage
     }
     abstract
     creators {
       display
+    }
+    materialTypes {
+      materialTypeGeneral {
+        code
+      }
     }
     genreAndForm
     workYear {
