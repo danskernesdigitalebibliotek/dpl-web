@@ -86,7 +86,7 @@ const withQueryClient =
   )
 
 // The teaser listed in search results and sliders, fed with the manifestation
-// the work page lands on: the newest BLÅ one of the linked type, else the
+// the work page lands on: the newest BLÅ one of the default type, else the
 // newest.
 const meta = {
   title: "components/WorkTeaserContainer",

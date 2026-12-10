@@ -54,7 +54,7 @@ describe("getWorkTeaserProps", () => {
   })
 
   test("links to the e-book type and lists its manifestations newest first", () => {
-    const { linkedManifestations, url } = getWorkTeaserProps(
+    const { defaultMaterialTypeManifestations, url } = getWorkTeaserProps(
       work([
         manifestation("book-2023", "BOOK", 2023),
         manifestation("ebook-2015", "EBOOK", 2015),
@@ -64,19 +64,19 @@ describe("getWorkTeaserProps", () => {
     )
 
     expect(url).toContain("type=EBOOK")
-    expect(linkedManifestations.map(({ pid }) => pid)).toEqual([
+    expect(defaultMaterialTypeManifestations.map(({ pid }) => pid)).toEqual([
       "ebook-2022",
       "electronic-2018",
       "ebook-2015",
     ])
   })
 
-  test("lists no linked manifestations when no type can be linked", () => {
-    const { linkedManifestations, url } = getWorkTeaserProps(
+  test("lists no manifestations when the work has no default type", () => {
+    const { defaultMaterialTypeManifestations, url } = getWorkTeaserProps(
       work([manifestation("dvd", "MOVIE", 2020)])
     )
 
     expect(url).toBe("")
-    expect(linkedManifestations).toEqual([])
+    expect(defaultMaterialTypeManifestations).toEqual([])
   })
 })
