@@ -4,7 +4,6 @@ import clsx from "clsx";
 type TeaserListProps = {
   title?: string;
   showSubtitles?: boolean;
-  vertical?: boolean;
   linkText?: string;
   items: ReactNode[];
 };
@@ -12,17 +11,12 @@ type TeaserListProps = {
 const TeaserList: FC<TeaserListProps> = ({
   title,
   showSubtitles = true,
-  vertical = false,
   linkText,
   items,
 }) => {
   return (
     <section
-      className={clsx(
-        "teaser-list",
-        vertical ? "teaser-list--vertical" : "teaser-list--horizontal",
-        !showSubtitles && "teaser-list--simple",
-      )}
+      className={clsx("teaser-list", !showSubtitles && "teaser-list--simple")}
     >
       {title && (
         <h2
