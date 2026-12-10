@@ -240,10 +240,7 @@ function dpl_paragraphs_deploy_migrate_material_grid_link(): string {
     $placeholders
   );
 
-  return t(
-    "Paragraph migration of @old_type to @new_type completed. @count / @total migrated.",
-    $placeholders
-  )->render();
+  return "Paragraph migration of $old_paragraph_type to $new_paragraph_type completed. $processed_count / $match_count migrated.";
 }
 
 /**
