@@ -7,7 +7,6 @@ dependencies:
     - field.field.paragraph.content_teasers.field_more_link
     - field.field.paragraph.content_teasers.field_show_subtitles
     - field.field.paragraph.content_teasers.field_underlined_title
-    - field.field.paragraph.content_teasers.field_vertical_listing
     - paragraphs.paragraphs_type.content_teasers
   module:
     - dynamic_entity_reference
@@ -91,5 +90,4 @@ content:
 hidden:
   field_show_subtitles: true
   field_underlined_title: true
-  field_vertical_listing: true
   search_api_excerpt: true

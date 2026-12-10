@@ -12,5 +12,5 @@ id: content_teasers
 label: 'Content teasers'
 icon_uuid: null
 icon_default: null
-description: 'Shows selected pages, articles and events as teasers in a row or a list.'
+description: 'Shows selected pages, articles and events as teasers in a row.'
 behavior_plugins: {  }

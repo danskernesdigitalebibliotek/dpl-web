@@ -548,8 +548,6 @@ field_config:
         enabled: true
       field_show_subtitles:
         enabled: true
-      field_vertical_listing:
-        enabled: true
       field_underlined_title:
         enabled: true
   taxonomy_term:

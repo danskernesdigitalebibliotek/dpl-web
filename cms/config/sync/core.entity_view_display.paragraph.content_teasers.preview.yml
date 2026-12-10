@@ -8,7 +8,6 @@ dependencies:
     - field.field.paragraph.content_teasers.field_more_link
     - field.field.paragraph.content_teasers.field_show_subtitles
     - field.field.paragraph.content_teasers.field_underlined_title
-    - field.field.paragraph.content_teasers.field_vertical_listing
     - paragraphs.paragraphs_type.content_teasers
   module:
     - dynamic_entity_reference
@@ -42,16 +41,6 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 0
-    region: content
-  field_vertical_listing:
-    type: boolean
-    label: above
-    settings:
-      format: unicode-yes-no
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    weight: 2
     region: content
 hidden:
   field_more_link: true
