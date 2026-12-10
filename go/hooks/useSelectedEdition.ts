@@ -81,11 +81,11 @@ export const useSelectedEdition = ({
 
   // Remembers per material type that the pick is made, so a lookup for the
   // same ISBN started elsewhere does not reopen it.
-  const { manifestation: defaultObtainableEdition, isWaiting: isWaitingForPick } =
+  const { manifestation: defaultObtainableEdition, isWaiting: isLoadingDefaultEdition } =
     usePreferredManifestation(obtainableEditions, { key: searchParamsMaterialType })
 
   // A pinned edition is the answer, so there is nothing left to wait for.
-  const isWaitingForDefaultEdition = isWaitingForPick && !pinnedManifestation
+  const isWaitingForDefaultEdition = isLoadingDefaultEdition && !pinnedManifestation
 
   useEffect(() => {
     if (!searchParamsMaterialType && bestRepresentation && work) {
@@ -127,7 +127,7 @@ export const useSelectedEdition = ({
     pinnedManifestation,
     isLoadingAvailability,
     isAvailabilityUnknown,
-    isWaitingForPick,
+    isLoadingDefaultEdition,
   ])
 
   return { selectedManifestation, isWaitingForDefaultEdition }
