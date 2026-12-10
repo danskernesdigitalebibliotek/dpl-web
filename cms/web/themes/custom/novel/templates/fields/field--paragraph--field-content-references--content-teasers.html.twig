@@ -6,6 +6,5 @@
   title: paragraph.get('field_underlined_title').processed,
   items: items,
   show_subtitles: paragraph.get('field_show_subtitles').getString() == '1',
-  vertical: paragraph.get('field_vertical_listing').getString() == '1',
   link: drupal_field('field_more_link', 'paragraph', paragraph.id()),
 }, false) }}
