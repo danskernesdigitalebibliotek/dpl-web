@@ -111,10 +111,10 @@ class ServiceMessageLoader {
    *   The messages, most recently saved first.
    */
   public function loadInPage(): array {
-    $branch = $this->currentBranch();
+    $node = $this->currentNode();
     $is_front = $this->isFrontPage();
 
-    if (!$is_front && !$branch instanceof NodeInterface) {
+    if (!$is_front && !$node instanceof NodeInterface) {
       return [];
     }
 
@@ -129,16 +129,16 @@ class ServiceMessageLoader {
       ->condition('field_svcmsg_placement', ServiceMessagePlacement::InPage->value)
       ->sort('changed', 'DESC');
 
-    // A message can name the front page, a set of branches, or both, so the
-    // two targets are an OR rather than separate queries.
+    // A message can name the front page, a set of nodes, or both, so the two
+    // targets are an OR rather than separate queries.
     $targets = $query->orConditionGroup();
 
     if ($is_front) {
       $targets->condition('field_svcmsg_frontpage', TRUE);
     }
 
-    if ($branch instanceof NodeInterface) {
-      $targets->condition('field_svcmsg_branches', $branch->id());
+    if ($node instanceof NodeInterface) {
+      $targets->condition('field_svcmsg_nodes', $node->id());
     }
 
     $ids = $query->condition($targets)->execute();
@@ -182,16 +182,16 @@ class ServiceMessageLoader {
   }
 
   /**
-   * The branch node whose page is being rendered, if any.
+   * The node whose page is being rendered, if any.
    */
-  protected function currentBranch(): ?NodeInterface {
+  protected function currentNode(): ?NodeInterface {
     if ($this->routeMatch->getRouteName() !== 'entity.node.canonical') {
       return NULL;
     }
 
     $node = $this->routeMatch->getParameter('node');
 
-    if (!($node instanceof NodeInterface) || $node->bundle() !== 'branch') {
+    if (!($node instanceof NodeInterface)) {
       return NULL;
     }
 

@@ -54,13 +54,13 @@ class ServiceMessageRouteSubscriber implements EventSubscriberInterface {
    */
   protected function destination(NodeInterface $node): string {
     $in_page = $node->get('field_svcmsg_placement')->getString() === ServiceMessagePlacement::InPage->value;
-    $branch = $node->get('field_svcmsg_branches')->referencedEntities()[0] ?? NULL;
+    $target = $node->get('field_svcmsg_nodes')->referencedEntities()[0] ?? NULL;
 
     // The global bar is on every page, so the front page will do. An in-page
     // message goes to the front page when it names it, and otherwise to the
-    // first branch it names.
-    if ($in_page && !$node->get('field_svcmsg_frontpage')->value && $branch instanceof NodeInterface) {
-      return $branch->toUrl()->toString();
+    // first page it names.
+    if ($in_page && !$node->get('field_svcmsg_frontpage')->value && $target instanceof NodeInterface) {
+      return $target->toUrl()->toString();
     }
 
     return Url::fromRoute('<front>')->toString();

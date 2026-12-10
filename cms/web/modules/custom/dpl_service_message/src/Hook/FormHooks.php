@@ -83,7 +83,7 @@ class FormHooks {
   }
 
   /**
-   * Only show the front page and branch fields for in-page messages.
+   * Only show the front page and node fields for in-page messages.
    *
    * @param array<mixed> $form
    *   The form element.
@@ -95,7 +95,7 @@ class FormHooks {
       ],
     ];
 
-    foreach (['field_svcmsg_frontpage', 'field_svcmsg_branches'] as $field) {
+    foreach (['field_svcmsg_frontpage', 'field_svcmsg_nodes'] as $field) {
       if (isset($form[$field])) {
         $form[$field]['#states']['visible'] = $in_page;
       }
