@@ -113,7 +113,6 @@ class GetNode extends \Spawnia\Sailor\Operation
                     value
                   }
                   showSubtitles
-                  verticalListing
                   moreLink {
                     __typename
                     internal
@@ -418,7 +417,6 @@ class GetNode extends \Spawnia\Sailor\Operation
                     value
                   }
                   showSubtitles
-                  verticalListing
                   moreLink {
                     __typename
                     internal
