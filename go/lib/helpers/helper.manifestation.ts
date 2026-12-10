@@ -29,7 +29,5 @@ export const sortManifestationsNewestFirst = <
   manifestations: TManifestation[]
 ): TManifestation[] =>
   [...manifestations].sort(
-    (a, b) =>
-      (b.edition?.publicationYear?.year ?? -Infinity) -
-      (a.edition?.publicationYear?.year ?? -Infinity)
+    (a, b) => (b.edition?.publicationYear?.year ?? 0) - (a.edition?.publicationYear?.year ?? 0)
   )
