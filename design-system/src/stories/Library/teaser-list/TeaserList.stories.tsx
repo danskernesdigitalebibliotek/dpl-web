@@ -43,46 +43,27 @@ export default {
     title: { control: "text" },
     linkText: { control: "text" },
     showSubtitles: { control: "boolean" },
-    vertical: { control: "boolean" },
     items: { control: false },
   },
   args: {
     title: "Jul på <u>bibliotekerne</u>",
     linkText: "Se alle arrangementer",
     showSubtitles: true,
-    vertical: false,
     items: [teaser, teaserWithoutImage, teaserWithLongTitle],
   },
 } as Meta<typeof TeaserList>;
 
 const Template: StoryFn<typeof TeaserList> = (args) => <TeaserList {...args} />;
 
-const Horizontal = Template.bind({});
+const Default = Template.bind({});
 
-const HorizontalMany = Template.bind({});
-HorizontalMany.args = {
+const Many = Template.bind({});
+Many.args = {
   items: manyItems,
 };
 
-const HorizontalNoSubtitles = Template.bind({});
-HorizontalNoSubtitles.args = {
-  showSubtitles: false,
-};
-
-const Vertical = Template.bind({});
-Vertical.args = {
-  vertical: true,
-};
-
-const VerticalMany = Template.bind({});
-VerticalMany.args = {
-  vertical: true,
-  items: manyItems,
-};
-
-const VerticalNoSubtitles = Template.bind({});
-VerticalNoSubtitles.args = {
-  vertical: true,
+const NoSubtitles = Template.bind({});
+NoSubtitles.args = {
   showSubtitles: false,
 };
 
@@ -92,12 +73,4 @@ NoTitleOrLink.args = {
   linkText: undefined,
 };
 
-export {
-  Horizontal,
-  HorizontalMany,
-  HorizontalNoSubtitles,
-  Vertical,
-  VerticalMany,
-  VerticalNoSubtitles,
-  NoTitleOrLink,
-};
+export { Default, Many, NoSubtitles, NoTitleOrLink };

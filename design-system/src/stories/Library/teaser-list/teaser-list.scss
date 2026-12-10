@@ -1,9 +1,6 @@
-// A list of navigation teasers, either as a row of cards (horizontal) or as a
-// list with thumbnails (vertical). The teasers are nav-teasers with media; the
-// list decides their layout.
-$_thumbnail-width--large: 240px;
-$_arrow-width: 33px;
-
+// A list of navigation teasers with media: a list on mobile, and a row of
+// cards with the image on top on larger screens. The list decides the
+// teasers' layout.
 .teaser-list {
   @include layout-container($block-max-width__x-large);
 
@@ -52,12 +49,19 @@ $_arrow-width: 33px;
   }
 }
 
-// Both variants are a list of nav teasers on mobile.
+// On mobile the teasers keep the nav teaser's own list layout.
 .teaser-list__items {
   display: grid;
   grid-area: items;
   grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid $color__global-tertiary-1;
+
+  @include media-query__medium {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: $s-xl;
+    row-gap: $s-3xl;
+    border-top: 0;
+  }
 }
 
 .teaser-list__item {
@@ -68,32 +72,9 @@ $_arrow-width: 33px;
   display: none;
 }
 
-// The arrow sits at the top of its cell in both variants, not centered.
-.teaser-list .nav-teaser__arrow {
-  @include media-query__medium {
-    align-self: start;
-  }
-}
-
-.teaser-list--vertical .nav-teaser__link {
-  @include media-query__medium {
-    column-gap: $s-2xl;
-  }
-}
-
-// Horizontal: a row of three cards with the image on top on larger screens.
-.teaser-list--horizontal .teaser-list__items {
-  @include media-query__medium {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: $s-xl;
-    row-gap: $s-3xl;
-    border-top: 0;
-  }
-}
-
 // The subtitle row takes up the remaining height, so the arrows in a row of
 // cards line up.
-.teaser-list--horizontal .nav-teaser--with-media .nav-teaser__link {
+.teaser-list .nav-teaser--with-media .nav-teaser__link {
   @include media-query__medium {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
@@ -106,41 +87,16 @@ $_arrow-width: 33px;
   }
 }
 
-.teaser-list--horizontal .nav-teaser__media {
+.teaser-list .nav-teaser__media {
   @include media-query__medium {
     aspect-ratio: 3/2;
     margin-bottom: $s-lg;
   }
 }
 
-.teaser-list--horizontal .nav-teaser__arrow {
+.teaser-list .nav-teaser__arrow {
   @include media-query__medium {
+    align-self: start;
     margin-top: $s-lg;
-  }
-}
-
-// Vertical: one column of teasers with a large thumbnail on larger screens.
-.teaser-list--vertical .nav-teaser--with-media .nav-teaser__link {
-  @include media-query__medium {
-    grid-template-columns: $_thumbnail-width--large minmax(0, 1fr) $_arrow-width;
-  }
-}
-
-.teaser-list--vertical .nav-teaser__title {
-  @include media-query__medium {
-    @include typography($typo__h3);
-  }
-}
-
-.teaser-list--vertical .nav-teaser__subtitle {
-  @include media-query__medium {
-    @include typography($typo__body-large);
-  }
-}
-
-// Line the arrow up with the first line of the title.
-.teaser-list--vertical .nav-teaser__arrow {
-  @include media-query__medium {
-    margin-top: $s-md;
   }
 }
