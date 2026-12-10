@@ -22,8 +22,8 @@ importers:
         specifier: ^19
         version: 19.3.0(@types/react@19.3.3)
       '@wedobooks/sdk':
-        specifier: 0.8.3
-        version: 0.8.3(@babel/core@7.29.7(supports-color@5.5.0))(@types/react@19.3.3)(react-dom@18.3.1(react@18.3.1))(react-is@19.2.8)(react@18.3.1)(supports-color@5.5.0)(typescript@5.9.3)
+        specifier: 0.9.0
+        version: 0.9.0(@babel/core@7.29.7(supports-color@5.5.0))(@types/react@19.3.3)(react-dom@18.3.1(react@18.3.1))(react-is@19.2.8)(react@18.3.1)(supports-color@5.5.0)(typescript@5.9.3)
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -118,8 +118,8 @@ packages:
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
 
-  '@colibrio/colibrio-reader-framework@4.7.0':
-    resolution: {integrity: sha512-uxtwR4YW6Xc7uJgNGARTZ8GJggQrGKNlUlxFXhe0+rpA1vmZCOWVnI5kSBPvc/gj+frboJMVVMp2+HrXCJ86nw==}
+  '@colibrio/colibrio-reader-framework@4.9.0':
+    resolution: {integrity: sha512-osb8Z4L4ZiDArKUx1m3RPc68ygHkvviSfogoZGyffeBOGXbt/3Mxev5uaydLkd3jgnv4MzhWmPIfhJ7OGgPoug==}
 
   '@emotion/babel-plugin@11.13.5':
     resolution: {integrity: sha512-pxHCpT2ex+0q+HH91/zsdHkw/lXd468DIN2zvfvLtPKLLMo6gQj7oLObq8PhkrxOZb/gGCq03S3Z7PDhS8pduQ==}
@@ -771,8 +771,11 @@ packages:
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
-  '@wedobooks/sdk@0.8.3':
-    resolution: {integrity: sha512-x2cuWtQpIbbLT16V49HNnvMCSFUorV+sQoms3vR7unMhQZRtLjk6D+P7T9lJWhUHFc7ZTi0q/hJmbAyluymOnA==}
+  '@types/trusted-types@2.0.7':
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
+
+  '@wedobooks/sdk@0.9.0':
+    resolution: {integrity: sha512-GZAu9R92ZIRA2MXOuAyYu0gArZtUZKM7Ht7buR2eT+ZAy9WMY1OFQrSE9akm4paz7eaQ/cIOupy/20pGGGvudA==}
     peerDependencies:
       react: '>=18.3.1 <20'
       react-dom: '>=18.3.1 <20'
@@ -874,6 +877,9 @@ packages:
 
   dom-helpers@5.2.1:
     resolution: {integrity: sha512-nRCa7CK3VTrM2NmGkIy4cbK7IZlgBE/PYMn55rrXefr5xXDP0LdtfPnblFDoVdcAfslJ7or6iqAUnx0CCGIWQA==}
+
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   electron-to-chromium@1.5.427:
     resolution: {integrity: sha512-n14zb3FdsChZ2BNobqNHAJMcP3ifFv4paox2LvCrfVAQcqGiSURgbJl+PfMpHVCNFkStnNc+RRVtPBTVW5PDgw==}
@@ -1402,7 +1408,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@colibrio/colibrio-reader-framework@4.7.0': {}
+  '@colibrio/colibrio-reader-framework@4.9.0': {}
 
   '@emotion/babel-plugin@11.13.5(supports-color@5.5.0)':
     dependencies:
@@ -2096,9 +2102,12 @@ snapshots:
     dependencies:
       csstype: 3.2.3
 
-  '@wedobooks/sdk@0.8.3(@babel/core@7.29.7(supports-color@5.5.0))(@types/react@19.3.3)(react-dom@18.3.1(react@18.3.1))(react-is@19.2.8)(react@18.3.1)(supports-color@5.5.0)(typescript@5.9.3)':
+  '@types/trusted-types@2.0.7':
+    optional: true
+
+  '@wedobooks/sdk@0.9.0(@babel/core@7.29.7(supports-color@5.5.0))(@types/react@19.3.3)(react-dom@18.3.1(react@18.3.1))(react-is@19.2.8)(react@18.3.1)(supports-color@5.5.0)(typescript@5.9.3)':
     dependencies:
-      '@colibrio/colibrio-reader-framework': 4.7.0
+      '@colibrio/colibrio-reader-framework': 4.9.0
       '@emotion/cache': 11.14.0
       '@emotion/react': 11.14.0(@types/react@19.3.3)(react@18.3.1)(supports-color@5.5.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@18.3.1)(supports-color@5.5.0))(@types/react@19.3.3)(react@18.3.1)(supports-color@5.5.0)
@@ -2109,6 +2118,7 @@ snapshots:
       '@types/luxon': 3.7.5
       bowser: 2.14.1
       classnames: 2.5.1
+      dompurify: 3.5.1
       firebase: 12.18.0
       hex-to-rgba: 2.0.1
       history: 4.10.1
@@ -2232,6 +2242,10 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.7
       csstype: 3.2.3
+
+  dompurify@3.5.1:
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
 
   electron-to-chromium@1.5.427: {}
 
