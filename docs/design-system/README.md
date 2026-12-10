@@ -245,7 +245,7 @@ Additional addons used for this project:
 - [A11Y](https://storybook.js.org/addons/@storybook/addon-a11y/):
   This addon is used to check the accessibility of the components.
 
-All the addons can be found in `storybook/main.js` directory.
+All the addons can be found in `.storybook/main.mjs`.
 
 ### Important to notice
 

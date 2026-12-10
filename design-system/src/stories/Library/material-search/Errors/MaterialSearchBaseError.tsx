@@ -1,5 +1,5 @@
 import React from "react";
-import { ReactComponent as WarningIcon } from "../../../../public/icons/basic/icon-warning.svg";
+import { ReactComponent as WarningIcon } from "../../../../../public/icons/basic/icon-warning.svg";
 
 interface MaterialSearchBaseErrorProps {
   children: React.ReactNode;

@@ -1,8 +1,8 @@
 import React from "react";
-import { ReactComponent as ExpandMoreIcon } from "../../../public/icons/collection/ExpandMore.svg";
-import { ReactComponent as LinkIcon } from "../../../public/icons/collection/link.svg";
-import { ReactComponent as CheckIcon } from "../../../public/icons/collection/Check.svg";
-import { ReactComponent as FilterIcon } from "../../../public/icons/collection/Filter.svg";
+import { ReactComponent as ExpandMoreIcon } from "../../../../public/icons/collection/ExpandMore.svg";
+import { ReactComponent as LinkIcon } from "../../../../public/icons/collection/link.svg";
+import { ReactComponent as CheckIcon } from "../../../../public/icons/collection/Check.svg";
+import { ReactComponent as FilterIcon } from "../../../../public/icons/collection/Filter.svg";
 import { ReactComponent as ArrowSmallRight } from "../../Library/Arrows/icon-arrow-ui/icon-arrow-ui-small-right.svg";
 import { IconFavourite } from "../../Library/Icons/icon-favourite/IconFavourite";
 import Campaign from "../../Library/campaign/Campaign";
