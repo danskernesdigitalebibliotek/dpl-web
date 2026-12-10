@@ -30,3 +30,17 @@ export const catalogueSearchResult = (works: unknown[]) => ({
 export const catalogueSearchResponse = (works: unknown[]) => ({
   data: catalogueSearchResult(works),
 })
+
+// A work as `worksById` returns it.
+export const worksByIdWork = (title: string, authors: string[]) => ({
+  titles: { full: [title] },
+  creators: authors.map(display => ({ display })),
+})
+
+/** The `worksById` result the FBI mapper parses. */
+export const worksByIdResult = (works: unknown[]) => ({ works })
+
+/** The same, in the GraphQL envelope the client unwraps it from. */
+export const worksByIdResponse = (works: unknown[]) => ({
+  data: worksByIdResult(works),
+})

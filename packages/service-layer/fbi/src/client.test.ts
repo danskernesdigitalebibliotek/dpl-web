@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { catalogueSearchResponse, catalogueWork, mockJsonResponse } from "../../src/test-utils"
+import {
+  catalogueSearchResponse,
+  catalogueWork,
+  mockJsonResponse,
+  worksByIdResponse,
+  worksByIdWork,
+} from "../../src/test-utils"
 import { createFbiClient } from "./client"
 
 const baseUrl = "https://fbi.example/graphql"
@@ -129,5 +135,79 @@ describe("createFbiClient.getCatalogueDetails", () => {
       `${baseUrl}?profile=local&catalogueDetailsByIsbn`,
       expect.anything()
     )
+  })
+})
+
+describe("createFbiClient.getWorksById", () => {
+  const worksUrl = `${baseUrl}?worksById`
+  const ids = ["work-of:870970-basis:54871910", "work-of:870970-basis:44791668"]
+
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn())
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("asks for every id in one request and maps the answer", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      mockJsonResponse(
+        worksByIdResponse([
+          worksByIdWork("Ilddåb", ["Andrzej Sapkowski"]),
+          worksByIdWork("Tættere end man tror", ["Brad Parks"]),
+        ])
+      )
+    )
+
+    const result = await buildClient().getWorksById(ids)
+
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(fetch).toHaveBeenCalledWith(worksUrl, expect.objectContaining({ method: "POST" }))
+    expect(bodyOf(0).variables).toEqual({ ids })
+    expect(result).toEqual([
+      { title: "Ilddåb", authors: ["Andrzej Sapkowski"] },
+      { title: "Tættere end man tror", authors: ["Brad Parks"] },
+    ])
+  })
+
+  it("asks nothing when there are no ids", async () => {
+    expect(await buildClient().getWorksById([])).toEqual([])
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it("applies the auth header", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse(worksByIdResponse([null])))
+
+    await buildClient(async () => "Bearer xyz").getWorksById([ids[0]])
+
+    expect(fetch).toHaveBeenCalledWith(
+      worksUrl,
+      expect.objectContaining({
+        headers: { authorization: "Bearer xyz", "content-type": "application/json" },
+      })
+    )
+  })
+
+  it("throws on an HTTP error", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 503))
+
+    await expect(buildClient().getWorksById(ids)).rejects.toThrow(/503/)
+  })
+
+  it("throws when the response carries GraphQL errors", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      mockJsonResponse({ errors: [{ message: "Not authorized" }] })
+    )
+
+    await expect(buildClient().getWorksById(ids)).rejects.toThrow(/Not authorized/)
+  })
+
+  it("throws when FBI answers for fewer works than ids", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      mockJsonResponse(worksByIdResponse([worksByIdWork("Ilddåb", [])]))
+    )
+
+    await expect(buildClient().getWorksById(ids)).rejects.toThrow(/1 works for 2 ids/)
   })
 })

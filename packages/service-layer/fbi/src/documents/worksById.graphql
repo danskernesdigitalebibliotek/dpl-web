@@ -1,0 +1,11 @@
+# The works behind a list of work ids, as one request.
+query worksById($ids: [String!]!) {
+  works(id: $ids) {
+    titles {
+      full
+    }
+    creators {
+      display
+    }
+  }
+}

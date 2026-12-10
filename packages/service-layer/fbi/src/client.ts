@@ -1,8 +1,11 @@
 import {
   CatalogueDetailsByIsbnDocument,
   type CatalogueDetailsByIsbnQueryVariables,
+  WorksByIdDocument,
+  type WorksByIdQueryVariables,
 } from "./generated/graphql"
 import { type CatalogueDetails, parseAndMapCatalogueDetails } from "./mappers/catalogue.mapper"
+import { type WorkDetails, parseAndMapWorksById } from "./mappers/works.mapper"
 import type { FbiConfig } from "./types"
 
 // FBI caps a complexSearch page at 100 works. The page is counted in works,
@@ -85,6 +88,22 @@ export function createFbiClient(config: FbiConfig) {
       const raw = await request(CatalogueDetailsByIsbnDocument.toString(), variables)
 
       return parseAndMapCatalogueDetails(raw, searchable)
+    },
+
+    /**
+     * How the catalogue describes the works with these ids, as one request.
+     * The answer holds one entry per id, in the order asked, and an entry is
+     * undefined for a work FBI does not know.
+     */
+    getWorksById: async (ids: string[]): Promise<(WorkDetails | undefined)[]> => {
+      if (ids.length === 0) {
+        return []
+      }
+
+      const variables: WorksByIdQueryVariables = { ids }
+      const raw = await request(WorksByIdDocument.toString(), variables)
+
+      return parseAndMapWorksById(raw, ids)
     },
   }
 }
