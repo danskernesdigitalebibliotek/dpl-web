@@ -50,19 +50,21 @@ export const usePreferredManifestation = <TManifestation extends TCostFreeManife
 
   // Without a digital manifestation the pick is the newest whoever is signed
   // in, so there is nothing to wait for, not even the session.
-  const isDeciding =
-    materialIds.length > 0 &&
-    (!isSessionResolved || (canUseDigitalLoans && (!isEnabled || isLoading)))
+  const hasDigitalManifestations = materialIds.length > 0
+  const isLoadingSession = !isSessionResolved
+  // Not asked yet (not enabled), or asked and not answered.
+  const isWaitingForDecisions = canUseDigitalLoans && (!isEnabled || isLoading)
+  const isUnresolved = hasDigitalManifestations && (isLoadingSession || isWaitingForDecisions)
 
-  const [decidedKey, setDecidedKey] = useState<{ key: string | null }>()
+  const [resolvedKey, setResolvedKey] = useState<{ key: string | null }>()
   useEffect(() => {
-    if (!isDeciding) setDecidedKey({ key })
-  }, [isDeciding, key])
-  const hasDecided = decidedKey?.key === key
+    if (!isUnresolved) setResolvedKey({ key })
+  }, [isUnresolved, key])
+  const hasResolved = resolvedKey?.key === key
 
   return {
     manifestation: getPreferredManifestation(manifestations, decisions),
     decisions,
-    isWaiting: isDeciding && !hasDecided,
+    isWaiting: isUnresolved && !hasResolved,
   }
 }
