@@ -56,6 +56,20 @@ describe("parseAndMapWorksById", () => {
     expect(parseAndMapWorksById(raw, ["work-of:1"])[0]?.title).toBe("Ilddåb")
   })
 
+  // FBI can answer with another work id than the one asked for.
+  it("pairs by position when FBI answers with another work id than the one asked for", () => {
+    const raw = worksByIdResult([
+      {
+        ...worksByIdWork("Harry Potter og de vises sten", ["J.K. Rowling"]),
+        workId: "work-of:800010-katalog:99122014196505763",
+      },
+    ])
+
+    expect(parseAndMapWorksById(raw, ["work-of:870970-basis:54871910"])).toEqual([
+      { title: "Harry Potter og de vises sten", authors: ["J.K. Rowling"] },
+    ])
+  })
+
   // The answer is paired with the ids by position.
   it("throws when FBI answers for a different number of ids", () => {
     const raw = worksByIdResult([worksByIdWork("Ilddåb", [])])
