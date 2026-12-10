@@ -218,14 +218,15 @@ if (getenv('LAGOON')) {
     // Enable the cache backend.
     $settings['cache']['default'] = 'cache.backend.redis';
 
-    // The graphql module seems to have issues with things getting munged in
-    // the cache. Obviously this shouldn't happen, but for the moment move
-    // it's cache to the database.
-    // @see https://www.drupal.org/project/graphql/issues/3477239
+    // The GraphQL schema is built from entries in these bins, and the code
+    // assumes they are cached or cleared together. Redis can evict single
+    // keys under memory pressure, leaving a partial schema cached until the
+    // next cache rebuild. The database backend does not evict.
+    // @see https://www.drupal.org/project/graphql_compose/issues/3541422
+    // @see https://www.drupal.org/project/graphql/issues/3613619
     $settings['cache']['bins']['graphql_ast'] = 'cache.backend.database';
     $settings['cache']['bins']['graphql_results'] = 'cache.backend.database';
     $settings['cache']['bins']['graphql_definitions'] = 'cache.backend.database';
-    $settings['cache']['bins']['graphql_results'] = 'cache.backend.database';
     $settings['cache']['bins']['graphql_compose_definitions'] = 'cache.backend.database';
 
     // The default example configuration that ships with the module works fine.
