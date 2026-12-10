@@ -1,0 +1,21 @@
+uuid: e931d27a-337c-4bbe-b23d-98748d5eef0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_vertical_listing
+    - paragraphs.paragraphs_type.content_teasers
+id: paragraph.content_teasers.field_vertical_listing
+field_name: field_vertical_listing
+entity_type: paragraph
+bundle: content_teasers
+label: 'Vertical listing'
+description: 'Show the content as a list instead of a row.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

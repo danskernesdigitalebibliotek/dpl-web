@@ -1,0 +1,95 @@
+uuid: 50b8cbab-fbc5-4fe7-b754-042d79016f58
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.content_teasers.field_content_references
+    - field.field.paragraph.content_teasers.field_more_link
+    - field.field.paragraph.content_teasers.field_show_subtitles
+    - field.field.paragraph.content_teasers.field_underlined_title
+    - field.field.paragraph.content_teasers.field_vertical_listing
+    - paragraphs.paragraphs_type.content_teasers
+  module:
+    - dynamic_entity_reference
+    - link
+id: paragraph.content_teasers.default
+targetEntityType: paragraph
+bundle: content_teasers
+mode: default
+content:
+  field_content_references:
+    type: dynamic_entity_reference_entity_view
+    label: hidden
+    settings:
+      node:
+        view_mode: nav_teaser_image
+      eventseries:
+        view_mode: nav_teaser_image
+      crop:
+        view_mode: default
+        link: false
+      menu_link_content:
+        view_mode: default
+        link: false
+      eventinstance:
+        view_mode: default
+        link: false
+      file:
+        view_mode: default
+        link: false
+      job_schedule:
+        view_mode: default
+        link: false
+      media:
+        view_mode: default
+        link: false
+      paragraph:
+        view_mode: default
+        link: false
+      search_api_task:
+        view_mode: default
+        link: false
+      taxonomy_term:
+        view_mode: default
+        link: false
+      path_alias:
+        view_mode: default
+        link: false
+      user:
+        view_mode: default
+        link: false
+      consumer:
+        view_mode: default
+        link: false
+      oauth2_token:
+        view_mode: default
+        link: false
+      redirect:
+        view_mode: default
+        link: false
+      bnf_subscription:
+        view_mode: default
+        link: false
+      webform_submission:
+        view_mode: default
+        link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_more_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_show_subtitles: true
+  field_underlined_title: true
+  field_vertical_listing: true
+  search_api_excerpt: true

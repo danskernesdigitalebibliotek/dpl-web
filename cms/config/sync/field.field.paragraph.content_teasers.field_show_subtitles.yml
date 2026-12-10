@@ -1,0 +1,21 @@
+uuid: 8872c8aa-ee9f-46f3-a392-3a79f63980e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_subtitles
+    - paragraphs.paragraphs_type.content_teasers
+id: paragraph.content_teasers.field_show_subtitles
+field_name: field_show_subtitles
+entity_type: paragraph
+bundle: content_teasers
+label: 'Show subtitles'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
