@@ -18,11 +18,15 @@ describe("RecordsAvailability.createFromFbs", () => {
     expect(result.get("3")).toBeUndefined()
   })
 
-  it("throws when a field is missing or the wrong type", () => {
-    expect(() => RecordsAvailability.createFromFbs([{ recordId: "1" }])).toThrow()
+  it("throws when a field has the wrong type", () => {
     expect(() =>
       RecordsAvailability.createFromFbs([{ ...record("1", true), reservations: "2" }])
     ).toThrow()
     expect(() => RecordsAvailability.createFromFbs({})).toThrow()
+  })
+
+  it("reads a field FBS leaves out as no", () => {
+    const [status] = RecordsAvailability.createFromFbs([{ recordId: "1" }]).records
+    expect(status).toEqual({ recordId: "1", available: false, reservable: false, reservations: 0 })
   })
 })

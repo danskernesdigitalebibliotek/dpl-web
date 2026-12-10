@@ -6,9 +6,10 @@ import type { SchemaAccepts } from "./contract"
 const AvailabilityResponseSchema = z.array(
   z.object({
     recordId: z.string(),
-    available: z.boolean(),
-    reservable: z.boolean(),
-    reservations: z.number().int().nonnegative(),
+    // A field FBS leaves out reads as "no", as the page has always taken it.
+    available: z.boolean().default(false),
+    reservable: z.boolean().default(false),
+    reservations: z.number().int().nonnegative().default(0),
   })
 )
 
