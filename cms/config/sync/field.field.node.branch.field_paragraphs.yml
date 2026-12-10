@@ -12,6 +12,7 @@ dependencies:
     - paragraphs.paragraphs_type.card_grid_manual
     - paragraphs.paragraphs_type.content_slider
     - paragraphs.paragraphs_type.content_slider_automatic
+    - paragraphs.paragraphs_type.content_teasers
     - paragraphs.paragraphs_type.files
     - paragraphs.paragraphs_type.filtered_event_list
     - paragraphs.paragraphs_type.hero
@@ -79,6 +80,7 @@ settings:
       user_registration_linklist: user_registration_linklist
       user_registration_section: user_registration_section
       webform: webform
+      content_teasers: content_teasers
     negate: 0
     target_bundles_drag_drop:
       accordion:
@@ -104,6 +106,9 @@ settings:
         enabled: true
       content_slider_automatic:
         weight: 46
+        enabled: true
+      content_teasers:
+        weight: 27
         enabled: true
       event_ticket_category:
         weight: 7
