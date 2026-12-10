@@ -14,6 +14,9 @@ importers:
       '@danskernesdigitalebibliotek/dpl-service-layer':
         specifier: workspace:*
         version: link:../packages/service-layer
+      '@danskernesdigitalebibliotek/dpl-service-layer-v2':
+        specifier: workspace:*
+        version: link:../packages/service-layer-v2
       '@danskernesdigitalebibliotek/dpl-wedobooks':
         specifier: workspace:*
         version: link:../packages/wedobooks
