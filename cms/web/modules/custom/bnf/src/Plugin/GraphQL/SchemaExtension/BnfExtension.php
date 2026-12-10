@@ -46,6 +46,11 @@ class BnfExtension extends SdlSchemaExtensionPluginBase {
         'output_field_name' => 'contentReferenceUuids',
       ],
       [
+        'parent' => 'ParagraphContentTeasers',
+        'field_name' => 'field_content_references',
+        'output_field_name' => 'contentReferenceUuids',
+      ],
+      [
         'parent' => 'ParagraphNavSpotsManual',
         'field_name' => 'field_nav_spots_content',
         'output_field_name' => 'navSpotsContentUuids',

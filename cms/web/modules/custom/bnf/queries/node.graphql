@@ -65,6 +65,23 @@ query GetNode($id: ID!) {
           contentReferenceUuids
         }
 
+        ... on ParagraphContentTeasers {
+          id
+          underlinedTitle {
+            format
+            value
+          }
+          showSubtitles
+          verticalListing
+          moreLink {
+            internal
+            title
+            url
+            id
+          }
+          contentReferenceUuids
+        }
+
         ... on ParagraphNavSpotsManual {
           id
           navSpotsContentUuids
@@ -321,6 +338,23 @@ query GetNode($id: ID!) {
           id
           titleOptional: title
           showSubtitles
+          contentReferenceUuids
+        }
+
+        ... on ParagraphContentTeasers {
+          id
+          underlinedTitle {
+            format
+            value
+          }
+          showSubtitles
+          verticalListing
+          moreLink {
+            internal
+            title
+            url
+            id
+          }
           contentReferenceUuids
         }
 
