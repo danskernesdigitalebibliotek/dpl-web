@@ -11,7 +11,6 @@ const ListSchema = z.object({
 // Fails to compile when the schema no longer accepts the generated List type.
 type _ContractIsAccepted<T extends z.input<typeof ListSchema> = List> = T
 
-/** The work ids on the list, in the order the service answered. */
 export function parseAndMapListIds(raw: unknown): string[] {
   return ListSchema.parse(raw).collections
 }

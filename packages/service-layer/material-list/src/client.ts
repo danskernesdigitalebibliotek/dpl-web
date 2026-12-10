@@ -5,7 +5,6 @@ import type { MaterialListConfig } from "./types"
 // The only list the service offers a user.
 const LIST_ID = "default"
 
-// Sent as the Accept-Version header.
 const API_VERSION = "2"
 
 type RequestOptions = {

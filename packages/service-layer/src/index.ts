@@ -46,7 +46,6 @@ export { materialAvailabilityQuery } from "./queries/availability"
 export { reservationsQuery } from "./queries/reservations"
 export { loansQuery } from "./queries/loans"
 export { feesQuery } from "./queries/fees"
-export { favoritesQuery } from "./queries/favorites"
 
 // Query keys — for cache mutations (tests, stories, setQueryData).
 export { patronQueryKey } from "./queries/patron"
@@ -54,7 +53,6 @@ export { materialAvailabilityQueryKey } from "./queries/availability"
 export { reservationsQueryKey } from "./queries/reservations"
 export { loansQueryKey } from "./queries/loans"
 export { feesQueryKey } from "./queries/fees"
-export { favoritesQueryKey, favoritesQueryKeyRoot } from "./queries/favorites"
 
 // Imperative fetchers — for non-react-query contexts (e.g. baking patron name into session).
 export { getPatron } from "./patron"
@@ -63,7 +61,6 @@ export { createReservation } from "./reservation"
 export { getReservations, deleteReservation } from "./reservations"
 export { getLoans, renewLoans } from "./loans"
 export { getFees } from "./fees"
-export { getFavorites, addFavorite, removeFavorite } from "./favorites"
 
 // Biblio adapter — the digital-materials provider behind the CMS feature flag.
 // Only what the apps consume is exported: hooks, the predicates reading their
