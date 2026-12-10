@@ -6,7 +6,7 @@ import ArrowLong from "../atoms/icons/arrow/arrow-long";
 import ButtonFavouriteDeprecated from "../button-favourite/button-favourite-deprecated";
 import { ButtonFavouriteId } from "../button-favourite/button-favourite";
 import { StaticCover } from "../cover/static-cover";
-import { StaticRecommendedMaterial } from "../recommended-material/static-recommended-material";
+import { UIRecommendedMaterial } from "../recommended-material/UIRecommendedMaterial";
 import { useText } from "../../core/utils/text";
 
 export type MaterialSliderItem = {
@@ -165,11 +165,12 @@ const MaterialSlider: React.FC<MaterialSliderProps> = ({
       >
         {items.map((item) => (
           <div className="keen-slider__slide" key={item.id}>
-            <StaticRecommendedMaterial
+            <UIRecommendedMaterial
               title={item.title}
               subtitle={item.subtitle}
-              isPartOfGrid
-              linkProps={{ href: item.url }}
+              kind="loaded"
+              partOfGrid
+              href={item.url}
               cover={
                 <StaticCover
                   src={item.coverSrc ?? undefined}

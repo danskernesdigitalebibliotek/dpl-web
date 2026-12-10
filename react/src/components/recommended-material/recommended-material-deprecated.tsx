@@ -20,7 +20,7 @@ import { ManifestationMaterialType } from "../../core/utils/types/material-type"
 import { useUrls } from "../../core/utils/url";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
-import { StaticRecommendedMaterial } from "./static-recommended-material";
+import { UIRecommendedMaterial } from "./UIRecommendedMaterial";
 import { useAddFavorite } from "../button-favourite/useAddFavorite";
 
 export type RecommendedMaterialProps = {
@@ -97,14 +97,13 @@ const RecommendedMaterialCompDeprecated: React.FC<RecommendedMaterialProps> = ({
     });
 
   return (
-    <StaticRecommendedMaterial
+    <UIRecommendedMaterial
       title={fullTitle.join(", ")}
       subtitle={author}
-      isPartOfGrid={partOfGrid}
-      linkProps={{
-        href: materialFullUrl,
-        trackClick: trackData
-      }}
+      kind="loaded"
+      partOfGrid={partOfGrid}
+      href={materialFullUrl}
+      trackClick={trackData}
       cover={
         <CoverDeprecated
           ids={[pid]}
