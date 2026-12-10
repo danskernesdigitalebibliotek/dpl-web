@@ -1,6 +1,6 @@
 ---
 name: dpl-create-pr
-description: "Create the GitHub pull request for the current dpl-web branch, or update the title and description of one that already exists, following dpl-web conventions — ticket key in the title, and the sections of .github/PULL_REQUEST_TEMPLATE.md filled in English, grounded in the actual diff, with environment links built from the PR number. Does NOT touch code, commits or pushes. Use when the user says 'lav en PR', 'opret PR', 'create a PR', 'renskriv PR', 'omskriv PR', 'clean up the PR', or 'rewrite the PR title/description'."
+description: "Create the GitHub pull request for the current dpl-web branch, or update the title and description of one that already exists, following dpl-web conventions — a short English title prefixed with the ticket key if one is available, and the sections of .github/PULL_REQUEST_TEMPLATE.md filled in English, grounded in the actual diff, with environment links built from the PR number. Does NOT touch code, commits or pushes. Use when the user says 'lav en PR', 'opret PR', 'create a PR', 'renskriv PR', 'omskriv PR', 'clean up the PR', or 'rewrite the PR title/description'."
 argument-hint: "[<pr-number> | <pr-url>]"
 ---
 
@@ -17,9 +17,11 @@ produce are always **English**.
 
 ## Rules
 
-**Title**
-- Start with the Jira ticket key, then a concise English summary of the change:
-  `DDF-410: Sort same-year editions by edition number`.
+**Title** — the convention is in
+[Pull requests](../../../docs/README.md#pull-requests) in the docs README. Read
+it before writing the title.
+
+**Ticket key** — needed for the title and the "Link to issue" section:
 - Derive the ticket key primarily from the **branch name**: the leading
   `<PROJECT>-<NUMBER>` token, optionally after a `prefix/`, matched
   case-insensitively and upper-cased —
@@ -27,10 +29,8 @@ produce are always **English**.
   `DDF-410-edition-number-sort-tiebreaker` → `DDF-410` and
   `kb/ddf-410-...` → `DDF-410`. Fall back to the existing PR title or the
   "Link to issue" body if the branch has no such token. **Never invent one.** If no
-  key can be found anywhere, write the title without a key and tell the user so
-  they can add it.
-- Describe the change, not the file. Imperative, first letter upper-case after
-  the colon, no trailing period. Keep it short.
+  key can be found anywhere, write the title without a key and "No ticket."
+  under "Link to issue", and tell the user so they can add it.
 
 **Body** — the repo's PR template, `.github/PULL_REQUEST_TEMPLATE.md`, is the
 source of truth for *which* sections the body has and what goes in each. Read
@@ -131,7 +131,7 @@ them are content to fill in, not guidance to drop. The rules below are about
 4. **Apply.** Write the body to a file. Edit an existing PR:
 
    ```bash
-   gh pr edit <N> --title "<KEY>: <summary>" --body-file <file>
+   gh pr edit <N> --title "<title>" --body-file <file>
    ```
 
    A new PR has no number until it exists, so create it without the
@@ -139,7 +139,7 @@ them are content to fill in, not guidance to drop. The rules below are about
    `gh pr edit <N> --body-file <file>`:
 
    ```bash
-   gh pr create --draft --base develop --head <branch> --title "<KEY>: <summary>" --body-file <file>
+   gh pr create --draft --base develop --head <branch> --title "<title>" --body-file <file>
    ```
 
 5. **Report** the PR URL and the title. For an existing PR, say what was
@@ -151,6 +151,3 @@ them are content to fill in, not guidance to drop. The rules below are about
   if the diff itself needs work, that is a separate task.
 - To change which sections a PR has, change `.github/PULL_REQUEST_TEMPLATE.md`,
   not this skill — the template serves both people and agents.
-- Keeping ticket keys in code or commit messages is wrong (the repo is open
-  source); the ticket number belongs in the PR title and the Jira link. This
-  skill only edits PR metadata, so it never introduces keys into the codebase.

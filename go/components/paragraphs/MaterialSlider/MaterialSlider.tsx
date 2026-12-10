@@ -12,14 +12,16 @@ import { WorkCardSkeleton } from "@/components/shared/workCard/WorkCard"
 import WorkTeaserContainer from "@/components/shared/workTeaser/WorkTeaserContainer"
 import { cyKeys } from "@/cypress/support/constants"
 import {
-  ParagraphGoMaterialSliderAutomatic,
-  ParagraphGoMaterialSliderManual,
+  GoMaterialSliderAutomaticFragment as ParagraphGoMaterialSliderAutomatic,
+  GoMaterialSliderManualFragment as ParagraphGoMaterialSliderManual,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 
 type MaterialSliderProps = {
   works?: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"]
-  title: ParagraphGoMaterialSliderAutomatic["title"] | ParagraphGoMaterialSliderManual["title"]
+  title:
+    | ParagraphGoMaterialSliderAutomatic["titleOptional"]
+    | ParagraphGoMaterialSliderManual["titleOptional"]
 }
 
 const MaterialSlider = ({ works, title }: MaterialSliderProps) => {

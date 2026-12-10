@@ -1,7 +1,7 @@
 import React, { useState, FC, useEffect } from "react";
 import {
-  AccessUrl,
-  MaterialType
+  ManifestationAccessUrlFragment as AccessUrl,
+  ManifestationMaterialTypeFragment as MaterialType
 } from "../../../../core/dbc-gateway/generated/graphql";
 import { useProxyUrlGET } from "../../../../core/dpl-cms/dpl-cms";
 import { getMaterialTypes } from "../../../../core/utils/helpers/general";

@@ -7,9 +7,13 @@ query complexFacetSearch(
     facets {
       name
       values {
-        key
-        score
+        ...ComplexSearchFacetValueFields
       }
     }
   }
+}
+
+fragment ComplexSearchFacetValueFields on ComplexSearchFacetValue {
+  key
+  score
 }

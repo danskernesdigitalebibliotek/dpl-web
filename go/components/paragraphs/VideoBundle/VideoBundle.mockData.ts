@@ -41,6 +41,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
       all: [
         {
           titles: {
+            identifyingAddition: null,
             full: ["Kvinde kend din historie : spejl dig i fortiden"],
             main: ["Kvinde kend din historie : spejl dig i fortiden"],
           },
@@ -78,6 +79,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "335 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2021",
@@ -102,6 +104,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
         {
           titles: {
+            identifyingAddition: null,
             full: ["Kvinde kend din historie : spejl dig i fortiden"],
             main: ["Kvinde kend din historie : spejl dig i fortiden"],
           },
@@ -145,6 +148,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "Ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2021",
@@ -170,6 +174,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
       ],
       bestRepresentation: {
         titles: {
+          identifyingAddition: null,
           full: ["Kvinde kend din historie : spejl dig i fortiden"],
           main: ["Kvinde kend din historie : spejl dig i fortiden"],
         },
@@ -207,6 +212,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "335 sider, ill. i farver",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2021",
@@ -260,6 +266,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
       all: [
         {
           titles: {
+            identifyingAddition: null,
             full: ["Det sensitive hjerte : når alle døre står åbne"],
             main: ["Det sensitive hjerte : når alle døre står åbne"],
           },
@@ -297,6 +304,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "414 sider, ill.",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2015",
@@ -317,6 +325,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
       ],
       bestRepresentation: {
         titles: {
+          identifyingAddition: null,
           full: ["Det sensitive hjerte : når alle døre står åbne"],
           main: ["Det sensitive hjerte : når alle døre står åbne"],
         },
@@ -354,6 +363,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "414 sider, ill.",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2015",
@@ -422,6 +432,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
       all: [
         {
           titles: {
+            identifyingAddition: null,
             full: ["Generation 7/7 : beretninger fra 25 unge voksne med skilte forældre"],
             main: ["Generation 7/7 : beretninger fra 25 unge voksne med skilte forældre"],
           },
@@ -465,6 +476,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "202 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2022",
@@ -484,6 +496,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
         {
           titles: {
+            identifyingAddition: null,
             full: ["Generation 7/7 : beretninger fra 25 unge voksne med skilte forældre"],
             main: ["Generation 7/7 : beretninger fra 25 unge voksne med skilte forældre"],
           },
@@ -521,6 +534,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "202 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2022",
@@ -545,6 +559,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
         {
           titles: {
+            identifyingAddition: null,
             full: ["Generation 7/7 : beretninger fra 25 unge voksne med skilte forældre"],
             main: ["Generation 7/7 : beretninger fra 25 unge voksne med skilte forældre"],
           },
@@ -588,6 +603,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "2 t., 8 min.",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2022",
@@ -608,6 +624,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
       ],
       bestRepresentation: {
         titles: {
+          identifyingAddition: null,
           full: ["Generation 7/7 : beretninger fra 25 unge voksne med skilte forældre"],
           main: ["Generation 7/7 : beretninger fra 25 unge voksne med skilte forældre"],
         },
@@ -645,6 +662,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "202 sider, ill. i farver",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2022",
@@ -717,7 +735,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
     manifestations: {
       all: [
         {
-          titles: { full: ["Lilys længsel"], main: ["Lilys længsel"] },
+          titles: { identifyingAddition: null, full: ["Lilys længsel"], main: ["Lilys længsel"] },
           accessTypes: [
             {
               code: "ONLINE",
@@ -764,6 +782,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "11 t., 18 min.",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2019",
@@ -791,7 +810,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
-          titles: { full: ["Lilys længsel"], main: ["Lilys længsel"] },
+          titles: { identifyingAddition: null, full: ["Lilys længsel"], main: ["Lilys længsel"] },
           accessTypes: [
             {
               code: "ONLINE",
@@ -853,7 +872,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
-          titles: { full: ["Lilys længsel"], main: ["Lilys længsel"] },
+          titles: { identifyingAddition: null, full: ["Lilys længsel"], main: ["Lilys længsel"] },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -888,6 +907,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "389 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2019",
@@ -912,7 +932,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
       ],
       bestRepresentation: {
-        titles: { full: ["Lilys længsel"], main: ["Lilys længsel"] },
+        titles: { identifyingAddition: null, full: ["Lilys længsel"], main: ["Lilys længsel"] },
         accessTypes: [
           {
             code: "PHYSICAL",
@@ -947,6 +967,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "389 sider",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2019",
@@ -1003,7 +1024,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
     manifestations: {
       all: [
         {
-          titles: { full: ["Biologi 9 : elevbog"], main: ["Biologi 9 : elevbog"] },
+          titles: {
+            identifyingAddition: null,
+            full: ["Biologi 9 : elevbog"],
+            main: ["Biologi 9 : elevbog"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1038,6 +1063,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "128 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2013",
@@ -1070,7 +1096,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
       ],
       bestRepresentation: {
-        titles: { full: ["Biologi 9 : elevbog"], main: ["Biologi 9 : elevbog"] },
+        titles: {
+          identifyingAddition: null,
+          full: ["Biologi 9 : elevbog"],
+          main: ["Biologi 9 : elevbog"],
+        },
         accessTypes: [
           {
             code: "PHYSICAL",
@@ -1105,6 +1135,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "128 sider, ill. i farver",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2013",

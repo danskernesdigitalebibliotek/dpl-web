@@ -15,7 +15,9 @@ export const AudioBookFactory = Factory.define<Work>(({ sequence }) => ({
   workId: sequence.toString(),
   titles: {
     full: ["Dette er titlen på en lydbog"],
+    original: null,
   },
+  workYear: null,
   creators: [
     {
       display: "Forfatternavn 1",
@@ -38,7 +40,9 @@ export const EBookFactory = Factory.define<Work>(({ sequence }) => ({
   workId: sequence.toString(),
   titles: {
     full: ["Dette er titlen på en e-bog"],
+    original: null,
   },
+  workYear: null,
   creators: [
     {
       display: "Forfatternavn 2",

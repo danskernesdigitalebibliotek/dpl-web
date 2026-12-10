@@ -1574,10 +1574,6 @@ msgctxt "Work Page"
 msgid "@title is borrowed to you"
 msgstr "@title er udlånt til dig. "
 
-msgctxt "Work Page"
-msgid "@title is reserved for you"
-msgstr "@title er reserveret til dig,"
-
 msgctxt "Dashboard"
 msgid "@total"
 msgstr "@total"
@@ -4618,7 +4614,7 @@ msgstr "Lydbøger"
 
 msgctxt "Dashboard"
 msgid "Audiobooks you can always borrow"
-msgstr ""
+msgstr "Lydbøger udenfor kvoten"
 
 msgid "August"
 msgstr "August"
@@ -5073,11 +5069,11 @@ msgstr "Fordi du har lånt @title kan du måske også lide"
 
 msgctxt "Dashboard"
 msgid "Because you have used up your audiobook quota"
-msgstr ""
+msgstr "Fordi du har brugt denne måneds lånekvote for lydbøger"
 
 msgctxt "Dashboard"
 msgid "Because you have used up your e-book quota"
-msgstr ""
+msgstr "Fordi du har brugt denne måneds lånekvote for e-bøger"
 
 msgctxt "Dashboard"
 msgid "Because you reserved"
@@ -9649,7 +9645,7 @@ msgstr "E-bøger"
 
 msgctxt "Dashboard"
 msgid "E-books you can always borrow"
-msgstr ""
+msgstr "E-bøger udenfor kvoten"
 
 msgid "E-mail"
 msgstr "E-mail"
@@ -11355,9 +11351,6 @@ msgstr "Ekstra CSS-klasser: @classes"
 
 msgid "Extra settings for image files in the result."
 msgstr "Ekstra indstillinger for billedfiler i resultatet."
-
-msgid "FBI"
-msgstr "FBI"
 
 msgid "FBI integration"
 msgstr "FBI integration"
@@ -25448,10 +25441,6 @@ msgid ""
 msgstr ""
 "Materialet kan ikke reserveres. Du kan bestille den digitale kopi ved at "
 "kontakte biblioteket."
-
-msgctxt "Work Page"
-msgid "The material is now reserved for you!"
-msgstr "Materialet er nu reserveret til dig!"
 
 msgid "The material or physical carrier of the resource."
 msgstr "Den materielle eller fysiske bærer af ressourcen."
