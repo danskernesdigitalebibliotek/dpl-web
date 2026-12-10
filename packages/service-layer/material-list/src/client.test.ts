@@ -78,10 +78,16 @@ describe("createMaterialListClient", () => {
       expect(fetch).toHaveBeenCalledWith(itemUrl, { method: "DELETE", headers })
     })
 
-    it("throws on an HTTP error", async () => {
+    it("counts a 404 as already removed", async () => {
       vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 404))
 
-      await expect(buildClient().remove(workId)).rejects.toThrow(/404/)
+      await expect(buildClient().remove(workId)).resolves.toBeUndefined()
+    })
+
+    it("throws on any other HTTP error", async () => {
+      vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 500))
+
+      await expect(buildClient().remove(workId)).rejects.toThrow(/500/)
     })
   })
 })

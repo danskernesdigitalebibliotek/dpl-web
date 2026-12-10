@@ -3,9 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import {
   catalogueSearchResponse,
   catalogueWork,
+  fbiWork,
   mockJsonResponse,
   worksByIdResponse,
-  worksByIdWork,
 } from "../../src/test-utils"
 import { createFbiClient } from "./client"
 
@@ -154,8 +154,8 @@ describe("createFbiClient.getWorksById", () => {
     vi.mocked(fetch).mockResolvedValueOnce(
       mockJsonResponse(
         worksByIdResponse([
-          worksByIdWork("Ilddåb", ["Andrzej Sapkowski"]),
-          worksByIdWork("Tættere end man tror", ["Brad Parks"]),
+          fbiWork("Ilddåb", ["Andrzej Sapkowski"]),
+          fbiWork("Tættere end man tror", ["Brad Parks"]),
         ])
       )
     )
@@ -165,15 +165,28 @@ describe("createFbiClient.getWorksById", () => {
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(fetch).toHaveBeenCalledWith(worksUrl, expect.objectContaining({ method: "POST" }))
     expect(bodyOf(0).variables).toEqual({ ids })
-    expect(result).toEqual([
-      { title: "Ilddåb", authors: ["Andrzej Sapkowski"] },
-      { title: "Tættere end man tror", authors: ["Brad Parks"] },
-    ])
+    expect(result).toEqual(
+      new Map([
+        [ids[0], { title: "Ilddåb", authors: ["Andrzej Sapkowski"] }],
+        [ids[1], { title: "Tættere end man tror", authors: ["Brad Parks"] }],
+      ])
+    )
   })
 
   it("asks nothing when there are no ids", async () => {
-    expect(await buildClient().getWorksById([])).toEqual([])
+    expect(await buildClient().getWorksById([])).toEqual(new Map())
     expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it("asks for as many ids as one request holds, and refuses more", async () => {
+    const idsUpTo = (count: number) => Array.from({ length: count }, (_, i) => `work-of:${i}`)
+    vi.mocked(fetch).mockResolvedValueOnce(
+      mockJsonResponse(worksByIdResponse(idsUpTo(100).map(() => null)))
+    )
+
+    await buildClient().getWorksById(idsUpTo(100))
+    await expect(buildClient().getWorksById(idsUpTo(101))).rejects.toThrow(/at most 100 ids/)
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 
   it("applies the auth header", async () => {
@@ -205,7 +218,7 @@ describe("createFbiClient.getWorksById", () => {
 
   it("throws when FBI answers for fewer works than ids", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(
-      mockJsonResponse(worksByIdResponse([worksByIdWork("Ilddåb", [])]))
+      mockJsonResponse(worksByIdResponse([fbiWork("Ilddåb", [])]))
     )
 
     await expect(buildClient().getWorksById(ids)).rejects.toThrow(/1 works for 2 ids/)

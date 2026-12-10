@@ -1,42 +1,36 @@
 import { z } from "zod"
 
 import type { WorksByIdQuery } from "../generated/graphql"
-
-export type WorkDetails = {
-  title: string
-  authors: string[]
-}
+import {
+  type CatalogueDetails,
+  CatalogueDetailsSchema,
+  mapCatalogueDetails,
+} from "./catalogue-details.mapper"
 
 // zod strips unknown keys, so added FBI fields do not break parsing.
 const WorksResponseSchema = z.object({
-  works: z.array(
-    z
-      .object({
-        titles: z.object({ full: z.array(z.string()) }),
-        creators: z.array(z.object({ display: z.string() })),
-      })
-      .nullable()
-  ),
+  works: z.array(CatalogueDetailsSchema.nullable()),
 })
 
 // Fails to compile when the schema no longer accepts the generated query type.
 type _ContractIsAccepted<T extends z.input<typeof WorksResponseSchema> = WorksByIdQuery> = T
 
 /**
- * The details of each work at the position of its id; undefined for an unknown
- * work or one without a title. Throws if the answer has another length than
- * the ids.
+ * The details of each work, keyed by the id it was asked for; an id for an
+ * unknown work or one without a title is absent. Throws if the answer has
+ * another length than the ids.
  */
-export function parseAndMapWorksById(raw: unknown, ids: string[]): (WorkDetails | undefined)[] {
+export function parseAndMapWorksById(raw: unknown, ids: string[]): Map<string, CatalogueDetails> {
   const { works } = WorksResponseSchema.parse(raw)
   if (works.length !== ids.length) {
     throw new Error(`FBI answered ${works.length} works for ${ids.length} ids`)
   }
 
-  return works.map(work => {
-    const title = work?.titles.full[0]
-    if (!work || !title) return undefined
-
-    return { title, authors: work.creators.map(({ display }) => display) }
+  const byId = new Map<string, CatalogueDetails>()
+  works.forEach((work, index) => {
+    const details = work && mapCatalogueDetails(work)
+    if (details) byId.set(ids[index], details)
   })
+
+  return byId
 }

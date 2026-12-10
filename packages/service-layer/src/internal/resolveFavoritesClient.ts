@@ -10,8 +10,8 @@ export type FavoritesClient = {
 }
 
 export const resolveFavoritesClient = (config: ServiceLayerConfig): FavoritesClient => {
-  switch (config.favoritesProvider ?? "material-list") {
-    case "material-list":
+  switch (config.favoritesProvider ?? "materialList") {
+    case "materialList":
       return createMaterialListClient(resolveMaterialListConfig(config))
   }
 }

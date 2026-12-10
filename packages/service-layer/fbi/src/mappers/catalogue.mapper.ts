@@ -1,22 +1,18 @@
 import { z } from "zod"
 
 import type { CatalogueDetailsByIsbnQuery } from "../generated/graphql"
-
-// How the catalogue describes a material. Not a public domain type: it exists
-// to correct the fields on the DTOs the apps already read.
-export type CatalogueDetails = {
-  title: string
-  authors: string[]
-}
+import {
+  type CatalogueDetails,
+  CatalogueDetailsSchema,
+  mapCatalogueDetails,
+} from "./catalogue-details.mapper"
 
 // zod strips unknown keys, so added FBI fields do not break parsing.
 const SearchResponseSchema = z.object({
   complexSearch: z.object({
     errorMessage: z.string().nullish(),
     works: z.array(
-      z.object({
-        titles: z.object({ full: z.array(z.string()) }),
-        creators: z.array(z.object({ display: z.string() })),
+      CatalogueDetailsSchema.extend({
         manifestations: z.object({
           all: z.array(
             z.object({
@@ -54,10 +50,9 @@ export function parseAndMapCatalogueDetails(
   const byIsbn = new Map<string, CatalogueDetails>()
 
   for (const work of complexSearch.works) {
-    const title = work.titles.full[0]
-    if (!title) continue
+    const details = mapCatalogueDetails(work)
+    if (!details) continue
 
-    const details = { title, authors: work.creators.map(({ display }) => display) }
     // A work is matched through any of its editions, so it answers for
     // whichever of the requested ISBNs it carries.
     work.manifestations.all

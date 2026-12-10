@@ -7,17 +7,17 @@ import type {
 
 // Backends this package knows how to talk to. Apps never name these in
 // hook calls — only in the resolvers they implement on ServiceLayerConfig.
-export type ApiId = "fbs" | "biblio" | "fbi" | "material-list"
+export type ApiId = "fbs" | "biblio" | "fbi" | "materialList"
 
 // The service that holds the favorites. Each one is an adapter behind the same
 // three operations - see resolveFavoritesClient.
-export type FavoritesProvider = "material-list"
+export type FavoritesProvider = "materialList"
 
 export type ServiceLayerConfig = {
   getBaseUrl: (api: ApiId) => string
   getAuthHeader: (api: ApiId) => Promise<string> | string
   // Which service the favorites are read from and written to. Defaults to
-  // "material-list" when omitted.
+  // "materialList" when omitted.
   favoritesProvider?: FavoritesProvider
   // Whether the session may call patron-scoped endpoints (patron, loans,
   // reservations, fees). The patron hooks disable themselves when false, so

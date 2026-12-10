@@ -3,8 +3,10 @@
 import type { UseMutationResult } from "@tanstack/react-query"
 
 import { removeFavorite } from "../favorites"
-import { type FavoritesMutationOptions, useFavoritesMutation } from "./useFavoritesMutation"
+import { favoritesQueryKeyPrefix } from "../queries/favorites"
+import { type IdMutationOptions, useIdMutation } from "./internal"
 
 export const useRemoveFavorite = (
-  options?: FavoritesMutationOptions
-): UseMutationResult<void, Error, string> => useFavoritesMutation(removeFavorite, options)
+  options?: IdMutationOptions<void>
+): UseMutationResult<void, Error, string> =>
+  useIdMutation(removeFavorite, options, favoritesQueryKeyPrefix())
