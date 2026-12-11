@@ -330,9 +330,6 @@ importers:
       webpack-cli:
         specifier: ^7.3.1
         version: 7.3.1(js-yaml@5.5.0)(json5@2.2.3)(webpack@5.113.0)
-      webpack-version-file-plugin:
-        specifier: 0.6.0
-        version: 0.6.0(webpack@5.113.0)
 
 packages:
 
@@ -4369,11 +4366,6 @@ packages:
   ecc-jsbn@0.1.2:
     resolution: {integrity: sha512-eh9O+hwRHNbG4BLTjEl3nw044CkGm5X6LoaCf7LPp7UU8Qrt47JYNi6nPX8xjW97TKGKm1ouctg0QSpZe9qrnw==}
 
-  ejs@6.0.1:
-    resolution: {integrity: sha512-UaaM14yby8U3k02ihS1Bmj5Kz2d7CCQM1scxpgs4Mhkq8F1wR2gl3+Ts4h5Ne4Mnt7M9m4Dw7jsuMr3+xO4vZA==}
-    engines: {node: '>=0.12.18'}
-    hasBin: true
-
   electron-to-chromium@1.5.443:
     resolution: {integrity: sha512-TDJG36L9A3CWWwZ97HKaE+Iz1sW80pNp6sAU0owzCIV3Zc9eVyRqZK8Vz6NKuMIU8WjP0pIkoqCa0VRf/yFD0Q==}
 
@@ -7710,11 +7702,6 @@ packages:
   webpack-sources@3.7.1:
     resolution: {integrity: sha512-mcxs7A2LsEdwsNqQburqS4QHPR2Ca3NGplUakn6J5GPQvnVZ4oD4IM4FJcT3f8AVN2e2EsjuIVxKj4rorHvyuQ==}
     engines: {node: '>=10.13.0'}
-
-  webpack-version-file-plugin@0.6.0:
-    resolution: {integrity: sha512-6CfX3VF0CsvBfOkC9UgaFdXuTEbRxp3B7cE+5ME/n24T+j3Vw+/NvP+Rc7FdbIWlj6WxazwJVCBBLlEQ9/a+iA==}
-    peerDependencies:
-      webpack: '>=5.105.0 <6.0.0'
 
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
@@ -12104,8 +12091,6 @@ snapshots:
       jsbn: 0.1.1
       safer-buffer: 2.1.2
 
-  ejs@6.0.1: {}
-
   electron-to-chromium@1.5.443: {}
 
   electron-to-chromium@1.5.492: {}
@@ -15778,11 +15763,6 @@ snapshots:
       wildcard: 2.0.1
 
   webpack-sources@3.7.1: {}
-
-  webpack-version-file-plugin@0.6.0(webpack@5.113.0):
-    dependencies:
-      ejs: 6.0.1
-      webpack: 5.113.0(clean-css@5.3.3)(cssnano@10.0.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(svgo@4.1.0)(webpack-cli@7.3.1)
 
   webpack-virtual-modules@0.6.2: {}
 
