@@ -161,6 +161,9 @@ entity_config:
       query_load_enabled: true
     webform:
       enabled: true
+    content_teasers:
+      enabled: true
+      query_load_enabled: true
   taxonomy_term:
     breadcrumb_structure:
       enabled: true
@@ -537,6 +540,15 @@ field_config:
         enabled: true
     video:
       field_embed_video:
+        enabled: true
+    content_teasers:
+      field_content_references:
+        enabled: true
+      field_more_link:
+        enabled: true
+      field_show_subtitles:
+        enabled: true
+      field_underlined_title:
         enabled: true
   taxonomy_term:
     breadcrumb_structure:

@@ -67,6 +67,9 @@ settings:
       content_slider_automatic:
         weight: 38
         enabled: false
+      content_teasers:
+        weight: 36
+        enabled: false
       event_ticket_category:
         weight: 7
         enabled: false

@@ -1,0 +1,10 @@
+{% set paragraph = element['#object'] %}
+
+{{ include('@novel/components/teaser-list.html.twig'
+  , {
+  attributes: attributes,
+  title: paragraph.get('field_underlined_title').processed,
+  items: items,
+  show_subtitles: paragraph.get('field_show_subtitles').getString() == '1',
+  link: drupal_field('field_more_link', 'paragraph', paragraph.id()),
+}, false) }}

@@ -49,6 +49,10 @@ extend type ParagraphNavGridManual {
   contentReferenceUuids: [String]
 }
 
+extend type ParagraphContentTeasers {
+  contentReferenceUuids: [String]
+}
+
 extend type ParagraphNavSpotsManual {
   navSpotsContentUuids: [String]
 }

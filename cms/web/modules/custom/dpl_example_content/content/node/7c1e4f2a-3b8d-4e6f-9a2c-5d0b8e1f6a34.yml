@@ -1,0 +1,123 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 7c1e4f2a-3b8d-4e6f-9a2c-5d0b8e1f6a34
+  bundle: page
+  default_langcode: da
+  depends:
+    982e0d87-f6b8-4b84-8de8-c8c8bcfef557: node
+    2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1: node
+    f6aafa27-a538-44a3-ae1f-02f8efbfb068: eventseries
+    479ad4da-b402-4eab-801f-0d3db375df1c: node
+    33a56f4a-fa42-42e1-9097-84f759bbbe4c: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Eksempel: Teaservisning'
+  created:
+    -
+      value: 1796908512
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  bnf_state:
+    -
+      value: 0
+  entity_clone_template_active:
+    -
+      value: false
+  path:
+    -
+      alias: /eksempel-teaservisning
+      langcode: und
+      pathauto: 0
+  field_paragraphs:
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 3aac92e3-bc5e-4819-8a18-b66cfa373843
+          bundle: content_teasers
+          default_langcode: en
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796908512
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: f6aafa27-a538-44a3-ae1f-02f8efbfb068
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+          field_more_link:
+            -
+              uri: 'internal:/arrangementer'
+              resolvable_uri: /arrangementer
+              title: 'Se alle arrangementer'
+              options: {  }
+          field_show_subtitles:
+            -
+              value: true
+          field_underlined_title:
+            -
+              value: '<u>Med</u> manchet og link'
+              format: underlined_title
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 22ac874c-b5b9-4b97-a906-ac0a82dabbfe
+          bundle: content_teasers
+          default_langcode: en
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1796908512
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+          field_show_subtitles:
+            -
+              value: false
+          field_underlined_title:
+            -
+              value: '<u>Uden</u> manchet og link'
+              format: underlined_title
+  field_publication_date:
+    -
+      value: '2026-12-10'
