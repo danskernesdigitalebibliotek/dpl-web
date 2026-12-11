@@ -329,6 +329,9 @@
             "drupal/field_inheritance": {
                 "3616050: FieldStorageDefinitionSubscriber fatals for entity types that have no base fields (MR !32)": "patches/3616050-field_inheritance-skip-non-fieldable.patch"
             },
+            "drupal/graphql_compose": {
+                "3541422: Schema can get cached without GraphQL compose contributions (MR !165)": "patches/vendor/graphql_compose-0c7407c3df917e69f8a2d472baa390075612832b.patch"
+            },
             "drupal/job_scheduler": {
                 "3426366: Callables as worker callbacks": "patches/vendor/job_scheduler-da200da280c4c95e6e91f2416581ad3797ab1428.patch"
             },
