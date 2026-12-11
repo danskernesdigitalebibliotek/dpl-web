@@ -10,7 +10,7 @@ field_name: field_svcmsg_frontpage
 entity_type: node
 bundle: service_message
 label: 'Show on the front page'
-description: 'The message appears at the top of the front page. Pick the front page, one or more branch pages, or both.'
+description: 'The message appears at the top of the front page.'
 required: false
 translatable: false
 default_value:

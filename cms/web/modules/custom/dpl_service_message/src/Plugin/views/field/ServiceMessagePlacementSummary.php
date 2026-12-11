@@ -22,7 +22,7 @@ use Drupal\views\ResultRow;
 class ServiceMessagePlacementSummary extends FieldPluginBase {
 
   /**
-   * Beyond this many branches the names are replaced by a count.
+   * Beyond this many pages the names are replaced by a count.
    */
   protected const MAX_NAMES = 3;
 
@@ -53,20 +53,20 @@ class ServiceMessagePlacementSummary extends FieldPluginBase {
       $parts[] = $this->t('Front page', [], ['context' => 'dpl_service_message']);
     }
 
-    $branches = $node->get('field_svcmsg_branches')->referencedEntities();
+    $nodes = $node->get('field_svcmsg_nodes')->referencedEntities();
 
-    if (count($branches) > self::MAX_NAMES) {
+    if (count($nodes) > self::MAX_NAMES) {
       $parts[] = $this->formatPlural(
-        count($branches),
-        '1 branch',
-        '@count branches',
+        count($nodes),
+        '1 page',
+        '@count pages',
         [],
         ['context' => 'dpl_service_message']
       );
     }
     else {
-      foreach ($branches as $branch) {
-        $parts[] = $branch->label();
+      foreach ($nodes as $page) {
+        $parts[] = $page->label();
       }
     }
 

@@ -15,7 +15,7 @@ enum ServiceMessagePlacement: string {
   // A bar above the header, on every page of the site.
   case GlobalBar = 'global';
 
-  // A container on the front page and on selected branch pages.
+  // A container on the front page and on selected pages.
   case InPage = 'in_page';
 
 }

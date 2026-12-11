@@ -45,13 +45,7 @@ function dpl_admin_set_allowed_textformat_helper(string $field_name, string $typ
     $paragraph->save();
   }
 
-  return t(
-    '@field_name has been set to basic format on @count paragraphs of type @type',
-    [
-      '@field_name' => $field_name,
-      '@type' => $type,
-      '@count' => count($paragraphs),
-    ])->render();
+  return sprintf('%s has been set to basic format on %d paragraphs of type %s', $field_name, count($paragraphs), $type);
 }
 
 /**

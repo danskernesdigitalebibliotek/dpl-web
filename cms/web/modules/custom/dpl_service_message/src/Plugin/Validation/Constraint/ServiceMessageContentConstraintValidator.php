@@ -36,7 +36,7 @@ class ServiceMessageContentConstraintValidator extends ConstraintValidator {
     $in_page = $value->get('field_svcmsg_placement')->getString() === ServiceMessagePlacement::InPage->value;
     $frontpage = (bool) $value->get('field_svcmsg_frontpage')->value;
 
-    if ($in_page && !$frontpage && $value->get('field_svcmsg_branches')->isEmpty()) {
+    if ($in_page && !$frontpage && $value->get('field_svcmsg_nodes')->isEmpty()) {
       $this->context->buildViolation($constraint->noTargetMessage)
         ->atPath('field_svcmsg_frontpage')
         ->addViolation();
