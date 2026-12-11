@@ -1,36 +1,104 @@
+// A navigation teaser as an item in a list, optionally with a thumbnail.
+$_thumbnail-width: 88px;
+$_thumbnail-width--medium: 160px;
+$_arrow-width: 33px;
+$_arrow-height: 8px;
+// Same arrow as icon-arrow-ui-nav.svg.
+$_arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='33' height='8' viewBox='0 0 33 8'%3E%3Cpath d='M32.287 4.354a.5.5 0 0 0 0-.708L29.105.465a.5.5 0 1 0-.707.707L31.226 4l-2.828 2.828a.5.5 0 1 0 .707.708l3.182-3.182ZM0 4.5h31.934v-1H0v1Z'/%3E%3C/svg%3E");
+
 .nav-teaser {
-  @include typography($typo__body-placeholder);
+  // Fill the grid cell with the link, so arrows in the same row line up.
+  height: 100%;
   color: $color__global-black;
+}
 
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  border: 1px solid $color__global-tertiary-1;
-  cursor: pointer;
+.nav-teaser__link {
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "title"
+    "subtitle";
+  column-gap: $s-md;
+  padding: $s-lg 0;
+  text-decoration: none;
 
-  > a {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: $s-md;
-    text-decoration: none;
+  @include media-query__medium {
+    grid-template-columns: minmax(0, 1fr) $_arrow-width;
+    grid-template-areas:
+      "title arrow"
+      "subtitle arrow";
+    column-gap: $s-xl;
+    padding: $s-xl 0;
+  }
+}
 
-    @include media-query__medium {
-      padding: $s-xl $s-2xl;
-    }
+.nav-teaser--with-media .nav-teaser__link {
+  grid-template-columns: $_thumbnail-width minmax(0, 1fr);
+  grid-template-areas:
+    "media title"
+    "media subtitle";
 
-    @include media-query__large {
-      padding: $s-2xl $s-3xl;
-    }
+  @include media-query__medium {
+    grid-template-columns:
+      $_thumbnail-width--medium minmax(0, 1fr)
+      $_arrow-width;
+    grid-template-areas:
+      "media title arrow"
+      "media subtitle arrow";
+  }
+}
+
+.nav-teaser__media {
+  @include media-container--small;
+
+  grid-area: media;
+  aspect-ratio: 1/1;
+
+  @include media-query__medium {
+    aspect-ratio: 4/3;
   }
 }
 
 .nav-teaser__title {
-  @include typography($typo__h3);
+  @include typography($typo__h4);
 
-  margin-bottom: $s-md;
+  grid-area: title;
+  margin-bottom: $s-sm;
+}
+
+// On mobile the arrow follows the title text, as in the design. The icon
+// comes after the subtitle in the markup, so the title draws its own. The
+// non-breaking space keeps the arrow on the line of the last word.
+.nav-teaser__title::after {
+  content: "\00a0";
+  padding-right: $_arrow-width + $s-xs;
+  // Centered on the lowercase letters, like vertical-align: middle, rather
+  // than on the taller line box the background is positioned in.
+  background: $_arrow-icon no-repeat right calc(50% + 0.11em) / $_arrow-width
+    $_arrow-height;
+
+  @include media-query__medium {
+    content: none;
+  }
 }
 
 .nav-teaser__subtitle {
-  margin-bottom: $s-lg;
+  @include typography($typo__body-medium);
+
+  grid-area: subtitle;
+  margin-bottom: 0;
+  color: $color__text-secondary-gray;
+}
+
+.nav-teaser__arrow {
+  display: none;
+  grid-area: arrow;
+  align-self: center;
+  line-height: 0;
+
+  @include media-query__medium {
+    display: block;
+  }
 }

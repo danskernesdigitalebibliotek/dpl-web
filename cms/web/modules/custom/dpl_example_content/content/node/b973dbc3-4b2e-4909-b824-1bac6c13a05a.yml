@@ -1,0 +1,50 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: b973dbc3-4b2e-4909-b824-1bac6c13a05a
+  bundle: page
+  default_langcode: da
+  depends:
+    530a56a6-63fe-42c1-9240-21c2429a1fca: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: Studiepladser
+  created:
+    -
+      value: 1796303131
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  bnf_state:
+    -
+      value: 0
+  entity_clone_template_active:
+    -
+      value: false
+  path:
+    -
+      alias: /studiepladser
+      langcode: und
+      pathauto: 1
+  field_breadcrumb_parent:
+    -
+      entity: 530a56a6-63fe-42c1-9240-21c2429a1fca
+  field_publication_date:
+    -
+      value: '2026-12-03'
+  field_subtitle:
+    -
+      value: 'Rolige pladser til fordybelse og gruppearbejde.'

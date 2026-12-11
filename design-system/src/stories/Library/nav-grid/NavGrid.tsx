@@ -4,15 +4,22 @@ import clsx from "clsx";
 type CardProps = {
   title?: string;
   showSubtitles?: boolean;
+  showImages?: boolean;
   items: ReactNode[];
 };
 
-const NavGrid: FC<CardProps> = ({ items, title, showSubtitles }) => {
+const NavGrid: FC<CardProps> = ({
+  items,
+  title,
+  showSubtitles,
+  showImages,
+}) => {
   useEffect(() => {
     require("./init-nav-grid");
   }, []);
 
   const hasMany = items.length > 6;
+  const hasFew = items.length <= 3;
 
   return (
     <div
@@ -21,6 +28,8 @@ const NavGrid: FC<CardProps> = ({ items, title, showSubtitles }) => {
         showSubtitles ? "nav-grid--expanded" : "nav-grid--simple",
         hasMany && "nav-grid--has-many",
         hasMany && "nav-grid--folded",
+        showImages && "nav-grid--with-images",
+        hasFew && "nav-grid--has-few",
       )}
     >
       <div className="nav-grid__header">
