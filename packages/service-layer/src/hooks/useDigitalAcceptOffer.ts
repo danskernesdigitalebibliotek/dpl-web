@@ -3,7 +3,7 @@
 import type { UseMutationResult } from "@tanstack/react-query"
 
 import { acceptDigitalOffer } from "../digital-reservations"
-import { type DigitalMutationOptions, useDigitalMutation } from "./internal"
+import { type IdMutationOptions, useIdMutation } from "./internal"
 
 type AcceptOfferResult = { success: boolean; loanId?: string }
 
@@ -16,6 +16,5 @@ type AcceptOfferResult = { success: boolean; loanId?: string }
  * than borrowed through createLoan.
  */
 export const useDigitalAcceptOffer = (
-  options?: DigitalMutationOptions<AcceptOfferResult>
-): UseMutationResult<AcceptOfferResult, Error, string> =>
-  useDigitalMutation(acceptDigitalOffer, options)
+  options?: IdMutationOptions<AcceptOfferResult>
+): UseMutationResult<AcceptOfferResult, Error, string> => useIdMutation(acceptDigitalOffer, options)

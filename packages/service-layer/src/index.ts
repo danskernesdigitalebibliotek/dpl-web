@@ -17,6 +17,9 @@ export type {
   RenewedLoanSuccess,
   RenewedLoanFailed,
   RenewalFailureReason,
+  Favorite,
+  FavoritesList,
+  FavoritesProvider,
 } from "./types"
 
 export { RESERVATION_FAILURE_REASONS, RENEWAL_FAILURE_REASONS } from "./types"
@@ -33,6 +36,9 @@ export { useDeleteReservation } from "./hooks/useDeleteReservation"
 export { useLoans } from "./hooks/useLoans"
 export { useFees } from "./hooks/useFees"
 export { useRenewLoans } from "./hooks/useRenewLoans"
+export { useFavorites } from "./hooks/useFavorites"
+export { useAddFavorite } from "./hooks/useAddFavorite"
+export { useRemoveFavorite } from "./hooks/useRemoveFavorite"
 
 // queryOptions factories — for prefetchQuery / setQueryData in non-hook contexts.
 export { patronQuery } from "./queries/patron"

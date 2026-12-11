@@ -1,0 +1,10 @@
+query worksById($ids: [String!]!) {
+  works(id: $ids) {
+    titles {
+      full
+    }
+    creators {
+      display
+    }
+  }
+}
