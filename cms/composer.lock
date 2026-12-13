@@ -2180,29 +2180,34 @@
         },
         {
             "name": "drupal/admin_toolbar",
-            "version": "3.6.3",
+            "version": "3.8.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/admin_toolbar.git",
-                "reference": "3.6.3"
+                "reference": "3.8.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/admin_toolbar-3.6.3.zip",
-                "reference": "3.6.3",
-                "shasum": "9dfd1088a96464237998c3606b63c2d71644a1bf"
+                "url": "https://ftp.drupal.org/files/projects/admin_toolbar-3.8.0.zip",
+                "reference": "3.8.0",
+                "shasum": "f77316291652279495532b2d08b23aac8f986772"
             },
             "require": {
-                "drupal/core": "^9.5 || ^10 || ^11"
+                "drupal/core": "^10.3 || ^11 || ^12",
+                "drupal/toolbar": "*"
             },
             "conflict": {
+                "drupal/automatic_updates": "<4",
                 "drupal/project_browser": "<2.1.0"
+            },
+            "require-dev": {
+                "drupal/toolbar": "*"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.6.3",
-                    "datestamp": "1767318997",
+                    "version": "3.8.0",
+                    "datestamp": "1796768858",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
