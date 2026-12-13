@@ -13966,16 +13966,16 @@
         },
         {
             "name": "spawnia/sailor",
-            "version": "v2.0.0",
+            "version": "v2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spawnia/sailor.git",
-                "reference": "e4f9f14caaf7be5d0a31a171b484621819bcc013"
+                "reference": "26343d6b708f984395c3fd3b78933efc95720dd1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spawnia/sailor/zipball/e4f9f14caaf7be5d0a31a171b484621819bcc013",
-                "reference": "e4f9f14caaf7be5d0a31a171b484621819bcc013",
+                "url": "https://api.github.com/repos/spawnia/sailor/zipball/26343d6b708f984395c3fd3b78933efc95720dd1",
+                "reference": "26343d6b708f984395c3fd3b78933efc95720dd1",
                 "shasum": ""
             },
             "require": {
@@ -13994,6 +13994,7 @@
                 "ergebnis/composer-normalize": "^2.13",
                 "friendsofphp/php-cs-fixer": "~3.63.0",
                 "guzzlehttp/guzzle": "^7",
+                "illuminate/http": "^10 || ^11 || ^12 || ^13",
                 "jangregor/phpstan-prophecy": "^1 || ^2",
                 "mll-lab/php-cs-fixer-config": "^5",
                 "mockery/mockery": "^1.4",
@@ -14018,6 +14019,7 @@
             "suggest": {
                 "bensampo/laravel-enum": "Use with BenSampoEnumTypeConfig",
                 "guzzlehttp/guzzle": "Enables using the built-in default Client",
+                "illuminate/http": "Required for the Laravel client",
                 "mockery/mockery": "Used in Operation::mock()",
                 "nesbot/carbon": "Use with CarbonTypeConfig",
                 "react/async": "Required for the ReactPhp client",
@@ -14054,7 +14056,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T12:09:56+00:00"
+            "time": "2026-12-09T10:42:06+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
@@ -14501,16 +14503,16 @@
         },
         {
             "name": "symfony/console",
-            "version": "v7.4.24",
+            "version": "v7.4.26",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
-                "reference": "542ec4ffb13541c31917ba720a2204f23c8e8d08"
+                "reference": "5dc42b72c650e55d8f764be7883e45e94f82c6e9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/542ec4ffb13541c31917ba720a2204f23c8e8d08",
-                "reference": "542ec4ffb13541c31917ba720a2204f23c8e8d08",
+                "url": "https://api.github.com/repos/symfony/console/zipball/5dc42b72c650e55d8f764be7883e45e94f82c6e9",
+                "reference": "5dc42b72c650e55d8f764be7883e45e94f82c6e9",
                 "shasum": ""
             },
             "require": {
@@ -14575,7 +14577,7 @@
                 "terminal"
             ],
             "support": {
-                "source": "https://github.com/symfony/console/tree/v7.4.24"
+                "source": "https://github.com/symfony/console/tree/v7.4.26"
             },
             "funding": [
                 {
@@ -14595,7 +14597,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T15:38:27+00:00"
+            "time": "2026-12-10T10:27:32+00:00"
         },
         {
             "name": "symfony/dependency-injection",
@@ -17342,16 +17344,16 @@
         },
         {
             "name": "symfony/string",
-            "version": "v7.4.25",
+            "version": "v7.4.26",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "93c0ef02c1548d3b9498e8c4cc92f77106ca5d46"
+                "reference": "49f85cd69891fc6a9ec93d05370648cf508fed52"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/93c0ef02c1548d3b9498e8c4cc92f77106ca5d46",
-                "reference": "93c0ef02c1548d3b9498e8c4cc92f77106ca5d46",
+                "url": "https://api.github.com/repos/symfony/string/zipball/49f85cd69891fc6a9ec93d05370648cf508fed52",
+                "reference": "49f85cd69891fc6a9ec93d05370648cf508fed52",
                 "shasum": ""
             },
             "require": {
@@ -17409,7 +17411,7 @@
                 "utf8"
             ],
             "support": {
-                "source": "https://github.com/symfony/string/tree/v7.4.25"
+                "source": "https://github.com/symfony/string/tree/v7.4.26"
             },
             "funding": [
                 {
@@ -17429,7 +17431,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-25T18:09:18+00:00"
+            "time": "2026-12-09T10:56:27+00:00"
         },
         {
             "name": "symfony/translation-contracts",
