@@ -86,7 +86,7 @@
     "react-docgen-typescript": "^2.4.0",
     "react-dom": "^19.3.1",
     "react-helmet": "^6.1.0",
-    "sass": "1.108.2",
+    "sass": "1.109.0",
     "skeleton-screen-css": "^1.1.0",
     "storybook": "^10.6.10",
     "stylelint": "^16.26.1",
