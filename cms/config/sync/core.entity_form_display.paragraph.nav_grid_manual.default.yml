@@ -7,6 +7,7 @@ dependencies:
     - field.field.paragraph.nav_grid_manual.field_show_images
     - field.field.paragraph.nav_grid_manual.field_show_subtitles
     - field.field.paragraph.nav_grid_manual.field_title
+    - field.field.paragraph.nav_grid_manual.field_use_show_all_button
     - paragraphs.paragraphs_type.nav_grid_manual
   module:
     - dynamic_entity_reference
@@ -17,7 +18,7 @@ mode: default
 content:
   field_content_references:
     type: dynamic_entity_reference_default
-    weight: 3
+    weight: 4
     region: content
     settings:
       match_operator: CONTAINS
@@ -46,6 +47,12 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_use_show_all_button:
+    type: options_buttons
+    weight: 3
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden:
   created: true
