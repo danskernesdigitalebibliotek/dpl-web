@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useIntersection } from "react-use";
 
 export const useItemHasBeenVisible = () => {
@@ -12,17 +12,10 @@ export const useItemHasBeenVisible = () => {
   const isInViewPort = Boolean(intersection?.isIntersecting);
   const [hasBeenVisible, setHasBeenVisible] = useState<boolean>(false);
 
-  // We need to track if the item has been visible already
-  // in order to prevent rerunning setHasBeenVisible again.
-  useEffect(() => {
-    if (hasBeenVisible) {
-      return;
-    }
-
-    if (isInViewPort) {
-      setHasBeenVisible(true);
-    }
-  }, [hasBeenVisible, isInViewPort]);
+  // Remember that the item has been visible once it scrolls out again.
+  if (isInViewPort && !hasBeenVisible) {
+    setHasBeenVisible(true);
+  }
 
   return { itemRef, hasBeenVisible: isInViewPort || hasBeenVisible };
 };

@@ -1,5 +1,5 @@
 import Modal from "../Modal";
-import RetrieverLogo from "../../../../public/icons/logo/retriever_horisontal_blue_logo.png";
+import RetrieverLogo from "../../../../../public/icons/logo/retriever_horisontal_blue_logo.png";
 
 export type RetrieverProps = {
   showModal: boolean;

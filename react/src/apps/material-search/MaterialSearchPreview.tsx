@@ -1,11 +1,11 @@
-import React, { FC, useEffect, useState } from "react";
+import React, { FC } from "react";
 import { Cover } from "../../components/cover/cover";
 import {
   creatorsToString,
   flattenCreators
 } from "../../core/utils/helpers/general";
 import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
+import { Work } from "../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import {
   getManifestationBasedOnType,
@@ -31,24 +31,6 @@ const MaterialSearchPreview: FC<MaterialSearchPreviewProps> = ({
 }) => {
   const t = useText();
 
-  const [materialForDisplay, setMaterialForDisplay] =
-    useState<Manifestation | null>(null);
-
-  useEffect(() => {
-    if (!work) return;
-
-    if (!selectedMaterialType) {
-      setMaterialForDisplay(work.manifestations.bestRepresentation);
-      return;
-    }
-
-    const manifestation = getManifestationBasedOnType(
-      work,
-      selectedMaterialType
-    );
-    setMaterialForDisplay(manifestation);
-  }, [work, selectedMaterialType]);
-
   if (isLoading) {
     return (
       <div className="material-search__preview">
@@ -66,7 +48,7 @@ const MaterialSearchPreview: FC<MaterialSearchPreviewProps> = ({
     return <MaterialTypeNotFoundError work={work} />;
   }
 
-  if (!work || !materialForDisplay) {
+  if (!work) {
     return (
       <div className="material-search__preview">
         <div className="material-search__preview-empty">
@@ -76,6 +58,9 @@ const MaterialSearchPreview: FC<MaterialSearchPreviewProps> = ({
     );
   }
 
+  const materialForDisplay = selectedMaterialType
+    ? getManifestationBasedOnType(work, selectedMaterialType)
+    : work.manifestations.bestRepresentation;
   const author = creatorsToString(flattenCreators(work.creators), t);
 
   return (

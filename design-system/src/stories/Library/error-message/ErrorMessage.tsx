@@ -1,4 +1,4 @@
-import { ReactComponent as WarningIcon } from "../../../public/icons/basic/icon-warning.svg";
+import { ReactComponent as WarningIcon } from "../../../../public/icons/basic/icon-warning.svg";
 
 export type ErrorMessageProps = {
   message: string;
