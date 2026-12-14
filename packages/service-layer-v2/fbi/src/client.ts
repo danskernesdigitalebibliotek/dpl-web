@@ -2,6 +2,8 @@ import { CatalogueDetails } from "../../src/entities/catalogue-details"
 import {
   CatalogueDetailsByIsbnDocument,
   type CatalogueDetailsByIsbnQueryVariables,
+  ComplexSearchWithPaginationDocument,
+  type ComplexSearchWithPaginationQueryVariables,
   WorkByIdDocument,
   type WorkByIdQueryVariables,
 } from "./generated/graphql"
@@ -93,6 +95,12 @@ export function createFbiClient(config: FbiConfig) {
     getWork: async (workId: string): Promise<unknown> => {
       const variables: WorkByIdQueryVariables = { wid: workId }
       return request(WorkByIdDocument.toString(), variables)
+    },
+
+    /** FBI's raw complexSearchWithPagination answer, for WorkSummary.createFromFbiSearch to parse. */
+    searchWorks: async (cql: string, offset: number, limit: number): Promise<unknown> => {
+      const variables: ComplexSearchWithPaginationQueryVariables = { cql, offset, limit }
+      return request(ComplexSearchWithPaginationDocument.toString(), variables)
     },
   }
 }

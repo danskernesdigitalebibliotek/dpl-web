@@ -46,6 +46,23 @@ export type FbiCatalogueWorkFragment = {
   }
 }
 
+export type ComplexSearchWithPaginationQueryVariables = Exact<{
+  cql: string
+  offset: number
+  limit: unknown
+}>
+
+export type ComplexSearchWithPaginationQuery = {
+  complexSearch: {
+    errorMessage: string | null
+    works: Array<{
+      workId: string
+      titles: { full: Array<string> }
+      creators: Array<{ display: string } | { display: string }>
+    }>
+  }
+}
+
 export type WorkByIdQueryVariables = Exact<{
   wid: string
 }>
@@ -265,6 +282,27 @@ export const CatalogueDetailsByIsbnDocument = new TypedDocumentString(`
 }`) as unknown as TypedDocumentString<
   CatalogueDetailsByIsbnQuery,
   CatalogueDetailsByIsbnQueryVariables
+>
+export const ComplexSearchWithPaginationDocument = new TypedDocumentString(`
+    query complexSearchWithPagination($cql: String!, $offset: Int!, $limit: PaginationLimitScalar!) {
+  complexSearch(cql: $cql) {
+    errorMessage
+    works(offset: $offset, limit: $limit) {
+      ...FbiWorkSummary
+    }
+  }
+}
+    fragment FbiWorkSummary on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+}`) as unknown as TypedDocumentString<
+  ComplexSearchWithPaginationQuery,
+  ComplexSearchWithPaginationQueryVariables
 >
 export const WorkByIdDocument = new TypedDocumentString(`
     query workById($wid: String!) {

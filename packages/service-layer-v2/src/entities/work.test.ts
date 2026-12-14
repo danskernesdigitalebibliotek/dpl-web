@@ -114,6 +114,25 @@ describe("WorkSummary.createFromFbi", () => {
     expect(() => WorkSummary.createFromFbi({ ...fbiSummary, workId: "12345678" })).toThrow()
   })
 
+  it("maps a search answer's works, in FBI's order", () => {
+    const second = { ...fbiSummary, workId: "work-of:870970-basis:87654321" }
+    const found = WorkSummary.createFromFbiSearch({
+      complexSearch: { errorMessage: null, works: [fbiSummary, second] },
+    })
+    expect(found.map(({ id }) => id)).toEqual([
+      "work-of:870970-basis:12345678",
+      "work-of:870970-basis:87654321",
+    ])
+  })
+
+  it("throws when FBI rejects the search, rather than reading it as nothing found", () => {
+    expect(() =>
+      WorkSummary.createFromFbiSearch({
+        complexSearch: { errorMessage: "syntax error", works: [] },
+      })
+    ).toThrow("FBI rejected the search: syntax error")
+  })
+
   it("is what every Work is too", () => {
     expect(Work.createFromFbiWorkById({ work: fbiWork })).toBeInstanceOf(WorkSummary)
   })

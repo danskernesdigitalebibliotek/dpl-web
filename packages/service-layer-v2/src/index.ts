@@ -40,6 +40,7 @@ export { useLoans } from "./hooks/useLoans"
 export { useFees } from "./hooks/useFees"
 export { useRenewLoans } from "./hooks/useRenewLoans"
 export { useWork } from "./hooks/useWork"
+export { useSearchWorks } from "./hooks/useSearchWorks"
 
 // queryOptions factories — for prefetchQuery / setQueryData in non-hook contexts.
 export { patronQuery } from "./queries/patron"
@@ -48,6 +49,7 @@ export { reservationsQuery } from "./queries/reservations"
 export { loansQuery } from "./queries/loans"
 export { feesQuery } from "./queries/fees"
 export { workQuery } from "./queries/work"
+export { searchWorksQuery } from "./queries/search-works"
 
 // Query keys — for cache mutations (tests, stories, setQueryData).
 export { patronQueryKey } from "./queries/patron"
@@ -56,6 +58,7 @@ export { reservationsQueryKey } from "./queries/reservations"
 export { loansQueryKey } from "./queries/loans"
 export { feesQueryKey } from "./queries/fees"
 export { workQueryKey } from "./queries/work"
+export { searchWorksQueryKey } from "./queries/search-works"
 
 // Imperative fetchers — for non-react-query contexts (e.g. baking patron name into session).
 export { getPatron } from "./patron"

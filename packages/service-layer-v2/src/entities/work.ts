@@ -1,6 +1,7 @@
 import { z } from "zod"
 
 import type {
+  ComplexSearchWithPaginationQuery,
   FbiRecordFragment,
   FbiWorkFragment,
   FbiWorkSummaryFragment,
@@ -36,6 +37,18 @@ const WorkByIdResponseSchema = z.object({
   work: z.custom<FbiWorkFragment>(work => work !== undefined).nullable(),
 })
 
+// WorkSummary parses each work itself.
+const SearchResponseSchema = z.object({
+  complexSearch: z.object({
+    errorMessage: z.string().nullish(),
+    works: z.array(z.custom<FbiWorkSummaryFragment>()),
+  }),
+})
+
+type _ComplexSearchContract = SchemaAccepts<
+  typeof SearchResponseSchema,
+  ComplexSearchWithPaginationQuery
+>
 type _FbiWorkSummaryContract = SchemaAccepts<typeof FbiWorkSummarySchema, FbiWorkSummaryFragment>
 type _FbiWorkContract = SchemaAccepts<typeof FbiWorkSchema, FbiWorkFragment>
 type _WorkByIdContract = SchemaAccepts<typeof WorkByIdResponseSchema, WorkByIdQuery>
@@ -58,6 +71,15 @@ export class WorkSummary {
   /** A work as FBI's FbiWorkSummary fragment selects it. */
   static createFromFbi(work: FbiWorkSummaryFragment): WorkSummary {
     return new WorkSummary(FbiWorkSummarySchema.parse(work))
+  }
+
+  /** FBI's complexSearchWithPagination answer: the works found, in FBI's order. */
+  static createFromFbiSearch(fbiResponse: unknown): WorkSummary[] {
+    const { complexSearch } = SearchResponseSchema.parse(fbiResponse)
+    if (complexSearch.errorMessage) {
+      throw new Error(`FBI rejected the search: ${complexSearch.errorMessage}`)
+    }
+    return complexSearch.works.map(work => WorkSummary.createFromFbi(work))
   }
 
   get primaryCreator(): string | null {

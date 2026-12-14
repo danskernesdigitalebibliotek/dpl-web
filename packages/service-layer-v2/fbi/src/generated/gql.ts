@@ -14,12 +14,15 @@ import * as types from "./graphql"
  */
 type Documents = {
   "query catalogueDetailsByIsbn($cql: String!, $limit: PaginationLimitScalar!) {\n  complexSearch(cql: $cql) {\n    errorMessage\n    works(offset: 0, limit: $limit) {\n      ...FbiCatalogueWork\n    }\n  }\n}\n\nfragment FbiCatalogueWork on Work {\n  titles {\n    full\n  }\n  creators {\n    display\n  }\n  manifestations {\n    all {\n      identifiers {\n        type\n        value\n      }\n    }\n  }\n}": typeof types.CatalogueDetailsByIsbnDocument
+  "query complexSearchWithPagination($cql: String!, $offset: Int!, $limit: PaginationLimitScalar!) {\n  complexSearch(cql: $cql) {\n    errorMessage\n    works(offset: $offset, limit: $limit) {\n      ...FbiWorkSummary\n    }\n  }\n}": typeof types.ComplexSearchWithPaginationDocument
   "query workById($wid: String!) {\n  work(id: $wid) {\n    ...FbiWork\n  }\n}\n\nfragment FbiWork on Work {\n  ...FbiWorkSummary\n  titles {\n    original\n  }\n  abstract\n  genreAndForm\n  workYear {\n    year\n  }\n  manifestations {\n    all {\n      ...FbiRecord\n    }\n  }\n}\n\nfragment FbiRecord on Manifestation {\n  pid\n  titles {\n    main\n  }\n  creators {\n    display\n  }\n  materialTypes {\n    materialTypeSpecific {\n      display\n    }\n  }\n  edition {\n    publicationYear {\n      year\n    }\n  }\n  identifiers {\n    type\n    value\n  }\n}": typeof types.WorkByIdDocument
   "fragment FbiWorkSummary on Work {\n  workId\n  titles {\n    full\n  }\n  creators {\n    display\n  }\n}": typeof types.FbiWorkSummaryFragmentDoc
 }
 const documents: Documents = {
   "query catalogueDetailsByIsbn($cql: String!, $limit: PaginationLimitScalar!) {\n  complexSearch(cql: $cql) {\n    errorMessage\n    works(offset: 0, limit: $limit) {\n      ...FbiCatalogueWork\n    }\n  }\n}\n\nfragment FbiCatalogueWork on Work {\n  titles {\n    full\n  }\n  creators {\n    display\n  }\n  manifestations {\n    all {\n      identifiers {\n        type\n        value\n      }\n    }\n  }\n}":
     types.CatalogueDetailsByIsbnDocument,
+  "query complexSearchWithPagination($cql: String!, $offset: Int!, $limit: PaginationLimitScalar!) {\n  complexSearch(cql: $cql) {\n    errorMessage\n    works(offset: $offset, limit: $limit) {\n      ...FbiWorkSummary\n    }\n  }\n}":
+    types.ComplexSearchWithPaginationDocument,
   "query workById($wid: String!) {\n  work(id: $wid) {\n    ...FbiWork\n  }\n}\n\nfragment FbiWork on Work {\n  ...FbiWorkSummary\n  titles {\n    original\n  }\n  abstract\n  genreAndForm\n  workYear {\n    year\n  }\n  manifestations {\n    all {\n      ...FbiRecord\n    }\n  }\n}\n\nfragment FbiRecord on Manifestation {\n  pid\n  titles {\n    main\n  }\n  creators {\n    display\n  }\n  materialTypes {\n    materialTypeSpecific {\n      display\n    }\n  }\n  edition {\n    publicationYear {\n      year\n    }\n  }\n  identifiers {\n    type\n    value\n  }\n}":
     types.WorkByIdDocument,
   "fragment FbiWorkSummary on Work {\n  workId\n  titles {\n    full\n  }\n  creators {\n    display\n  }\n}":
@@ -32,6 +35,12 @@ const documents: Documents = {
 export function graphql(
   source: "query catalogueDetailsByIsbn($cql: String!, $limit: PaginationLimitScalar!) {\n  complexSearch(cql: $cql) {\n    errorMessage\n    works(offset: 0, limit: $limit) {\n      ...FbiCatalogueWork\n    }\n  }\n}\n\nfragment FbiCatalogueWork on Work {\n  titles {\n    full\n  }\n  creators {\n    display\n  }\n  manifestations {\n    all {\n      identifiers {\n        type\n        value\n      }\n    }\n  }\n}"
 ): typeof import("./graphql").CatalogueDetailsByIsbnDocument
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(
+  source: "query complexSearchWithPagination($cql: String!, $offset: Int!, $limit: PaginationLimitScalar!) {\n  complexSearch(cql: $cql) {\n    errorMessage\n    works(offset: $offset, limit: $limit) {\n      ...FbiWorkSummary\n    }\n  }\n}"
+): typeof import("./graphql").ComplexSearchWithPaginationDocument
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
