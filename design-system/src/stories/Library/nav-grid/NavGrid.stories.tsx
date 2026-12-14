@@ -50,6 +50,7 @@ export default {
     title: { control: "text" },
     showSubtitles: { control: "boolean" },
     showImages: { control: "boolean" },
+    showAll: { control: "boolean" },
     items: { control: false },
   },
   args: {
@@ -93,6 +94,12 @@ Many.args = {
     teaser,
     teaser,
   ],
+};
+
+const ManyShowAll = Template.bind({});
+ManyShowAll.args = {
+  showAll: true,
+  items: Array(15).fill(teaser),
 };
 
 const NoSubtitles = Template.bind({});
@@ -153,6 +160,7 @@ export {
   One,
   Tree,
   Many,
+  ManyShowAll,
   NoSubtitles,
   WithImages,
   WithImagesFew,

@@ -5,6 +5,7 @@ type CardProps = {
   title?: string;
   showSubtitles?: boolean;
   showImages?: boolean;
+  showAll?: boolean;
   items: ReactNode[];
 };
 
@@ -13,6 +14,7 @@ const NavGrid: FC<CardProps> = ({
   title,
   showSubtitles,
   showImages,
+  showAll,
 }) => {
   useEffect(() => {
     require("./init-nav-grid");
@@ -20,6 +22,7 @@ const NavGrid: FC<CardProps> = ({
 
   const hasMany = items.length > 6;
   const hasFew = items.length <= 3;
+  const foldable = !showAll && hasMany;
 
   return (
     <div
@@ -27,7 +30,7 @@ const NavGrid: FC<CardProps> = ({
         "nav-grid",
         showSubtitles ? "nav-grid--expanded" : "nav-grid--simple",
         hasMany && "nav-grid--has-many",
-        hasMany && "nav-grid--folded",
+        foldable && "nav-grid--folded",
         showImages && "nav-grid--with-images",
         hasFew && "nav-grid--has-few",
       )}
@@ -43,7 +46,7 @@ const NavGrid: FC<CardProps> = ({
         ))}
       </ul>
 
-      {hasMany && (
+      {foldable && (
         <button className="nav-grid__controller btn-primary btn-outline btn-medium">
           Vis alle
         </button>
