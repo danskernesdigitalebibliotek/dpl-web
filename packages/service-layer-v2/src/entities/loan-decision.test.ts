@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { isCostFreeLoan } from "../digital-loans"
 import { LoanDecision, LoanRequestResult } from "./loan-decision"
 
 afterEach(() => {
@@ -10,6 +11,7 @@ describe("LoanDecision.createFromBiblioCanLoan", () => {
   it("maps the can-loan answer", () => {
     expect(LoanDecision.createFromBiblioCanLoan({ status: "loanable" })).toEqual({
       status: "loanable",
+      available: true,
       unavailableReason: undefined,
       lendingBlockReason: undefined,
     })
@@ -71,6 +73,7 @@ describe("LoanDecision.createFromBiblioCanLoan", () => {
       })
     ).toEqual({
       status: "unavailable",
+      available: false,
       loanProvider: "premium",
       unavailableReason: "not_in_catalogue",
       lendingBlockReason: "too_many_loans",
@@ -114,5 +117,109 @@ describe("LoanRequestResult.createFromBiblioLoanRequest", () => {
         loan_provider: "selection",
       })
     ).toMatchObject({ loanProvider: "selection" })
+  })
+})
+
+describe("LoanDecision.createFromPublizon", () => {
+  // Each answer is the body Publizon sends.
+  const notCostFree = { product: { product: { costFree: false } } }
+
+  it.each([
+    [3, "loanable"],
+    [4, "loanable"],
+    [5, "reservable"],
+  ])("maps loan status %i to %s", (loanStatus, status) => {
+    expect(
+      LoanDecision.createFromPublizon({ ...notCostFree, loanStatus: { loanStatus } }).status
+    ).toBe(status)
+  })
+
+  // Neither loanable nor reservable, and no meaning is read into the rest.
+  it.each([0, 1, 2, 6, 7])("maps any other loan status (%i) to unavailable", loanStatus => {
+    expect(
+      LoanDecision.createFromPublizon({ ...notCostFree, loanStatus: { loanStatus } }).status
+    ).toBe("unavailable")
+  })
+
+  // The label's rule: only a queue on a product that is not cost-free.
+  it.each([0, 1, 2, 3, 4, 6, 7])("shows loan status %i as available", loanStatus => {
+    expect(
+      LoanDecision.createFromPublizon({ ...notCostFree, loanStatus: { loanStatus } }).available
+    ).toBe(true)
+  })
+
+  it("shows a queued product as unavailable", () => {
+    expect(
+      LoanDecision.createFromPublizon({ ...notCostFree, loanStatus: { loanStatus: 5 } }).available
+    ).toBe(false)
+  })
+
+  // The buttons still follow the loan status, which the page asks regardless.
+  it("shows a cost-free product as available, lent under the included licence", () => {
+    const decision = LoanDecision.createFromPublizon({
+      product: { product: { costFree: true } },
+      loanStatus: { loanStatus: 5 },
+    })
+
+    expect(decision).toMatchObject({ status: "reservable", available: true })
+    expect(isCostFreeLoan(decision.loanProvider)).toBe(true)
+  })
+
+  it("does not call a product that is not cost-free included", () => {
+    expect(
+      LoanDecision.createFromPublizon({ ...notCostFree, loanStatus: { loanStatus: 4 } })
+        .loanProvider
+    ).toBeUndefined()
+  })
+
+  it("offers nothing but shows the material available without a loan status", () => {
+    expect(
+      LoanDecision.createFromPublizon({ product: { product: { costFree: true } } })
+    ).toMatchObject({
+      status: "unavailable",
+      available: true,
+      loanProvider: "selection",
+    })
+  })
+
+  // The label never asks the loan status without knowing the product.
+  it("shows the material available without a product, whatever the loan status", () => {
+    expect(LoanDecision.createFromPublizon({ loanStatus: { loanStatus: 5 } })).toMatchObject({
+      status: "reservable",
+      available: true,
+    })
+  })
+})
+
+describe("LoanDecision.available from Biblio", () => {
+  it("follows isMaterialAvailable", () => {
+    expect(
+      LoanDecision.createFromBiblioCanLoan({ status: "monthly_limit_exceeded" }).available
+    ).toBe(true)
+    expect(LoanDecision.createFromBiblioCanLoan({ status: "reservable" }).available).toBe(false)
+  })
+})
+
+describe("LoanRequestResult from Publizon", () => {
+  it("carries the created loan, ending when Publizon says it expires", () => {
+    const result = LoanRequestResult.createFromPublizonLoan("9788758859668", {
+      code: 101,
+      orderId: "order-1",
+      expirationDateUtc: "2025-02-01T00:00:00Z",
+    })
+
+    expect(result).toMatchObject({
+      failed: false,
+      status: "loanable",
+      loan: { provider: "publizon", id: "order-1", endDate: "2025-02-01T00:00:00Z" },
+    })
+  })
+
+  it("answers a granted reservation as reservable, without a loan", () => {
+    expect(LoanRequestResult.createFromPublizonReservation({ code: 101 })).toMatchObject({
+      failed: false,
+      status: "reservable",
+      loan: undefined,
+    })
   })
 })

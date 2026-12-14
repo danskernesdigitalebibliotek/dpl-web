@@ -1,0 +1,18 @@
+# A Retriever article, e.g. a newspaper review.
+query getRetriever($id: String!) {
+  retriever(id: $id) {
+    ...FbiRetrieverArticle
+  }
+}
+
+# RetrieverArticle is built from this.
+fragment FbiRetrieverArticle on RetrieverResponse {
+  error
+  article {
+    headline
+    subHeadline
+    publishingDate
+    sourceName
+    fullTextHtml
+  }
+}

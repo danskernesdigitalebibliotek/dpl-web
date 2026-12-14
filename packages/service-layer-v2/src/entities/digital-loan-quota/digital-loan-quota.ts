@@ -1,7 +1,10 @@
 import { z } from "zod"
 
 import type { GetLoanQuotasApiResponse } from "../../../biblio/src/generated/model"
+import type { LibraryProfile as PublizonLibraryProfile } from "../../../publizon/src/generated/model"
 import type { SchemaAccepts } from "../contract"
+import { PublizonLoanListSchema } from "../digital-loan"
+import { required } from "../publizon-schemas"
 import { DigitalLoanQuotaCombined } from "./digital-loan-quota-combined"
 import { DigitalLoanQuotaSplit } from "./digital-loan-quota-split"
 
@@ -50,6 +53,25 @@ type _GetLoanQuotasContract = SchemaAccepts<
   GetLoanQuotasApiResponse
 >
 
+export const PublizonLibraryProfileSchema = z.object({
+  id: z.number().optional(),
+  name: z.string().nullish(),
+  maxConcurrentEbookLoansPerBorrower: z.number().optional(),
+  maxConcurrentAudioLoansPerBorrower: z.number().optional(),
+  maxConcurrentEbookReservationsPerBorrower: z.number().optional(),
+  maxConcurrentAudioReservationsPerBorrower: z.number().optional(),
+})
+
+type _PublizonLibraryProfileContract = SchemaAccepts<
+  typeof PublizonLibraryProfileSchema,
+  PublizonLibraryProfile
+>
+
+// Publizon's file extension types, as the material page has always read them:
+// undocumented, so this is the page's own guess, kept as it was.
+const PUBLIZON_EBOOK_EXTENSIONS = [2, 3]
+const PUBLIZON_AUDIOBOOK_EXTENSIONS = [1, 4]
+
 // Loan quotas for the user per organization.
 export type DigitalLoanQuota = DigitalLoanQuotaCombined | DigitalLoanQuotaSplit
 
@@ -61,5 +83,40 @@ export const DigitalLoanQuota = {
         ? DigitalLoanQuotaSplit.createFromBiblio(quota)
         : DigitalLoanQuotaCombined.createFromBiblio(quota)
     )
+  },
+
+  /**
+   * The library's ceilings from its profile, and the patron's loans from the
+   * loan list less the subscription loans, which draw on no quota. A missing
+   * total - or a loan list Publizon failed to give, `undefined` - counts as
+   * no loans.
+   */
+  createFromPublizon(profileResponse: unknown, loansResponse: unknown): DigitalLoanQuota {
+    const profile = PublizonLibraryProfileSchema.parse(profileResponse)
+    const { userData, loans } =
+      loansResponse === undefined ? {} : PublizonLoanListSchema.parse(loansResponse)
+
+    const current = (total: number | undefined, extensions: number[]) => {
+      const subscriptionLoans = (loans ?? []).filter(
+        loan =>
+          loan.isSubscriptionLoan &&
+          loan.fileExtensionType !== undefined &&
+          extensions.includes(loan.fileExtensionType)
+      ).length
+      return Math.max(0, Math.abs(total ?? 0) - subscriptionLoans)
+    }
+
+    return DigitalLoanQuotaSplit.createFromPublizon({
+      orgId: String(profile.id ?? ""),
+      orgName: profile.name ?? "",
+      limit: {
+        ebook: required(profile.maxConcurrentEbookLoansPerBorrower, "maxConcurrentEbookLoans"),
+        audiobook: required(profile.maxConcurrentAudioLoansPerBorrower, "maxConcurrentAudioLoans"),
+      },
+      current: {
+        ebook: current(userData?.totalEbookLoans, PUBLIZON_EBOOK_EXTENSIONS),
+        audiobook: current(userData?.totalAudioLoans, PUBLIZON_AUDIOBOOK_EXTENSIONS),
+      },
+    })
   },
 }

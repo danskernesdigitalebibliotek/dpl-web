@@ -1,14 +1,15 @@
 import React from "react";
 import { useDeepCompareEffect } from "react-use";
 import { useText } from "../../core/utils/text";
-import LinkNoStyle from "../atoms/links/LinkNoStyle";
 import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
-import { getParentAvailabilityLabelClass } from "./helper";
-import AvailabilityLabelInside from "./availability-label-inside";
 import { FaustId, PublizonIdentifier } from "../../core/utils/types/ids";
 import useAvailabilityData from "./useAvailabilityData";
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
+import {
+  UIAvailabilityLabel,
+  UIAvailabilityLabelAction
+} from "./UIAvailabilityLabel";
 
 export interface AvailabilityLabelProps {
   manifestText: string;
@@ -63,46 +64,22 @@ export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
     }
   }, [availabilityText, collectPageStatistics, faustIds, isLoading, selected]);
 
-  const availabilityLabel = (
-    <AvailabilityLabelInside
-      selected={selected}
-      isLoading={!!isLoading}
-      isAvailable={!!isAvailable}
-      manifestText={manifestText}
-      availabilityText={availabilityText}
-    />
-  );
-
-  const parentClass = getParentAvailabilityLabelClass({
-    selected,
-    cursorPointer
-  });
-
-  if (isVisualOnly) {
-    return (
-      <div className={parentClass} data-cy={dataCy}>
-        {availabilityLabel}
-      </div>
-    );
-  }
-
-  if (url && !handleSelectManifestation) {
-    return (
-      <LinkNoStyle className={parentClass} url={url} data-cy={dataCy}>
-        {availabilityLabel}
-      </LinkNoStyle>
-    );
-  }
+  const getAction = (): UIAvailabilityLabelAction => {
+    if (isVisualOnly) return { kind: "visual" };
+    if (url && !handleSelectManifestation) return { kind: "link", url };
+    return { kind: "button", onClick: handleSelectManifestation };
+  };
 
   return (
-    <button
-      className={parentClass}
-      type="button"
-      onClick={handleSelectManifestation}
-      data-cy={dataCy}
-      aria-pressed={selected}
-    >
-      {availabilityLabel}
-    </button>
+    <UIAvailabilityLabel
+      manifestText={manifestText}
+      availabilityText={availabilityText}
+      isLoading={!!isLoading}
+      isAvailable={!!isAvailable}
+      selected={selected}
+      cursorPointer={cursorPointer}
+      dataCy={dataCy}
+      action={getAction()}
+    />
   );
 };

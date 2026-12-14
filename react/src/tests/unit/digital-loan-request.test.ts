@@ -4,7 +4,7 @@ import {
   publizonReservationContact,
   resolveLoanReservationRequest
 } from "../../core/utils/helpers/digital-loan-request";
-import { Patron } from "../../core/utils/types/entities";
+import type { Patron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
 
 const PUBLIZON_ID = publizonIdentifier("material-1");

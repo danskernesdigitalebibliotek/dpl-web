@@ -1,0 +1,6 @@
+# An interlibrary loan order.
+mutation openOrder($input: SubmitOrderInput!) {
+  submitOrder(input: $input, dryRun: false) {
+    status
+  }
+}

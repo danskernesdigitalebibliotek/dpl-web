@@ -64,14 +64,12 @@ export function applyCatalogue<T extends Correctable>(
 
 /**
  * A loan request's own loan, described like a listed one. Every function that
- * hands back a LoanRequestResult goes through here, so the loan means the same
+ * hands back a LoanRequestResult (or a failed request) goes through here, so the loan means the same
  * thing whichever one produced it.
  */
-export async function withCatalogueDetailsForRequest<T extends { loan: Correctable | undefined }>(
-  config: ServiceLayerConfig,
-  request: Promise<T>,
-  isbn: string
-): Promise<T> {
+export async function withCatalogueDetailsForRequest<
+  T extends { failed: boolean; loan?: Correctable },
+>(config: ServiceLayerConfig, request: Promise<T>, isbn: string): Promise<T> {
   const [result, catalogue] = await Promise.all([request, lookupCatalogue(config, [isbn])])
 
   return result.loan

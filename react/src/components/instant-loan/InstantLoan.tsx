@@ -1,23 +1,24 @@
 import React, { useCallback } from "react";
-import { Manifestation } from "../../core/utils/types/entities";
+import {
+  type BranchHoldings,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import DisclosureControllable from "../Disclosures/DisclosureControllable";
 import InstantLoanSummary from "./InstantLoanSummary";
-import { HoldingsLogisticsV1 } from "../../core/fbs/model";
 import InstantLoanBranch from "./InstantLoanBranch";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
 
 type InstantLoanProps = {
-  manifestation: Manifestation;
-  instantLoanBranchHoldings: HoldingsLogisticsV1[];
+  record: WorkRecord;
+  instantLoanBranchHoldings: readonly BranchHoldings[];
 };
 
 const InstantLoan: React.FunctionComponent<InstantLoanProps> = ({
-  manifestation,
+  record,
   instantLoanBranchHoldings
 }) => {
-  const { pid, materialTypes } = manifestation;
-  const materialType = materialTypes[0].materialTypeSpecific.display;
+  const { pid, materialType } = record;
   const { track } = useEventStatistics();
 
   const trackInstantLoanClick = useCallback(
@@ -46,7 +47,7 @@ const InstantLoan: React.FunctionComponent<InstantLoanProps> = ({
       <ul className="instant-loan-branches" data-cy="instant-loan-branches">
         {instantLoanBranchHoldings.map((branch) => {
           return (
-            <li key={branch.branch.branchId}>
+            <li key={branch.branchId}>
               <InstantLoanBranch branch={branch} materialType={materialType} />
             </li>
           );

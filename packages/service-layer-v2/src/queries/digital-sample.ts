@@ -1,15 +1,18 @@
 import { queryOptions } from "@tanstack/react-query"
 
 import { getDigitalSample } from "../digital-sample"
-import type { ServiceLayerConfig } from "../types"
+import { digitalProviderOf } from "../internal/digitalProvider"
+import type { DigitalProvider, ServiceLayerConfig } from "../types"
 import { serviceLayerNamespace } from "./namespace"
 
-export const digitalSampleQueryKey = (materialId: string | null) =>
-  [serviceLayerNamespace, "digitalSample", materialId] as const
+// The provider comes last and is optional: left out, the key is the prefix
+// of every provider's, which is what an invalidation wants.
+export const digitalSampleQueryKey = (materialId: string | null, provider?: DigitalProvider) =>
+  [serviceLayerNamespace, "digitalSample", materialId, ...(provider ? [provider] : [])] as const
 
 export const digitalSampleQuery = (config: ServiceLayerConfig, materialId: string | null) =>
   queryOptions({
-    queryKey: digitalSampleQueryKey(materialId),
+    queryKey: digitalSampleQueryKey(materialId, digitalProviderOf(config)),
     // Never refetched. The url is what the SDK is mounted on, so a freshly
     // signed one would tear the open reader down mid-read and start the book
     // over - and the signature changes on every call. The page that opens a

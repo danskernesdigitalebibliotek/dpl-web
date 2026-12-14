@@ -9,11 +9,14 @@ const holdingsBaseUrl = `${baseUrl}/external/agencyid/catalog/holdingsLogistics/
 const reservationsUrl = `${baseUrl}/external/v1/agencyid/patrons/patronid/reservations/v2`
 const loansUrl = `${baseUrl}/external/agencyid/patrons/patronid/loans/v2`
 const feesUrl = `${baseUrl}/external/agencyid/patron/patronid/fees/v2?includepaid=false&includenonpayable=true`
+const updatePatronUrl = `${baseUrl}/external/agencyid/patrons/patronid/v8`
+const availabilityBaseUrl = `${baseUrl}/external/agencyid/catalog/availability/v3`
 const renewLoansUrl = `${baseUrl}/external/agencyid/patrons/patronid/loans/renew/v2`
 
 const validPatronBody = {
   authenticateStatus: "VALID",
   patron: {
+    patronId: 123,
     name: "Test User",
     preferredPickupBranch: "DK-761500",
     emailAddress: "user@example.com",
@@ -52,8 +55,10 @@ describe("createFbsClient.getPatron", () => {
       headers: { authorization: "Bearer abc" },
     })
     expect(result).toEqual({
+      id: 123,
       name: "Test User",
       isLocked: false,
+      isBlocked: false,
       pickupBranchId: "DK-761500",
       emailAddress: "user@example.com",
       phoneNumber: "+4512345678",
@@ -218,7 +223,7 @@ describe("createFbsClient.createReservation", () => {
     vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse(successResponseBody))
 
     const result = await buildClient().createReservation({
-      recordId: "12345678",
+      records: [{ recordId: "12345678" }],
       pickupBranchId: "DK-761500",
     })
 
@@ -247,16 +252,45 @@ describe("createFbsClient.createReservation", () => {
   it("omits pickupBranch from the body when no pickupBranchId is supplied", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse(successResponseBody))
 
-    await buildClient().createReservation({ recordId: "12345678" })
+    await buildClient().createReservation({ records: [{ recordId: "12345678" }] })
 
     const body = JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string)
     expect(body).toEqual({ reservations: [{ recordId: "12345678" }] })
   })
 
+  it("reserves several records in parallel, each with the branch, expiry and its periodical", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse(successResponseBody))
+
+    await buildClient().createReservation({
+      records: [
+        { recordId: "1", periodical: { volume: "2", volumeYear: "2024" } },
+        { recordId: "2" },
+      ],
+      pickupBranchId: "DK-761500",
+      expiryDate: "2026-12-31",
+    })
+
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string)
+    expect(body).toEqual({
+      reservations: [
+        {
+          recordId: "1",
+          pickupBranch: "DK-761500",
+          expiryDate: "2026-12-31",
+          periodical: { volume: "2", volumeYear: "2024" },
+        },
+        { recordId: "2", pickupBranch: "DK-761500", expiryDate: "2026-12-31" },
+      ],
+      type: "parallel",
+    })
+  })
+
   it("throws on a non-2xx response", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 401))
 
-    await expect(buildClient().createReservation({ recordId: "12345678" })).rejects.toThrow(/401/)
+    await expect(
+      buildClient().createReservation({ records: [{ recordId: "12345678" }] })
+    ).rejects.toThrow(/401/)
   })
 
   it("returns a failed result when FBS reports success=false", async () => {
@@ -267,7 +301,9 @@ describe("createFbsClient.createReservation", () => {
       })
     )
 
-    await expect(buildClient().createReservation({ recordId: "12345678" })).resolves.toEqual({
+    await expect(
+      buildClient().createReservation({ records: [{ recordId: "12345678" }] })
+    ).resolves.toEqual({
       status: "failed",
       recordId: "12345678",
       reason: "patron_is_blocked",
@@ -285,7 +321,9 @@ describe("createFbsClient.createReservation", () => {
       )
     )
 
-    await expect(buildClient().createReservation({ recordId: "12345678" })).resolves.toEqual({
+    await expect(
+      buildClient().createReservation({ records: [{ recordId: "12345678" }] })
+    ).resolves.toEqual({
       status: "failed",
       recordId: "12345678",
       reason: "already_reserved",
@@ -571,5 +609,119 @@ describe("createFbsClient.deleteReservation", () => {
   it("throws on non-2xx", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 404))
     await expect(buildClient().deleteReservation(42)).rejects.toThrow(/404/)
+  })
+})
+
+describe("createFbsClient.updatePatron", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn())
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("PUTs the freshly read patron with the changes applied to updateV8", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(mockJsonResponse(validPatronBody))
+      .mockResolvedValueOnce(mockJsonResponse({}, 200))
+
+    await buildClient().updatePatron({ phoneNumber: "+4587654321" })
+
+    expect(vi.mocked(fetch).mock.calls[0][0]).toBe(patronInfoUrl)
+    const [url, opts] = vi.mocked(fetch).mock.calls[1]
+    expect(url).toBe(updatePatronUrl)
+    expect(opts).toMatchObject({
+      method: "PUT",
+      headers: { authorization: "Bearer abc", "content-type": "application/json" },
+    })
+    expect(JSON.parse(opts!.body as string).patron).toMatchObject({
+      patronId: 123,
+      phoneNumbers: [{ phoneNumber: "+4587654321", receiveNotification: false }],
+    })
+  })
+
+  it("throws without updating when reading the patron fails", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 401))
+
+    await expect(buildClient().updatePatron({ receiveSms: true })).rejects.toThrow(/401/)
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it("throws when the update is refused", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(mockJsonResponse(validPatronBody))
+      .mockResolvedValueOnce(mockJsonResponse({}, 400))
+
+    await expect(buildClient().updatePatron({ receiveSms: true })).rejects.toThrow(/400/)
+  })
+})
+
+describe("createFbsClient.getRecordsAvailability", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn())
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("short-circuits without calling fetch when given no recordIds", async () => {
+    const result = await buildClient().getRecordsAvailability([])
+
+    expect(fetch).not.toHaveBeenCalled()
+    expect(result.records).toEqual([])
+  })
+
+  it("fetches availability v3 with record ids and exclusions", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      mockJsonResponse([{ recordId: "1", available: true, reservable: true, reservations: 0 }])
+    )
+
+    const result = await buildClient().getRecordsAvailability(["1", "2"], ["775100"])
+
+    const calledUrl = vi.mocked(fetch).mock.calls[0][0] as string
+    expect(calledUrl).toBe(`${availabilityBaseUrl}?recordid=1&recordid=2&exclude=775100`)
+    expect(result.get("1")?.available).toBe(true)
+  })
+
+  it("throws on a non-2xx response", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 503))
+
+    await expect(buildClient().getRecordsAvailability(["1"])).rejects.toThrow(/503/)
+  })
+})
+
+describe("createFbsClient.getHoldings", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn())
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("short-circuits without calling fetch when given no recordIds", async () => {
+    const result = await buildClient().getHoldings([])
+
+    expect(fetch).not.toHaveBeenCalled()
+    expect(result.records).toEqual([])
+  })
+
+  it("fetches holdings logistics without exclude when none are given", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      mockJsonResponse([{ recordId: "1", reservations: 0, reservable: true, holdings: [] }])
+    )
+
+    const result = await buildClient().getHoldings(["1"])
+
+    expect(vi.mocked(fetch).mock.calls[0][0]).toBe(`${holdingsBaseUrl}?recordid=1`)
+    expect(result.get("1")?.branches).toEqual([])
+  })
+
+  it("throws on a non-2xx response", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 401))
+
+    await expect(buildClient().getHoldings(["1"])).rejects.toThrow(/401/)
   })
 })

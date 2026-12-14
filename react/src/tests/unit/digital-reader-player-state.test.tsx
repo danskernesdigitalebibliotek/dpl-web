@@ -4,15 +4,14 @@ import {
   type LoanDecision,
   type DigitalLoan,
   type DigitalReservation,
-  type DigitalSample
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
-import useDigitalReaderPlayerState from "../../core/utils/useDigitalReaderPlayerState";
-import {
+  type DigitalSample,
   useDigitalLoanDecision,
   useDigitalMaterialHolding,
   useDigitalReservations,
-  useDigitalSample
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
+  useDigitalSample,
+  useServiceLayerConfig
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import useReaderPlayer from "../../core/utils/useReaderPlayer";
 import { isAnonymous } from "../../core/utils/helpers/user";
 import { PublizonIdentifier } from "../../core/utils/types/ids";
 import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
@@ -20,29 +19,33 @@ import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
 // Only the hooks under test are stubbed; the rest of the package stays
 // real, so pure helpers keep behaving as they do in production.
 vi.mock(
-  "@danskernesdigitalebibliotek/dpl-service-layer",
+  "@danskernesdigitalebibliotek/dpl-service-layer-v2",
   async (importOriginal) => ({
     ...(await importOriginal<
-      typeof import("@danskernesdigitalebibliotek/dpl-service-layer")
+      typeof import("@danskernesdigitalebibliotek/dpl-service-layer-v2")
     >()),
     useDigitalLoanDecision: vi.fn(),
     useDigitalMaterialHolding: vi.fn(),
     useDigitalReservations: vi.fn(),
-    useDigitalSample: vi.fn()
+    useDigitalSample: vi.fn(),
+    useServiceLayerConfig: vi.fn()
   })
 );
 
 /**
- * What the adapter says about one material, translated into the four states
- * the material page renders from.
+ * What the service layer says about one material, translated into the four
+ * states the material page renders from.
  *
- * Publizon answers all of this from a single loan status code. Biblio splits
- * it across can-loan, the user's loans and their reservations, so the
- * translation is where the transition can go wrong - and where a mistake is
- * invisible until a user cannot borrow something.
+ * Biblio splits it across can-loan, the user's loans and their reservations,
+ * so the translation is where a mistake is invisible until a user cannot
+ * borrow something. Publizon's answers arrive in the same shape; where they
+ * differ, the provider is in the data.
  */
 
 vi.mock("../../core/utils/helpers/user", () => ({ isAnonymous: vi.fn() }));
+vi.mock("../../core/utils/usePublizonReservationsClosed", () => ({
+  default: () => false
+}));
 
 const IDENTIFIER = "9788727319346";
 const PUBLIZON_ID = publizonIdentifier(IDENTIFIER);
@@ -51,7 +54,8 @@ const RESERVATION_ID = "e5b4bbd1-6d63-4a24-9a25-2f0f4e9b1f11";
 const OFFER_ID = "9a1c7f30-4d62-4e18-b5a7-2c8e6f0b3d94";
 
 const loan: DigitalLoan = {
-  loanId: LOAN_ID,
+  provider: "biblio",
+  id: LOAN_ID,
   materialId: IDENTIFIER,
   materialType: "ebook",
   startDate: "2022-10-19T08:15:00.000Z",
@@ -65,12 +69,14 @@ const loan: DigitalLoan = {
 };
 
 const sample: DigitalSample = {
+  provider: "biblio",
   format: "epub",
   url: "https://samples.example/9788727319346.epub?signature=abc"
 };
 
 const reservation: DigitalReservation = {
-  reservationId: RESERVATION_ID,
+  provider: "biblio",
+  id: RESERVATION_ID,
   materialId: IDENTIFIER,
   materialType: "ebook",
   createdDate: "2022-10-19T06:32:30.000Z",
@@ -83,7 +89,8 @@ const givenAdapterSays = ({
   reservations = [],
   hasSample = true,
   anonymous = false,
-  stillAnswering = false
+  stillAnswering = false,
+  sampleFromPublizon = false
 }: {
   status?: LoanDecision["status"];
   // The loan the user holds on the material being rendered, if any. The
@@ -93,7 +100,11 @@ const givenAdapterSays = ({
   hasSample?: boolean;
   anonymous?: boolean;
   stillAnswering?: boolean;
+  sampleFromPublizon?: boolean;
 }) => {
+  vi.mocked(useServiceLayerConfig).mockReturnValue({
+    getDigitalProvider: () => "biblio"
+  } as ReturnType<typeof useServiceLayerConfig>);
   vi.mocked(isAnonymous).mockReturnValue(anonymous);
   vi.mocked(useDigitalLoanDecision).mockReturnValue({
     data: status ? { status } : undefined,
@@ -108,16 +119,19 @@ const givenAdapterSays = ({
     isLoading: false
   } as unknown as ReturnType<typeof useDigitalReservations>);
   vi.mocked(useDigitalSample).mockReturnValue({
-    data: hasSample ? sample : null,
+    data: hasSample
+      ? sampleFromPublizon
+        ? { provider: "publizon" }
+        : sample
+      : null,
     isLoading: stillAnswering
   } as unknown as ReturnType<typeof useDigitalSample>);
 };
 
-const render = (identifier: PublizonIdentifier = PUBLIZON_ID, enabled = true) =>
-  renderHook(() => useDigitalReaderPlayerState({ identifier, enabled })).result
-    .current;
+const render = (identifier: PublizonIdentifier = PUBLIZON_ID) =>
+  renderHook(() => useReaderPlayer(identifier)).result.current;
 
-describe("useDigitalReaderPlayerState", () => {
+describe("useReaderPlayer", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -177,7 +191,23 @@ describe("useDigitalReaderPlayerState", () => {
       // The Biblio loan id takes the role Publizon's order id plays.
       expect(render()).toMatchObject({
         isAlreadyLoaned: true,
-        orderId: LOAN_ID
+        orderId: LOAN_ID,
+        holdingProvider: "serviceLayer"
+      });
+    });
+
+    it("Opens an old Publizon loan in its own reader after the switch", () => {
+      // The key alone cannot say which reader opens it - the two ids are
+      // indistinguishable by shape, so the loan's provider routes the button.
+      givenAdapterSays({
+        status: "loanable",
+        heldLoan: { ...loan, provider: "publizon", id: "publizon-order-1" }
+      });
+
+      expect(render()).toMatchObject({
+        isAlreadyLoaned: true,
+        orderId: "publizon-order-1",
+        holdingProvider: "publizon"
       });
     });
 
@@ -204,6 +234,20 @@ describe("useDigitalReaderPlayerState", () => {
       expect(state.reservation?.digitalReservationId).toBe(RESERVATION_ID);
     });
 
+    it("Cancels a Publizon reservation through Publizon", () => {
+      givenAdapterSays({
+        status: "reservable",
+        reservations: [{ ...reservation, provider: "publizon", id: IDENTIFIER }]
+      });
+
+      const state = render();
+
+      expect(state.isAlreadyReserved).toBe(true);
+      // No reservation id of its own is what routes the cancel to Publizon.
+      expect(state.reservation).toMatchObject({ identifier: IDENTIFIER });
+      expect(state.reservation?.digitalReservationId).toBeNull();
+    });
+
     it("Turns an offered reservation into something the user can borrow", () => {
       givenAdapterSays({
         status: "reservable",
@@ -228,7 +272,7 @@ describe("useDigitalReaderPlayerState", () => {
 
       // Not an availability question: a reserved-out material still has its
       // excerpt.
-      expect(render().canBeSampled).toBe(true);
+      expect(render().sample).toEqual({ kind: "on-page" });
     });
 
     it("Offers no sample for a material the adapter has none for", () => {
@@ -236,7 +280,7 @@ describe("useDigitalReaderPlayerState", () => {
 
       // A loanable material need not have an excerpt, and offering one would
       // open an empty reader or player.
-      expect(render().canBeSampled).toBe(false);
+      expect(render().sample).toEqual({ kind: "none" });
     });
 
     it("Offers a sample to an anonymous visitor", () => {
@@ -244,11 +288,17 @@ describe("useDigitalReaderPlayerState", () => {
       // for a library token, so trying a material takes no login.
       givenAdapterSays({ anonymous: true });
 
-      expect(render().canBeSampled).toBe(true);
+      expect(render().sample).toEqual({ kind: "on-page" });
     });
   });
 
-  describe("when the adapter must not be asked", () => {
+  it("Plays a Publizon sample in Publizon's own player", () => {
+    givenAdapterSays({ status: "loanable", sampleFromPublizon: true });
+
+    expect(render().sample).toEqual({ kind: "in-player-modal" });
+  });
+
+  describe("when the user is not signed in", () => {
     it("Offers the loan to an anonymous user so the login guard takes over", () => {
       givenAdapterSays({ status: "unavailable", anonymous: true });
 
@@ -261,27 +311,13 @@ describe("useDigitalReaderPlayerState", () => {
         isLoading: false
       });
     });
-
-    it("Knows nothing when another provider holds the material", () => {
-      givenAdapterSays({ status: "loanable", heldLoan: loan });
-
-      expect(render(PUBLIZON_ID, false)).toMatchObject({
-        canBeLoaned: false,
-        canBeReserved: false,
-        isAlreadyLoaned: false,
-        orderId: null,
-        // Not loading either: a provider that is not asked will never answer.
-        isLoading: false
-      });
-    });
   });
 
   describe("while the adapter is still answering", () => {
-    it("Reports loading - but only while actually asked", () => {
+    it("Reports loading until the decision is in", () => {
       givenAdapterSays({ stillAnswering: true });
 
       expect(render().isLoading).toBe(true);
-      expect(render(PUBLIZON_ID, false).isLoading).toBe(false);
     });
   });
 });

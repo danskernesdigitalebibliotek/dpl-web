@@ -1,13 +1,13 @@
 import React from "react";
-import { PatronV5 } from "../../../core/fbs/model";
+import { type Patron } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useText } from "../../../core/utils/text";
 import ModalReservationFormText from "./ModalReservationFormText";
 
 export interface EmailModalProps {
-  patron: PatronV5;
+  patron: Patron;
 }
 
-const EmailModal = ({ patron, patron: { emailAddress } }: EmailModalProps) => {
+const EmailModal = ({ patron: { emailAddress } }: EmailModalProps) => {
   const t = useText();
   return (
     <ModalReservationFormText
@@ -21,7 +21,6 @@ const EmailModal = ({ patron, patron: { emailAddress } }: EmailModalProps) => {
         label: t("modalReservationFormEmailInputFieldLabelText"),
         description: t("modalReservationFormEmailInputFieldDescriptionText")
       }}
-      patron={patron}
     />
   );
 };

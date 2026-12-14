@@ -1,4 +1,5 @@
 import * as React from "react";
+import { NuqsAdapter } from "nuqs/adapters/react";
 import GuardedApp from "../../components/guarded-app";
 import { withConfig } from "../../core/utils/config";
 import { withText } from "../../core/utils/text";
@@ -233,7 +234,9 @@ const WrappedMaterialEntry: React.FC<MaterialEntryProps> = ({ wid }) => {
   useSetSmoothScroll();
   return (
     <GuardedApp app="material">
-      <Material wid={wid} />
+      <NuqsAdapter>
+        <Material wid={wid} />
+      </NuqsAdapter>
     </GuardedApp>
   );
 };

@@ -141,6 +141,42 @@ describe("CreateReservationResult.createFromFbsAddReservations", () => {
     ).toEqual({ status: "failed", recordId: "12345678", reason: "unknown" })
   })
 
+  it("succeeds from the first result with reservation details", () => {
+    expect(
+      CreateReservationResult.createFromFbsAddReservations({
+        success: true,
+        reservationResults: [
+          { recordId: "11111111", result: "not_reservable", reservationDetails: null },
+          successBody.reservationResults[0],
+        ],
+      })
+    ).toMatchObject({ status: "success", recordId: "12345678", reservationId: 987654 })
+  })
+
+  it("fails as already_reserved when any record of the batch is already reserved", () => {
+    expect(
+      CreateReservationResult.createFromFbsAddReservations({
+        success: false,
+        reservationResults: [
+          { recordId: "11111111", result: "not_reservable" },
+          { recordId: "22222222", result: "already_reserved" },
+        ],
+      })
+    ).toEqual({ status: "failed", recordId: "22222222", reason: "already_reserved" })
+  })
+
+  it("fails with the first result's reason otherwise", () => {
+    expect(
+      CreateReservationResult.createFromFbsAddReservations({
+        success: false,
+        reservationResults: [
+          { recordId: "11111111", result: "not_reservable" },
+          { recordId: "22222222", result: "material_lost" },
+        ],
+      })
+    ).toEqual({ status: "failed", recordId: "11111111", reason: "not_reservable" })
+  })
+
   it("throws when reservationResults is empty", () => {
     expect(() =>
       CreateReservationResult.createFromFbsAddReservations({

@@ -1,10 +1,9 @@
 import * as React from "react";
 import { FC } from "react";
-import { totalAvailableMaterials } from "../../apps/material/helper";
+import { totalAvailableMaterials } from "../../apps/material/holdings";
 import { useText } from "../../core/utils/text";
 import { ManifestationHoldings } from "./types";
 import FindOnShelfManifestationListItem from "./FindOnShelfManifestationListItem";
-import { getManifestationPublicationYear } from "../../core/utils/helpers/general";
 import { getLocationArray } from "./helper";
 
 export interface FindOnShelfManifestationListProps {
@@ -22,8 +21,8 @@ const FindOnShelfManifestationList: FC<FindOnShelfManifestationListProps> = ({
       role="table"
       aria-label={t("findOnShelfTableDescriptionText", {
         placeholders: {
-          "@work": libraryBranchHoldings[0].manifestation.titles.main[0],
-          "@branch": libraryBranchHoldings[0].holding.branch.title
+          "@work": libraryBranchHoldings[0].record.title,
+          "@branch": libraryBranchHoldings[0].holding.title
         }
       })}
     >
@@ -44,16 +43,14 @@ const FindOnShelfManifestationList: FC<FindOnShelfManifestationListProps> = ({
       {libraryBranchHoldings.map((branchHolding) => {
         return (
           <FindOnShelfManifestationListItem
-            shelfmark={branchHolding.manifestation.shelfmark}
+            shelfmark={branchHolding.record.shelfmark}
             locationArray={getLocationArray(branchHolding.holding)}
-            title={branchHolding.manifestation.titles.main.join(", ")}
-            publicationYear={getManifestationPublicationYear(
-              branchHolding.manifestation
-            )}
+            title={branchHolding.record.mainTitles.join(", ")}
+            publicationYear={branchHolding.record.publicationYearDisplay}
             numberAvailable={totalAvailableMaterials(
               branchHolding.holding.materials
             )}
-            key={branchHolding.holding.branch.branchId}
+            key={branchHolding.holding.branchId}
           />
         );
       })}

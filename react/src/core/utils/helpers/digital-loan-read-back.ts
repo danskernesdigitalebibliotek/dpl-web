@@ -3,7 +3,7 @@ import {
   digitalLoanDecisionQueryKey,
   digitalLoansQueryKey,
   digitalReservationsQueryKey
-} from "@danskernesdigitalebibliotek/dpl-service-layer";
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 /**
  * Upper bound on the read-back. A failing refetch retries with backoff and an

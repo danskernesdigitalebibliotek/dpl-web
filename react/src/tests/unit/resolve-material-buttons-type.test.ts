@@ -3,8 +3,8 @@ import {
   AccessTypeCodeEnum,
   LinkStatusEnum
 } from "../../core/dbc-gateway/generated/graphql";
-import { Manifestation } from "../../core/utils/types/entities";
 import { resolveMaterialButtonsType } from "../../components/material/material-buttons/resolveMaterialButtonsType";
+import { recordFromFbi } from "./__vitest_data__/work-record";
 
 const manifestationWith = ({
   accessTypes,
@@ -12,15 +12,15 @@ const manifestationWith = ({
   materialType = "bog"
 }: {
   accessTypes: AccessTypeCodeEnum[];
-  access?: Manifestation["access"];
+  access?: Record<string, unknown>[];
   materialType?: string;
 }) =>
-  ({
+  recordFromFbi({
     access,
     accessTypes: accessTypes.map((code) => ({ code })),
     identifiers: [],
     materialTypes: [{ materialTypeSpecific: { display: materialType } }]
-  }) as unknown as Manifestation;
+  });
 
 const activeAccessUrl = {
   __typename: "AccessUrl",

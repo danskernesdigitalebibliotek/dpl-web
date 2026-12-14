@@ -5,9 +5,9 @@ import React, { ReactNode, act } from "react";
 import { renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import useReservableFromAnotherLibrary from "../../core/utils/useReservableFromAnotherLibrary";
-import { Manifestation } from "../../core/utils/types/entities";
+import { recordFromFbi } from "./__vitest_data__/work-record";
 import configReducer from "../../core/config.slice";
-import { useGetHoldings } from "../../apps/material/helper";
+import { useHoldings } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 const queryClient = new QueryClient();
 
@@ -18,20 +18,20 @@ const store = configureStore({
   preloadedState: {
     config: {
       data: {
-        blacklistedPickupBranchesConfig: ""
+        blacklistedAvailabilityBranchesConfig: ""
       }
     }
   }
 });
 
 const mockedManifestations = [
-  {
+  recordFromFbi({
     pid: "870970-basis:27721257",
     catalogueCodes: {
       otherCatalogues: ["OVE123"]
     }
-  }
-] as unknown as Manifestation[];
+  })
+];
 
 const Wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={queryClient}>
@@ -39,9 +39,15 @@ const Wrapper = ({ children }: { children: ReactNode }) => (
   </QueryClientProvider>
 );
 
-vi.mock("../../apps/material/helper", () => ({
-  useGetHoldings: vi.fn()
-}));
+vi.mock(
+  "@danskernesdigitalebibliotek/dpl-service-layer-v2",
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("@danskernesdigitalebibliotek/dpl-service-layer-v2")
+    >()),
+    useHoldings: vi.fn()
+  })
+);
 
 describe("useReservableFromAnotherLibrary", () => {
   it("should return reservable pids from another library", async () => {
@@ -49,15 +55,17 @@ describe("useReservableFromAnotherLibrary", () => {
     // So we gracefully ignore the error :).
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore-next-line
-    useGetHoldings.mockReturnValue({
-      data: [
-        {
-          recordId: "52643414",
-          reservable: false, // This is the key to the test
-          reservations: 0,
-          holdings: []
-        }
-      ],
+    useHoldings.mockReturnValue({
+      data: {
+        records: [
+          {
+            recordId: "52643414",
+            reservable: false, // This is the key to the test
+            reservations: 0,
+            branches: []
+          }
+        ]
+      },
       isLoading: false,
       isError: false
     });
@@ -77,20 +85,22 @@ describe("useReservableFromAnotherLibrary", () => {
     });
   });
 
-  it("should return an empty array if useGetHoldings does return reservable items", async () => {
+  it("should return an empty array if useHoldings does return reservable items", async () => {
     // Typescript does not understand our mocked hook.
     // So we gracefully ignore the error :).
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore-next-line
-    useGetHoldings.mockReturnValue({
-      data: [
-        {
-          recordId: "52643414",
-          reservable: true, // This is the key to the test
-          reservations: 0,
-          holdings: []
-        }
-      ],
+    useHoldings.mockReturnValue({
+      data: {
+        records: [
+          {
+            recordId: "52643414",
+            reservable: true, // This is the key to the test
+            reservations: 0,
+            branches: []
+          }
+        ]
+      },
       isLoading: false,
       isError: false
     });

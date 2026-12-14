@@ -1,0 +1,10 @@
+# The works a CQL search finds, ids only. Named as React's search, whose
+# answer carries these fields too, so a stub for one serves both.
+query complexSearchWithPagination($cql: String!, $offset: Int!, $limit: PaginationLimitScalar!) {
+  complexSearch(cql: $cql) {
+    errorMessage
+    works(offset: $offset, limit: $limit) {
+      workId
+    }
+  }
+}

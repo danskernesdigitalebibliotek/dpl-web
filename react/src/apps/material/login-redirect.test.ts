@@ -1,4 +1,10 @@
 describe("Material", () => {
+  // A library page always has a library token, and service-layer-v2 asks FBI
+  // with it: without one it refuses to send the request.
+  beforeEach(() => {
+    cy.createFakeLibrarySession();
+  });
+
   it("Redirects to login & opens reservation modal on subsequent land-in", () => {
     window.sessionStorage.removeItem("user");
 

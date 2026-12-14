@@ -1,36 +1,38 @@
 import { useState } from "react";
 import { useDeepCompareEffect } from "react-use";
 import {
-  getAllFaustIds,
-  convertPostIdToFaustId
-} from "../../core/utils/helpers/general";
-import { AvailabilityV3 } from "../../core/fbs/model";
-import { Manifestation, Work } from "../../core/utils/types/entities";
+  type RecordAvailabilityStatus,
+  type Work,
+  type WorkRecord,
+  useRecordsAvailability
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { Pid } from "../../core/utils/types/ids";
-import { useConfig } from "../../core/utils/config";
-import useGetAvailability from "../../core/utils/useGetAvailability";
+import { getFaustIds } from "../../core/utils/helpers/record";
+import { useExcludedBranches } from "../../core/utils/helpers/excluded-branches";
 
-type ManifestationWithAvailability = Manifestation & AvailabilityV3;
+type RecordWithAvailability = {
+  record: WorkRecord;
+  availability: RecordAvailabilityStatus;
+};
 
 const useAlternativeAvailableManifestation = (
   work: Work,
   currentManifestationPids: Pid[]
 ) => {
-  const config = useConfig();
   const [isOtherManifestationPreferred, setIsOtherManifestationPreferred] =
     useState(false);
   const [otherManifestationPreferred, setOtherManifestationPreferred] =
-    useState<ManifestationWithAvailability | null>(null);
+    useState<RecordWithAvailability | null>(null);
 
-  const faustIds = getAllFaustIds(work.manifestations.all);
-  const { data: availabilityData } = useGetAvailability({
+  const faustIds = getFaustIds(work.records);
+  const { data: availabilityData } = useRecordsAvailability(
     faustIds,
-    config
-  });
+    useExcludedBranches("availability")
+  );
 
   useDeepCompareEffect(() => {
     if (availabilityData) {
-      const reservableData = availabilityData.filter(
+      const reservableData = availabilityData.records.filter(
         (manifestation) => manifestation.reservable
       );
 
@@ -43,23 +45,18 @@ const useAlternativeAvailableManifestation = (
         return;
       }
 
-      const leastReservedManifestation = work.manifestations.all.find(
-        (manifestation) => {
-          return (
-            convertPostIdToFaustId(manifestation.pid) ===
-            leastReservedData.recordId
-          );
-        }
+      const leastReservedRecord = work.records.find(
+        (record) => record.faustId === leastReservedData.recordId
       );
-      if (!leastReservedManifestation) {
+      if (!leastReservedRecord) {
         return;
       }
 
-      if (!currentManifestationPids.includes(leastReservedManifestation.pid)) {
+      if (!currentManifestationPids.includes(leastReservedRecord.pid)) {
         setIsOtherManifestationPreferred(true);
         setOtherManifestationPreferred({
-          ...leastReservedManifestation,
-          ...leastReservedData
+          record: leastReservedRecord,
+          availability: leastReservedData
         });
       }
     }

@@ -1,20 +1,31 @@
 import { queryOptions } from "@tanstack/react-query"
 
 import { getDigitalLoanDecision } from "../digital-loan-decision"
-import type { ServiceLayerConfig } from "../types"
+import { digitalProviderOf } from "../internal/digitalProvider"
+import type { DigitalProvider, ServiceLayerConfig } from "../types"
 import { serviceLayerNamespace } from "./namespace"
 
-export const digitalLoanDecisionQueryKey = (materialId: string | null) =>
-  [serviceLayerNamespace, "digitalLoanDecision", materialId] as const
+// The provider comes last and is optional: left out, the key is the prefix
+// of every provider's, which is what an invalidation wants.
+export const digitalLoanDecisionQueryKey = (
+  materialId: string | null,
+  provider?: DigitalProvider
+) =>
+  [
+    serviceLayerNamespace,
+    "digitalLoanDecision",
+    materialId,
+    ...(provider ? [provider] : []),
+  ] as const
 
 export const digitalLoanDecisionQuery = (config: ServiceLayerConfig, materialId: string | null) =>
   queryOptions({
-    queryKey: digitalLoanDecisionQueryKey(materialId),
+    queryKey: digitalLoanDecisionQueryKey(materialId, digitalProviderOf(config)),
     // The decision only shapes how a material is shown, so a failure must not
     // take the page down. Callers read a missing decision as unavailable.
     throwOnError: false,
-    // The likeliest failure is the adapter's 404 for a material WeDoBooks has
-    // not provisioned, and that never resolves by asking again.
+    // The likeliest failure is a 404 for a material the provider does not
+    // have, and that never resolves by asking again.
     retry: false,
     queryFn: () => {
       if (materialId === null) {

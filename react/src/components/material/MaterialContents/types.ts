@@ -1,10 +1,11 @@
-import { ManifestationsSimpleFieldsFragment } from "../../../core/dbc-gateway/generated/graphql";
+import type {
+  ContentsEntry,
+  ContentsSection
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
-// Extract the contents type from the ManifestationsSimpleFieldsFragment
-export type ContentsArray = NonNullable<
-  ManifestationsSimpleFieldsFragment["contents"]
->;
+export type ContentsArray = readonly ContentsSection[];
 
-export type ContentEntry = NonNullable<ContentsArray[0]["entries"]>[0];
-export type ContentSublevel = NonNullable<ContentEntry["sublevel"]>[0];
-export type ContentSublevelLast = NonNullable<ContentSublevel["sublevel"]>[0];
+// Entries nest the same shape at every level.
+export type ContentEntry = ContentsEntry;
+export type ContentSublevel = ContentsEntry;
+export type ContentSublevelLast = ContentsEntry;

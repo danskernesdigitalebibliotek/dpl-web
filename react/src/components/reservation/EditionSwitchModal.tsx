@@ -1,36 +1,25 @@
 import React from "react";
+import { type Work } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
 import MaterialMainfestationItem from "../material/MaterialMainfestationItem";
-import {
-  getManifestationsOrderByTypeAndYear,
-  editionSwitchModalId
-} from "../../apps/material/helper";
-import { WorkId } from "../../core/utils/types/ids";
+import { editionSwitchModalId } from "../../apps/material/helper";
 import { Button } from "../Buttons/Button";
-import { materialIsFiction } from "../../core/utils/helpers/general";
 
 export type EditionSwitchModalProps = {
   work: Work;
-  workId: WorkId;
   handleReserveFirstAvailable: () => void;
   dataCy?: string;
 };
 
 const EditionSwitchModal = ({
   work,
-  workId,
   handleReserveFirstAvailable,
   dataCy
 }: EditionSwitchModalProps) => {
   const t = useText();
 
-  const allManifestations = getManifestationsOrderByTypeAndYear(
-    work.manifestations.all
-  );
-
-  const editionButtonText = materialIsFiction(work)
+  const editionButtonText = work.isFiction
     ? t("editionSwitchButtonFictionText")
     : t("editionSwitchButtonNonFictionText");
 
@@ -67,12 +56,12 @@ const EditionSwitchModal = ({
                 onClick={handleReserveFirstAvailable}
               />
             </div>
-            {allManifestations.map((manifestation: Manifestation) => {
+            {work.editions.map((record) => {
               return (
                 <MaterialMainfestationItem
-                  key={manifestation.pid}
-                  manifestation={manifestation}
-                  workId={workId}
+                  key={record.pid}
+                  record={record}
+                  workId={work.id}
                   isEditionPicker
                 />
               );

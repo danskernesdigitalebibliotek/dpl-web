@@ -1,28 +1,33 @@
 import { z } from "zod"
 
-import type { CatalogueDetailsByIsbnQuery } from "../../fbi/src/generated/graphql"
+import type {
+  CatalogueDetailsByIsbnQuery,
+  FbiCatalogueWorkFragment,
+} from "../../fbi/src/generated/graphql"
 import type { SchemaAccepts } from "./contract"
 
 // zod strips unknown keys, so added FBI fields do not break parsing.
-const SearchResponseSchema = z.object({
-  complexSearch: z.object({
-    errorMessage: z.string().nullish(),
-    works: z.array(
-      z.object({
-        titles: z.object({ full: z.array(z.string()) }),
-        creators: z.array(z.object({ display: z.string() })),
-        manifestations: z.object({
-          all: z.array(
-            z.object({
-              identifiers: z.array(z.object({ type: z.string(), value: z.string() })),
-            })
-          ),
-        }),
-      })
+const FbiCatalogueWorkSchema = z.object({
+  titles: z.object({ full: z.array(z.string()) }),
+  creators: z.array(z.object({ display: z.string() })),
+  manifestations: z.object({
+    all: z.array(
+      z.object({ identifiers: z.array(z.object({ type: z.string(), value: z.string() })) })
     ),
   }),
 })
 
+const SearchResponseSchema = z.object({
+  complexSearch: z.object({
+    errorMessage: z.string().nullish(),
+    works: z.array(FbiCatalogueWorkSchema),
+  }),
+})
+
+type _FbiCatalogueWorkContract = SchemaAccepts<
+  typeof FbiCatalogueWorkSchema,
+  FbiCatalogueWorkFragment
+>
 type _CatalogueDetailsByIsbnContract = SchemaAccepts<
   typeof SearchResponseSchema,
   CatalogueDetailsByIsbnQuery

@@ -3,7 +3,7 @@ import { DigitalLoanQuota } from "../../src/entities/digital-loan-quota/digital-
 import { DigitalMaterial } from "../../src/entities/digital-material"
 import { DigitalReservation } from "../../src/entities/digital-reservation"
 import { DigitalReservationLimits } from "../../src/entities/digital-reservation-limits"
-import { DigitalSample } from "../../src/entities/digital-sample"
+import { DigitalSampleFile } from "../../src/entities/digital-sample/digital-sample-file"
 import { LoanDecision, LoanRequestResult } from "../../src/entities/loan-decision"
 import { ReaderSignInToken } from "../../src/entities/reader-sign-in-token"
 import {
@@ -96,7 +96,7 @@ export function createBiblioClient(config: BiblioConfig) {
     // has not switched samples on yet, but 403 is its identity and licence
     // failure too - swallowing it would hide a token the adapter no longer
     // accepts behind "this material has no excerpt", on every site at once.
-    getSample: async (materialId: string): Promise<DigitalSample | undefined> => {
+    getSample: async (materialId: string): Promise<DigitalSampleFile | undefined> => {
       const response = await request({
         method: "GET",
         // The generated helpers do not encode path parameters.
@@ -106,7 +106,7 @@ export function createBiblioClient(config: BiblioConfig) {
       if (response === undefined) {
         return undefined
       }
-      return DigitalSample.createFromBiblio(response)
+      return DigitalSampleFile.createFromBiblio(response)
     },
 
     getLoans: async (

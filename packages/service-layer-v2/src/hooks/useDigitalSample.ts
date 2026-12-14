@@ -10,7 +10,7 @@ import { type DigitalQueryOptions, useDigitalQuery } from "./internal"
  * The excerpt a material can be tried through, or null when it has none.
  *
  * Not patron-scoped, and that is the point: the adapter answers samples for a
- * library token, so this is the one acquiring question a visitor who is not
+ * library token (and Publizon is not asked at all - see getDigitalSample), so this is the one acquiring question a visitor who is not
  * signed in can have answered. The WeDoBooks SDK opens the returned url
  * without a session of its own.
  *

@@ -1,6 +1,6 @@
 import React, { FC, ReactNode } from "react";
 import { Pid } from "../../core/utils/types/ids";
-import { Cover } from "../cover/cover";
+import { CoverDeprecated } from "../cover/cover-deprecated";
 import LinkNoStyle from "../atoms/links/LinkNoStyle";
 
 export interface ModalDetailsHeaderProps {
@@ -37,7 +37,7 @@ const ModalDetailsHeader: FC<ModalDetailsHeaderProps> = ({
       <div className="modal-details__cover">
         <div className="material-container">
           <span className="material material--large bg-identity-tint-120 material__animate">
-            <Cover
+            <CoverDeprecated
               ids={coverIds}
               idType={pid ? "pid" : "isbn"}
               size="large"

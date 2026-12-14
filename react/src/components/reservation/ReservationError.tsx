@@ -1,31 +1,23 @@
 import FocusTrap from "focus-trap-react";
 import React from "react";
-import {
-  ReservationResponseV2,
-  ReservationResultV2
-} from "../../core/fbs/model";
+import { type FailureReason } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useText } from "../../core/utils/text";
 import { Button } from "../Buttons/Button";
 
 type ReservationErrorProps = {
-  reservationResults: ReservationResultV2[];
-  setReservationResponse: (
-    reservationResponse: ReservationResponseV2 | null
-  ) => void;
+  reason: FailureReason;
+  onClose: () => void;
 };
 
 const ReservationError: React.FC<ReservationErrorProps> = ({
-  reservationResults,
-  setReservationResponse
+  reason,
+  onClose
 }) => {
   const t = useText();
 
-  const handleErrorText = (reservationResultArray: ReservationResultV2[]) => {
-    const hasAlreadyReserved = reservationResultArray.some(
-      ({ result }) => result === "already_reserved"
-    );
-
-    if (hasAlreadyReserved) {
+  const handleErrorText = () => {
+    // v2 reports already_reserved when any record of the batch is reserved.
+    if (reason === "already_reserved") {
       return {
         title: t("alreadyReservedText"),
         description: "",
@@ -39,7 +31,7 @@ const ReservationError: React.FC<ReservationErrorProps> = ({
     };
   };
 
-  const reservationErrorInfo = handleErrorText(reservationResults);
+  const reservationErrorInfo = handleErrorText();
 
   return (
     <FocusTrap
@@ -62,7 +54,7 @@ const ReservationError: React.FC<ReservationErrorProps> = ({
           collapsible={false}
           size="small"
           variant="filled"
-          onClick={() => setReservationResponse(null)}
+          onClick={onClose}
         />
       </section>
     </FocusTrap>

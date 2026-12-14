@@ -1,6 +1,6 @@
 import React, { FC, ReactNode } from "react";
 import AuthorYear from "../../../../components/author-year/authorYear";
-import { Cover } from "../../../../components/cover/cover";
+import { CoverDeprecated } from "../../../../components/cover/cover-deprecated";
 import { BasicDetailsType } from "../../../../core/utils/types/basic-details-type";
 import { isEnterOrSpacePressed } from "../../../../core/utils/helpers/general";
 
@@ -42,7 +42,7 @@ const MaterialInfo: FC<MaterialInfoProps> = ({
   return (
     <div className="list-reservation__material">
       <div>
-        <Cover
+        <CoverDeprecated
           ids={[coverId]}
           idType={pid ? "pid" : "isbn"}
           size="small"

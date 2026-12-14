@@ -52,3 +52,43 @@ describe("DigitalLoan.createFromBiblioLoans", () => {
     ).toThrow()
   })
 })
+
+describe("DigitalLoan.createFromPublizonLoans", () => {
+  it("maps a Publizon loan, keyed by its order id", () => {
+    expect(
+      DigitalLoan.createFromPublizonLoans({
+        code: 101,
+        loans: [
+          {
+            orderId: "order-1",
+            orderDateUtc: "2025-01-01T00:00:00Z",
+            loanExpireDateUtc: "2025-01-31T00:00:00Z",
+            libraryBook: { identifier: "9788758859668", title: "Titel", publishersName: "Forlag" },
+            fileExtensionType: 2,
+          },
+        ],
+      })
+    ).toEqual([
+      {
+        provider: "publizon",
+        id: "order-1",
+        materialId: "9788758859668",
+        materialType: null,
+        startDate: "2025-01-01T00:00:00Z",
+        endDate: "2025-01-31T00:00:00Z",
+        active: true,
+        title: "Titel",
+        authors: [],
+        publisher: "Forlag",
+        publishDate: "",
+        loanProvider: undefined,
+      },
+    ])
+  })
+
+  it("fails a loan it could not open", () => {
+    expect(() =>
+      DigitalLoan.createFromPublizonLoans({ loans: [{ libraryBook: { identifier: "978" } }] })
+    ).toThrow("orderId")
+  })
+})

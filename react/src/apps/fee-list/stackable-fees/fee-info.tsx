@@ -1,6 +1,6 @@
 import React, { FC, ReactNode } from "react";
 import AuthorYear from "../../../components/author-year/authorYear";
-import { Cover } from "../../../components/cover/cover";
+import { CoverDeprecated } from "../../../components/cover/cover-deprecated";
 import { BasicDetailsType } from "../../../core/utils/types/basic-details-type";
 import { Pid } from "../../../core/utils/types/ids";
 import { useText } from "../../../core/utils/text";
@@ -28,7 +28,7 @@ const FeeInfo: FC<FeeInfoProps> = ({
   return (
     <div className="list-reservation__material">
       <div>
-        <Cover
+        <CoverDeprecated
           ids={[pid as Pid]}
           idType="pid"
           size="small"

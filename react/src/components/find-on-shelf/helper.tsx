@@ -1,27 +1,23 @@
-import { HoldingsLogisticsV1 } from "../../core/fbs/model";
+import { type BranchHoldings } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
-export const getLocationArray = (
-  holdingsLogistics: HoldingsLogisticsV1
-): string[] => {
-  const { logisticsPlacement, lmsPlacement } = holdingsLogistics;
-
-  if (logisticsPlacement?.length) {
+export const getLocationArray = ({
+  logisticsPlacement,
+  department,
+  location,
+  sublocation
+}: BranchHoldings): string[] => {
+  if (logisticsPlacement.length) {
     return (
       logisticsPlacement
         // Remove the first element, which is always the library name
         .slice(1)
-        .filter((item): item is string => Boolean(item))
+        .filter(Boolean)
     );
   }
 
-  if (lmsPlacement) {
-    const { department, location, sublocation } = lmsPlacement;
-    return [department?.title, location?.title, sublocation?.title].filter(
-      (item): item is string => Boolean(item)
-    );
-  }
-
-  return [];
+  return [department, location, sublocation].filter((item): item is string =>
+    Boolean(item)
+  );
 };
 
 export const getFindOnShelfLocationText = (

@@ -30,3 +30,15 @@ export const catalogueSearchResult = (works: unknown[]) => ({
 export const catalogueSearchResponse = (works: unknown[]) => ({
   data: catalogueSearchResult(works),
 })
+
+// Answers each request by the first route whose key its url starts with, and
+// fails the test on a request no route expects.
+export const routeFetch =
+  (routes: Record<string, () => Response>) => async (input: string | URL | Request) => {
+    const url = String(input)
+    const route = Object.keys(routes).find(prefix => url.startsWith(prefix))
+    if (!route) {
+      throw new Error(`Unexpected request: ${url}`)
+    }
+    return routes[route]()
+  }

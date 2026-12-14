@@ -1,8 +1,8 @@
 import * as React from "react";
 import { FC } from "react";
-import { getAllFaustIds } from "../../core/utils/helpers/general";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import Modal from "../../core/utils/modal";
-import { Manifestation, Work } from "../../core/utils/types/entities";
+import { getFaustIds } from "../../core/utils/helpers/record";
 import { FaustId } from "../../core/utils/types/ids";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import FindOnShelfModalBody from "./FindOnShelfModalBody";
@@ -14,9 +14,9 @@ export const findOnShelfModalId = (faustIds: FaustId[]) => {
 };
 
 export interface FindOnShelfModalProps {
-  manifestations: Manifestation[];
+  records: readonly WorkRecord[];
   workTitle: string;
-  authors: Work["creators"];
+  authors: readonly string[];
   selectedPeriodical: PeriodicalEdition | null;
   setSelectedPeriodical: (selectedPeriodical: PeriodicalEdition) => void;
   blacklistedPickupBranchesConfig?: string;
@@ -24,7 +24,7 @@ export interface FindOnShelfModalProps {
 }
 
 const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
-  manifestations,
+  records,
   workTitle,
   authors,
   selectedPeriodical,
@@ -33,7 +33,7 @@ const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
   const t = useText();
   // If this modal is for all manifestations per material type, use all manifestations'
   // faust ids to create the modal id.
-  const faustIds = getAllFaustIds(manifestations);
+  const faustIds = getFaustIds(records);
   const modalId = `${findOnShelfModalId(faustIds)}`;
 
   return (
@@ -46,7 +46,7 @@ const FindOnShelfModal: FC<FindOnShelfModalProps> = ({
       classNames="modal-details modal-find-on-shelf"
     >
       <FindOnShelfModalBody
-        manifestations={manifestations}
+        records={records}
         workTitle={workTitle}
         authors={authors}
         selectedPeriodical={selectedPeriodical}

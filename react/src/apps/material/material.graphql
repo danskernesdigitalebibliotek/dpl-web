@@ -9,22 +9,3 @@ query getMaterialGlobally($wid: String!) {
     ...WorkMedium
   }
 }
-
-query getRetriever($id: String!) {
-  retriever(id: $id) {
-    error
-    article {
-      headline
-      subHeadline
-      publishingDate
-      sourceName
-      fullTextHtml
-    }
-  }
-}
-
-query getReviewManifestations($pid: [String!]!) {
-  manifestations(pid: $pid) {
-    ...ManifestationReviewFields
-  }
-}

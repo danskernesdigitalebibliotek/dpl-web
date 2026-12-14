@@ -1,5 +1,5 @@
 import { mapValues, uniq } from "lodash";
-import { HoldingsLogisticsV1, Periodical } from "../../../core/fbs/model";
+import { type BranchHoldings } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 
 export type PeriodicalEdition = {
   displayText: string;
@@ -14,13 +14,9 @@ export type GroupList = { [key: string]: PeriodicalEdition[] };
 // This type is necessary to mimic structure of the return type for
 // groupObjectArrayByProperty() where the keys are optionally undefined
 // as opposed to PeriodicalEdition type defined above.
-export interface PartialPeriodicalEdition extends Omit<
-  Periodical,
-  "displayText"
-> {
-  itemNumber: string;
-  displayText?: string;
-}
+export type PartialPeriodicalEdition = Partial<
+  Omit<PeriodicalEdition, "itemNumber">
+> & { itemNumber: string };
 
 export const getLatestEditionFromYear = <T extends string>(
   year: T,
@@ -31,17 +27,18 @@ export const getLatestEditionFromYear = <T extends string>(
 
 // This makes a array of all periodical editions
 export function makePeriodicalEditionsFromHoldings(
-  holdings: HoldingsLogisticsV1[]
-) {
-  return holdings
-    .map((holding: HoldingsLogisticsV1) => {
-      // Make all editions from holdings into one array
-      return holding.materials.flat().map((material) => {
-        // Return a object that contains editions + itemNumber
-        return { ...material.periodical, itemNumber: material.itemNumber };
-      });
-    })
-    .flat();
+  branches: readonly BranchHoldings[]
+): PartialPeriodicalEdition[] {
+  // Make all editions from holdings into one array, each with its itemNumber
+  return branches.flatMap(({ materials }) =>
+    materials.map(({ periodical, itemNumber }) => ({
+      displayText: periodical?.displayText ?? undefined,
+      volume: periodical?.volume ?? undefined,
+      volumeNumber: periodical?.volumeNumber ?? undefined,
+      volumeYear: periodical?.volumeYear ?? undefined,
+      itemNumber
+    }))
+  );
 }
 
 export function filterAndSortPeriodicalEditions(baseData: {

@@ -1,11 +1,15 @@
 import { isEmpty } from "lodash";
 import React, { FC } from "react";
-import { useConfig } from "../../../core/utils/config";
+import { useHoldings } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { groupObjectArrayByProperty } from "../../../core/utils/helpers/general";
 import { FaustId } from "../../../core/utils/types/ids";
-import { GroupList, PeriodicalEdition } from "./helper";
+import {
+  GroupList,
+  makePeriodicalEditionsFromHoldings,
+  PeriodicalEdition
+} from "./helper";
 import MaterialPeriodicalSelect from "./MaterialPeriodicalSelect";
-import { useGetHoldings } from "../../../apps/material/helper";
+import { useExcludedBranches } from "../../../core/utils/helpers/excluded-branches";
 
 export interface MaterialPeriodicalProps {
   faustId: FaustId;
@@ -20,27 +24,17 @@ const MaterialPeriodical: FC<MaterialPeriodicalProps> = ({
   selectPeriodicalHandler,
   isYearbook = false
 }) => {
-  const config = useConfig();
-
-  const { data, isLoading, isError } = useGetHoldings({
-    faustIds: [faustId],
-    config,
-    blacklist: "pickup"
-  });
+  const { data, isLoading, isError } = useHoldings(
+    [faustId],
+    useExcludedBranches("pickup")
+  );
 
   if (isLoading || isError || !data) return null;
 
   // This make a array of all periodical editions
-  const materialsPeriodical = data[0].holdings
-    // Get all holdings
-    .map((holding) => {
-      // Make all editions from holdings into one array
-      return holding.materials.flat().map((material) => {
-        // Return a object that contains editions + itemNumber
-        return { ...material.periodical, itemNumber: material.itemNumber };
-      });
-    })
-    .flat();
+  const materialsPeriodical = makePeriodicalEditionsFromHoldings(
+    data.get(faustId)?.branches ?? []
+  );
 
   const groupByVolumeYear = groupObjectArrayByProperty(
     materialsPeriodical,

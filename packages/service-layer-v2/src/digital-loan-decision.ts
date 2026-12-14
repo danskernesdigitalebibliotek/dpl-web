@@ -1,47 +1,34 @@
 import { createBiblioClient } from "../biblio/src"
+import { createPublizonClient } from "../publizon/src"
+import { isMaterialAvailable } from "./entities/loan-decision"
+import { digitalProviderOf } from "./internal/digitalProvider"
 import { resolveBiblioConfig } from "./internal/resolveBiblioConfig"
+import { resolvePublizonConfig } from "./internal/resolvePublizonConfig"
 import type { LoanDecision, LoanDecisionStatus, ServiceLayerConfig } from "./types"
 
 // Whether the user can borrow a material right now. The answer covers both the
 // material (is it available?) and the user (quota, lending blocks), so callers
-// must pick the part they care about - see isMaterialAvailable.
+// must pick the part they care about - see LoanDecision.available. Asked of the
+// library's provider.
 export async function getDigitalLoanDecision(
   config: ServiceLayerConfig,
   materialId: string
 ): Promise<LoanDecision> {
+  const provider = digitalProviderOf(config)
   try {
-    const biblio = createBiblioClient(resolveBiblioConfig(config))
-    return await biblio.getLoanDecision(materialId)
+    return provider === "publizon"
+      ? await createPublizonClient(resolvePublizonConfig(config)).getLoanDecision(materialId)
+      : await createBiblioClient(resolveBiblioConfig(config)).getLoanDecision(materialId)
   } catch (error) {
     // Said out loud, because the page only shows a failed decision as an
     // unavailable material - see digitalLoanDecisionQuery.
-    console.error("Biblio loan decision failed", error)
+    console.error(`${provider === "publizon" ? "Publizon" : "Biblio"} loan decision failed`, error)
     throw error
   }
 }
 
-/**
- * Whether the MATERIAL itself can be borrowed right now.
- *
- * Statuses that describe the user rather than the material - an exhausted
- * quota, blocked lending, missing credentials - leave the material itself
- * available. This mirrors Publizon, where status 0 ("not loanable, max loans
- * reached") is also counted as available.
- */
-export const isMaterialAvailable = (status: LoanDecisionStatus): boolean => {
-  switch (status) {
-    case "loanable":
-    case "monthly_limit_exceeded":
-    case "concurrent_limit_exceeded":
-    case "no_valid_credentials":
-    case "lending_blocked":
-      return true
-    // "reservable" is equivalent to Publizon's status 5 (reservation queue).
-    // A status this package does not know is not promised as available.
-    default:
-      return false
-  }
-}
+// Lives with LoanDecision, whose Biblio `available` it computes.
+export { isMaterialAvailable }
 
 /**
  * Whether the user can borrow the material right now - the loan button's

@@ -1,14 +1,14 @@
 import * as React from "react";
+import { useHoldings } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import {
   getTotalHoldings,
-  getTotalReservations,
-  useGetHoldings
-} from "../../../../apps/material/helper";
+  getTotalReservations
+} from "../../../../apps/material/holdings";
 import { convertPostIdsToFaustIds } from "../../../../core/utils/helpers/general";
 import { Pid } from "../../../../core/utils/types/ids";
 import StockAndReservationInfo from "../../StockAndReservationInfo";
 import MaterialAvailabilityTextParagraph from "../generic/MaterialAvailabilityTextParagraph";
-import { useConfig } from "../../../../core/utils/config";
+import { useExcludedBranches } from "../../../../core/utils/helpers/excluded-branches";
 
 interface MaterialAvailabilityTextPhysicalProps {
   pids: Pid[];
@@ -17,13 +17,11 @@ interface MaterialAvailabilityTextPhysicalProps {
 const MaterialAvailabilityTextPhysical: React.FC<
   MaterialAvailabilityTextPhysicalProps
 > = ({ pids }) => {
-  const config = useConfig();
   const faustIds = convertPostIdsToFaustIds(pids);
-  const { data, isLoading, isError } = useGetHoldings({
+  const { data, isLoading, isError } = useHoldings(
     faustIds,
-    config,
-    blacklist: "availability"
-  });
+    useExcludedBranches("availability")
+  );
 
   if (isLoading || isError || !data) return null;
 

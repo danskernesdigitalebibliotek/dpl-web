@@ -1,17 +1,14 @@
 import React from "react";
-import { HoldingsLogisticsV1 } from "../../core/fbs/model";
+import { type BranchHoldings } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import AvailabilityLabelVisual from "../availability-label/availability-label-visual";
 
 type InstantLoanBranchProps = {
-  branch: HoldingsLogisticsV1;
+  branch: BranchHoldings;
   materialType: string;
 };
 
 const InstantLoanBranch: React.FunctionComponent<InstantLoanBranchProps> = ({
-  branch: {
-    branch: { title },
-    materials
-  },
+  branch: { title, materials },
   materialType
 }) => {
   return (

@@ -1,6 +1,5 @@
-import { AccessTypeCodeEnum } from "../../../core/dbc-gateway/generated/graphql";
-import { Manifestation } from "../../../core/utils/types/entities";
-import { hasCorrectAccessType, isArticle } from "./helper";
+import { type WorkRecord } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { isArticle, isPhysical } from "../../../core/utils/helpers/record";
 import {
   OnlineButtonType,
   resolveOnlineButtonType
@@ -10,7 +9,7 @@ export type MaterialButtonsType =
   { type: "physical" } | { type: "online"; online: OnlineButtonType };
 
 /**
- * Decides which family of material buttons, if any, the given manifestations
+ * Decides which family of material buttons, if any, the given records
  * support. Callers render the unavailable notice when this returns null.
  *
  * Physical and online buttons must never show together. Articles are the
@@ -19,16 +18,13 @@ export type MaterialButtonsType =
  * excluded from the physical kind and fall through to online.
  */
 export const resolveMaterialButtonsType = (
-  manifestations: Manifestation[]
+  records: readonly WorkRecord[]
 ): MaterialButtonsType | null => {
-  if (
-    hasCorrectAccessType(AccessTypeCodeEnum.Physical, manifestations) &&
-    !isArticle(manifestations)
-  ) {
+  if (isPhysical(records) && !isArticle(records)) {
     return { type: "physical" };
   }
 
-  const online = resolveOnlineButtonType(manifestations);
+  const online = resolveOnlineButtonType(records);
 
   return online ? { type: "online", online } : null;
 };

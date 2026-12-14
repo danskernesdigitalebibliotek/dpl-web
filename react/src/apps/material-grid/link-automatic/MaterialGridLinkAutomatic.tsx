@@ -1,5 +1,5 @@
 import * as React from "react";
-import MaterialGrid from "../../../components/material-grid/MaterialGrid";
+import MaterialGridDeprecated from "../../../components/material-grid/MaterialGridDeprecated";
 import MaterialGridSkeleton from "../../../components/material-grid/MaterialGridSkeleton";
 import {
   CsHoldingsStatusEnum,
@@ -70,7 +70,7 @@ const MaterialGridLinkAutomatic: React.FC<MaterialGridLinkAutomaticProps> = ({
 
   return (
     <>
-      <MaterialGrid
+      <MaterialGridDeprecated
         title={title}
         materials={materials}
         description={description}

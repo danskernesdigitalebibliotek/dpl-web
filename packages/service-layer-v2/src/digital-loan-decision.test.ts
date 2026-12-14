@@ -56,3 +56,37 @@ describe("isMaterialAvailable", () => {
     expect(isMaterialAvailable("brand-new-status")).toBe(false)
   })
 })
+
+describe("getDigitalLoanDecision routing", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn())
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const routedConfig = (provider?: "biblio" | "publizon"): ServiceLayerConfig => ({
+    getBaseUrl: api => `https://${api}.example`,
+    getAuthHeader: () => "Bearer abc",
+    ...(provider ? { getDigitalProvider: () => provider } : {}),
+  })
+
+  it("asks Publizon on a library that lends through it", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(mockJsonResponse({ product: { costFree: true } }))
+      .mockResolvedValueOnce(mockJsonResponse({ loanStatus: 4 }))
+
+    await getDigitalLoanDecision(routedConfig("publizon"), "978")
+
+    expect(vi.mocked(fetch).mock.calls[0][0]).toBe("https://publizon.example/v1/products/978")
+  })
+
+  it("asks Biblio when the host names no provider", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({ status: "loanable" }))
+
+    await getDigitalLoanDecision(routedConfig(), "978")
+
+    expect(vi.mocked(fetch).mock.calls[0][0]).toMatch(/^https:\/\/biblio\.example\//)
+  })
+})

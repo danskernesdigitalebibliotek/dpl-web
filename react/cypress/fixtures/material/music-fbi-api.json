@@ -50,6 +50,7 @@
             "publisher": ["Warner Bros."],
             "identifiers": [
               {
+                "type": "MUSIC",
                 "value": "Warner Bros. 7599-27269-2"
               }
             ],
@@ -200,6 +201,7 @@
             "publisher": ["Warner Records"],
             "identifiers": [
               {
+                "type": "MUSIC",
                 "value": "Warner Rhino 603497832415"
               }
             ],
@@ -298,6 +300,7 @@
           "publisher": ["Warner Records"],
           "identifiers": [
             {
+              "type": "MUSIC",
               "value": "Warner Rhino 603497832415"
             }
           ],
@@ -453,6 +456,7 @@
           "publisher": ["Warner Records"],
           "identifiers": [
             {
+              "type": "MUSIC",
               "value": "Warner Rhino 603497832415"
             }
           ],

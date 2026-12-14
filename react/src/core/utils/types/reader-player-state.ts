@@ -1,12 +1,10 @@
+import { DigitalProvider } from "./digital-provider";
 import { ReservationType } from "./reservation-type";
 
 /**
- * What a provider has to say about one digital material for the material page
- * to offer it - the seam of the Publizon → service layer transition. Produced
- * by `usePublizonReaderPlayerState` and `useDigitalReaderPlayerState`, composed
- * by `useReaderPlayer`, which answers *acquiring* from the library's provider
- * and *holding* from whoever holds the item. Provider-neutral so the Publizon
- * producer can be deleted without touching a component; anything
+ * What the service layer says about one digital material for the material page
+ * to offer it, as `useReaderPlayer` derives it: *acquiring* from the library's
+ * provider, *holding* from whoever holds the item. Provider-neutral; anything
  * provider-specific belongs behind this type, not in it.
  */
 export type ReaderPlayerState = {
@@ -41,6 +39,11 @@ export type ReaderPlayerState = {
    * it an order id, the service layer a loan id; both serve the same purpose.
    */
   orderId: string | null;
+  /**
+   * Holding: which reader or player opens `orderId` - the same fact a loan
+   * carries as LoanType.digitalProvider. Null when nothing is held.
+   */
+  holdingProvider: DigitalProvider | null;
   /** Holding: the reservation the user can cancel, when there is one. */
   reservation: ReservationType | null;
   /**
@@ -49,37 +52,16 @@ export type ReaderPlayerState = {
    */
   offerId: string | null;
   /**
-   * Acquiring: whether an excerpt of the material exists to try. Not an
-   * availability question - a reserved-out material still has its sample -
-   * and not a question about the user either: it is the one thing a visitor
-   * who is not signed in can be offered. A provider that serves excerpts for
-   * its whole catalogue answers true throughout.
+   * Acquiring: whether an excerpt of the material exists to try, and where it
+   * plays. Not an availability question - a reserved-out material still has
+   * its sample - and not a question about the user either: it is the one
+   * thing a visitor who is not signed in can be offered. Publizon's plays in
+   * its player modal, Biblio's on the reader or player page.
    */
-  canBeSampled: boolean;
+  sample: { kind: "none" } | { kind: "in-player-modal" } | { kind: "on-page" };
   /**
-   * True while an enabled provider is still fetching the answers above. A
-   * provider that is not asked reports false: not knowing is not the same as
-   * loading, and a disabled provider will never answer.
+   * True while a question that was asked is still unanswered. One that is
+   * not asked reports false: not knowing is not the same as loading.
    */
   isLoading: boolean;
-};
-
-/**
- * The state before any provider has answered.
- *
- * Every flag is false on purpose: guessing would either offer a material the
- * user cannot get or hide one they can. The material page renders its loading
- * button in this state.
- */
-export const unknownReaderPlayerState: ReaderPlayerState = {
-  isAlreadyLoaned: false,
-  isAlreadyReserved: false,
-  canBeLoaned: false,
-  canBeReserved: false,
-  publizonReservationsClosed: false,
-  orderId: null,
-  reservation: null,
-  offerId: null,
-  canBeSampled: false,
-  isLoading: false
 };

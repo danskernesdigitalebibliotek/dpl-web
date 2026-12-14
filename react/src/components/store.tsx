@@ -3,6 +3,7 @@ import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ServiceLayerProvider } from "@danskernesdigitalebibliotek/dpl-service-layer";
+import { ServiceLayerProvider as ServiceLayerV2Provider } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { store, persistor } from "../core/store";
 import FetcherHttpError from "../core/fetchers/FetcherHttpError";
 import FetcherError from "../core/fetchers/FetcherError";
@@ -53,7 +54,9 @@ function Store({ children }: StoreProps) {
       <QueryClientProvider client={queryClient}>
         <PersistGate persistor={persistor}>
           <ServiceLayerProvider config={serviceLayerConfig}>
-            {children}
+            <ServiceLayerV2Provider config={serviceLayerConfig}>
+              {children}
+            </ServiceLayerV2Provider>
           </ServiceLayerProvider>
         </PersistGate>
       </QueryClientProvider>

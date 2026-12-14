@@ -4,24 +4,21 @@ import HeartIconGrey from "@danskernesdigitalebibliotek/dpl-design-system/build/
 import { useText } from "../../core/utils/text";
 
 export interface ReviewHeartsProps {
-  amountOfHearts: string;
+  score: number;
+  outOf: number;
 }
 
-const ReviewHearts: React.FC<ReviewHeartsProps> = ({ amountOfHearts }) => {
+const ReviewHearts: React.FC<ReviewHeartsProps> = ({ score, outOf }) => {
   const t = useText();
-  const heartArray = amountOfHearts.split("/");
-  const filledHeartsArray = Array.from(
-    { length: Number(heartArray[0]) },
-    (_, i) => i + 1
-  );
+  const filledHeartsArray = Array.from({ length: score }, (_, i) => i + 1);
   const emptyHeartsArray = Array.from(
-    { length: Number(heartArray[1]) - Number(heartArray[0]) },
+    { length: outOf - score },
     (_, i) => i + 1
   );
   const ariaLabel = t("ratingIsText", {
     placeholders: {
-      "@heartCount": filledHeartsArray.length,
-      "@numberOfHeartsPossible": heartArray[1]
+      "@heartCount": score,
+      "@numberOfHeartsPossible": String(outOf)
     }
   });
   return (

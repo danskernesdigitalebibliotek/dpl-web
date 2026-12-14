@@ -7,6 +7,7 @@ export default tseslint.config(
     ignores: [
       "fbs/src/generated/**",
       "biblio/src/generated/**",
+      "publizon/src/generated/**",
       "fbi/src/generated/**",
       "node_modules/**",
     ],

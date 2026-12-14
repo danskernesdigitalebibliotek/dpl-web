@@ -1,5 +1,5 @@
-import React, { useState, FC } from "react";
-import { useDeepCompareEffect } from "react-use";
+import React, { FC } from "react";
+import { useIsResident } from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import { useModalButtonHandler } from "../../../../core/utils/modal";
 import { useText } from "../../../../core/utils/text";
 import { ButtonSize } from "../../../../core/utils/types/button";
@@ -9,10 +9,7 @@ import { Button } from "../../../Buttons/Button";
 import { createDigitalModalId } from "../../digital-modal/helper";
 import MaterialButtonLoading from "../generic/MaterialButtonLoading";
 import MaterialButtonDisabled from "../generic/MaterialButtonDisabled";
-import { isResident } from "../../../../core/utils/helpers/userInfo";
-import useUserInfo from "../../../../core/adgangsplatformen/useUserInfo";
 import { useConfig } from "../../../../core/utils/config";
-import { isAnonymous } from "../../../../core/utils/helpers/user";
 
 export interface MaterialButtonOnlineDigitalArticleProps {
   pid: Pid;
@@ -29,19 +26,9 @@ const MaterialButtonOnlineDigitalArticle: FC<
   const config = useConfig();
   const siteAgencyId = config("agencyIdConfig");
 
-  const [isUserResident, setIsUserResident] = useState<null | boolean>(null);
-  const { isLoading, data: userInfo } = useUserInfo({
-    enabled: !isAnonymous()
-  });
+  const { isLoading, data: isUserResident } = useIsResident(siteAgencyId);
 
   const { openGuarded } = useModalButtonHandler();
-
-  useDeepCompareEffect(() => {
-    if (!userInfo) {
-      return;
-    }
-    setIsUserResident(isResident(userInfo, siteAgencyId));
-  }, [userInfo, siteAgencyId]);
 
   const onClick = () => {
     openGuarded({

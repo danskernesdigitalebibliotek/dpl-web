@@ -3,12 +3,11 @@ import { constructCreatorSearchUrl } from "../../core/utils/helpers/url";
 import { useText } from "../../core/utils/text";
 import { useUrls } from "../../core/utils/url";
 import LinkNoStyle from "../atoms/links/LinkNoStyle";
-import { WorkSmall } from "../../core/utils/types/entities";
 import { cleanCreatorName } from "../../core/utils/helpers/material";
 
 interface MaterialHeaderTextProps {
   title: string;
-  creators: WorkSmall["creators"];
+  creators: readonly string[];
   languageCode?: string;
   materialTitleId?: string;
 }
@@ -36,15 +35,15 @@ const MaterialHeaderText: React.FC<MaterialHeaderTextProps> = ({
         <p data-cy="material-header-author-text" className="text-body-large">
           <span>{t("materialHeaderAuthorByText")} </span>
           {creators.map((creator, index) => (
-            <React.Fragment key={creator.display}>
+            <React.Fragment key={creator}>
               <LinkNoStyle
                 url={constructCreatorSearchUrl(
                   searchUrl,
-                  cleanCreatorName(creator.display)
+                  cleanCreatorName(creator)
                 )}
                 className="arrow__link"
               >
-                {creator.display}
+                {creator}
               </LinkNoStyle>
               {index < creators.length - 1 && ", "}
             </React.Fragment>

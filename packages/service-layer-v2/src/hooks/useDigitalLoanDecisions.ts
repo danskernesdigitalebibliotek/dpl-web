@@ -5,20 +5,20 @@ import { useQueries } from "@tanstack/react-query"
 import { useServiceLayerConfig } from "../context/ServiceLayerContext"
 import { digitalLoanDecisionQuery } from "../queries/digital-loan-decision"
 import type { LoanDecision } from "../types"
-import { canUseDigitalLoans } from "./internal"
+import { canUseDigitalLoans, isDecisionPatronScoped } from "./internal"
 
 /**
  * The loan decision for several materials at once, keyed by material id.
- * Fires one request per id and combines the results. Patron-scoped: every
- * query stays disabled without a borrowing session (a patron or a Unilogin
- * user — see canUseDigitalLoans), whatever materialIds holds. An empty
+ * Fires one request per id and combines the results. Patron-scoped on Biblio:
+ * every query stays disabled without a borrowing session (a patron or a
+ * Unilogin user — see canUseDigitalLoans), whatever materialIds holds. An empty
  * material id stays off the wire, same as useDigitalLoanDecision.
  */
 export const useDigitalLoanDecisions = (
   materialIds: string[]
 ): { decisions: Record<string, LoanDecision>; isLoading: boolean; isError: boolean } => {
   const config = useServiceLayerConfig()
-  const canQuery = canUseDigitalLoans(config)
+  const canQuery = !isDecisionPatronScoped(config) || canUseDigitalLoans(config)
 
   const results = useQueries({
     queries: materialIds.map(materialId => ({

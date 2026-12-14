@@ -28,6 +28,13 @@ import {
   digitalLoanQuotasQueryKey,
   digitalReservationsQueryKey
 } from "@danskernesdigitalebibliotek/dpl-service-layer";
+// The material page reads its digital lists from service-layer-v2, which
+// caches apart from v1, so a cancel there must refresh both.
+import {
+  digitalLoanDecisionQueryKey as digitalLoanDecisionQueryKeyV2,
+  digitalLoanQuotasQueryKey as digitalLoanQuotasQueryKeyV2,
+  digitalReservationsQueryKey as digitalReservationsQueryKeyV2
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
 import ModalMessage from "../../../../components/message/modal-message/ModalMessage";
 import { ApiResult } from "../../../../core/publizon/model";
 import {
@@ -112,6 +119,9 @@ const DeleteReservationModal: FC<DeleteReservationModalProps> = ({
       queryClient.invalidateQueries({
         queryKey: digitalReservationsQueryKey()
       });
+      queryClient.invalidateQueries({
+        queryKey: digitalReservationsQueryKeyV2()
+      });
       if (reservations.length) {
         reservations.forEach((res) => {
           if (res.identifier) {
@@ -125,12 +135,18 @@ const DeleteReservationModal: FC<DeleteReservationModalProps> = ({
             queryClient.invalidateQueries({
               queryKey: digitalLoanDecisionQueryKey(res.identifier ?? null)
             });
+            queryClient.invalidateQueries({
+              queryKey: digitalLoanDecisionQueryKeyV2(res.identifier ?? null)
+            });
           }
         });
       }
       if (reservationsDigital.length) {
         queryClient.invalidateQueries({
           queryKey: digitalLoanQuotasQueryKey()
+        });
+        queryClient.invalidateQueries({
+          queryKey: digitalLoanQuotasQueryKeyV2()
         });
       }
     }

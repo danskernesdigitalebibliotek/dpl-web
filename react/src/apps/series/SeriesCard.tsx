@@ -1,11 +1,13 @@
 import * as React from "react";
 import Link from "../../components/atoms/links/Link";
 import Arrow from "../../components/atoms/icons/arrow/arrow";
-import { AvailabilityLabels } from "../../components/availability-label/availability-labels";
-import ButtonFavourite, {
-  ButtonFavouriteId
-} from "../../components/button-favourite/button-favourite";
-import { Cover, CoverProps } from "../../components/cover/cover";
+import { AvailabilityLabelsDeprecated } from "../../components/availability-label/availability-labels-deprecated";
+import ButtonFavouriteDeprecated from "../../components/button-favourite/button-favourite-deprecated";
+import { ButtonFavouriteId } from "../../components/button-favourite/button-favourite";
+import {
+  CoverDeprecated,
+  CoverDeprecatedProps
+} from "../../components/cover/cover-deprecated";
 import { redirectTo } from "../../core/utils/helpers/url";
 import { Manifestation } from "../../core/utils/types/entities";
 import { WorkId } from "../../core/utils/types/ids";
@@ -15,7 +17,7 @@ export type SeriesCardProps = {
   title: string;
   url: URL;
   coverPid: string;
-  coverTint: CoverProps["tint"];
+  coverTint: CoverDeprecatedProps["tint"];
   authorLine: string;
   manifestations: Manifestation[];
   numberInSeries?: string | null;
@@ -58,7 +60,7 @@ const SeriesCard: React.FC<SeriesCardProps> = ({
       onClick={() => redirectTo(url)}
     >
       <div className="series-card__cover">
-        <Cover
+        <CoverDeprecated
           ids={[coverPid]}
           size="small"
           animate={false}
@@ -70,7 +72,7 @@ const SeriesCard: React.FC<SeriesCardProps> = ({
 
       <div className="series-card__text">
         <div className="series-card__meta">
-          <ButtonFavourite
+          <ButtonFavouriteDeprecated
             title={title}
             id={workId}
             addToListRequest={addToListRequest}
@@ -99,7 +101,7 @@ const SeriesCard: React.FC<SeriesCardProps> = ({
       </div>
 
       <div className="series-card__availability">
-        <AvailabilityLabels
+        <AvailabilityLabelsDeprecated
           cursorPointer
           workId={workId}
           manifestations={manifestations}

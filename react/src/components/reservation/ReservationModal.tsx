@@ -1,27 +1,30 @@
 import React from "react";
 import { reservationModalId } from "../../apps/material/helper";
-import { getAllFaustIds } from "../../core/utils/helpers/general";
+import {
+  type Work,
+  type WorkRecord
+} from "@danskernesdigitalebibliotek/dpl-service-layer-v2";
+import { getFaustIds } from "../../core/utils/helpers/record";
 import Modal from "../../core/utils/modal";
 import { useText } from "../../core/utils/text";
-import { Manifestation, Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "../material/periodical/helper";
 import { ReservationModalBody } from "./ReservationModalBody";
 
 export type ReservationModalProps = {
-  selectedManifestations: Manifestation[];
+  selectedRecords: readonly WorkRecord[];
   selectedPeriodical?: PeriodicalEdition | null;
   work: Work;
   dataCy?: string;
 };
 
 const ReservationModal = ({
-  selectedManifestations,
+  selectedRecords,
   selectedPeriodical = null,
   work,
   dataCy
 }: ReservationModalProps) => {
   const t = useText();
-  const faustIds = getAllFaustIds(selectedManifestations);
+  const faustIds = getFaustIds(selectedRecords);
 
   // If this modal shows all manifestations per material type, differentiate the ID
   return (
@@ -35,7 +38,7 @@ const ReservationModal = ({
       classNames="modal--reservation"
     >
       <ReservationModalBody
-        selectedManifestations={selectedManifestations}
+        selectedRecords={selectedRecords}
         selectedPeriodical={selectedPeriodical}
         work={work}
       />

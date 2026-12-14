@@ -1,5 +1,4 @@
 import {
-  ManifestationReviewFieldsFragment,
   ManifestationsSimpleFieldsFragment,
   Relations,
   WorkMediumFragment,
@@ -9,13 +8,6 @@ import { AuthenticatedPatronV8, PatronV5 } from "../../fbs/model";
 import { Pid, WorkId } from "./ids";
 
 export type Manifestation = Omit<ManifestationsSimpleFieldsFragment, "pid"> & {
-  pid: Pid;
-};
-
-export type ReviewManifestation = Omit<
-  ManifestationReviewFieldsFragment,
-  "pid"
-> & {
   pid: Pid;
 };
 

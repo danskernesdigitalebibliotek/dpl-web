@@ -1,5 +1,3 @@
-import { LoanType } from "../../core/utils/types/loan-type";
-import { ReservationType } from "../../core/utils/types/reservation-type";
 import { DigitalProvider } from "../../core/utils/types/digital-provider";
 import { PublizonIdentifier } from "../../core/utils/types/ids";
 
@@ -73,17 +71,6 @@ export const removeAppendedAssets = () => {
   });
 };
 
-export const getOrderIdByIdentifier = ({
-  loans,
-  identifier
-}: {
-  loans: LoanType[];
-  identifier: PublizonIdentifier;
-}) => {
-  const loanWithIdentifier = loans.find((i) => i.identifier === identifier);
-  return loanWithIdentifier ? loanWithIdentifier.orderId : null;
-};
-
 /**
  * Where a digital loan opens. One url parameter per provider, because the two
  * readers do not recognise each other's keys: Publizon knows an order id, the
@@ -128,13 +115,4 @@ export const sampleUrl = (
   new URL(
     `/${materialType === "audiobook" ? "player" : "reader"}?identifier=${encodeURIComponent(identifier)}`,
     window.location.href
-  );
-
-export const findReservedReservation = (
-  identifier: PublizonIdentifier,
-  reservations: ReservationType[]
-) =>
-  reservations.find(
-    (reservation) =>
-      reservation.identifier === identifier && reservation.state === "reserved"
   );

@@ -4,23 +4,21 @@ import {
   IdentifierTypeEnum,
   LinkStatusEnum
 } from "../../core/dbc-gateway/generated/graphql";
-import { Manifestation } from "../../core/utils/types/entities";
 import { resolveOnlineButtonType } from "../../components/material/material-buttons/online/resolveOnlineButtonType";
+import { recordFromFbi } from "./__vitest_data__/work-record";
 
-const manifestationWith = (
-  access: Manifestation["access"],
-  materialType = "bog"
-) =>
-  ({
-    pid: "870970-basis:12345678",
-    access,
-    accessTypes: [{ code: AccessTypeCodeEnum.Online }],
-    materialTypes: [
-      { materialTypeSpecific: { display: materialType, code: "BOOK" } }
-    ],
-    identifiers: [],
-    edition: { publicationYear: { display: "2020" } }
-  }) as unknown as Manifestation;
+type FbiAccess = Record<string, unknown>;
+
+const fbiManifestationWith = (access: FbiAccess[], materialType = "bog") => ({
+  access,
+  accessTypes: [{ code: AccessTypeCodeEnum.Online }],
+  materialTypes: [{ materialTypeSpecific: { display: materialType } }],
+  identifiers: [] as { type: string; value: string }[],
+  edition: { publicationYear: { display: "2020" } }
+});
+
+const manifestationWith = (access: FbiAccess[], materialType = "bog") =>
+  recordFromFbi(fbiManifestationWith(access, materialType));
 
 const accessUrl = (status: LinkStatusEnum, origin = "Filmstriben") =>
   ({
@@ -32,9 +30,9 @@ const accessUrl = (status: LinkStatusEnum, origin = "Filmstriben") =>
   }) as const;
 
 describe("resolveOnlineButtonType", () => {
-  const ebook = (identifiers: Manifestation["identifiers"]) =>
-    ({
-      ...manifestationWith([
+  const ebook = (identifiers: { type: string; value: string }[]) =>
+    recordFromFbi({
+      ...fbiManifestationWith([
         {
           __typename: "Ereol",
           origin: "Ereolen",
@@ -44,7 +42,7 @@ describe("resolveOnlineButtonType", () => {
       ]),
       materialTypes: [{ materialTypeSpecific: { display: "e-bog" } }],
       identifiers
-    }) as Manifestation;
+    });
 
   it("carries the manifestation it lends for an e-book with a PUBLIZON identifier", () => {
     const result = resolveOnlineButtonType([
@@ -53,7 +51,7 @@ describe("resolveOnlineButtonType", () => {
 
     expect(result).toMatchObject({
       type: "internal",
-      loanableManifestation: {
+      loanableRecord: {
         identifier: "9788711623497",
         opensIn: "reader"
       }
@@ -143,10 +141,10 @@ describe("resolveOnlineButtonType", () => {
   });
 
   it("resolves to nothing for a physical material", () => {
-    const physicalManifestation = {
-      ...manifestationWith([{ __typename: "RetrieverService", id: "1" }]),
+    const physicalManifestation = recordFromFbi({
+      ...fbiManifestationWith([{ __typename: "RetrieverService", id: "1" }]),
       accessTypes: [{ code: AccessTypeCodeEnum.Physical }]
-    } as Manifestation;
+    });
 
     expect(resolveOnlineButtonType([physicalManifestation])).toBeNull();
   });

@@ -8,7 +8,7 @@ import StatusCircle from "../utils/status-circle";
 import StatusBadge from "../utils/status-badge";
 import LinkButton from "../../../../components/Buttons/LinkButton";
 import PlayerButton from "../../../../components/reader-player/PlayerButton";
-import { Cover } from "../../../../components/cover/cover";
+import { CoverDeprecated } from "../../../../components/cover/cover-deprecated";
 import AuthorYear from "../../../../components/author-year/authorYear";
 import { useText } from "../../../../core/utils/text";
 import {
@@ -126,7 +126,7 @@ const DigitalLoanCard: FC<DigitalLoanCardProps & MaterialProps> = ({
       data-scroll-target={titleId}
     >
       <div className="list-reservation__material">
-        <Cover
+        <CoverDeprecated
           ids={[coverId]}
           idType={pid ? "pid" : "isbn"}
           size="small"

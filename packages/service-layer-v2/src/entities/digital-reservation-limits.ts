@@ -2,7 +2,11 @@ import { z } from "zod"
 
 import type { GetOrganizationConfigsApiResponse } from "../../biblio/src/generated/model"
 import type { SchemaAccepts } from "./contract"
-import { ByMaterialTypeSchema } from "./digital-loan-quota/digital-loan-quota"
+import {
+  ByMaterialTypeSchema,
+  PublizonLibraryProfileSchema,
+} from "./digital-loan-quota/digital-loan-quota"
+import { required } from "./publizon-schemas"
 
 // The response carries a config for both ways of counting; split_on_format
 // names the one that applies. Reading loan_config unconditionally would
@@ -43,5 +47,20 @@ export class DigitalReservationLimits {
       ? (config.loan_config?.max_concurrent_user_reservations ?? null)
       : null
     return limits ? new DigitalReservationLimits(limits) : null
+  }
+
+  // Publizon always counts the two formats apart.
+  static createFromPublizonLibraryProfile(publizonResponse: unknown): DigitalReservationLimits {
+    const profile = PublizonLibraryProfileSchema.parse(publizonResponse)
+    return new DigitalReservationLimits({
+      ebook: required(
+        profile.maxConcurrentEbookReservationsPerBorrower,
+        "maxConcurrentEbookReservationsPerBorrower"
+      ),
+      audiobook: required(
+        profile.maxConcurrentAudioReservationsPerBorrower,
+        "maxConcurrentAudioReservationsPerBorrower"
+      ),
+    })
   }
 }
