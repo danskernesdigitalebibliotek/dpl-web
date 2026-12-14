@@ -12,10 +12,7 @@ import { getManifestationTitle } from "@/lib/helpers/helper.manifestation"
 import WorkTeaser, { TWorkTeaserProps } from "./WorkTeaser"
 import { getWorkTeaserProps } from "./helper"
 
-type TWorkTeaserContainerProps = Pick<
-  TWorkTeaserProps,
-  "className" | "captionClassName" | "cardClassName" | "isWithTilt"
-> & {
+type TWorkTeaserContainerProps = Pick<TWorkTeaserProps, "className" | "variant"> & {
   work: WorkTeaserSearchPageFragment
   // Added to the work page url.
   queryParams?: Record<string, number | string>

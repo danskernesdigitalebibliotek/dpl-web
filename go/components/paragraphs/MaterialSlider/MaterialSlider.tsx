@@ -92,8 +92,8 @@ const MaterialSlider = ({ works, title }: MaterialSliderProps) => {
                     key={work.workId}
                     work={work}
                     queryParams={{ u_navigatedby_go_mat: 1 }}
-                    className="keen-slider__slide outline-accent-foreground focus:outline-offset-2"
-                    cardClassName="dark:bg-background-overlay"
+                    variant="slider"
+                    className="keen-slider__slide overflow-visible!"
                   />
                 ))}
             </div>
@@ -124,17 +124,17 @@ export const MaterialSliderSkeleton = () => {
           <div
             className="col-span-full min-w-[calc(90%+6px)] md:min-w-[calc(100%/2-28px)]
               lg:min-w-[calc(100%/3-16px)]">
-            <WorkCardSkeleton />
+            <WorkCardSkeleton compact />
           </div>
           <div
             className="col-span-full block min-w-[calc(90%+6px)] md:min-w-[calc(100%/2-28px)]
               lg:min-w-[calc(100%/3-16px)]">
-            <WorkCardSkeleton />
+            <WorkCardSkeleton compact />
           </div>
           <div
             className="col-span-full hidden w-full md:col-span-2 md:block
               md:min-w-[calc(100%/2-28px)] lg:min-w-[calc(100%/3-16px)]">
-            <WorkCardSkeleton />
+            <WorkCardSkeleton compact />
           </div>
         </div>
       </div>

@@ -12,6 +12,7 @@ import WorkAuthors from "@/components/shared/authors/Authors"
 import { Badge } from "@/components/shared/badge/Badge"
 import { useIsBlueTitle } from "@/components/shared/badge/BlueTitleBadge"
 import { CoverPicture } from "@/components/shared/coverPicture/CoverPicture"
+import FavoriteButton from "@/components/shared/favoriteButton/FavoriteButton"
 import Icon from "@/components/shared/icon/Icon"
 import MaterialTypeSelect, {
   MaterialTypeSelectOption,
@@ -62,6 +63,8 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
   const workMaterialTypesWithDisplayName = slideSelectOptionsFromMaterialTypes(materialTypes)
 
   const covers = selectedManifestation.cover
+
+  const title = getManifestationTitle(selectedManifestation) ?? ""
 
   const onOptionSelect = (optionSelected: MaterialTypeSelectOption) => {
     const url = resolveUrl({
@@ -164,7 +167,9 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
         exit={{ opacity: 0 }}>
-        <div className="[container-type:inline-size] col-span-4 h-auto lg:order-2">
+        <div
+          className="[container-type:inline-size] relative col-span-4 h-auto pt-11.5 lg:order-2
+            lg:pt-0">
           {/* Fixed hero height: the viewport minus the site header, material
               select, title and actions (~35rem stacked, ~22rem in the lg
               column layout), floored — and never taller than the column is
@@ -187,6 +192,11 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
               />
             )}
           </motion.div>
+          <FavoriteButton
+            title={title}
+            className="absolute top-0 right-0 z-10 lg:right-auto
+              lg:left-[calc(200%+var(--grid-gap-x)-clamp(18rem,100%,20rem))]"
+          />
           {materialTypeOptions && (
             <div className="flex w-full justify-center pt-6">
               <MaterialTypeSelect
@@ -206,7 +216,7 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
           <h1
             lang={languageCode}
             className="text-typo-heading-3 w-full break-words hyphens-auto lg:mt-0">
-            {getManifestationTitle(selectedManifestation) ?? ""}
+            {title}
           </h1>
           {/* A work without named creators falls back to the edition's
               contributors — an anthology, say, credited to its editor. */}

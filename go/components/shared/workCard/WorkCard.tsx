@@ -18,7 +18,10 @@ export type TWorkCardProps = {
   ref?: React.Ref<HTMLDivElement>
   className?: string
   isWithTilt?: boolean
+  compact?: boolean
 }
+
+const aspectClassName = (compact: boolean) => (compact ? "aspect-5/7" : "aspect-5/8")
 
 const WorkCard = ({
   title,
@@ -28,14 +31,17 @@ const WorkCard = ({
   ref,
   className,
   isWithTilt = false,
+  compact = false,
 }: TWorkCardProps) => {
   return (
     <div
       ref={ref}
       data-cy={cyKeys["work-card"]}
       className={cn(
-        `rounded-base bg-background-overlay relative mb-6 flex aspect-5/7 w-full flex-col
-        overflow-hidden px-[15%] pt-[15%]`,
+        `rounded-base bg-background-overlay relative mb-6 flex w-full flex-col overflow-hidden
+        px-[15%] pb-1.5 md:pt-[calc(15%+20px)] md:pb-0`,
+        aspectClassName(compact),
+        compact ? "pt-[calc(15%+12px)]" : "pt-[calc(15%+24px)]",
         className
       )}>
       {isBlueTitle && (
@@ -55,7 +61,7 @@ const WorkCard = ({
           )}
         </div>
       </div>
-      <div className="my-auto flex min-h-[15%] items-center py-3 md:py-4">
+      <div className="my-auto flex min-h-[15%] items-center pt-[18px] pb-3 md:pt-[22px] md:pb-4">
         <div className="flex w-full flex-row justify-center gap-2">
           {materialTypes.map(materialType => (
             <MaterialTypeIconWrapper
@@ -70,11 +76,11 @@ const WorkCard = ({
   )
 }
 
-export const WorkCardSkeleton = () => {
+export const WorkCardSkeleton = ({ compact = false }: { compact?: boolean }) => {
   return (
     <div className="h-full w-full space-y-3 lg:space-y-5">
       <div className="rounded-base bg-background-skeleton w-full animate-pulse">
-        <div className="aspect-5/7 px-[15%] pt-[15%]"></div>
+        <div className={cn(aspectClassName(compact), "px-[15%] pt-[15%]")}></div>
       </div>
       <div className="space-y-2">
         <div className="rounded-base bg-background-skeleton h-5 animate-pulse lg:h-7"></div>
@@ -84,12 +90,18 @@ export const WorkCardSkeleton = () => {
   )
 }
 
-export const WorkCardEmpty = ({ className }: { className?: string }) => {
+export const WorkCardEmpty = ({
+  className,
+  compact = false,
+}: {
+  className?: string
+  compact?: boolean
+}) => {
   return (
     <div
       className={cn(
-        `rounded-base bg-background-overlay flex aspect-5/7 h-full w-full flex-col space-y-3
-        lg:space-y-5`,
+        "rounded-base bg-background-overlay flex h-full w-full flex-col space-y-3 lg:space-y-5",
+        aspectClassName(compact),
         className
       )}>
       <div className="flex w-full flex-1 flex-col items-center justify-center gap-y-4">

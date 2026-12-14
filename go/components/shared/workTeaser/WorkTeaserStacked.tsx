@@ -10,20 +10,17 @@ const WorkTeaserStacked = ({ work }: { work: WorkTeaserSearchPageFragment }) => 
     <div className="relative">
       <div
         className="rounded-base dark:bg-background-overlay-solid shadow-stacked-card absolute top-0
-          right-0 left-0 aspect-5/7 w-full rotate-3"
+          right-0 left-0 aspect-5/8 w-full rotate-3"
       />
       <div
         className="rounded-base dark:bg-background-overlay-solid shadow-stacked-card absolute top-0
-          right-0 left-0 aspect-5/7 w-full -rotate-3"
+          right-0 left-0 aspect-5/8 w-full -rotate-3"
       />
       <WorkTeaserContainer
         key={work.workId}
         work={work}
-        className="block h-full w-full"
-        captionClassName="pointer-events-auto relative h-auto overflow-visible text-center
-          opacity-100 lg:text-left"
-        cardClassName="bg-background dark:bg-background-overlay-solid shadow-stacked-card"
-        isWithTilt={false}
+        variant="stacked"
+        className="h-full w-full"
       />
     </div>
   )

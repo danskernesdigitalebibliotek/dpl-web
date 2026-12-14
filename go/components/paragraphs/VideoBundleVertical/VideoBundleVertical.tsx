@@ -76,7 +76,7 @@ export const VideoBundleVerticalSkeleton = () => {
                 </div>
                 <div className="col-span-4 lg:relative lg:w-full">
                   <div
-                    className="bg-background-skeleton rounded-base relative aspect-5/7 w-full
+                    className="bg-background-skeleton rounded-base relative aspect-5/8 w-full
                       animate-pulse md:w-[250px] lg:w-full"
                   />
                 </div>
