@@ -44,7 +44,7 @@
     "globals": "^17.15.0",
     "graphql": "^17.1.0",
     "knip": "^6.51.1",
-    "orval": "^8.51.0",
+    "orval": "^8.53.0",
     "prettier": "^3.10.2",
     "react": "^19",
     "typescript": "^6.0.3",
