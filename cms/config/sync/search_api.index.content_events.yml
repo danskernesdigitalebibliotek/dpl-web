@@ -5,15 +5,28 @@ dependencies:
   config:
     - field.storage.eventseries.field_automatic_list_hide
     - field.storage.eventseries.field_description
+    - field.storage.eventseries.field_event_paragraphs
     - field.storage.eventseries.field_event_place
     - field.storage.eventseries.field_teaser_text
     - field.storage.node.field_branch
     - field.storage.node.field_hero_title
+    - field.storage.node.field_paragraphs
     - field.storage.node.field_subtitle
     - field.storage.node.field_teaser_text
+    - field.storage.paragraph.field_accordion_description
+    - field.storage.paragraph.field_accordion_title
+    - field.storage.paragraph.field_body
+    - field.storage.paragraph.field_hero_description
+    - field.storage.paragraph.field_hero_title
+    - field.storage.paragraph.field_material_grid_description
+    - field.storage.paragraph.field_material_grid_title
+    - field.storage.paragraph.field_recommendation_description
+    - field.storage.paragraph.field_recommendation_title
+    - field.storage.paragraph.field_title
     - search_api.server.db_search
   module:
     - node
+    - paragraphs
     - recurring_events
 id: content_events
 name: 'Content + Events'
@@ -71,6 +84,72 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_hero_title
+  field_hero_title_1:
+    label: 'Paragraphs » Paragraph » Hero title'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_hero_title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_hero_title
+      module:
+        - paragraphs
+  field_hero_title_2:
+    label: 'Paragraphs » Paragraph » Hero title'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_hero_title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_hero_title
+      module:
+        - paragraphs
+  field_material_grid_description:
+    label: 'Paragraphs » Paragraph » Material grid description'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_material_grid_description'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_material_grid_description
+      module:
+        - paragraphs
+  field_material_grid_description_1:
+    label: 'Paragraphs » Paragraph » Material grid description'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_material_grid_description'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_material_grid_description
+      module:
+        - paragraphs
+  field_material_grid_title:
+    label: 'Paragraphs » Paragraph » Title of the material grid'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_material_grid_title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_material_grid_title
+      module:
+        - paragraphs
+  field_recommendation_description:
+    label: 'Paragraphs » Paragraph » Description'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_recommendation_description'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_recommendation_description
+      module:
+        - paragraphs
   field_subtitle:
     label: Subtitle
     datasource_id: 'entity:node'
@@ -95,6 +174,149 @@ field_settings:
     dependencies:
       config:
         - field.storage.eventseries.field_teaser_text
+  field_title:
+    label: 'Paragraphs » Paragraph » Title'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_title
+      module:
+        - paragraphs
+  field_title_1:
+    label: 'Paragraphs » Paragraph » Title'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_title
+      module:
+        - paragraphs
+  field_title_2:
+    label: 'Paragraphs » Paragraph » Title'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_title
+      module:
+        - paragraphs
+  processed:
+    label: 'Paragraphs » Paragraph » Body » Processed text'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_body:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_body
+      module:
+        - paragraphs
+  processed_1:
+    label: 'Paragraphs » Paragraph » Accordion description » Processed text'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_accordion_description:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_accordion_description
+      module:
+        - paragraphs
+  processed_2:
+    label: 'Paragraphs » Paragraph » Accordion title » Processed text'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_accordion_title:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_accordion_title
+      module:
+        - paragraphs
+  processed_3:
+    label: 'Paragraphs » Paragraph » Body » Processed text'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_body:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_body
+      module:
+        - paragraphs
+  processed_4:
+    label: 'Paragraphs » Paragraph » Hero description » Processed text'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_hero_description:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_hero_description
+      module:
+        - paragraphs
+  processed_5:
+    label: 'Paragraphs » Paragraph » Title » Processed text'
+    datasource_id: 'entity:eventseries'
+    property_path: 'field_event_paragraphs:entity:field_recommendation_title:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.eventseries.field_event_paragraphs
+        - field.storage.paragraph.field_recommendation_title
+      module:
+        - paragraphs
+  processed_6:
+    label: 'Paragraphs » Paragraph » Accordion title » Processed text'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_accordion_title:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_accordion_title
+      module:
+        - paragraphs
+  processed_7:
+    label: 'Paragraphs » Paragraph » Body » Processed text'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_body:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_body
+      module:
+        - paragraphs
+  processed_8:
+    label: 'Paragraphs » Paragraph » Hero description » Processed text'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_hero_description:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_hero_description
+      module:
+        - paragraphs
+  processed_9:
+    label: 'Paragraphs » Paragraph » Title » Processed text'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_recommendation_title:processed'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_recommendation_title
+      module:
+        - paragraphs
   status:
     label: 'Status (Aggregrated)'
     property_path: aggregated_field
@@ -165,9 +387,28 @@ processor_settings:
       - field_description_event
       - field_event_place_event
       - field_hero_title
+      - field_hero_title_1
+      - field_hero_title_2
+      - field_material_grid_description
+      - field_material_grid_description_1
+      - field_material_grid_title
+      - field_recommendation_description
       - field_subtitle
       - field_teaser_text
       - field_teaser_text_event
+      - field_title
+      - field_title_1
+      - field_title_2
+      - processed
+      - processed_1
+      - processed_2
+      - processed_3
+      - processed_4
+      - processed_5
+      - processed_6
+      - processed_7
+      - processed_8
+      - processed_9
       - tags
       - title
       - title_event
