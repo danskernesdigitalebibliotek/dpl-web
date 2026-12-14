@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import type { GetCoversByPidsQuery } from "../../fbi/src/generated/graphql"
+import type { FbiCoverFragment, GetCoversByPidsQuery } from "../../fbi/src/generated/graphql"
 import type { SchemaAccepts } from "./contract"
 
 const url = z
@@ -9,17 +9,14 @@ const url = z
   .transform(size => size?.url || null)
 
 // zod strips unknown keys, so added FBI fields do not break parsing.
-const CoversResponseSchema = z.object({
-  manifestations: z.array(
-    z
-      .object({
-        pid: z.string(),
-        cover: z.object({ xSmall: url, small: url, medium: url, large: url }),
-      })
-      .nullable()
-  ),
+const FbiCoverSchema = z.object({
+  pid: z.string(),
+  cover: z.object({ xSmall: url, small: url, medium: url, large: url }),
 })
 
+const CoversResponseSchema = z.object({ manifestations: z.array(FbiCoverSchema.nullable()) })
+
+type _FbiCoverContract = SchemaAccepts<typeof FbiCoverSchema, FbiCoverFragment>
 type _GetCoversByPidsContract = SchemaAccepts<typeof CoversResponseSchema, GetCoversByPidsQuery>
 
 /** A record's cover image in each size, null where FBI has none. */

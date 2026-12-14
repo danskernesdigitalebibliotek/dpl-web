@@ -1,88 +1,93 @@
 # What Work and WorkRecord are built from - only the fields they hold.
 query workById($wid: String!) {
   work(id: $wid) {
-    workId
-    titles {
-      full
-      original
-      titlePlusLanguage
+    ...FbiWork
+  }
+}
+
+# Work is built from this.
+fragment FbiWork on Work {
+  workId
+  titles {
+    full
+    original
+    titlePlusLanguage
+  }
+  abstract
+  creators {
+    display
+  }
+  genreAndForm
+  materialTypes {
+    materialTypeGeneral {
+      code
     }
-    abstract
-    creators {
-      display
-    }
-    genreAndForm
-    materialTypes {
-      materialTypeGeneral {
-        code
-      }
-    }
-    workYear {
-      year
-    }
-    # 1000 means "all": the FBI default is 50, and the largest series we know
-    # of has about 630 members.
-    series {
-      seriesId
-      title
+  }
+  workYear {
+    year
+  }
+  # 1000 means "all": the FBI default is 50, and the largest series we know
+  # of has about 630 members.
+  series {
+    seriesId
+    title
+    numberInSeries
+    isPopular
+    readThisFirst
+    readThisWhenever
+    members(limit: 1000) {
       numberInSeries
-      isPopular
-      readThisFirst
-      readThisWhenever
-      members(limit: 1000) {
-        numberInSeries
-        work {
-          workId
-          titles {
-            main
-          }
+      work {
+        workId
+        titles {
+          main
         }
       }
     }
-    mainLanguages {
+  }
+  mainLanguages {
+    display
+    iso639Set1
+  }
+  subjects {
+    all {
       display
-      iso639Set1
     }
-    subjects {
-      all {
-        display
-      }
-      dbcVerified {
-        display
-      }
-    }
-    fictionNonfiction {
+    dbcVerified {
       display
-      code
     }
-    dk5MainEntry {
-      display
-      code
+  }
+  fictionNonfiction {
+    display
+    code
+  }
+  dk5MainEntry {
+    display
+    code
+  }
+  relations {
+    hasReview {
+      pid
     }
-    relations {
-      hasReview {
-        pid
-      }
-      hasAdaptation {
-        ownerWork {
-          workId
-          workTypes
-          titles {
-            main
-          }
+    hasAdaptation {
+      ownerWork {
+        workId
+        workTypes
+        titles {
+          main
         }
       }
     }
-    manifestations {
-      all {
-        ...FbiRecord
-      }
-      latest {
-        pid
-      }
-      bestRepresentation {
-        pid
-      }
+  }
+  manifestations {
+    all {
+      ...FbiRecord
+    }
+    latest {
+      pid
+    }
+    bestRepresentation {
+      pid
     }
   }
 }

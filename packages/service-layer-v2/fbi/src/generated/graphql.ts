@@ -209,6 +209,16 @@ export type GetCoversByPidsQuery = {
   } | null>
 }
 
+export type FbiCoverFragment = {
+  pid: string
+  cover: {
+    xSmall: { url: string | null } | null
+    small: { url: string | null } | null
+    medium: { url: string | null } | null
+    large: { url: string | null } | null
+  }
+}
+
 export type WorkRecommendationsQueryVariables = Exact<{
   pid: string
   limit: number
@@ -233,6 +243,14 @@ export type CatalogueDetailsByIsbnQuery = {
         all: Array<{ identifiers: Array<{ type: IdentifierTypeEnum; value: string }> }>
       }
     }>
+  }
+}
+
+export type FbiCatalogueWorkFragment = {
+  titles: { full: Array<string> }
+  creators: Array<{ display: string } | { display: string }>
+  manifestations: {
+    all: Array<{ identifiers: Array<{ type: IdentifierTypeEnum; value: string }> }>
   }
 }
 
@@ -261,6 +279,17 @@ export type GetRetrieverQuery = {
       fullTextHtml: string | null
     } | null
   }
+}
+
+export type FbiRetrieverArticleFragment = {
+  error: RetrieverErrorEnum | null
+  article: {
+    headline: string | null
+    subHeadline: string | null
+    publishingDate: string | null
+    sourceName: string | null
+    fullTextHtml: string | null
+  } | null
 }
 
 export type GetReviewManifestationsQueryVariables = Exact<{
@@ -295,6 +324,34 @@ export type GetReviewManifestationsQuery = {
       } | null> | null
     } | null
   } | null>
+}
+
+export type FbiReviewFragment = {
+  pid: string
+  recordCreationDate: string
+  creators: Array<{ display: string } | { display: string }>
+  access: Array<
+    | { __typename: "AccessUrl"; url: string; origin: string }
+    | { __typename: "DigitalArticleService" }
+    | { __typename: "Ereol" }
+    | { __typename: "InfomediaService" }
+    | { __typename: "InterLibraryLoan" }
+    | { __typename: "Publizon" }
+    | { __typename: "RetrieverService"; id: string }
+  >
+  edition: { publicationYear: { display: string } | null } | null
+  hostPublication: { title: string } | null
+  dateFirstEdition: { display: string } | null
+  workYear: { display: string } | null
+  review: {
+    rating: string | null
+    reviewByLibrarians: Array<{
+      content: string | null
+      heading: string | null
+      type: ReviewElementTypeEnum | null
+      manifestations: Array<{ pid: string; titles: { main: Array<string> } } | null> | null
+    } | null> | null
+  } | null
 }
 
 export type OpenOrderMutationVariables = Exact<{
@@ -465,6 +522,148 @@ export type WorkByIdQuery = {
   } | null
 }
 
+export type FbiWorkFragment = {
+  workId: string
+  abstract: Array<string> | null
+  genreAndForm: Array<string>
+  titles: { full: Array<string>; original: Array<string> | null; titlePlusLanguage: string | null }
+  creators: Array<{ display: string } | { display: string }>
+  materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum } }>
+  workYear: { year: number | null } | null
+  series: Array<{
+    seriesId: string | null
+    title: string
+    numberInSeries: string | null
+    isPopular: boolean | null
+    readThisFirst: boolean | null
+    readThisWhenever: boolean | null
+    members: Array<{
+      numberInSeries: string | null
+      work: { workId: string; titles: { main: Array<string> } }
+    }>
+  }>
+  mainLanguages: Array<{ display: string; iso639Set1: string }>
+  subjects: {
+    all: Array<
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+    >
+    dbcVerified: Array<
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+      | { display: string }
+    >
+  }
+  fictionNonfiction: { display: string; code: FictionNonfictionCodeEnum } | null
+  dk5MainEntry: { display: string; code: string } | null
+  relations: {
+    hasReview: Array<{ pid: string }>
+    hasAdaptation: Array<{
+      ownerWork: { workId: string; workTypes: Array<WorkTypeEnum>; titles: { main: Array<string> } }
+    }>
+  }
+  manifestations: {
+    all: Array<{
+      pid: string
+      publisher: Array<string>
+      genreAndForm: Array<string>
+      source: Array<string>
+      titles: { main: Array<string>; original: Array<string> | null }
+      creators: Array<{ display: string } | { display: string }>
+      contributors: Array<
+        | { display: string; roles: Array<{ function: { singular: string } }> }
+        | { display: string; roles: Array<{ function: { singular: string } }> }
+      >
+      materialTypes: Array<{ materialTypeSpecific: { display: string } }>
+      accessTypes: Array<{ code: AccessTypeCodeEnum }>
+      access: Array<
+        | {
+            __typename: "AccessUrl"
+            origin: string
+            url: string
+            loginRequired: boolean
+            status: LinkStatusEnum
+          }
+        | { __typename: "DigitalArticleService"; issn: string }
+        | { __typename: "Ereol"; origin: string; url: string; canAlwaysBeLoaned: boolean }
+        | { __typename: "InfomediaService" }
+        | { __typename: "InterLibraryLoan"; loanIsPossible: boolean }
+        | { __typename: "Publizon" }
+        | { __typename: "RetrieverService"; id: string }
+      >
+      identifiers: Array<{ type: IdentifierTypeEnum; value: string }>
+      languages: {
+        notes: Array<string> | null
+        main: Array<{ display: string; iso639Set1: string }> | null
+      } | null
+      edition: {
+        summary: string
+        publicationYear: { display: string; year: number | null } | null
+      } | null
+      subjects: {
+        all: Array<
+          | { display: string }
+          | { display: string }
+          | { display: string }
+          | { display: string }
+          | { display: string }
+          | { display: string }
+          | { display: string }
+          | { display: string }
+        >
+      }
+      fictionNonfiction: { code: FictionNonfictionCodeEnum } | null
+      notes: Array<{ display: Array<string> }>
+      physicalDescription: { summaryFull: string | null; numberOfPages: number | null } | null
+      audience: {
+        generalAudience: Array<string>
+        ages: Array<{ display: string }>
+        childrenOrAdults: Array<{ display: string; code: ChildOrAdultCodeEnum }>
+      } | null
+      hostPublication: { summary: string } | null
+      shelfmark: { postfix: string | null; shelfmark: string } | null
+      catalogueCodes: { otherCatalogues: Array<string> }
+      contents: Array<{
+        heading: string
+        type: ContentsEntityEnum
+        raw: string | null
+        entries: Array<{
+          contributors: Array<string> | null
+          playingTime: string | null
+          title: { display: string }
+          creators: {
+            persons: Array<{ display: string }> | null
+            corporations: Array<{ display: string }> | null
+          } | null
+          sublevel: Array<{
+            contributors: Array<string> | null
+            playingTime: string | null
+            title: { display: string }
+            sublevel: Array<{
+              contributors: Array<string> | null
+              playingTime: string | null
+              title: { display: string }
+            }> | null
+          }> | null
+        }> | null
+      }> | null
+    }>
+    latest: { pid: string }
+    bestRepresentation: { pid: string }
+  }
+}
+
 export type FbiRecordFragment = {
   pid: string
   publisher: Array<string>
@@ -569,6 +768,114 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value
   }
 }
+export const FbiCoverFragmentDoc = new TypedDocumentString(
+  `
+    fragment FbiCover on Manifestation {
+  pid
+  cover {
+    xSmall {
+      url
+    }
+    small {
+      url
+    }
+    medium {
+      url
+    }
+    large {
+      url
+    }
+  }
+}
+    `,
+  { fragmentName: "FbiCover" }
+) as unknown as TypedDocumentString<FbiCoverFragment, unknown>
+export const FbiCatalogueWorkFragmentDoc = new TypedDocumentString(
+  `
+    fragment FbiCatalogueWork on Work {
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+  manifestations {
+    all {
+      identifiers {
+        type
+        value
+      }
+    }
+  }
+}
+    `,
+  { fragmentName: "FbiCatalogueWork" }
+) as unknown as TypedDocumentString<FbiCatalogueWorkFragment, unknown>
+export const FbiRetrieverArticleFragmentDoc = new TypedDocumentString(
+  `
+    fragment FbiRetrieverArticle on RetrieverResponse {
+  error
+  article {
+    headline
+    subHeadline
+    publishingDate
+    sourceName
+    fullTextHtml
+  }
+}
+    `,
+  { fragmentName: "FbiRetrieverArticle" }
+) as unknown as TypedDocumentString<FbiRetrieverArticleFragment, unknown>
+export const FbiReviewFragmentDoc = new TypedDocumentString(
+  `
+    fragment FbiReview on Manifestation {
+  pid
+  recordCreationDate
+  creators {
+    display
+  }
+  access {
+    __typename
+    ... on RetrieverService {
+      id
+    }
+    ... on AccessUrl {
+      url
+      origin
+    }
+  }
+  edition {
+    publicationYear {
+      display
+    }
+  }
+  hostPublication {
+    title
+  }
+  dateFirstEdition {
+    display
+  }
+  workYear {
+    display
+  }
+  review {
+    rating
+    reviewByLibrarians {
+      content
+      heading
+      type
+      manifestations {
+        pid
+        titles {
+          main
+        }
+      }
+    }
+  }
+}
+    `,
+  { fragmentName: "FbiReview" }
+) as unknown as TypedDocumentString<FbiReviewFragment, unknown>
 export const FbiRecordFragmentDoc = new TypedDocumentString(
   `
     fragment FbiRecord on Manifestation {
@@ -713,27 +1020,255 @@ export const FbiRecordFragmentDoc = new TypedDocumentString(
     `,
   { fragmentName: "FbiRecord" }
 ) as unknown as TypedDocumentString<FbiRecordFragment, unknown>
-export const GetCoversByPidsDocument = new TypedDocumentString(`
-    query GetCoversByPids($pids: [String!]!) {
-  manifestations(pid: $pids) {
-    pid
-    cover {
-      xSmall {
-        url
-      }
-      small {
-        url
-      }
-      medium {
-        url
-      }
-      large {
-        url
+export const FbiWorkFragmentDoc = new TypedDocumentString(
+  `
+    fragment FbiWork on Work {
+  workId
+  titles {
+    full
+    original
+    titlePlusLanguage
+  }
+  abstract
+  creators {
+    display
+  }
+  genreAndForm
+  materialTypes {
+    materialTypeGeneral {
+      code
+    }
+  }
+  workYear {
+    year
+  }
+  series {
+    seriesId
+    title
+    numberInSeries
+    isPopular
+    readThisFirst
+    readThisWhenever
+    members(limit: 1000) {
+      numberInSeries
+      work {
+        workId
+        titles {
+          main
+        }
       }
     }
   }
+  mainLanguages {
+    display
+    iso639Set1
+  }
+  subjects {
+    all {
+      display
+    }
+    dbcVerified {
+      display
+    }
+  }
+  fictionNonfiction {
+    display
+    code
+  }
+  dk5MainEntry {
+    display
+    code
+  }
+  relations {
+    hasReview {
+      pid
+    }
+    hasAdaptation {
+      ownerWork {
+        workId
+        workTypes
+        titles {
+          main
+        }
+      }
+    }
+  }
+  manifestations {
+    all {
+      ...FbiRecord
+    }
+    latest {
+      pid
+    }
+    bestRepresentation {
+      pid
+    }
+  }
 }
-    `) as unknown as TypedDocumentString<GetCoversByPidsQuery, GetCoversByPidsQueryVariables>
+    fragment FbiRecord on Manifestation {
+  pid
+  titles {
+    main
+    original
+  }
+  creators {
+    display
+  }
+  contributors {
+    display
+    roles {
+      function {
+        singular
+      }
+    }
+  }
+  materialTypes {
+    materialTypeSpecific {
+      display
+    }
+  }
+  accessTypes {
+    code
+  }
+  access {
+    __typename
+    ... on AccessUrl {
+      origin
+      url
+      loginRequired
+      status
+    }
+    ... on RetrieverService {
+      id
+    }
+    ... on InterLibraryLoan {
+      loanIsPossible
+    }
+    ... on Ereol {
+      origin
+      url
+      canAlwaysBeLoaned
+    }
+    ... on DigitalArticleService {
+      issn
+    }
+  }
+  identifiers {
+    type
+    value
+  }
+  languages {
+    main {
+      display
+      iso639Set1
+    }
+    notes
+  }
+  edition {
+    summary
+    publicationYear {
+      display
+      year
+    }
+  }
+  publisher
+  genreAndForm
+  source
+  subjects {
+    all {
+      display
+    }
+  }
+  fictionNonfiction {
+    code
+  }
+  notes {
+    display
+  }
+  physicalDescription {
+    summaryFull
+    numberOfPages
+  }
+  audience {
+    generalAudience
+    ages {
+      display
+    }
+    childrenOrAdults {
+      display
+      code
+    }
+  }
+  hostPublication {
+    summary
+  }
+  shelfmark {
+    postfix
+    shelfmark
+  }
+  catalogueCodes {
+    otherCatalogues
+  }
+  contents {
+    heading
+    type
+    raw
+    entries {
+      title {
+        display
+      }
+      creators {
+        persons {
+          display
+        }
+        corporations {
+          display
+        }
+      }
+      contributors
+      playingTime
+      sublevel {
+        title {
+          display
+        }
+        contributors
+        playingTime
+        sublevel {
+          title {
+            display
+          }
+          contributors
+          playingTime
+        }
+      }
+    }
+  }
+}`,
+  { fragmentName: "FbiWork" }
+) as unknown as TypedDocumentString<FbiWorkFragment, unknown>
+export const GetCoversByPidsDocument = new TypedDocumentString(`
+    query GetCoversByPids($pids: [String!]!) {
+  manifestations(pid: $pids) {
+    ...FbiCover
+  }
+}
+    fragment FbiCover on Manifestation {
+  pid
+  cover {
+    xSmall {
+      url
+    }
+    small {
+      url
+    }
+    medium {
+      url
+    }
+    large {
+      url
+    }
+  }
+}`) as unknown as TypedDocumentString<GetCoversByPidsQuery, GetCoversByPidsQueryVariables>
 export const WorkRecommendationsDocument = new TypedDocumentString(`
     query WorkRecommendations($pid: String!, $limit: Int!) {
   recommend(pid: $pid, limit: $limit) {
@@ -753,24 +1288,26 @@ export const CatalogueDetailsByIsbnDocument = new TypedDocumentString(`
   complexSearch(cql: $cql) {
     errorMessage
     works(offset: 0, limit: $limit) {
-      titles {
-        full
-      }
-      creators {
-        display
-      }
-      manifestations {
-        all {
-          identifiers {
-            type
-            value
-          }
-        }
-      }
+      ...FbiCatalogueWork
     }
   }
 }
-    `) as unknown as TypedDocumentString<
+    fragment FbiCatalogueWork on Work {
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+  manifestations {
+    all {
+      identifiers {
+        type
+        value
+      }
+    }
+  }
+}`) as unknown as TypedDocumentString<
   CatalogueDetailsByIsbnQuery,
   CatalogueDetailsByIsbnQueryVariables
 >
@@ -790,66 +1327,70 @@ export const ComplexSearchWithPaginationDocument = new TypedDocumentString(`
 export const GetRetrieverDocument = new TypedDocumentString(`
     query getRetriever($id: String!) {
   retriever(id: $id) {
-    error
-    article {
-      headline
-      subHeadline
-      publishingDate
-      sourceName
-      fullTextHtml
-    }
+    ...FbiRetrieverArticle
   }
 }
-    `) as unknown as TypedDocumentString<GetRetrieverQuery, GetRetrieverQueryVariables>
+    fragment FbiRetrieverArticle on RetrieverResponse {
+  error
+  article {
+    headline
+    subHeadline
+    publishingDate
+    sourceName
+    fullTextHtml
+  }
+}`) as unknown as TypedDocumentString<GetRetrieverQuery, GetRetrieverQueryVariables>
 export const GetReviewManifestationsDocument = new TypedDocumentString(`
     query getReviewManifestations($pid: [String!]!) {
   manifestations(pid: $pid) {
-    pid
-    recordCreationDate
-    creators {
+    ...FbiReview
+  }
+}
+    fragment FbiReview on Manifestation {
+  pid
+  recordCreationDate
+  creators {
+    display
+  }
+  access {
+    __typename
+    ... on RetrieverService {
+      id
+    }
+    ... on AccessUrl {
+      url
+      origin
+    }
+  }
+  edition {
+    publicationYear {
       display
     }
-    access {
-      __typename
-      ... on RetrieverService {
-        id
-      }
-      ... on AccessUrl {
-        url
-        origin
-      }
-    }
-    edition {
-      publicationYear {
-        display
-      }
-    }
-    hostPublication {
-      title
-    }
-    dateFirstEdition {
-      display
-    }
-    workYear {
-      display
-    }
-    review {
-      rating
-      reviewByLibrarians {
-        content
-        heading
-        type
-        manifestations {
-          pid
-          titles {
-            main
-          }
+  }
+  hostPublication {
+    title
+  }
+  dateFirstEdition {
+    display
+  }
+  workYear {
+    display
+  }
+  review {
+    rating
+    reviewByLibrarians {
+      content
+      heading
+      type
+      manifestations {
+        pid
+        titles {
+          main
         }
       }
     }
   }
-}
-    `) as unknown as TypedDocumentString<
+}`) as unknown as TypedDocumentString<
   GetReviewManifestationsQuery,
   GetReviewManifestationsQueryVariables
 >
@@ -872,90 +1413,93 @@ export const PlaceCopyDocument = new TypedDocumentString(`
 export const WorkByIdDocument = new TypedDocumentString(`
     query workById($wid: String!) {
   work(id: $wid) {
-    workId
-    titles {
-      full
-      original
-      titlePlusLanguage
+    ...FbiWork
+  }
+}
+    fragment FbiWork on Work {
+  workId
+  titles {
+    full
+    original
+    titlePlusLanguage
+  }
+  abstract
+  creators {
+    display
+  }
+  genreAndForm
+  materialTypes {
+    materialTypeGeneral {
+      code
     }
-    abstract
-    creators {
-      display
-    }
-    genreAndForm
-    materialTypes {
-      materialTypeGeneral {
-        code
-      }
-    }
-    workYear {
-      year
-    }
-    series {
-      seriesId
-      title
+  }
+  workYear {
+    year
+  }
+  series {
+    seriesId
+    title
+    numberInSeries
+    isPopular
+    readThisFirst
+    readThisWhenever
+    members(limit: 1000) {
       numberInSeries
-      isPopular
-      readThisFirst
-      readThisWhenever
-      members(limit: 1000) {
-        numberInSeries
-        work {
-          workId
-          titles {
-            main
-          }
+      work {
+        workId
+        titles {
+          main
         }
-      }
-    }
-    mainLanguages {
-      display
-      iso639Set1
-    }
-    subjects {
-      all {
-        display
-      }
-      dbcVerified {
-        display
-      }
-    }
-    fictionNonfiction {
-      display
-      code
-    }
-    dk5MainEntry {
-      display
-      code
-    }
-    relations {
-      hasReview {
-        pid
-      }
-      hasAdaptation {
-        ownerWork {
-          workId
-          workTypes
-          titles {
-            main
-          }
-        }
-      }
-    }
-    manifestations {
-      all {
-        ...FbiRecord
-      }
-      latest {
-        pid
-      }
-      bestRepresentation {
-        pid
       }
     }
   }
+  mainLanguages {
+    display
+    iso639Set1
+  }
+  subjects {
+    all {
+      display
+    }
+    dbcVerified {
+      display
+    }
+  }
+  fictionNonfiction {
+    display
+    code
+  }
+  dk5MainEntry {
+    display
+    code
+  }
+  relations {
+    hasReview {
+      pid
+    }
+    hasAdaptation {
+      ownerWork {
+        workId
+        workTypes
+        titles {
+          main
+        }
+      }
+    }
+  }
+  manifestations {
+    all {
+      ...FbiRecord
+    }
+    latest {
+      pid
+    }
+    bestRepresentation {
+      pid
+    }
+  }
 }
-    fragment FbiRecord on Manifestation {
+fragment FbiRecord on Manifestation {
   pid
   titles {
     main

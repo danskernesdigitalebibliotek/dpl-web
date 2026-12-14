@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import type { WorkByIdQuery } from "../../fbi/src/generated/graphql"
+import type { FbiWorkFragment, WorkByIdQuery } from "../../fbi/src/generated/graphql"
 import type { SchemaAccepts } from "./contract"
 import {
   FbiRecordSchema,
@@ -28,69 +28,68 @@ const codeAndName = z
 const displays = list(z.object({ display: z.string() }))
 
 // zod strips unknown keys, so added FBI fields do not break parsing.
-const WorkByIdResponseSchema = z.object({
-  work: z
-    .object({
-      workId: WorkIdSchema,
-      titles: z.object({
-        full: list(z.string()),
-        original: list(z.string()),
-        titlePlusLanguage: z.string().nullish(),
-      }),
-      abstract: list(z.string()),
-      creators: displays,
-      genreAndForm: list(z.string()),
-      materialTypes: list(z.object({ materialTypeGeneral: z.object({ code: z.string() }) })),
-      workYear: z.object({ year: z.number().nullish() }).nullish(),
-      series: list(
+const FbiWorkSchema = z.object({
+  workId: WorkIdSchema,
+  titles: z.object({
+    full: list(z.string()),
+    original: list(z.string()),
+    titlePlusLanguage: z.string().nullish(),
+  }),
+  abstract: list(z.string()),
+  creators: displays,
+  genreAndForm: list(z.string()),
+  materialTypes: list(z.object({ materialTypeGeneral: z.object({ code: z.string() }) })),
+  workYear: z.object({ year: z.number().nullish() }).nullish(),
+  series: list(
+    z.object({
+      seriesId: z.string().nullish(),
+      title: z.string(),
+      numberInSeries: z.string().nullish(),
+      isPopular: z.boolean().nullish(),
+      readThisFirst: z.boolean().nullish(),
+      readThisWhenever: z.boolean().nullish(),
+      members: list(
         z.object({
-          seriesId: z.string().nullish(),
-          title: z.string(),
           numberInSeries: z.string().nullish(),
-          isPopular: z.boolean().nullish(),
-          readThisFirst: z.boolean().nullish(),
-          readThisWhenever: z.boolean().nullish(),
-          members: list(
-            z.object({
-              numberInSeries: z.string().nullish(),
-              work: z.object({
-                workId: WorkIdSchema,
-                titles: z.object({ main: list(z.string()) }),
-              }),
-            })
-          ),
+          work: z.object({
+            workId: WorkIdSchema,
+            titles: z.object({ main: list(z.string()) }),
+          }),
         })
       ),
-      mainLanguages: list(LanguageSchema),
-      subjects: z.object({ all: displays, dbcVerified: displays }).nullish(),
-      fictionNonfiction: codeAndName,
-      dk5MainEntry: codeAndName,
-      relations: z
-        .object({
-          hasReview: list(z.object({ pid: PidSchema })),
-          hasAdaptation: list(
-            z.object({
-              ownerWork: z.object({
-                workId: WorkIdSchema,
-                workTypes: list(z.string()),
-                titles: z.object({ main: list(z.string()) }),
-              }),
-            })
-          ),
-        })
-        .nullish(),
-      manifestations: z.object({
-        all: z.array(FbiRecordSchema),
-        latest: z.object({ pid: z.string() }).nullish(),
-        bestRepresentation: z.object({ pid: z.string() }).nullish(),
-      }),
     })
-    .nullable(),
+  ),
+  mainLanguages: list(LanguageSchema),
+  subjects: z.object({ all: displays, dbcVerified: displays }).nullish(),
+  fictionNonfiction: codeAndName,
+  dk5MainEntry: codeAndName,
+  relations: z
+    .object({
+      hasReview: list(z.object({ pid: PidSchema })),
+      hasAdaptation: list(
+        z.object({
+          ownerWork: z.object({
+            workId: WorkIdSchema,
+            workTypes: list(z.string()),
+            titles: z.object({ main: list(z.string()) }),
+          }),
+        })
+      ),
+    })
+    .nullish(),
+  manifestations: z.object({
+    all: z.array(FbiRecordSchema),
+    latest: z.object({ pid: z.string() }).nullish(),
+    bestRepresentation: z.object({ pid: z.string() }).nullish(),
+  }),
 })
 
+const WorkByIdResponseSchema = z.object({ work: FbiWorkSchema.nullable() })
+
+type _FbiWorkContract = SchemaAccepts<typeof FbiWorkSchema, FbiWorkFragment>
 type _WorkByIdContract = SchemaAccepts<typeof WorkByIdResponseSchema, WorkByIdQuery>
 
-type FbiWork = NonNullable<z.infer<typeof WorkByIdResponseSchema>["work"]>
+type FbiWork = z.infer<typeof FbiWorkSchema>
 
 /** Which catalogue the work was found in: the library's own, or the national one. */
 export type Catalogue = "local" | "global"

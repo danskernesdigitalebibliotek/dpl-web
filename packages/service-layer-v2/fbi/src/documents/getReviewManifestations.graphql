@@ -3,46 +3,51 @@
 # stubs FBI by operation name.
 query getReviewManifestations($pid: [String!]!) {
   manifestations(pid: $pid) {
-    pid
-    recordCreationDate
-    creators {
+    ...FbiReview
+  }
+}
+
+# Review is built from this.
+fragment FbiReview on Manifestation {
+  pid
+  recordCreationDate
+  creators {
+    display
+  }
+  access {
+    __typename
+    ... on RetrieverService {
+      id
+    }
+    ... on AccessUrl {
+      url
+      origin
+    }
+  }
+  edition {
+    publicationYear {
       display
     }
-    access {
-      __typename
-      ... on RetrieverService {
-        id
-      }
-      ... on AccessUrl {
-        url
-        origin
-      }
-    }
-    edition {
-      publicationYear {
-        display
-      }
-    }
-    hostPublication {
-      title
-    }
-    dateFirstEdition {
-      display
-    }
-    workYear {
-      display
-    }
-    review {
-      rating
-      reviewByLibrarians {
-        content
-        heading
-        type
-        manifestations {
-          pid
-          titles {
-            main
-          }
+  }
+  hostPublication {
+    title
+  }
+  dateFirstEdition {
+    display
+  }
+  workYear {
+    display
+  }
+  review {
+    rating
+    reviewByLibrarians {
+      content
+      heading
+      type
+      manifestations {
+        pid
+        titles {
+          main
         }
       }
     }

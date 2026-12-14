@@ -1,6 +1,10 @@
 import { z } from "zod"
 
-import type { GetRetrieverQuery, RetrieverErrorEnum } from "../../fbi/src/generated/graphql"
+import type {
+  FbiRetrieverArticleFragment,
+  GetRetrieverQuery,
+  RetrieverErrorEnum,
+} from "../../fbi/src/generated/graphql"
 import type { OpenStringUnion } from "../types"
 import type { SchemaAccepts } from "./contract"
 
@@ -10,21 +14,25 @@ const text = z
   .transform(value => value ?? null)
 
 // zod strips unknown keys, so added FBI fields do not break parsing.
-const RetrieverResponseSchema = z.object({
-  retriever: z.object({
-    error: z.string().nullish(),
-    article: z
-      .object({
-        headline: text,
-        subHeadline: text,
-        publishingDate: text,
-        sourceName: text,
-        fullTextHtml: text,
-      })
-      .nullish(),
-  }),
+const FbiRetrieverArticleSchema = z.object({
+  error: z.string().nullish(),
+  article: z
+    .object({
+      headline: text,
+      subHeadline: text,
+      publishingDate: text,
+      sourceName: text,
+      fullTextHtml: text,
+    })
+    .nullish(),
 })
 
+const RetrieverResponseSchema = z.object({ retriever: FbiRetrieverArticleSchema })
+
+type _FbiRetrieverArticleContract = SchemaAccepts<
+  typeof FbiRetrieverArticleSchema,
+  FbiRetrieverArticleFragment
+>
 type _GetRetrieverContract = SchemaAccepts<typeof RetrieverResponseSchema, GetRetrieverQuery>
 
 /**

@@ -1,6 +1,9 @@
 import { z } from "zod"
 
-import type { GetReviewManifestationsQuery } from "../../fbi/src/generated/graphql"
+import type {
+  FbiReviewFragment,
+  GetReviewManifestationsQuery,
+} from "../../fbi/src/generated/graphql"
 import type { SchemaAccepts } from "./contract"
 import { type Pid, PidSchema, list } from "./work-record"
 
@@ -61,6 +64,7 @@ const ReviewsResponseSchema = z.object({
   manifestations: z.array(ReviewManifestationSchema.nullable()),
 })
 
+type _FbiReviewContract = SchemaAccepts<typeof ReviewManifestationSchema, FbiReviewFragment>
 type _GetReviewManifestationsContract = SchemaAccepts<
   typeof ReviewsResponseSchema,
   GetReviewManifestationsQuery
