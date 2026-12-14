@@ -119,7 +119,7 @@ importers:
         version: 5.1.1(postcss@8.5.34)
       '@cypress/code-coverage':
         specifier: ^4.1.3
-        version: 4.1.3(@babel/core@8.1.7)(@babel/preset-env@8.1.5(@babel/core@8.1.7))(babel-loader@10.1.1(@babel/core@8.1.7)(webpack@5.113.0))(cypress@16.5.0)(supports-color@8.1.1)(webpack@5.113.0)
+        version: 4.1.3(@babel/core@8.1.7)(@babel/preset-env@8.1.5(@babel/core@8.1.7))(babel-loader@10.1.1(@babel/core@8.1.7)(webpack@5.113.0))(cypress@16.5.1)(supports-color@8.1.1)(webpack@5.113.0)
       '@eslint/js':
         specifier: ^9.39.2
         version: 9.39.5
@@ -217,11 +217,11 @@ importers:
         specifier: ^10.1.1
         version: 10.1.1(postcss@8.5.34)
       cypress:
-        specifier: 16.5.0
-        version: 16.5.0
+        specifier: 16.5.1
+        version: 16.5.1
       cypress-terminal-report:
         specifier: ^7.5.0
-        version: 7.5.0(cypress@16.5.0)
+        version: 7.5.0(cypress@16.5.1)
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
@@ -4025,8 +4025,8 @@ packages:
     peerDependencies:
       cypress: '>=10.0.0'
 
-  cypress@16.5.0:
-    resolution: {integrity: sha512-Xteueb/7sei1XpovPoCgvCV1l8gcPFYeAjcjKLCVUttwniyI+5fsGgUGF3APyN5lmZ8WMcGue8mWVI5PuTYOAg==}
+  cypress@16.5.1:
+    resolution: {integrity: sha512-zKJQmgiF8ADn6i9kzgv2RaJqUr26JIEWNk/MwcPXE9Wnv1Ekq43oTvT/FGnrcEBCgez5Y+GGDzmvdUpZWiJ2xg==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
 
@@ -8450,14 +8450,14 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.2.1
 
-  '@cypress/code-coverage@4.1.3(@babel/core@8.1.7)(@babel/preset-env@8.1.5(@babel/core@8.1.7))(babel-loader@10.1.1(@babel/core@8.1.7)(webpack@5.113.0))(cypress@16.5.0)(supports-color@8.1.1)(webpack@5.113.0)':
+  '@cypress/code-coverage@4.1.3(@babel/core@8.1.7)(@babel/preset-env@8.1.5(@babel/core@8.1.7))(babel-loader@10.1.1(@babel/core@8.1.7)(webpack@5.113.0))(cypress@16.5.1)(supports-color@8.1.1)(webpack@5.113.0)':
     dependencies:
       '@babel/core': 8.1.7
       '@babel/preset-env': 8.1.5(@babel/core@8.1.7)
       '@cypress/webpack-preprocessor': 6.0.4(@babel/core@8.1.7)(@babel/preset-env@8.1.5(@babel/core@8.1.7))(babel-loader@10.1.1(@babel/core@8.1.7)(webpack@5.113.0))(supports-color@8.1.1)(webpack@5.113.0)
       babel-loader: 10.1.1(@babel/core@8.1.7)(webpack@5.113.0)
       chalk: 4.1.2
-      cypress: 16.5.0
+      cypress: 16.5.1
       dayjs: 1.11.20
       debug: 4.4.3(supports-color@8.1.1)
       execa: 4.1.0
@@ -11469,15 +11469,15 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  cypress-terminal-report@7.5.0(cypress@16.5.0):
+  cypress-terminal-report@7.5.0(cypress@16.5.1):
     dependencies:
       chalk: 4.1.2
       compare-versions: 6.1.1
-      cypress: 16.5.0
+      cypress: 16.5.1
       flatted: 3.4.4
       superstruct: 0.14.2
 
-  cypress@16.5.0:
+  cypress@16.5.1:
     dependencies:
       '@cypress/request': 4.0.1
       '@cypress/xvfb': 1.2.4(supports-color@8.1.1)
