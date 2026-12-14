@@ -213,6 +213,9 @@ msgstr "%title er planlagt til publicering @publish_time"
 msgid "%title is scheduled to be unpublished @unpublish_time."
 msgstr "%title er planlagt til afpublicering @unpublish_time"
 
+msgid "%title must be a valid HTML element name, e.g. div or h3."
+msgstr ""
+
 msgid ""
 "%type is used by 1 piece of content on your site. You can not remove this "
 "content type until you have removed all of the %type content."
