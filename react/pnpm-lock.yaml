@@ -199,8 +199,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(@babel/core@8.1.7)
       caniuse-lite:
-        specifier: ^1.0.30001832
-        version: 1.0.30001832
+        specifier: ^1.0.30001833
+        version: 1.0.30001833
       chokidar-cli:
         specifier: ^3.0.0
         version: 3.0.0
@@ -3710,8 +3710,8 @@ packages:
     resolution: {integrity: sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==}
     engines: {node: '>=6'}
 
-  caniuse-lite@1.0.30001832:
-    resolution: {integrity: sha512-0KbDOsXFf/+Ix/qEevRwpAiXFlsOzDcLU0dJsM9uc8G4q+6lzuJ60mz0qZoRPmdXD4lrd6Vl5iC1fn1zw8Qgvw==}
+  caniuse-lite@1.0.30001833:
+    resolution: {integrity: sha512-XJcnnYFV24XmwtjzSWuL0kXxIzVT7o7V3FQevoF/jfMn4AYLhr3FGXAzUwyS82mXyVW6X9i9rb4SgB/jUPPYFA==}
 
   capital-case@1.0.4:
     resolution: {integrity: sha512-ds37W8CytHgwnhGGTi88pcPyR15qoNkOpYwmMMfnWqqWgESapLqvDx6huFjQ5vqWSn2Z06173XNA7LtMOeUh1A==}
@@ -10973,7 +10973,7 @@ snapshots:
   autoprefixer@10.7.1(postcss@8.5.34):
     dependencies:
       browserslist: 4.29.6
-      caniuse-lite: 1.0.30001832
+      caniuse-lite: 1.0.30001833
       fraction.js: 5.3.4
       picocolors: 1.1.1
       postcss: 8.5.34
@@ -11075,7 +11075,7 @@ snapshots:
   browserslist@4.29.6:
     dependencies:
       baseline-browser-mapping: 2.11.39
-      caniuse-lite: 1.0.30001832
+      caniuse-lite: 1.0.30001833
       electron-to-chromium: 1.5.492
       node-releases: 2.0.65
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
@@ -11126,7 +11126,7 @@ snapshots:
 
   camelcase@5.3.1: {}
 
-  caniuse-lite@1.0.30001832: {}
+  caniuse-lite@1.0.30001833: {}
 
   capital-case@1.0.4:
     dependencies:
@@ -11458,7 +11458,7 @@ snapshots:
       '@colordx/core': 7.5.0
       '@csstools/css-tokenizer': 4.0.3
       browserslist: 4.29.6
-      caniuse-lite: 1.0.30001832
+      caniuse-lite: 1.0.30001833
       postcss: 8.5.34
       postcss-calc: 11.3.0(postcss@8.5.34)
 
