@@ -37,6 +37,7 @@ export { useLoans } from "./hooks/useLoans"
 export { useFees } from "./hooks/useFees"
 export { useRenewLoans } from "./hooks/useRenewLoans"
 export { useFavorites } from "./hooks/useFavorites"
+export { useFavoriteIds } from "./hooks/useFavoriteIds"
 export { useAddFavorite } from "./hooks/useAddFavorite"
 export { useRemoveFavorite } from "./hooks/useRemoveFavorite"
 

@@ -3,6 +3,11 @@ import { resolveFavoritesClient } from "./internal/resolveFavoritesClient"
 import { resolveFbiConfig } from "./internal/resolveFbiConfig"
 import type { FavoritesList, ServiceLayerConfig } from "./types"
 
+/** The id of every work on the list, newest first. Not described by the catalogue. */
+export async function getFavoriteIds(config: ServiceLayerConfig): Promise<string[]> {
+  return resolveFavoritesClient(config).getIds()
+}
+
 /**
  * The most recently added favorites, at most `limit` of them, described by the
  * catalogue. A work FBI does not know is left out, but still counts in `total`.
@@ -13,7 +18,7 @@ export async function getFavorites(
   config: ServiceLayerConfig,
   { limit }: { limit: number }
 ): Promise<FavoritesList> {
-  const ids = await resolveFavoritesClient(config).getIds()
+  const ids = await getFavoriteIds(config)
   const page = ids.slice(0, Math.max(limit, 0))
   const works = await createFbiClient(resolveFbiConfig(config)).getWorksById(page)
 

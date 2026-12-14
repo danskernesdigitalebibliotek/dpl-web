@@ -25,6 +25,11 @@ export type DigitalQueryOptions<TData, TKey extends QueryKey> = Omit<
 export const canUseDigitalLoans = (config: ServiceLayerConfig): boolean =>
   config.canUseDigitalLoans ?? config.isPatronAuthenticated ?? true
 
+// Whether the session may read and change the favorites (see canUseFavorites
+// on ServiceLayerConfig).
+export const canUseFavorites = (config: ServiceLayerConfig): boolean =>
+  config.canUseFavorites ?? config.isPatronAuthenticated ?? true
+
 // Shared mechanics of every digital query hook. Patron-scoped queries never
 // fire without a borrowing session, whatever the consumer's `enabled` says,
 // and a query that `requires` an input it lacks stays off the wire.

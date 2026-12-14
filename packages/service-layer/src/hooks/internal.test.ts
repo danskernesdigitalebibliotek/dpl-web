@@ -2,7 +2,12 @@ import { MutationObserver, QueryClient } from "@tanstack/react-query"
 import { describe, expect, it, vi } from "vitest"
 
 import type { ServiceLayerConfig } from "../types"
-import { type IdMutationOptions, canUseDigitalLoans, idMutationOptions } from "./internal"
+import {
+  type IdMutationOptions,
+  canUseDigitalLoans,
+  canUseFavorites,
+  idMutationOptions,
+} from "./internal"
 
 const config: ServiceLayerConfig = {
   getBaseUrl: () => "https://example",
@@ -157,5 +162,21 @@ describe("idMutationOptions", () => {
     await expect(observer.mutate("id-1")).rejects.toThrow("failed")
 
     expect(onError).toHaveBeenCalled()
+  })
+})
+
+describe("canUseFavorites", () => {
+  it("is true when the config says nothing", () => {
+    expect(canUseFavorites(config)).toBe(true)
+  })
+
+  it("follows isPatronAuthenticated when canUseFavorites is omitted", () => {
+    expect(canUseFavorites({ ...config, isPatronAuthenticated: false })).toBe(false)
+  })
+
+  it("lets canUseFavorites override isPatronAuthenticated, as for a Unilogin user", () => {
+    expect(
+      canUseFavorites({ ...config, isPatronAuthenticated: false, canUseFavorites: true })
+    ).toBe(true)
   })
 })

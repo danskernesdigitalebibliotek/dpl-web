@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { addFavorite, getFavorites, removeFavorite } from "./favorites"
+import { addFavorite, getFavoriteIds, getFavorites, removeFavorite } from "./favorites"
 import { fbiWork, mockJsonResponse, worksByIdResponse } from "./test-utils"
 import type { ServiceLayerConfig } from "./types"
 
@@ -45,6 +45,21 @@ describe("favorites", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals()
+  })
+
+  describe("getFavoriteIds", () => {
+    it("gives every id on the list, newest first, without asking the catalogue", async () => {
+      givenServices(idsUpTo(150))
+
+      expect(await getFavoriteIds(config)).toEqual(idsUpTo(150))
+      expect(callTo(fbiUrl)).toBeUndefined()
+    })
+
+    it("fails when the list cannot be read", async () => {
+      vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 401))
+
+      await expect(getFavoriteIds(config)).rejects.toThrow(/401/)
+    })
   })
 
   describe("getFavorites", () => {

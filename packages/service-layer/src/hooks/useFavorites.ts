@@ -6,6 +6,7 @@ import { useServiceLayerConfig } from "../context/ServiceLayerContext"
 import { favoritesQuery } from "../queries/favorites"
 import type { favoritesQueryKey } from "../queries/favorites"
 import type { FavoritesList } from "../types"
+import { canUseFavorites } from "./internal"
 
 type FavoritesQueryKey = ReturnType<typeof favoritesQueryKey>
 
@@ -23,8 +24,8 @@ export const useFavorites = (
   return useQuery({
     ...favoritesQuery(config, limit),
     ...restOptions,
-    // Patron-scoped: never fires without a patron session, regardless of the
-    // consumer's own `enabled` condition.
-    enabled: (config.isPatronAuthenticated ?? true) && enabled,
+    // Never fires without a session that may use the favorites, regardless of
+    // the consumer's own `enabled` condition.
+    enabled: canUseFavorites(config) && enabled,
   })
 }

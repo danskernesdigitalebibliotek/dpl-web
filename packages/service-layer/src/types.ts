@@ -32,6 +32,10 @@ export type ServiceLayerConfig = {
   // falls back to isPatronAuthenticated when omitted (the React apps, where a
   // Unilogin user is anonymous). Defaults to true when both are omitted.
   canUseDigitalLoans?: boolean
+  // Whether the session may read and change the favorites. The favorites hooks
+  // gate on this; falls back to isPatronAuthenticated when omitted. Defaults to
+  // true when both are omitted.
+  canUseFavorites?: boolean
 }
 
 export type Patron = {

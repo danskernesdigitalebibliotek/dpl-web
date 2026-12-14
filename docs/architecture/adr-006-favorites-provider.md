@@ -55,8 +55,11 @@ upstream, and sets the flag. The hooks read the list only for a patron session.
 - Reading the favorites takes two requests in sequence, the list and then FBI.
   The list is read whole every time, and only the page is looked up.
 - `getFavorites` returns a page. A caller that needs to know whether a given
-  work is on the list needs the list's ids as such, which is a separate
-  operation.
+  work is on the list uses `useFavoriteIds`, which gives the list's ids without
+  the catalogue lookup.
+- `ServiceLayerConfig.canUseFavorites` says which sessions may use the
+  favorites. It falls back to `isPatronAuthenticated`, so an app where a
+  session type other than a patron holds a valid token can allow it.
 - A work page's own work id may differ from the id the list holds, so comparing
   the two needs care.
 - `FavoritesProvider` has one value until a second provider exists.
