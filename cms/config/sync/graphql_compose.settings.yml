@@ -506,6 +506,8 @@ field_config:
         enabled: true
       field_title:
         enabled: true
+      field_use_show_all_button:
+        enabled: true
     nav_spots_manual:
       field_nav_spots_content:
         enabled: true

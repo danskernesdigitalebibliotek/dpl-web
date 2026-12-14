@@ -37,6 +37,7 @@ class ParagraphNavGridManualMapperTest extends BnfMapperImportReferenceTestBase 
 
     $graphqlElement = ParagraphNavGridManual::make(
       id: 'nav-grid-id',
+      useShowAllButton: FALSE,
       titleOptional: 'Grid title',
       showSubtitles: TRUE,
       showImages: TRUE,
@@ -50,6 +51,7 @@ class ParagraphNavGridManualMapperTest extends BnfMapperImportReferenceTestBase 
       'field_title' => 'Grid title',
       'field_show_subtitles' => TRUE,
       'field_show_images' => TRUE,
+      'field_use_show_all_button' => FALSE,
       'field_content_references' => [
         [
           'target_id' => '1',
