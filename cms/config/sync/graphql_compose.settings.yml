@@ -500,6 +500,8 @@ field_config:
     nav_grid_manual:
       field_content_references:
         enabled: true
+      field_show_images:
+        enabled: true
       field_show_subtitles:
         enabled: true
       field_title:
