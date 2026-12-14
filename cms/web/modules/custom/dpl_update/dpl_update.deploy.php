@@ -16,6 +16,8 @@ use Drupal\file\FileInterface;
 use Drupal\node\NodeInterface;
 use Drupal\recurring_events\Entity\EventInstance;
 use Drupal\recurring_events\Entity\EventSeries;
+use Drupal\search_api\Entity\Index;
+use Drupal\search_api\IndexInterface;
 use Drupal\dpl_update\Services\MediaCleanup;
 use Drupal\media\Entity\Media;
 use Drupal\node\Entity\Node;
@@ -948,4 +950,23 @@ function dpl_update_deploy_delete_ereolen_subscription(): string {
   }
 
   return 'No SubscriptionHelper';
+}
+
+/**
+ * Mark everything in the content_events index for reindexing.
+ *
+ * The index now includes text from the paragraphs on nodes and event series,
+ * so existing items need indexing again. The items are queued and picked up
+ * by cron, rather than indexed during deployment.
+ */
+function dpl_update_deploy_reindex_content_events(): string {
+  $index = Index::load('content_events');
+
+  if (!$index instanceof IndexInterface) {
+    return 'No content_events index';
+  }
+
+  $index->reindex();
+
+  return 'Marked the content_events index for reindexing.';
 }
