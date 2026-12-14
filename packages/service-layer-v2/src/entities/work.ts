@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import type { WorkByIdQuery } from "../../fbi/src/generated/graphql"
+import type { FbiWorkFragment, WorkByIdQuery } from "../../fbi/src/generated/graphql"
 import type { SchemaAccepts } from "./contract"
 import { FbiRecordSchema, WorkRecord } from "./work-record"
 
@@ -8,23 +8,22 @@ import { FbiRecordSchema, WorkRecord } from "./work-record"
 export type WorkId = `work-of:${number}-${string}:${string}`
 
 // zod strips unknown keys, so added FBI fields do not break parsing.
-const WorkByIdResponseSchema = z.object({
-  work: z
-    .object({
-      workId: z
-        .string()
-        .regex(/^work-of:\d+-[^:]+:.+$/)
-        .transform(id => id as WorkId),
-      titles: z.object({ full: z.array(z.string()), original: z.array(z.string()).nullish() }),
-      abstract: z.array(z.string()).nullish(),
-      creators: z.array(z.object({ display: z.string() })),
-      genreAndForm: z.array(z.string()),
-      workYear: z.object({ year: z.number().nullish() }).nullish(),
-      manifestations: z.object({ all: z.array(FbiRecordSchema) }),
-    })
-    .nullable(),
+const FbiWorkSchema = z.object({
+  workId: z
+    .string()
+    .regex(/^work-of:\d+-[^:]+:.+$/)
+    .transform(id => id as WorkId),
+  titles: z.object({ full: z.array(z.string()), original: z.array(z.string()).nullish() }),
+  abstract: z.array(z.string()).nullish(),
+  creators: z.array(z.object({ display: z.string() })),
+  genreAndForm: z.array(z.string()),
+  workYear: z.object({ year: z.number().nullish() }).nullish(),
+  manifestations: z.object({ all: z.array(FbiRecordSchema) }),
 })
 
+const WorkByIdResponseSchema = z.object({ work: FbiWorkSchema.nullable() })
+
+type _FbiWorkContract = SchemaAccepts<typeof FbiWorkSchema, FbiWorkFragment>
 type _WorkByIdContract = SchemaAccepts<typeof WorkByIdResponseSchema, WorkByIdQuery>
 
 /** The creative work itself, across all its records (editions and formats). */
@@ -38,7 +37,7 @@ export class Work {
   readonly firstPublishedYear: number | null
   readonly records: readonly WorkRecord[]
 
-  private constructor(work: NonNullable<z.infer<typeof WorkByIdResponseSchema>["work"]>) {
+  private constructor(work: z.infer<typeof FbiWorkSchema>) {
     // Every work in the catalogue exists because some record does.
     if (work.manifestations.all.length === 0) {
       throw new Error(`Work ${work.workId} has no records`)

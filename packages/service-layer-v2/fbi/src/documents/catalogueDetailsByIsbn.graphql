@@ -7,19 +7,24 @@ query catalogueDetailsByIsbn($cql: String!, $limit: PaginationLimitScalar!) {
     # error, which would otherwise read as "the catalogue knows nothing".
     errorMessage
     works(offset: 0, limit: $limit) {
-      titles {
-        full
-      }
-      creators {
-        display
-      }
-      manifestations {
-        all {
-          identifiers {
-            type
-            value
-          }
-        }
+      ...FbiCatalogueWork
+    }
+  }
+}
+
+# CatalogueDetails is built from this.
+fragment FbiCatalogueWork on Work {
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+  manifestations {
+    all {
+      identifiers {
+        type
+        value
       }
     }
   }

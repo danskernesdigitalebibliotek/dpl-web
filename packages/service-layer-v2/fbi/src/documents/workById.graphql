@@ -1,43 +1,53 @@
 # What Work and WorkRecord are built from - only the fields they hold.
 query workById($wid: String!) {
   work(id: $wid) {
-    workId
-    titles {
-      full
-      original
+    ...FbiWork
+  }
+}
+
+# Work is built from this.
+fragment FbiWork on Work {
+  workId
+  titles {
+    full
+    original
+  }
+  abstract
+  creators {
+    display
+  }
+  genreAndForm
+  workYear {
+    year
+  }
+  manifestations {
+    all {
+      ...FbiRecord
     }
-    abstract
-    creators {
+  }
+}
+
+# WorkRecord is built from this.
+fragment FbiRecord on Manifestation {
+  pid
+  titles {
+    main
+  }
+  creators {
+    display
+  }
+  materialTypes {
+    materialTypeSpecific {
       display
     }
-    genreAndForm
-    workYear {
+  }
+  edition {
+    publicationYear {
       year
     }
-    manifestations {
-      all {
-        pid
-        titles {
-          main
-        }
-        creators {
-          display
-        }
-        materialTypes {
-          materialTypeSpecific {
-            display
-          }
-        }
-        edition {
-          publicationYear {
-            year
-          }
-        }
-        identifiers {
-          type
-          value
-        }
-      }
-    }
+  }
+  identifiers {
+    type
+    value
   }
 }

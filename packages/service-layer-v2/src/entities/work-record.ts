@@ -1,5 +1,8 @@
 import { z } from "zod"
 
+import type { FbiRecordFragment } from "../../fbi/src/generated/graphql"
+import type { SchemaAccepts } from "./contract"
+
 // Same shapes as react/src/core/utils/types/ids.ts, so ids pass between them.
 export type Pid = `${number}-${string}:${string}`
 
@@ -18,6 +21,8 @@ export const FbiRecordSchema = z.object({
     .nullish(),
   identifiers: z.array(z.object({ type: z.string(), value: z.string() })),
 })
+
+type _FbiRecordContract = SchemaAccepts<typeof FbiRecordSchema, FbiRecordFragment>
 
 /** One edition of a work, e.g. the 2019 paperback or the audiobook. */
 export class WorkRecord {
