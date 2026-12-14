@@ -20,7 +20,8 @@ const FbiCatalogueWorkSchema = z.object({
 const SearchResponseSchema = z.object({
   complexSearch: z.object({
     errorMessage: z.string().nullish(),
-    works: z.array(FbiCatalogueWorkSchema),
+    // CatalogueDetails parses each work itself.
+    works: z.array(z.custom<FbiCatalogueWorkFragment>()),
   }),
 })
 
@@ -40,8 +41,28 @@ type _CatalogueDetailsByIsbnContract = SchemaAccepts<
 export class CatalogueDetails {
   private constructor(
     readonly title: string,
-    readonly authors: readonly string[]
+    readonly authors: readonly string[],
+    private readonly isbns: readonly string[]
   ) {}
+
+  /**
+   * A work as FBI's FbiCatalogueWork fragment selects it. Null when it has no
+   * title - there is nothing to correct with.
+   */
+  static createFromFbi(work: FbiCatalogueWorkFragment): CatalogueDetails | null {
+    const { titles, creators, manifestations } = FbiCatalogueWorkSchema.parse(work)
+    const title = titles.full[0]
+    if (!title) return null
+
+    return new CatalogueDetails(
+      title,
+      creators.map(({ display }) => display),
+      manifestations.all
+        .flatMap(({ identifiers }) => identifiers)
+        .filter(({ type }) => type === "ISBN")
+        .map(({ value }) => value)
+    )
+  }
 
   /**
    * Catalogue details for each of `isbns` the search found a work for, so a
@@ -59,19 +80,10 @@ export class CatalogueDetails {
     const byIsbn = new Map<string, CatalogueDetails>()
 
     for (const work of complexSearch.works) {
-      const title = work.titles.full[0]
-      if (!title) continue
-
-      const details = new CatalogueDetails(
-        title,
-        work.creators.map(({ display }) => display)
-      )
+      const details = CatalogueDetails.createFromFbi(work)
       // A work is matched through any of its editions, so it answers for
       // whichever of the requested ISBNs it carries.
-      work.manifestations.all
-        .flatMap(({ identifiers }) => identifiers)
-        .filter(({ type, value }) => type === "ISBN" && requested.has(value))
-        .forEach(({ value }) => byIsbn.set(value, details))
+      details?.isbns.filter(isbn => requested.has(isbn)).forEach(isbn => byIsbn.set(isbn, details))
     }
 
     return byIsbn

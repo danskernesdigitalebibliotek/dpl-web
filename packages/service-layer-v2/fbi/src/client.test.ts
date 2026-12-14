@@ -45,7 +45,7 @@ describe("createFbiClient.getCatalogueDetails", () => {
       // work record, and a short page would drop a material that was asked for.
       limit: 100,
     })
-    expect(result.get("9788711234567")).toEqual({
+    expect(result.get("9788711234567")).toMatchObject({
       title: "Ilddåb",
       authors: ["Andrzej Sapkowski"],
     })

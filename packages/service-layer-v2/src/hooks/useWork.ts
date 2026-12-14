@@ -17,7 +17,7 @@ type UseWorkOptions = Omit<
 
 // Module-level so React Query sees the same function on every render and only
 // builds a new Work when the data changes.
-const toWork = (raw: unknown) => Work.createFromFbi(raw)
+const toWork = (raw: unknown) => Work.createFromFbiWorkById(raw)
 
 /** The work with this id, or null when FBI knows none. */
 export const useWork = (

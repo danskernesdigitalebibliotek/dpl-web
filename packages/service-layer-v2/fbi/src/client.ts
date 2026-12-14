@@ -89,7 +89,7 @@ export function createFbiClient(config: FbiConfig) {
       return CatalogueDetails.createFromFbiSearch(response, searchable)
     },
 
-    /** FBI's raw workById answer, for Work.createFromFbi to parse. */
+    /** FBI's raw workById answer, for Work.createFromFbiWorkById to parse. */
     getWork: async (workId: string): Promise<unknown> => {
       const variables: WorkByIdQueryVariables = { wid: workId }
       return request(WorkByIdDocument.toString(), variables)

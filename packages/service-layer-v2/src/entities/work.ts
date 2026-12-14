@@ -26,7 +26,10 @@ const FbiWorkSchema = z.object({
   manifestations: z.object({ all: z.array(z.custom<FbiRecordFragment>()) }),
 })
 
-const WorkByIdResponseSchema = z.object({ work: FbiWorkSchema.nullable() })
+// Work parses the work itself; a missing one is not an answer at all.
+const WorkByIdResponseSchema = z.object({
+  work: z.custom<FbiWorkFragment>(work => work !== undefined).nullable(),
+})
 
 type _FbiWorkContract = SchemaAccepts<typeof FbiWorkSchema, FbiWorkFragment>
 type _WorkByIdContract = SchemaAccepts<typeof WorkByIdResponseSchema, WorkByIdQuery>
@@ -57,10 +60,15 @@ export class Work {
     this.records = work.manifestations.all.map(WorkRecord.createFromFbi)
   }
 
+  /** A work as FBI's FbiWork fragment selects it. */
+  static createFromFbi(work: FbiWorkFragment): Work {
+    return new Work(FbiWorkSchema.parse(work))
+  }
+
   /** FBI's workById answer. Null when FBI knows no work by that id. */
-  static createFromFbi(fbiResponse: unknown): Work | null {
+  static createFromFbiWorkById(fbiResponse: unknown): Work | null {
     const { work } = WorkByIdResponseSchema.parse(fbiResponse)
-    return work ? new Work(work) : null
+    return work ? Work.createFromFbi(work) : null
   }
 
   get primaryCreator(): string | null {
