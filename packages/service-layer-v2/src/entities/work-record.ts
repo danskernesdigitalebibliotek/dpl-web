@@ -6,9 +6,8 @@ import type { SchemaAccepts } from "./contract"
 // Same shapes as react/src/core/utils/types/ids.ts, so ids pass between them.
 export type Pid = `${number}-${string}:${string}`
 
-// A record as FBI's workById answer carries it. Parsed as part of the work,
-// so it is exported for Work's schema rather than parsed on its own.
-export const FbiRecordSchema = z.object({
+// zod strips unknown keys, so added FBI fields do not break parsing.
+const FbiRecordSchema = z.object({
   pid: z
     .string()
     .regex(/^\d+-[^:]+:.+$/)
@@ -42,7 +41,8 @@ export class WorkRecord {
     this.isbns = record.identifiers.filter(({ type }) => type === "ISBN").map(({ value }) => value)
   }
 
-  static createFromFbi(record: z.infer<typeof FbiRecordSchema>): WorkRecord {
-    return new WorkRecord(record)
+  /** A record as FBI's FbiRecord fragment selects it. */
+  static createFromFbi(record: FbiRecordFragment): WorkRecord {
+    return new WorkRecord(FbiRecordSchema.parse(record))
   }
 }

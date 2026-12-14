@@ -1,8 +1,12 @@
 import { z } from "zod"
 
-import type { FbiWorkFragment, WorkByIdQuery } from "../../fbi/src/generated/graphql"
+import type {
+  FbiRecordFragment,
+  FbiWorkFragment,
+  WorkByIdQuery,
+} from "../../fbi/src/generated/graphql"
 import type { SchemaAccepts } from "./contract"
-import { FbiRecordSchema, WorkRecord } from "./work-record"
+import { WorkRecord } from "./work-record"
 
 // Same shape as react/src/core/utils/types/ids.ts, so ids pass between them.
 export type WorkId = `work-of:${number}-${string}:${string}`
@@ -18,7 +22,8 @@ const FbiWorkSchema = z.object({
   creators: z.array(z.object({ display: z.string() })),
   genreAndForm: z.array(z.string()),
   workYear: z.object({ year: z.number().nullish() }).nullish(),
-  manifestations: z.object({ all: z.array(FbiRecordSchema) }),
+  // WorkRecord parses each record itself.
+  manifestations: z.object({ all: z.array(z.custom<FbiRecordFragment>()) }),
 })
 
 const WorkByIdResponseSchema = z.object({ work: FbiWorkSchema.nullable() })
