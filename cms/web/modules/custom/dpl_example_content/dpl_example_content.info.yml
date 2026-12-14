@@ -39,6 +39,8 @@ default_content:
     - 84e61001-8530-492a-b1da-9f6505d38a61
     - b973dbc3-4b2e-4909-b824-1bac6c13a05a
     - 13fd0397-1c78-40c8-9e86-9481b31b44a5
+    # Navigation grids that start folded and unfolded.
+    - be52bc8c-c11e-4ba5-9159-f7a2506b26bb
     # GO Pages
     - 5395582b-a4a4-4f57-952e-38caae27d9aa
     - 5b67227c-adfb-46bd-8808-afc5494b24f9
