@@ -57,7 +57,14 @@ export class Work {
     this.creators = work.creators.map(({ display }) => display)
     this.genreAndForm = work.genreAndForm
     this.firstPublishedYear = work.workYear?.year ?? null
-    this.records = work.manifestations.all.map(WorkRecord.createFromFbi)
+    this.records = work.manifestations.all.map((record, index) => {
+      try {
+        return WorkRecord.createFromFbi(record)
+      } catch (cause) {
+        // The record's own error only names the field, not which work it is in.
+        throw new Error(`Work ${work.workId}: record ${index} does not parse`, { cause })
+      }
+    })
   }
 
   /** A work as FBI's FbiWork fragment selects it. */

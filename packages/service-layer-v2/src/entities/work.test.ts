@@ -82,6 +82,13 @@ describe("Work.createFromFbiWorkById", () => {
     expect(() => Work.createFromFbiWorkById({ work: { ...fbiWork, workId: "12345678" } })).toThrow()
   })
 
+  it("names the work and record when a record does not parse", () => {
+    const badRecord = { ...fbiRecord, pid: "12345678" }
+    expect(() =>
+      Work.createFromFbiWorkById({ work: { ...fbiWork, manifestations: { all: [badRecord] } } })
+    ).toThrow("Work work-of:870970-basis:12345678: record 0 does not parse")
+  })
+
   it("throws when the response is not a work answer at all", () => {
     expect(() => Work.createFromFbiWorkById({ data: null })).toThrow()
   })
