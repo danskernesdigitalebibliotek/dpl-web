@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { Work } from "./work"
+import { Work, WorkSummary } from "./work"
 
 const fbiRecord = {
   pid: "870970-basis:12345678",
@@ -91,5 +91,30 @@ describe("Work.createFromFbiWorkById", () => {
 
   it("throws when the response is not a work answer at all", () => {
     expect(() => Work.createFromFbiWorkById({ data: null })).toThrow()
+  })
+})
+
+describe("WorkSummary.createFromFbi", () => {
+  const fbiSummary = {
+    workId: "work-of:870970-basis:12345678",
+    titles: { full: ["Harry Potter og De Vises Sten"] },
+    creators: [{ display: "J. K. Rowling" }],
+  }
+
+  it("maps the fields a list of works shows", () => {
+    expect(WorkSummary.createFromFbi(fbiSummary)).toMatchObject({
+      id: "work-of:870970-basis:12345678",
+      title: "Harry Potter og De Vises Sten",
+      creators: ["J. K. Rowling"],
+      primaryCreator: "J. K. Rowling",
+    })
+  })
+
+  it("throws when the id is not a work id", () => {
+    expect(() => WorkSummary.createFromFbi({ ...fbiSummary, workId: "12345678" })).toThrow()
+  })
+
+  it("is what every Work is too", () => {
+    expect(Work.createFromFbiWorkById({ work: fbiWork })).toBeInstanceOf(WorkSummary)
   })
 })

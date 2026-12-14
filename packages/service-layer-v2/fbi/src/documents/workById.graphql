@@ -7,15 +7,11 @@ query workById($wid: String!) {
 
 # Work is built from this.
 fragment FbiWork on Work {
-  workId
+  ...FbiWorkSummary
   titles {
-    full
     original
   }
   abstract
-  creators {
-    display
-  }
   genreAndForm
   workYear {
     year

@@ -52,11 +52,10 @@ export type WorkByIdQueryVariables = Exact<{
 
 export type WorkByIdQuery = {
   work: {
-    workId: string
     abstract: Array<string> | null
     genreAndForm: Array<string>
-    titles: { full: Array<string>; original: Array<string> | null }
-    creators: Array<{ display: string } | { display: string }>
+    workId: string
+    titles: { original: Array<string> | null; full: Array<string> }
     workYear: { year: number | null } | null
     manifestations: {
       all: Array<{
@@ -68,15 +67,15 @@ export type WorkByIdQuery = {
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>
       }>
     }
+    creators: Array<{ display: string } | { display: string }>
   } | null
 }
 
 export type FbiWorkFragment = {
-  workId: string
   abstract: Array<string> | null
   genreAndForm: Array<string>
-  titles: { full: Array<string>; original: Array<string> | null }
-  creators: Array<{ display: string } | { display: string }>
+  workId: string
+  titles: { original: Array<string> | null; full: Array<string> }
   workYear: { year: number | null } | null
   manifestations: {
     all: Array<{
@@ -88,6 +87,7 @@ export type FbiWorkFragment = {
       identifiers: Array<{ type: IdentifierTypeEnum; value: string }>
     }>
   }
+  creators: Array<{ display: string } | { display: string }>
 }
 
 export type FbiRecordFragment = {
@@ -97,6 +97,12 @@ export type FbiRecordFragment = {
   materialTypes: Array<{ materialTypeSpecific: { display: string } }>
   edition: { publicationYear: { year: number | null } | null } | null
   identifiers: Array<{ type: IdentifierTypeEnum; value: string }>
+}
+
+export type FbiWorkSummaryFragment = {
+  workId: string
+  titles: { full: Array<string> }
+  creators: Array<{ display: string } | { display: string }>
 }
 
 export class TypedDocumentString<TResult, TVariables>
@@ -138,6 +144,20 @@ export const FbiCatalogueWorkFragmentDoc = new TypedDocumentString(
     `,
   { fragmentName: "FbiCatalogueWork" }
 ) as unknown as TypedDocumentString<FbiCatalogueWorkFragment, unknown>
+export const FbiWorkSummaryFragmentDoc = new TypedDocumentString(
+  `
+    fragment FbiWorkSummary on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+}
+    `,
+  { fragmentName: "FbiWorkSummary" }
+) as unknown as TypedDocumentString<FbiWorkSummaryFragment, unknown>
 export const FbiRecordFragmentDoc = new TypedDocumentString(
   `
     fragment FbiRecord on Manifestation {
@@ -169,15 +189,11 @@ export const FbiRecordFragmentDoc = new TypedDocumentString(
 export const FbiWorkFragmentDoc = new TypedDocumentString(
   `
     fragment FbiWork on Work {
-  workId
+  ...FbiWorkSummary
   titles {
-    full
     original
   }
   abstract
-  creators {
-    display
-  }
   genreAndForm
   workYear {
     year
@@ -209,6 +225,15 @@ export const FbiWorkFragmentDoc = new TypedDocumentString(
   identifiers {
     type
     value
+  }
+}
+fragment FbiWorkSummary on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
   }
 }`,
   { fragmentName: "FbiWork" }
@@ -248,15 +273,11 @@ export const WorkByIdDocument = new TypedDocumentString(`
   }
 }
     fragment FbiWork on Work {
-  workId
+  ...FbiWorkSummary
   titles {
-    full
     original
   }
   abstract
-  creators {
-    display
-  }
   genreAndForm
   workYear {
     year
@@ -288,5 +309,14 @@ fragment FbiRecord on Manifestation {
   identifiers {
     type
     value
+  }
+}
+fragment FbiWorkSummary on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
   }
 }`) as unknown as TypedDocumentString<WorkByIdQuery, WorkByIdQueryVariables>

@@ -22,7 +22,7 @@ export type {
 export { RESERVATION_FAILURE_REASONS, RENEWAL_FAILURE_REASONS } from "./types"
 
 // Entities — domain classes.
-export { Work } from "./entities/work"
+export { Work, WorkSummary } from "./entities/work"
 export type { WorkId } from "./entities/work"
 export { WorkRecord } from "./entities/work-record"
 export type { Pid } from "./entities/work-record"
