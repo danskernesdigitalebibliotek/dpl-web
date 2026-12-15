@@ -293,6 +293,74 @@ const meta: Meta<typeof MaterialEntry> = {
       description: "Read it here with the library's access.",
       control: { type: "text" }
     },
+    manifestationPickerAccessHeadingText: {
+      description: "Ordering options",
+      control: { type: "text" }
+    },
+    manifestationPickerCancelText: {
+      description: "Cancel",
+      control: { type: "text" }
+    },
+    manifestationPickerCloseText: {
+      description: "Close the edition picker",
+      control: { type: "text" }
+    },
+    manifestationPickerConfirmText: {
+      description: "Choose",
+      control: { type: "text" }
+    },
+    manifestationPickerDescriptionText: {
+      description: "Choose an edition and how to access it",
+      control: { type: "text" }
+    },
+    manifestationPickerNewestFirstText: {
+      description: "Newest edition first.",
+      control: { type: "text" }
+    },
+    manifestationPickerNoAccessText: {
+      description: "Cannot be accessed online",
+      control: { type: "text" }
+    },
+    manifestationPickerSeeDetailsText: {
+      description: "See details",
+      control: { type: "text" }
+    },
+    manifestationPickerSeeOnlineAtText: {
+      description: "See online at @host",
+      control: { type: "text" }
+    },
+    manifestationPickerSubtitleText: {
+      description: "@title \u00b7 @count editions",
+      control: { type: "text" }
+    },
+    manifestationPickerSwitchAccessText: {
+      description: "Change ordering option",
+      control: { type: "text" }
+    },
+    manifestationPickerSwitchBothText: {
+      description: "Change edition or ordering option",
+      control: { type: "text" }
+    },
+    manifestationPickerSwitchLabelText: {
+      description: "Edition",
+      control: { type: "text" }
+    },
+    manifestationPickerSwitchManifestationText: {
+      description: "Change edition",
+      control: { type: "text" }
+    },
+    manifestationPickerTitleAccessText: {
+      description: "Ordering options",
+      control: { type: "text" }
+    },
+    manifestationPickerTitleBothText: {
+      description: "Editions and ordering options",
+      control: { type: "text" }
+    },
+    manifestationPickerTitleManifestationText: {
+      description: "Choose edition",
+      control: { type: "text" }
+    },
     detailsListPublisherText: {
       description: "Publisher",
       control: { type: "text" }
@@ -909,6 +977,25 @@ const meta: Meta<typeof MaterialEntry> = {
     articleAccessDigitalCopyHelpText: "Receive it as a PDF by email.",
     articleAccessExternalLinkHelpText: "You will be sent to @host",
     articleAccessRetrieverHelpText: "Read it here with the library's access.",
+    manifestationPickerAccessHeadingText: "Ordering options",
+    manifestationPickerCancelText: "Cancel",
+    manifestationPickerCloseText: "Close the edition picker",
+    manifestationPickerConfirmText: "Choose",
+    manifestationPickerDescriptionText:
+      "Choose an edition and how to access it",
+    manifestationPickerNewestFirstText: "Newest edition first.",
+    manifestationPickerNoAccessText: "Cannot be accessed online",
+    manifestationPickerSeeDetailsText: "See details",
+    manifestationPickerSeeOnlineAtText: "See online at @host",
+    manifestationPickerSubtitleText:
+      '{"type":"plural","text":["@title · 1 edition","@title · @count editions"]}',
+    manifestationPickerSwitchAccessText: "Change ordering option",
+    manifestationPickerSwitchBothText: "Change edition or ordering option",
+    manifestationPickerSwitchLabelText: "Edition",
+    manifestationPickerSwitchManifestationText: "Change edition",
+    manifestationPickerTitleAccessText: "Ordering options",
+    manifestationPickerTitleBothText: "Editions and ordering options",
+    manifestationPickerTitleManifestationText: "Choose edition",
     detailsListPublisherText: "Publisher",
     detailsListAudienceText: "Audience",
     detailsListAgeRangeText: "for @ageRange year olds",

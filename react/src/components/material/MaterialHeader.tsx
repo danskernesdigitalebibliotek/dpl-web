@@ -1,4 +1,5 @@
 import React, { useId } from "react";
+import clsx from "clsx";
 import {
   convertPostIdToFaustId,
   getManifestationsPids,
@@ -39,6 +40,7 @@ interface MaterialHeaderProps {
   children: React.ReactNode;
   isGlobalMaterial: boolean;
   isAvailable: boolean | null;
+  manifestationPickerSwitch?: React.ReactNode;
 }
 
 const MaterialHeader: React.FC<MaterialHeaderProps> = ({
@@ -54,7 +56,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   selectPeriodicalHandler,
   children,
   isGlobalMaterial = false,
-  isAvailable
+  isAvailable,
+  manifestationPickerSwitch
 }) => {
   const {
     materialType: selectedMaterialType,
@@ -120,7 +123,14 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
             languageCode={languageCode}
             materialTitleId={materialTitleId}
           />
-          <div className="material-header__availability-label">
+          <div
+            className={clsx("material-header__availability-label", {
+              // The picker switch sits between the labels and buttons.
+              "material-header__availability-label--compact": Boolean(
+                manifestationPickerSwitch
+              )
+            })}
+          >
             {!isGlobalMaterial && (
               <AvailabilityLabels
                 cursorPointer
@@ -136,6 +146,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
           {isGlobalMaterial && materialUnavailableNotice}
           {!isGlobalMaterial && (
             <>
+              {manifestationPickerSwitch}
               {isPeriodical(selectedManifestations) && (
                 <MaterialPeriodical
                   faustId={convertPostIdToFaustId(pid)}

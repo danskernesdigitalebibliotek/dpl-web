@@ -1,7 +1,12 @@
 import { useEffect } from "react";
 import { parseAsString, useQueryStates } from "nuqs";
+import { ManifestationChoice } from "../../components/material/manifestation-picker/manifestation-picker-helpers";
 import { Work } from "../../core/utils/types/entities";
-import { getSelectionRequest, resolveMaterialTypeSelection } from "./helper";
+import {
+  getArticleRequest,
+  getSelectionRequest,
+  resolveMaterialTypeSelection
+} from "./helper";
 
 const requestParsers = {
   materialType: parseAsString,
@@ -65,5 +70,11 @@ export const useMaterialTypeSelectionFromUrl = (work: Work | null) => {
   const selectMaterialType = (materialType: string) =>
     setRequested({ materialType, manifestationId: null, access: null });
 
-  return { materialTypeSelection, selectMaterialType };
+  const selectManifestation = ({
+    manifestation,
+    access
+  }: ManifestationChoice) =>
+    setRequested(getArticleRequest(manifestation, access));
+
+  return { materialTypeSelection, selectMaterialType, selectManifestation };
 };

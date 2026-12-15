@@ -43,6 +43,9 @@ import useAvailabilityData from "../../components/availability-label/useAvailabi
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { useScrollToLocation } from "../../core/utils/UseScrollToLocation";
 import EditionSwitchModal from "../../components/reservation/EditionSwitchModal";
+import { ManifestationPickerModal } from "../../components/material/manifestation-picker/ManifestationPickerModal";
+import { resolveManifestationPicker } from "../../components/material/manifestation-picker/manifestation-picker-helpers";
+import { ManifestationPickerSwitch } from "../../components/material/manifestation-picker/ManifestationPickerSwitch";
 
 export interface MaterialProps {
   wid: WorkId;
@@ -56,7 +59,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
 
   const { data, isLoading, workType } = useGetWork(wid);
 
-  const { materialTypeSelection, selectMaterialType } =
+  const { materialTypeSelection, selectMaterialType, selectManifestation } =
     useMaterialTypeSelectionFromUrl(data?.work ? (data.work as Work) : null);
 
   const { data: userData } = usePatronData();
@@ -97,6 +100,8 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
   const hasReview = work.relations.hasReview;
   const manifestations = work.manifestations.all;
 
+  const manifestationPicker = resolveManifestationPicker(materialTypeSelection);
+
   const detailsListData = getDetailsListData({
     manifestation: getActionManifestations(materialTypeSelection)[0],
     work,
@@ -115,6 +120,16 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
           selectPeriodicalHandler={setSelectedPeriodical}
           isGlobalMaterial={workType === "global"}
           isAvailable={isAvailable}
+          manifestationPickerSwitch={
+            materialTypeSelection.kind === "by-manifestation-id" && (
+              <ManifestationPickerSwitch
+                selectedManifestation={
+                  materialTypeSelection.selectedManifestation
+                }
+                picker={manifestationPicker}
+              />
+            )
+          }
         >
           {manifestations.map((manifestation) => (
             <React.Fragment key={manifestation.pid}>
@@ -157,6 +172,16 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
             workId={wid}
             handleReserveFirstAvailable={handleReserveFirstAvailable}
           />
+          {/* Beside the other modals, so selectManifestation reaches it
+              without passing through MaterialHeader. */}
+          {manifestationPicker && (
+            <ManifestationPickerModal
+              picker={manifestationPicker}
+              work={work}
+              selection={materialTypeSelection}
+              onConfirm={selectManifestation}
+            />
+          )}
         </MaterialHeader>
         <MaterialDescription work={work} />
         <div className="disclosure-section">
