@@ -1,7 +1,7 @@
 import React from "react";
 import DigitalModal from "../../components/material/digital-modal/DigitalModal";
 import RetrieverModal from "../../components/material/retriever/RetrieverModal";
-import { hasCorrectAccess } from "../../components/material/material-buttons/helper";
+import { hasCorrectAccess } from "../../components/material/manifestation-access-helpers";
 import { PatronV5 } from "../../core/fbs/model";
 import { isAnonymous, isBlocked } from "../../core/utils/helpers/user";
 import { Manifestation } from "../../core/utils/types/entities";

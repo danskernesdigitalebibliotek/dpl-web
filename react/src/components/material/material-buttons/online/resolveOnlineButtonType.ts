@@ -8,7 +8,7 @@ import {
   hasCorrectAccessType,
   isActiveAccessUrl,
   ManifestationAccessUrl
-} from "../helper";
+} from "../../manifestation-access-helpers";
 import {
   DigitalLoanableManifestation,
   getDigitalLoanableManifestation

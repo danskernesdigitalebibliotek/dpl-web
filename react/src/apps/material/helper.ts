@@ -7,7 +7,7 @@ import {
   isArticle,
   isArticleMaterialType
 } from "../../components/material/article-helpers";
-import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
+import { hasCorrectAccessType } from "../../components/material/manifestation-access-helpers";
 import {
   AccessTypeCodeEnum,
   GeneralMaterialTypeCodeEnum,

@@ -3,7 +3,7 @@ import Receipt from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/
 import VariousIcon from "@danskernesdigitalebibliotek/dpl-design-system/build/icons/collection/Various.svg";
 import React, { useState } from "react";
 import { useDeepCompareEffect, useUpdateEffect } from "react-use";
-import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
+import { hasCorrectAccessType } from "../../components/material/manifestation-access-helpers";
 import MaterialDescription from "../../components/material/MaterialDescription";
 import MaterialDetailsList from "../../components/material/MaterialDetailsList";
 import MaterialHeader from "../../components/material/MaterialHeader";

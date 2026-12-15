@@ -6,12 +6,12 @@ import {
 import { orderManifestationsByYear } from "../../core/utils/helpers/general";
 import { Manifestation } from "../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
+import { hasCorrectMaterialType } from "./material-buttons/helper";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
-  hasCorrectMaterialType,
   isWorkingAccessUrl
-} from "./material-buttons/helper";
+} from "./manifestation-access-helpers";
 
 export const articleTypes = [
   ManifestationMaterialType.article,

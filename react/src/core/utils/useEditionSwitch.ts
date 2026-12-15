@@ -1,7 +1,7 @@
 import { useModalButtonHandler } from "./modal";
 import { useModalIdsToCloseForReservation } from "./useModalIdsToCloseForReservation";
 import { useUrls } from "./url";
-import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
+import { hasCorrectAccessType } from "../../components/material/manifestation-access-helpers";
 import { AccessTypeCodeEnum } from "../dbc-gateway/generated/graphql";
 import {
   reservationModalId,
