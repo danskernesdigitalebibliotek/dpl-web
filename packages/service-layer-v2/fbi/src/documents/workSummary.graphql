@@ -1,0 +1,11 @@
+# WorkSummary is built from this: what a list of works shows, e.g. search
+# results. FbiWork spreads it, so every Work is a WorkSummary too.
+fragment FbiWorkSummary on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { OpeningHoursCategoriesType } from "./types";
 import { useText } from "../../core/utils/text";
 import {
@@ -55,20 +55,23 @@ const EventForm: React.FC<EventFormProps> = ({
 
   // Reset the form when the initial values change
   // This is necessary because EventForm are reused
-  useEffect(() => {
+  const [initialValues, setInitialValues] = useState({
+    initialCategory,
+    initialStartTime,
+    initialEndTime
+  });
+  if (
+    initialCategory !== initialValues.initialCategory ||
+    initialStartTime !== initialValues.initialStartTime ||
+    initialEndTime !== initialValues.initialEndTime
+  ) {
+    setInitialValues({ initialCategory, initialStartTime, initialEndTime });
     setCategory(initialCategory);
     setStartTime(initialStartTime);
     setEndTime(initialEndTime);
     setIsRepeated(false);
     setRepeatedEndDate(null);
-  }, [initialCategory, initialEndTime, initialStartTime]);
-
-  // if isRepeated are set back to false, reset repeatedEndDate
-  useEffect(() => {
-    if (!isRepeated) {
-      setRepeatedEndDate(null);
-    }
-  }, [isRepeated]);
+  }
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -145,7 +148,12 @@ const EventForm: React.FC<EventFormProps> = ({
               data-cy="opening-hours-editor-form-repeated"
               type="checkbox"
               checked={isRepeated}
-              onChange={(e) => setIsRepeated(e.target.checked)}
+              onChange={(e) => {
+                setIsRepeated(e.target.checked);
+                if (!e.target.checked) {
+                  setRepeatedEndDate(null);
+                }
+              }}
             />
             <label
               className="opening-hours-editor-form__label"
