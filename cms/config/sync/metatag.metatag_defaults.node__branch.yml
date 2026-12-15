@@ -8,4 +8,4 @@ tags:
   og_image: '[node:field_main_media:entity:field_media_image:open_graph]'
   og_image_height: '[node:field_main_media:entity:field_media_image:open_graph:height]'
   og_image_url: '[node:field_main_media:entity:field_media_image:open_graph:url]'
-  og_video_width: '[node:field_main_media:entity:field_media_image:open_graph:width]'
+  og_image_width: '[node:field_main_media:entity:field_media_image:open_graph:width]'
