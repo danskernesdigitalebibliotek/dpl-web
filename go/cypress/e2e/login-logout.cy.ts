@@ -125,7 +125,9 @@ describe("Unilogin: Login / Logout API Tests", () => {
     cy.location("pathname").should("eq", "/user/profile")
   })
 
-  it("Should show loans on unilogin user profile page", () => {
+  // TODO(publizon-sunset): relies on Publizon data, which is no longer
+  // fetched. Rewrite with Biblio data.
+  it.skip("Should show loans on unilogin user profile page", () => {
     performLoginCallback()
     mockUniloginProfilePage()
 
@@ -182,7 +184,9 @@ describe("Adgangsplatformen: Login / Logout API Tests", () => {
     cy.location("pathname").should("eq", "/user/profile")
   })
 
-  it("Should show loans on adgangsplatformen user profile page", () => {
+  // TODO(publizon-sunset): relies on Publizon data, which is no longer
+  // fetched. Rewrite with Biblio data.
+  it.skip("Should show loans on adgangsplatformen user profile page", () => {
     performLoginCallback()
     mockAPProfilePage()
 
