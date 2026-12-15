@@ -25,6 +25,9 @@ interface MaterialEntryTextProps {
   alreadyReservedText: string;
   approveLoanText: string;
   approveReservationText: string;
+  articleAccessDigitalCopyHelpText: string;
+  articleAccessExternalLinkHelpText: string;
+  articleAccessRetrieverHelpText: string;
   blockedButtonText: string;
   cantReserveText: string;
   cantViewReviewText: string;

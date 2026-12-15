@@ -44,6 +44,9 @@ interface MaterialHeaderProps {
   author: string;
   periodical?: boolean;
   ctaText?: string;
+  // Shown instead of the reserve and find-on-shelf buttons, e.g. for an article.
+  onlineButtonLabel?: string;
+  helpText?: string;
 }
 
 const MaterialHeader: React.FC<MaterialHeaderProps> = ({
@@ -51,6 +54,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   author,
   periodical,
   ctaText,
+  onlineButtonLabel,
+  helpText,
 }) => {
   return (
     <header className="border-bottom">
@@ -72,25 +77,40 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
           </div>
           {periodical && <MaterialPeriodicalSelect />}
           <div className="material-header__button">
-            <Button
-              label={periodical ? "RESERVER MAGASIN" : "RESERVER BOG"}
-              buttonType="none"
-              variant="filled"
-              disabled={false}
-              collapsible={false}
-              size="large"
-              classNames="capitalize-all"
-            />
-            <Button
-              label="FIND PÅ HYLDEN"
-              buttonType="none"
-              variant="outline"
-              disabled={false}
-              collapsible={false}
-              size="large"
-              classNames="capitalize-all"
-            />
+            {onlineButtonLabel ? (
+              <Button
+                label={onlineButtonLabel}
+                buttonType="none"
+                variant="filled"
+                disabled={false}
+                collapsible={false}
+                size="large"
+                classNames="capitalize-all"
+              />
+            ) : (
+              <>
+                <Button
+                  label={periodical ? "RESERVER MAGASIN" : "RESERVER BOG"}
+                  buttonType="none"
+                  variant="filled"
+                  disabled={false}
+                  collapsible={false}
+                  size="large"
+                  classNames="capitalize-all"
+                />
+                <Button
+                  label="FIND PÅ HYLDEN"
+                  buttonType="none"
+                  variant="outline"
+                  disabled={false}
+                  collapsible={false}
+                  size="large"
+                  classNames="capitalize-all"
+                />
+              </>
+            )}
           </div>
+          {helpText && <p className="material-header__help-text">{helpText}</p>}
           {ctaText && <p className="mt-16 text-small-caption">{ctaText}</p>}
         </div>
       </div>

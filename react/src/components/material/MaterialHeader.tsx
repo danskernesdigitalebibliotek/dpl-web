@@ -26,6 +26,8 @@ import { isPeriodical, shouldShowMaterialAvailabilityText } from "./helper";
 import { hasCorrectMaterialType } from "./material-buttons/helper";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useAddFavorite } from "../button-favourite/useAddFavorite";
+import { getAccessHelpText } from "./article-helpers";
+import { useText } from "../../core/utils/text";
 
 interface MaterialHeaderProps {
   wid: WorkId;
@@ -155,6 +157,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
               ) : (
                 materialUnavailableNotice
               )}
+              <SelectedAccessHelpText selection={selection} />
               {/* MaterialAvailabilityText is only shown for:
                 - online manifestations the buttons lend
                 - physical manifestations
@@ -177,6 +180,30 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
         </div>
       </div>
     </header>
+  );
+};
+
+type SelectedAccessHelpTextProps = {
+  selection: MaterialTypeSelection;
+};
+
+/**
+ * Explains the access the selected article's button takes.
+ */
+const SelectedAccessHelpText = ({ selection }: SelectedAccessHelpTextProps) => {
+  const t = useText();
+
+  if (selection.kind !== "by-manifestation-id" || !selection.selectedAccess) {
+    return null;
+  }
+
+  return (
+    <p
+      className="material-header__help-text"
+      data-cy="material-header-help-text"
+    >
+      {getAccessHelpText(selection.selectedAccess, t)}
+    </p>
   );
 };
 

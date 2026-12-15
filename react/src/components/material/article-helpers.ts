@@ -4,6 +4,7 @@ import {
   LinkStatusEnum
 } from "../../core/dbc-gateway/generated/graphql";
 import { orderManifestationsByYear } from "../../core/utils/helpers/general";
+import { UseTextFunction } from "../../core/utils/text";
 import { Manifestation } from "../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { hasCorrectMaterialType } from "./material-buttons/helper";
@@ -139,6 +140,25 @@ export const getArticleAccessKey = (access: ArticleAccess) => {
       return access.kind;
     case "external-link":
       return `external-link:${getAccessUrlHost(access.accessUrl)}`;
+  }
+};
+
+/**
+ * What the access does for the patron, e.g. where a link leads.
+ */
+export const getAccessHelpText = (
+  access: ArticleAccess,
+  t: UseTextFunction
+) => {
+  switch (access.kind) {
+    case "retriever":
+      return t("articleAccessRetrieverHelpText");
+    case "external-link":
+      return t("articleAccessExternalLinkHelpText", {
+        placeholders: { "@host": getAccessUrlHost(access.accessUrl) }
+      });
+    case "digital-copy":
+      return t("articleAccessDigitalCopyHelpText");
   }
 };
 
@@ -325,5 +345,28 @@ if (import.meta.vitest) {
         expect(getArticleAccesses(review)).toEqual([{ kind: "digital-copy" }]);
       }
     );
+  });
+
+  describe("getAccessHelpText", () => {
+    // Echoes the key and its placeholders, so the test can tell texts apart.
+    const t: UseTextFunction = (key, options) =>
+      [key, ...Object.values(options?.placeholders ?? {})].join(" ");
+
+    it("names the site a link leads to", () => {
+      const access: ArticleAccess = {
+        kind: "external-link",
+        accessUrl: {
+          __typename: "AccessUrl",
+          url: "https://www.tidsskrift.dk/1",
+          origin: "Tidsskrift",
+          loginRequired: false,
+          status: LinkStatusEnum.Ok
+        }
+      };
+
+      expect(getAccessHelpText(access, t)).toBe(
+        "articleAccessExternalLinkHelpText tidsskrift.dk"
+      );
+    });
   });
 }

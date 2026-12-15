@@ -62,6 +62,15 @@ WithContentComplex.args = {
   contents: complexData,
 };
 
+export const Article = Template.bind({});
+Article.args = {
+  title: "Når byen holder vejret",
+  author: "Signe Holmgaard",
+  ctaText: undefined,
+  onlineButtonLabel: "Se online",
+  helpText: "Du bliver sendt til tidsskrift.dk",
+};
+
 export const WithContentRaw = Template.bind({});
 WithContentRaw.args = {
   editionsDisclosureOpen: true,

@@ -89,3 +89,10 @@
   @include typography($typo__body-large);
   color: $color__text-secondary-gray;
 }
+
+// Explains the access the button takes, e.g. for an article.
+.material-header__help-text {
+  @include typography($typo__body-copy-m);
+  margin-top: $s-sm;
+  color: $color__text-secondary-gray;
+}

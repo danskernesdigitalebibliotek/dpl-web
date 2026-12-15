@@ -281,6 +281,18 @@ const meta: Meta<typeof MaterialEntry> = {
       description: "Scope",
       control: { type: "text" }
     },
+    articleAccessDigitalCopyHelpText: {
+      description: "Receive it as a PDF by email.",
+      control: { type: "text" }
+    },
+    articleAccessExternalLinkHelpText: {
+      description: "You will be sent to @host",
+      control: { type: "text" }
+    },
+    articleAccessRetrieverHelpText: {
+      description: "Read it here with the library's access.",
+      control: { type: "text" }
+    },
     detailsListPublisherText: {
       description: "Publisher",
       control: { type: "text" }
@@ -894,6 +906,9 @@ const meta: Meta<typeof MaterialEntry> = {
     detailsListOriginalTitleText: "Original title",
     detailsListIsbnText: "ISBN",
     detailsListScopeText: "Scope",
+    articleAccessDigitalCopyHelpText: "Receive it as a PDF by email.",
+    articleAccessExternalLinkHelpText: "You will be sent to @host",
+    articleAccessRetrieverHelpText: "Read it here with the library's access.",
     detailsListPublisherText: "Publisher",
     detailsListAudienceText: "Audience",
     detailsListAgeRangeText: "for @ageRange year olds",
