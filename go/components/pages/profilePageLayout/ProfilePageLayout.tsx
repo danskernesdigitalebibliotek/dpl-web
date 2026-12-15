@@ -1,5 +1,4 @@
-import { HydrationBoundary, type QueryClient, dehydrate } from "@tanstack/react-query"
-import { cookies } from "next/headers"
+import { HydrationBoundary, dehydrate } from "@tanstack/react-query"
 import React, { Suspense } from "react"
 
 import { LoanSliderSkeleton } from "@/components/shared/loanSlider/LoanSlider"
@@ -11,43 +10,11 @@ import ProfileNotifications, {
 } from "@/components/shared/profileNotifications/ProfileNotifications"
 import UserLoans from "@/components/shared/userLoans/UserLoans"
 import { getDplCmsPublicConfig } from "@/lib/config/dpl-cms/dplCmsConfig"
-import { getBaseURL } from "@/lib/config/getBaseURL"
-import goConfig from "@/lib/config/goConfig"
 import getQueryClient from "@/lib/getQueryClient"
 import { isBiblioAdapterActive } from "@/lib/helpers/helper.biblio"
-import { getGetV1UserLoansAdapterQueryKey } from "@/lib/rest/publizon/adapter/generated/publizon"
 import { getDigitalLoanUserToken, getSession } from "@/lib/session/session"
 
 import { getBiblioSupportId, getPublizonSupportId } from "./helper"
-
-// The user loans are prefetched here and hydrated into the query cache. Both
-// publizon adapters share the "/v1/user/loans" query key, so the loan
-// consumers read the result instead of fetching client-side.
-const prefetchUserLoans = async (
-  queryClient: QueryClient,
-  sessionType: "unilogin" | "adgangsplatformen"
-) => {
-  const cookieStore = await cookies()
-  const base =
-    sessionType === "unilogin"
-      ? `${getBaseURL()}/${goConfig("routes.pubhub")}`
-      : `${getBaseURL()}/${goConfig("routes.adgangsplatformen-service-proxy")}/pubhub-adapter`
-
-  await queryClient.prefetchQuery({
-    queryKey: getGetV1UserLoansAdapterQueryKey(),
-    queryFn: async () => {
-      // The proxy authenticates from the session cookie, which a server-side
-      // fetch doesn't carry by itself — forward it explicitly.
-      const response = await fetch(`${base}/v1/user/loans`, {
-        headers: { cookie: cookieStore.toString() },
-      })
-      if (!response.ok) {
-        throw new Error(`Failed to fetch user loans: ${response.status}`)
-      }
-      return response.json()
-    },
-  })
-}
 
 const ProfilePageLayout = async () => {
   // The session is resolved server-side; Username and LogoutButton render
@@ -63,8 +30,9 @@ const ProfilePageLayout = async () => {
   const viaBiblioAdapter = !!digitalLoanSessionType && isBiblioAdapterActive(biblio)
   const biblioUserToken = viaBiblioAdapter ? getDigitalLoanUserToken(session) : undefined
 
+  // PubHub is shut down: the Publizon loans are no longer prefetched, so
+  // there is no Publizon support ID to read from the cache.
   const queryClient = getQueryClient()
-  if (digitalLoanSessionType) await prefetchUserLoans(queryClient, digitalLoanSessionType)
 
   // With the Biblio adapter on, Biblio's support ID replaces Publizon's.
   const supportId = biblioUserToken
