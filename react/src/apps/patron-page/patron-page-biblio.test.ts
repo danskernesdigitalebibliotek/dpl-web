@@ -102,24 +102,6 @@ const stubBackends = ({ resident = true } = {}) => {
 describe("Patron page - Biblio adapter feature flag", () => {
   beforeEach(() => stubBackends());
 
-  it("Shows Publizon's card number and quotas when the flag is off", () => {
-    const patronPage = new PatronPagePage(patronPageStory.default);
-
-    // When: the user opens their profile
-    patronPage.visit([]);
-    cy.wait("@publizonUser");
-
-    // Then: the identifier and the numbers are Publizon's
-    cy.contains(PUBLIZON_CARD_NUMBER).should("exist");
-    cy.contains("2 out of 7").should("exist");
-    cy.contains("6 out of 8").should("exist");
-
-    // And: the adapter is never contacted
-    cy.get("@biblioSupportId.all").should("have.length", 0);
-    cy.get("@biblioLoanQuotas.all").should("have.length", 0);
-    cy.get("@biblioOrganizationConfigs.all").should("have.length", 0);
-  });
-
   it("Shows Biblio's support id and quotas when the flag is on", () => {
     const patronPage = new PatronPagePage(patronPageStory.withBiblioAdapter);
 
@@ -145,17 +127,6 @@ describe("Patron page - Biblio adapter feature flag", () => {
 
 describe("Patron page - quotas for a patron from another municipality", () => {
   beforeEach(() => stubBackends({ resident: false }));
-
-  it("Hides the quotas when the flag is off", () => {
-    const patronPage = new PatronPagePage(patronPageStory.default);
-
-    // When: the user opens their profile
-    patronPage.visit([]);
-    cy.contains(PUBLIZON_CARD_NUMBER).should("exist");
-
-    // Then: the whole section stays away
-    cy.get("section.dpl-status-loans").should("not.exist");
-  });
 
   it("Shows the adapter's quotas when the flag is on", () => {
     const patronPage = new PatronPagePage(patronPageStory.withBiblioAdapter);

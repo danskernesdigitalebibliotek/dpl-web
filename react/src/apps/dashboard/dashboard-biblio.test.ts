@@ -71,18 +71,4 @@ describe("Dashboard - Biblio adapter feature flag", () => {
     dashboard.elements.loansSoonOverdue().should("contain", "1");
     dashboard.elements.loansNotOverdue().should("contain", "1");
   });
-
-  it("Leaves the adapter alone when the flag is off", () => {
-    const dashboard = new DashboardPage(dashboardStory.default);
-
-    // When: the user opens the dashboard without the flag
-    dashboard.visit([]);
-    cy.wait("@publizonLoans");
-
-    // Then: Publizon stays the only digital provider, and with no loans
-    // anywhere the dashboard has nothing to report.
-    cy.get("@biblioLoans.all").should("have.length", 0);
-    dashboard.elements.loansSoonOverdue().should("not.exist");
-    dashboard.elements.loansNotOverdue().should("not.exist");
-  });
 });

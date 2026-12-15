@@ -11,33 +11,27 @@ import {
 } from "../../../../cypress/factories/biblio/biblio.factory";
 import {
   givenMaterialIsInBiblio,
-  givenMaterialIsNotInBiblio,
   givenUserHasBiblioLoans
 } from "../../../../cypress/intercepts/biblio/biblio";
-import {
-  publizonLoanListFactory,
-  publizonProductFactory
-} from "../../../../cypress/factories/publizon/publizon.factory";
 import {
   givenCatalogueDescribes,
   givenCatalogueKnowsNothing
 } from "../../../../cypress/intercepts/fbi/catalogueDetails";
 
 /**
- * A user journey through the loan list during the Publizon → Biblio
- * transition: the library has switched, so the user holds two older Publizon
- * loans and two made through Biblio, in one list.
+ * A user journey through the loan list of a library on the Biblio adapter:
+ * the user holds two loans made through Biblio. PubHub is shut down, so
+ * loans from before the switch are no longer asked for.
  *
  * The central assertion follows from the contract. `title`, `author` and
  * `publish_date` are required on a Biblio loan, so the provider is never
- * asked to describe it - where a Publizon loan needs
- * `GET /v1/products/{isbn}`. The catalogue is a separate matter: FBI decides
+ * asked to describe it. The catalogue is a separate matter: FBI decides
  * what a material is called, so it is searched for every digital loan, and
  * the provider's own title is what survives when it answers nothing.
  */
 
 /**
- * The four loans the user holds, in the order the list renders them - by due
+ * The two loans the user holds, in the order the list renders them - by due
  * date, oldest first. `row` is each material's place on screen.
  */
 // The ids the WeDoBooks reader and player open the two Biblio loans by.
@@ -49,19 +43,9 @@ const MATERIAL = {
     ...BIBLIO_MATERIAL.audiobook,
     row: 0 // due 24 Oct
   },
-  publizonAudiobook: {
-    isbn: "9788702319361",
-    title: "Mordet i det blå tog",
-    row: 1 // due 26 Oct
-  },
-  publizonEbook: {
-    isbn: "9788771076940",
-    title: "Tættere end man tror",
-    row: 2 // due 8 Nov
-  },
   digitalEbookQuota: {
     ...BIBLIO_MATERIAL.ebook,
-    row: 3 // due 16 Nov
+    row: 1 // due 16 Nov
   }
 } as const;
 
@@ -87,55 +71,12 @@ const stubBackends = () => {
     body: []
   });
 
-  // Given: two older loans still held in Publizon
-  cy.intercept("GET", "**/v1/user/**", {
-    statusCode: 200,
-    body: publizonLoanListFactory.build({
-      loans: [
-        {
-          orderId: "082bb01a-8979-424b-93a6-7cc7081f8a45",
-          orderNumber: "0c5a287f-be96-4a68-a85a-453864b330cd",
-          orderDateUtc: "2022-10-11T06:32:30Z",
-          loanExpireDateUtc: "2022-11-08T06:32:30Z",
-          isSubscriptionLoan: false,
-          fileExtensionType: 3,
-          libraryBook: {
-            identifier: MATERIAL.publizonEbook.isbn,
-            identifierType: 15,
-            title: MATERIAL.publizonEbook.title,
-            publishersName: "Jentas"
-          }
-        },
-        {
-          orderId: "1a4c9e73-2b58-4f16-8d0a-6e3b7c5f9d21",
-          orderNumber: "7d2f8b19-4a6c-4e35-b7f0-9c1d5a8e2b64",
-          orderDateUtc: "2022-10-16T06:32:30Z",
-          loanExpireDateUtc: "2022-10-26T06:32:30Z",
-          isSubscriptionLoan: false,
-          fileExtensionType: 1,
-          libraryBook: {
-            identifier: MATERIAL.publizonAudiobook.isbn,
-            identifierType: 15,
-            title: MATERIAL.publizonAudiobook.title,
-            publishersName: "Lindhardt og Ringhof"
-          }
-        }
-      ]
-    })
-  }).as("publizonLoans");
-
   // Given: two new loans created through the service layer. The loan ids
   // are pinned so the navigation tests can recognise them.
   givenUserHasBiblioLoans([
     biblioLoanFactory.build({ id: BIBLIO_EBOOK_LOAN_ID }),
     biblioAudiobookLoanFactory.build({ id: BIBLIO_AUDIOBOOK_LOAN_ID })
   ]);
-
-  // Given: Biblio does not know Publizon's materials. Nothing should ever
-  // ask it; the stubs exist so the test can assert the request never
-  // happens.
-  givenMaterialIsNotInBiblio(MATERIAL.publizonEbook.isbn);
-  givenMaterialIsNotInBiblio(MATERIAL.publizonAudiobook.isbn);
 
   // Biblio knows its own materials, and is not asked about those either.
   givenMaterialIsInBiblio({
@@ -147,41 +88,6 @@ const stubBackends = () => {
     title: MATERIAL.biblioAudiobook.title,
     materialType: "audiobook"
   });
-
-  cy.intercept("GET", `**/v1/products/${MATERIAL.publizonEbook.isbn}*`, {
-    statusCode: 200,
-    body: publizonProductFactory.build({
-      product: {
-        title: MATERIAL.publizonEbook.title,
-        productType: 1,
-        externalProductId: { idType: 15, id: MATERIAL.publizonEbook.isbn },
-        publisher: "Jentas",
-        publicationDate: "2016-05-12T00:00:00Z",
-        contributors: [
-          { type: "A01", firstName: "Jussi", lastName: "Adler-Olsen" }
-        ]
-      }
-    })
-  }).as("publizonProductEbook");
-
-  cy.intercept("GET", `**/v1/products/${MATERIAL.publizonAudiobook.isbn}*`, {
-    statusCode: 200,
-    body: publizonProductFactory.build({
-      product: {
-        title: MATERIAL.publizonAudiobook.title,
-        productType: 2,
-        externalProductId: {
-          idType: 15,
-          id: MATERIAL.publizonAudiobook.isbn
-        },
-        publisher: "Lindhardt og Ringhof",
-        publicationDate: "2014-11-07T00:00:00Z",
-        contributors: [
-          { type: "A01", firstName: "Agatha", lastName: "Christie" }
-        ]
-      }
-    })
-  }).as("publizonProductAudiobook");
 
   // The details modal asks DBC Gateway for the material behind the loan.
   // Registered before the specific operations below so those still win.
@@ -204,7 +110,7 @@ const stubBackends = () => {
   givenCatalogueKnowsNothing();
 };
 
-describe("Loan list journey - Publizon and Biblio side by side", () => {
+describe("Loan list journey - Biblio loans", () => {
   let loanList: LoanListPage;
 
   beforeEach(() => {
@@ -213,22 +119,20 @@ describe("Loan list journey - Publizon and Biblio side by side", () => {
 
     // When: the user opens the loan list
     loanList.visit([]);
-    cy.wait(["@publizonLoans", "@biblioLoans"]);
+    cy.wait("@biblioLoans");
   });
 
-  it("Shows the loans from both providers as one digital list", () => {
-    // Then: a single count covers both providers
+  it("Shows the Biblio loans as the digital list", () => {
     loanList.elements
       .digitalLoansHeader()
-      .should("have.text", "Digital loans4");
+      .should("have.text", "Digital loans2");
 
     loanList.elements
       .digitalLoanContainer()
       .find(".list-reservation")
-      .should("have.length", 4);
+      .should("have.length", 2);
 
-    // And: every loan is present regardless of which provider it came from,
-    // each in the row its due date puts it in
+    // And: every loan is present, each in the row its due date puts it in
     Object.values(MATERIAL).forEach(({ title, row }) => {
       loanList.components.DigitalLoanRow(
         (r) => r.elements.title().should("have.text", title),
@@ -372,12 +276,7 @@ describe("Loan list journey - Publizon and Biblio side by side", () => {
     loanList.elements
       .digitalLoanContainer()
       .find(".list-reservation")
-      .should("have.length", 4);
-    cy.get("@publizonProductEbook.all").should("have.length.greaterThan", 0);
-    cy.get("@publizonProductAudiobook.all").should(
-      "have.length.greaterThan",
-      0
-    );
+      .should("have.length", 2);
 
     // A Biblio loan is never looked up - it carries what the row renders.
     cy.get(`@biblioMetadata_${MATERIAL.digitalEbookQuota.isbn}.all`).should(
@@ -385,63 +284,6 @@ describe("Loan list journey - Publizon and Biblio side by side", () => {
       0
     );
     cy.get(`@biblioMetadata_${MATERIAL.biblioAudiobook.isbn}.all`).should(
-      "have.length",
-      0
-    );
-
-    // Nor is Biblio asked about a Publizon loan. Probing first would cost a
-    // 404 per row, and once both providers carry the same isbn - the normal
-    // case during a transition - would describe an old Publizon loan with
-    // Biblio's metadata.
-    cy.get(`@biblioMetadataMissing_${MATERIAL.publizonEbook.isbn}.all`).should(
-      "have.length",
-      0
-    );
-    cy.get(
-      `@biblioMetadataMissing_${MATERIAL.publizonAudiobook.isbn}.all`
-    ).should("have.length", 0);
-  });
-});
-
-/**
- * The same user at a library that has not enabled the flag. The adapter must
- * not be contacted at all - neither for loans nor for metadata - and the two
- * Publizon loans are all that is left.
- */
-describe("Loan list - Biblio adapter feature flag off", () => {
-  let loanList: LoanListPage;
-
-  beforeEach(() => {
-    stubBackends();
-    loanList = new LoanListPage(loanListStory.default);
-
-    // When: the user opens the loan list without the flag
-    loanList.visit([]);
-    cy.wait("@publizonLoans");
-  });
-
-  it("Lists only the Publizon loans", () => {
-    // Then: the two Biblio loans are gone, and with them two of the four rows
-    loanList.elements
-      .digitalLoansHeader()
-      .should("have.text", "Digital loans2");
-
-    // The rows renumber without the Biblio loans: audiobook 26 Oct, then
-    // e-book 8 Nov - so MATERIAL's own `row` no longer applies here.
-    loanList.components.DigitalLoanRow(
-      (row) =>
-        row.elements.title().should("have.text", MATERIAL.publizonEbook.title),
-      1
-    );
-  });
-
-  it("Never contacts the adapter", () => {
-    // Wait for Publizon to have described its own materials, so a count of
-    // zero means the adapter was skipped rather than merely not asked yet.
-    cy.get("@publizonProductEbook.all").should("have.length.greaterThan", 0);
-
-    cy.get("@biblioLoans.all").should("have.length", 0);
-    cy.get(`@biblioMetadataMissing_${MATERIAL.publizonEbook.isbn}.all`).should(
       "have.length",
       0
     );

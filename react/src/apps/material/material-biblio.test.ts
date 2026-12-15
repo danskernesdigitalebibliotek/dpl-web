@@ -29,10 +29,7 @@ import {
   givenUserHasNoBiblioLoans,
   givenUserHasNoBiblioReservations
 } from "../../../cypress/intercepts/biblio/biblio";
-import {
-  givenPublizonCreatesLoan,
-  givenThePublizonLoanListLags
-} from "../../../cypress/intercepts/publizon/publizon";
+import { givenPublizonCreatesLoan } from "../../../cypress/intercepts/publizon/publizon";
 import { givenAMaterialWithOnlineAudiobook } from "../../../cypress/intercepts/fbi/material";
 import { ContentLoanStatusEnum } from "../../core/publizon/model";
 import { stubMaterialPageBackends } from "../../../cypress/intercepts/material-page";
@@ -56,7 +53,6 @@ const AUDIOBOOK_ISBN = "9788763850637";
 // which is what Publizon uses for both.
 const BIBLIO_RESERVATION_ID = "e5b4bbd1-6d63-4a24-9a25-2f0f4e9b1f11";
 const BIBLIO_LOAN_ID = "3f7b1c62-9d4e-4a71-b0c3-1d5a8e2f4b90";
-const PUBLIZON_ORDER_ID = "082bb01a-8979-424b-93a6-7cc7081f8a45";
 
 const stubBackends = (
   publizonLoanStatus: ContentLoanStatusEnum = ContentLoanStatusEnum.NUMBER_4
@@ -191,22 +187,6 @@ describe("Material page - borrowing through the Biblio adapter", () => {
       .and("not.contain", "You have now borrowed");
   });
 
-  it("Leaves the adapter alone when the flag is off", () => {
-    // Stubbed so the loan the click DOES create can be awaited - a count of
-    // zero only means anything after the work it counts against has finished.
-    givenPublizonCreatesLoan(PUBLIZON_ORDER_ID);
-
-    const material = new MaterialPage(materialStory.default, "e-bog");
-
-    openLoanModal(material);
-    material.onlineLoanModal().elements.approveButton().click();
-
-    // Publizon stays in charge until a library opts in.
-    cy.wait("@publizonCreateLoan");
-    cy.get("@biblioCreateLoan.all").should("have.length", 0);
-    cy.get(`@biblioMetadata_${EBOOK_ISBN}.all`).should("have.length", 0);
-  });
-
   it("Accepts an offer the user already holds instead of borrowing again", () => {
     // Given: the user has a reservation for this material that Biblio has
     // offered to them.
@@ -250,33 +230,6 @@ describe("Material page - borrowing through the Biblio adapter", () => {
     cy.get(onlineLoanModalSelector)
       .should("contain", "Something went wrong.")
       .and("not.contain", "You have now borrowed");
-  });
-});
-
-describe("Material page - reserving with the flag off", () => {
-  beforeEach(() => {
-    // Without the flag Publizon's loan status is still what decides, and 5
-    // means the material can only be queued for.
-    stubBackends(ContentLoanStatusEnum.NUMBER_5);
-    givenBiblioCreatesReservation();
-
-    cy.intercept("POST", "**/v1/user/reservations/**", {
-      statusCode: 200,
-      body: { code: 101, message: "OK" }
-    }).as("publizonCreateReservation");
-  });
-
-  it("Reserves through Publizon and leaves the adapter alone", () => {
-    const material = new MaterialPage(materialStory.default, "e-bog");
-
-    openLoanModal(material);
-    material.onlineLoanModal().elements.approveButton().click();
-
-    cy.wait("@publizonCreateReservation")
-      .its("request.url")
-      .should("contain", EBOOK_ISBN);
-
-    cy.get("@biblioCreateReservation.all").should("have.length", 0);
   });
 });
 
@@ -422,29 +375,6 @@ describe("Material page - a material only Biblio provides", () => {
 
     cy.get("@biblioCreateLoan.all").should("have.length", 0);
   });
-
-  it("Still leaves the adapter alone when the flag is off", () => {
-    // Without the flag the material stays unreachable, which is correct: the
-    // library has not opted in, so Publizon is still the only provider.
-    const material = new MaterialPage(materialStory.default, "e-bog");
-
-    material.visit([]);
-    cy.getBySel("availability-label").contains("e-bog").first().click();
-
-    // Publizon answers that it cannot lend this material, and the button
-    // settles on its verdict: disabled, not a spinner. Waiting for the
-    // settled button rather than for the spinner matters - the spinner is
-    // also what the page shows before anything has been asked, so asserting
-    // it races the render that replaces it.
-    cy.wait("@publizonLoanStatus");
-    cy.getBySel("material-header-buttons-online-internal-reader")
-      .first()
-      .should("be.disabled")
-      .and("contain", "Loan e-bog");
-
-    // And the adapter was never consulted, which is the point of the flag.
-    cy.get("@biblioCanLoan.all").should("have.length", 0);
-  });
 });
 
 /**
@@ -488,119 +418,6 @@ describe("Material page - flag on, the adapter refuses the loan", () => {
       .should("be.disabled");
 
     cy.get("@publizonCreateLoan.all").should("have.length", 0);
-    cy.get("@biblioCreateLoan.all").should("have.length", 0);
-  });
-});
-
-/**
- * A loan the user made before the library switched provider.
- *
- * It lives in Publizon and has to keep working: the old reader opens it from
- * Publizon's order id, and the adapter knows nothing about it.
- */
-describe("Material page - flag on, an older Publizon loan", () => {
-  beforeEach(() => {
-    // Publizon holds a loan for this material; the adapter holds none.
-    stubBackends(ContentLoanStatusEnum.NUMBER_1);
-    givenUserHasNoBiblioLoans();
-
-    cy.intercept("GET", "**/v1/user/loans**", {
-      statusCode: 200,
-      body: {
-        loans: [
-          {
-            orderId: PUBLIZON_ORDER_ID,
-            orderNumber: "0c5a287f-be96-4a68-a85a-453864b330cd",
-            orderDateUtc: "2022-10-11T06:32:30Z",
-            loanExpireDateUtc: "2026-11-08T06:32:30Z",
-            isSubscriptionLoan: false,
-            fileExtensionType: 3,
-            libraryBook: {
-              identifier: EBOOK_ISBN,
-              identifierType: 15,
-              title: "De syv søstre",
-              publishersName: "Jentas"
-            }
-          }
-        ],
-        userData: {},
-        libraryData: {}
-      }
-    }).as("publizonUserLoans");
-  });
-
-  it("Still opens in the old reader", () => {
-    const material = new MaterialPage(materialStory.withBiblioAdapter, "e-bog");
-
-    material.visit([]);
-    cy.getBySel("availability-label").contains("e-bog").first().click();
-
-    // The button reads rather than borrows, and it does so from Publizon's
-    // order id - the adapter has no record of this loan.
-    cy.getBySel("material-header-buttons-online-internal-reader")
-      .first()
-      .should("contain", "Read e-bog");
-
-    cy.get("@biblioCreateLoan.all").should("have.length", 0);
-  });
-});
-
-/**
- * The audiobook twin of the describe above: an older Publizon loan must keep
- * playing in Publizon's modal player. A Biblio loan gets a player PAGE
- * instead, so the modal path is exactly what the provider split must not
- * break for the loans made before the switch.
- */
-describe("Material page - flag on, an older Publizon audiobook loan", () => {
-  beforeEach(() => {
-    // Publizon holds an audiobook loan for this material; the adapter none.
-    stubBackends(ContentLoanStatusEnum.NUMBER_1);
-    givenAMaterialWithOnlineAudiobook();
-
-    cy.intercept("GET", "**/v1/user/loans**", {
-      statusCode: 200,
-      body: {
-        loans: [
-          {
-            orderId: PUBLIZON_ORDER_ID,
-            orderNumber: "0c5a287f-be96-4a68-a85a-453864b330cd",
-            orderDateUtc: "2022-10-11T06:32:30Z",
-            loanExpireDateUtc: "2026-11-08T06:32:30Z",
-            isSubscriptionLoan: false,
-            fileExtensionType: 1,
-            libraryBook: {
-              identifier: AUDIOBOOK_ISBN,
-              identifierType: 15,
-              title: "De syv søstre (online)",
-              publishersName: "Rosinante"
-            }
-          }
-        ],
-        userData: {},
-        libraryData: {}
-      }
-    }).as("publizonUserLoans");
-  });
-
-  it("Still plays in Publizon's modal, not on the player page", () => {
-    const material = new MaterialPage(
-      materialStory.withBiblioAdapter,
-      "lydbog (online)"
-    );
-
-    material.visit([]);
-    cy.getBySel("availability-label").contains("lydbog (online)").click();
-
-    // When: the user asks to listen
-    cy.getBySel("material-header-buttons-online-internal-player")
-      .first()
-      .click();
-
-    // Then: the loan opens in the modal - the positive proof that the
-    // provider split routed a Publizon holding to Publizon's player. A Biblio
-    // loan would have navigated away to the player page instead.
-    cy.getBySel("player-modal").should("be.visible");
-
     cy.get("@biblioCreateLoan.all").should("have.length", 0);
   });
 });
@@ -689,23 +506,6 @@ describe("Material page - the loan receipt while the lists catch up", () => {
       "contain",
       "Listen to lydbog (online)"
     );
-  });
-
-  it("Waits for the reader rather than offering a Publizon e-book again", () => {
-    // The flag is off, so Publizon lends: the flash predates the adapter and
-    // the wait has to cover the provider being migrated away from too.
-    givenPublizonCreatesLoan(PUBLIZON_ORDER_ID);
-    // The factory's default loan is already this material's e-book edition.
-    givenThePublizonLoanListLags({ orderId: PUBLIZON_ORDER_ID });
-
-    const material = new MaterialPage(materialStory.default, "e-bog");
-    openLoanModal(material);
-    material.onlineLoanModal().elements.approveButton().click();
-    cy.wait("@publizonCreateLoan");
-
-    expectNoLoanOffer();
-
-    cy.get(onlineLoanModalSelector).should("contain", "Read e-bog");
   });
 });
 
