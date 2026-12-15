@@ -66,6 +66,10 @@ $_arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 
   grid-area: title;
   margin-bottom: $s-sm;
+  // Titles wrap whole words, as in the design. Only a word too long for the
+  // line on its own is broken, rather than overflowing.
+  hyphens: manual;
+  overflow-wrap: break-word;
 }
 
 // On mobile the arrow follows the title text, as in the design. The icon
