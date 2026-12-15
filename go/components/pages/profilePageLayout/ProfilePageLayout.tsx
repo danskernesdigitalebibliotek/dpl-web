@@ -64,7 +64,9 @@ const ProfilePageLayout = async () => {
   const biblioUserToken = viaBiblioAdapter ? getDigitalLoanUserToken(session) : undefined
 
   const queryClient = getQueryClient()
-  if (digitalLoanSessionType) await prefetchUserLoans(queryClient, digitalLoanSessionType)
+  if (digitalLoanSessionType && !viaBiblioAdapter) {
+    await prefetchUserLoans(queryClient, digitalLoanSessionType)
+  }
 
   // With the Biblio adapter on, Biblio's support ID replaces Publizon's.
   const supportId = biblioUserToken
