@@ -1,7 +1,6 @@
 const path = require("path");
 const { glob } = require("glob");
 const webpack = require("webpack");
-const VersionFile = require("webpack-version-file-plugin");
 const { EnvironmentPlugin } = require("webpack");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const {
@@ -31,26 +30,6 @@ module.exports = (_env, argv) => {
       context: path.resolve(__dirname, "./src")
     })
   ];
-
-  if (process.env.VERSION_FILE_NAME && process.env.VERSION_FILE_VERSION) {
-    plugins.push(
-      new VersionFile({
-        template: path.join(__dirname, ".version.json.ejs"),
-        // Relative to webpack's output.path (dist). The plugin rejects
-        // absolute paths.
-        outputFile: "version.json",
-        // Only `package`, `buildTime` and `extras` are exposed to the
-        // template, so our own values have to travel in `extras`.
-        extras: {
-          name: process.env.VERSION_FILE_NAME,
-          version: process.env.VERSION_FILE_VERSION
-        },
-        // We intentionally do not use any information from package.json but
-        // VersionFile requires that we provide it.
-        packageFile: path.join(__dirname, "package.json")
-      })
-    );
-  }
 
   if (production) {
     // Source maps for everything except the WeDoBooks chunk. That chunk is the

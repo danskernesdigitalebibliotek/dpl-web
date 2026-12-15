@@ -29,8 +29,9 @@ const ButtonFavourite: React.FC<ButtonFavouriteProps> = ({
 }) => {
   const isUserAnonymous = isAnonymous();
   const [fillState, setFillState] = useState<boolean>(false);
-  const [isLoadingHeart, setIsLoadingHeart] =
-    useState<boolean>(!isUserAnonymous);
+  const [checkedId, setCheckedId] = useState<ButtonFavouriteId | null>(null);
+  // Anonymous users have no list to check, so they never wait for the heart.
+  const isLoadingHeart = !isUserAnonymous && checkedId !== id;
   const t = useText();
   const { mutate: hasItem } = useHasItem();
   const { mutate: removeItem } = useRemoveItem();
@@ -41,14 +42,8 @@ const ButtonFavourite: React.FC<ButtonFavouriteProps> = ({
 
   useEffect(() => {
     // Don't check favorites if user is not logged in
-    if (isUserAnonymous) {
-      setIsLoadingHeart(false);
-      return;
-    }
+    if (isUserAnonymous) return;
 
-    // The heart icon needs to change into a loading icon while the material
-    // is being removed from the favorite list
-    setIsLoadingHeart(true);
     hasItem(
       {
         listId,
@@ -57,14 +52,14 @@ const ButtonFavourite: React.FC<ButtonFavouriteProps> = ({
       {
         onSuccess: () => {
           setFillState(true);
-          setIsLoadingHeart(false);
+          setCheckedId(id);
         },
         // The material list service will return response code 404 when a
         // material is not on the patrons list. This is interpreted as an
         // error by our client. Consequently we set
         onError: () => {
           setFillState(false);
-          setIsLoadingHeart(false);
+          setCheckedId(id);
         }
       }
     );
