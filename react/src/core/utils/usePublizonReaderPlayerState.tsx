@@ -21,9 +21,8 @@ import { PublizonIdentifier } from "./types/ids";
  * What Publizon says about a digital material - the Publizon half of the
  * transition, to be deleted with it; see `ReaderPlayerState`.
  *
- * `canAcquire` gates the loan decision separately from holdings: a switched
- * library keeps its old Publizon loans readable, but Publizon may no longer
- * decide whether a NEW loan is possible.
+ * `canAcquire` is whether Publizon is still the library's lending provider.
+ * Publizon is shut down, so without it Publizon is not asked at all.
  */
 const usePublizonReaderPlayerState = ({
   identifier,
@@ -39,7 +38,7 @@ const usePublizonReaderPlayerState = ({
   const reservationQueueFrozen = usePublizonReservationsClosed();
   // An anonymous user has no holdings to look up, and the endpoints need a
   // user token anyway.
-  const canReadHoldings = !isUserAnonymous;
+  const canReadHoldings = canAcquire && !isUserAnonymous;
 
   const { data: loansPublizon, isLoading: isLoadingLoans } = useGetV1UserLoans(
     {},
