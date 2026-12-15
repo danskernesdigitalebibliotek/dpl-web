@@ -24,7 +24,7 @@ class DplBiblioSettings extends DplReactConfigBase {
 
     return [
       'base_url' => $config->get('base_url'),
-      'enabled' => (bool) $config->get('enabled'),
+      'enabled' => $this->isEnabled(),
     ];
   }
 
@@ -61,19 +61,21 @@ class DplBiblioSettings extends DplReactConfigBase {
 
   /**
    * Whether the Biblio adapter should be used instead of Publizon.
+   *
+   * Always: Publizon is shut down, so no library may use it whatever its
+   * saved setting says.
    */
   public function isEnabled(): bool {
-    return (bool) $this->loadConfig()->get('enabled');
+    return TRUE;
   }
 
   /**
    * Whether GO should use the Biblio adapter for digital materials.
    *
-   * Independent of {@link isEnabled()}: the CMS web apps and GO are
-   * switched separately.
+   * Always, as for {@link isEnabled()}.
    */
   public function isEnabledForGo(): bool {
-    return (bool) $this->loadConfig()->get('enabled_go');
+    return TRUE;
   }
 
   /**
