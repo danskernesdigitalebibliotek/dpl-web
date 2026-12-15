@@ -1,13 +1,11 @@
 "use client"
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import React, { useContext } from "react"
+import React from "react"
 
 import LoginPanel from "@/components/shared/loginPanel/LoginPanel"
 import ResponsiveDialog from "@/components/shared/responsiveDialog/ResponsiveDialog"
 import { cyKeys } from "@/cypress/support/constants"
-import { setLoginRedirectCookie } from "@/lib/helpers/login-redirect"
-import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
+import { useLoginRedirect } from "@/hooks/useLoginRedirect"
 
 export type FavoriteLoginModalProps = {
   // The work the user tried to put on the list.
@@ -22,19 +20,7 @@ type TFavoriteLoginModalProps = FavoriteLoginModalProps & {
 // Asks a user who cannot use the favorites list to log in, and sends them back
 // to the page they came from.
 const FavoriteLoginModal = ({ open, onClose, title }: TFavoriteLoginModalProps) => {
-  const dplCmsConfig = useContext(DplCmsConfigContext)
-  const loginUrlAdgangsplatformen = dplCmsConfig?.loginUrls?.adgangsplatformen
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
-  const router = useRouter()
-
-  const handleLogin = () => {
-    const query = searchParams.toString()
-    setLoginRedirectCookie(query ? `${pathname}?${query}` : pathname)
-    if (loginUrlAdgangsplatformen) {
-      router.push(loginUrlAdgangsplatformen)
-    }
-  }
+  const { loginUrls, logIn } = useLoginRedirect()
 
   return (
     <ResponsiveDialog open={open} onClose={onClose} title="Log ind">
@@ -51,8 +37,8 @@ const FavoriteLoginModal = ({ open, onClose, title }: TFavoriteLoginModalProps) 
           icon="adgangsplatformen"
           heading="Log ind med dit bibliotekslogin"
           ariaLabel="Log ind med bibliotekslogin"
-          onLogin={handleLogin}
-          disabled={!loginUrlAdgangsplatformen}
+          onLogin={() => logIn("adgangsplatformen")}
+          disabled={!loginUrls?.adgangsplatformen}
           dataCy={cyKeys["favorite-login-modal-adgangsplatformen-button"]}
         />
       </div>
