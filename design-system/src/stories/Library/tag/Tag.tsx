@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ReactComponent as CrossIcon } from "../../../public/icons/basic/icon-cross.svg";
+import { ReactComponent as CrossIcon } from "../../../../public/icons/basic/icon-cross.svg";
 
 export type TagProps = {
   children: React.ReactNode;

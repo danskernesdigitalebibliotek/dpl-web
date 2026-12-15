@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import EmptyList from "../../components/empty-list/empty-list";
 import usePager from "../../components/result-pager/use-pager";
 import { useGetList } from "../../core/material-list-api/material-list";
@@ -17,13 +17,16 @@ export interface FavoritesListProps {
 const FavoritesList: React.FC<FavoritesListProps> = ({ pageSize }) => {
   const t = useText();
   const { data, isLoading } = useGetList("default");
-  const [displayedMaterials, setDisplayedMaterials] = useState<WorkId[]>([]);
-  const [materials, setMaterials] = useState<WorkId[]>([]);
+  const materials = data?.collections as WorkId[] | undefined;
   const { itemsShown, PagerComponent, page } = usePager({
-    hitcount: materials.length,
+    hitcount: materials?.length ?? 0,
     pageSize
   });
-  const { collections } = (data as { collections: WorkId[] }) || [];
+  // Memoised so the focus effect below only runs when the shown items change.
+  const displayedMaterials = useMemo(
+    () => (materials ?? []).slice(0, itemsShown),
+    [materials, itemsShown]
+  );
 
   const lastItemRef = useRef<HTMLLIElement>(null);
 
@@ -32,17 +35,6 @@ const FavoritesList: React.FC<FavoritesListProps> = ({ pageSize }) => {
       lastItemRef.current.focus();
     }
   }, [page, displayedMaterials]);
-
-  useEffect(
-    () => setDisplayedMaterials([...materials].splice(0, itemsShown)),
-    [itemsShown, materials]
-  );
-
-  useEffect(() => {
-    if (data && data.collections) {
-      setMaterials(collections);
-    }
-  }, [collections, data]);
 
   const skeletonList = (
     <>
@@ -62,7 +54,7 @@ const FavoritesList: React.FC<FavoritesListProps> = ({ pageSize }) => {
     </>
   );
 
-  const materialsCount = materials.length > 0 && (
+  const materialsCount = !!materials?.length && (
     <p className="content-list-page__subheading">
       {t("favoritesListMaterialsText", {
         placeholders: { "@count": materials.length }
