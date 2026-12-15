@@ -5,6 +5,13 @@
   box-sizing: border-box;
 }
 
+// Stop Safari on iOS from enlarging body text in landscape, which makes it as
+// large as the headings. Zooming and the user's text size still work.
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 // Controls word hyphenation when text wraps.
 * {
   hyphens: auto;
