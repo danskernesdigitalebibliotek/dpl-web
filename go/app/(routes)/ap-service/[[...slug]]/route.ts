@@ -104,6 +104,11 @@ async function proxyRequest(
 
   const { slug } = await params
   const serviceType = slug[0] as TServiceType
+  // PubHub is shut down. Browsers still running a bundle from before that
+  // would otherwise reach it through here.
+  if (serviceType === "pubhub-adapter") {
+    return new Response("Gone", { status: 410 })
+  }
   // The Biblio adapter base url lives in the CMS configuration — per
   // environment, not static like the other services.
   const baseUrl =
