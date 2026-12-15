@@ -84,3 +84,8 @@
     }
   }
 }
+
+.material-header__author {
+  @include typography($typo__body-large);
+  color: $color__text-secondary-gray;
+}
