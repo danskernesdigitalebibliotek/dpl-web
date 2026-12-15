@@ -76,7 +76,12 @@ export const getList = async (
 };
 
 export const getGetListQueryKey = (listId: string, params?: GetListParams) => {
-  return [`/list/${listId}`, ...(params ? [params] : [])] as const;
+  const queryKey = [`/list/${listId}`, ...(params ? [params] : [])] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getList>>,
+    ErrorType<void>
+  >;
 };
 
 export const getGetListQueryOptions = <
@@ -106,7 +111,7 @@ export const getGetListQueryOptions = <
     enabled: listId !== null && listId !== undefined,
     ...queryOptions
   } as UseQueryOptions<Awaited<ReturnType<typeof getList>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getList>>, TError>;
   };
 };
 
@@ -138,7 +143,7 @@ export function useGetList<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getList>>, TError>;
 };
 /** Get list with collections. */
 export function useGetList<
@@ -163,7 +168,7 @@ export function useGetList<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getList>>, TError>;
 };
 /** Get list with collections. */
 export function useGetList<
@@ -180,7 +185,7 @@ export function useGetList<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getList>>, TError>;
 };
 /** Get list with collections. */
 export function useGetList<
@@ -197,14 +202,16 @@ export function useGetList<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getList>>, TError>;
 } {
   const queryOptions = getGetListQueryOptions(listId, params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getList>>, TError>;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
