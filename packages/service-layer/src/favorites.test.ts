@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { addFavorite, getFavoriteIds, getFavorites, removeFavorite } from "./favorites"
+import {
+  addFavorite,
+  canUseFavorites,
+  getFavoriteIds,
+  getFavorites,
+  removeFavorite,
+} from "./favorites"
 import { fbiWork, mockJsonResponse, worksByIdResponse } from "./test-utils"
 import type { ServiceLayerConfig } from "./types"
 
@@ -168,6 +174,22 @@ describe("favorites", () => {
         `${listUrl}/list/default/work-of%3A870970-basis%3A1`,
         expect.objectContaining({ method: "DELETE" })
       )
+    })
+  })
+
+  describe("canUseFavorites", () => {
+    it("allows everyone when the config says nothing", () => {
+      expect(canUseFavorites(config)).toBe(true)
+    })
+
+    it("follows isPatronAuthenticated when canUseFavorites is omitted", () => {
+      expect(canUseFavorites({ ...config, isPatronAuthenticated: false })).toBe(false)
+    })
+
+    it("lets canUseFavorites override isPatronAuthenticated, as for a Unilogin user", () => {
+      expect(
+        canUseFavorites({ ...config, isPatronAuthenticated: false, canUseFavorites: true })
+      ).toBe(true)
     })
   })
 })

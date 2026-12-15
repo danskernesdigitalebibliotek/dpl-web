@@ -3,6 +3,14 @@ import { resolveFavoritesClient } from "./internal/resolveFavoritesClient"
 import { resolveFbiConfig } from "./internal/resolveFbiConfig"
 import type { FavoritesList, ServiceLayerConfig } from "./types"
 
+/**
+ * Whether the session may read and change the favorites. Follows
+ * `canUseFavorites` on the config, then `isPatronAuthenticated`, and allows
+ * everyone when neither is set.
+ */
+export const canUseFavorites = (config: ServiceLayerConfig): boolean =>
+  config.canUseFavorites ?? config.isPatronAuthenticated ?? true
+
 /** The id of every work on the list, newest first. Not described by the catalogue. */
 export async function getFavoriteIds(config: ServiceLayerConfig): Promise<string[]> {
   return resolveFavoritesClient(config).getIds()

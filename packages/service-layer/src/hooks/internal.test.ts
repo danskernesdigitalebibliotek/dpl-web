@@ -5,7 +5,7 @@ import type { ServiceLayerConfig } from "../types"
 import {
   type IdMutationOptions,
   canUseDigitalLoans,
-  canUseFavorites,
+  gatedQueryOptions,
   idMutationOptions,
 } from "./internal"
 
@@ -165,18 +165,50 @@ describe("idMutationOptions", () => {
   })
 })
 
-describe("canUseFavorites", () => {
-  it("is true when the config says nothing", () => {
-    expect(canUseFavorites(config)).toBe(true)
+describe("gatedQueryOptions", () => {
+  const query = () => ({
+    queryKey: ["serviceLayer", "things"] as const,
+    queryFn: async () => "things",
+  })
+  const allow = () => true
+  const deny = () => false
+
+  it("keeps the query and the caller's options", () => {
+    const options = gatedQueryOptions(config, {
+      query,
+      options: { staleTime: 5 },
+      gate: allow,
+    })
+
+    expect(options.queryKey).toEqual(["serviceLayer", "things"])
+    expect(options.staleTime).toBe(5)
   })
 
-  it("follows isPatronAuthenticated when canUseFavorites is omitted", () => {
-    expect(canUseFavorites({ ...config, isPatronAuthenticated: false })).toBe(false)
+  it("is enabled when the session passes the gate", () => {
+    expect(gatedQueryOptions(config, { query, gate: allow }).enabled).toBe(true)
   })
 
-  it("lets canUseFavorites override isPatronAuthenticated, as for a Unilogin user", () => {
+  it("is disabled when the session fails the gate, whatever the caller's enabled says", () => {
     expect(
-      canUseFavorites({ ...config, isPatronAuthenticated: false, canUseFavorites: true })
-    ).toBe(true)
+      gatedQueryOptions(config, { query, options: { enabled: true }, gate: deny }).enabled
+    ).toBe(false)
+  })
+
+  it("is disabled when the caller disables it", () => {
+    expect(
+      gatedQueryOptions(config, { query, options: { enabled: false }, gate: allow }).enabled
+    ).toBe(false)
+  })
+
+  it("is disabled while an input it requires is missing", () => {
+    expect(gatedQueryOptions(config, { query, gate: allow, requires: false }).enabled).toBe(false)
+  })
+
+  it("hands the gate the config", () => {
+    const gate = vi.fn(() => true)
+
+    gatedQueryOptions(config, { query, gate })
+
+    expect(gate).toHaveBeenCalledWith(config)
   })
 })

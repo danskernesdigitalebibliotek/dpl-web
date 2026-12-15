@@ -15,46 +15,64 @@ import {
 import { useServiceLayerConfig } from "../context/ServiceLayerContext"
 import type { ServiceLayerConfig } from "../types"
 
-export type DigitalQueryOptions<TData, TKey extends QueryKey> = Omit<
+export type GatedQueryOptions<TData, TKey extends QueryKey> = Omit<
   UseQueryOptions<TData, Error, TData, TKey>,
   "queryKey" | "queryFn" | "enabled"
 > & { enabled?: boolean }
+
+// The options type of the digital query hooks.
+export type DigitalQueryOptions<TData, TKey extends QueryKey> = GatedQueryOptions<TData, TKey>
 
 // Whether the session may call patron-scoped digital endpoints (a patron or
 // a Unilogin user — see canUseDigitalLoans on ServiceLayerConfig).
 export const canUseDigitalLoans = (config: ServiceLayerConfig): boolean =>
   config.canUseDigitalLoans ?? config.isPatronAuthenticated ?? true
 
-// Whether the session may read and change the favorites (see canUseFavorites
-// on ServiceLayerConfig).
-export const canUseFavorites = (config: ServiceLayerConfig): boolean =>
-  config.canUseFavorites ?? config.isPatronAuthenticated ?? true
+type GatedQuery<TData, TKey extends QueryKey> = {
+  query: (config: ServiceLayerConfig) => UseQueryOptions<TData, Error, TData, TKey>
+  options?: GatedQueryOptions<TData, TKey>
+  // Whether the session may run the query.
+  gate: (config: ServiceLayerConfig) => boolean
+  requires?: boolean
+}
 
-// Shared mechanics of every digital query hook. Patron-scoped queries never
-// fire without a borrowing session, whatever the consumer's `enabled` says,
-// and a query that `requires` an input it lacks stays off the wire.
+// Shared mechanics of every query hook behind a session check. The query never
+// fires for a session that fails the `gate`, whatever the consumer's `enabled`
+// says, and a query that `requires` an input it lacks stays off the wire.
+export const useGatedQuery = <TData, TKey extends QueryKey>(
+  gatedQuery: GatedQuery<TData, TKey>
+): UseQueryResult<TData, Error> => {
+  const config = useServiceLayerConfig()
+  return useQuery(gatedQueryOptions(config, gatedQuery))
+}
+
+// The options useGatedQuery hands to react-query.
+export const gatedQueryOptions = <TData, TKey extends QueryKey>(
+  config: ServiceLayerConfig,
+  { query, options, gate, requires = true }: GatedQuery<TData, TKey>
+): UseQueryOptions<TData, Error, TData, TKey> => {
+  const { enabled = true, ...restOptions } = options ?? {}
+  return {
+    ...query(config),
+    ...restOptions,
+    enabled: gate(config) && enabled && requires,
+  }
+}
+
+// A digital query hook: patron-scoped ones need a session that may borrow.
 //
 // Each hook keeps its own file on purpose: hooks are where aggregation across
 // lending providers would live, so only the shared mechanics belong here.
 export const useDigitalQuery = <TData, TKey extends QueryKey>({
-  query,
-  options,
   patronScoped = true,
-  requires = true,
-}: {
-  query: (config: ServiceLayerConfig) => UseQueryOptions<TData, Error, TData, TKey>
-  options?: DigitalQueryOptions<TData, TKey>
+  ...gatedQuery
+}: Omit<GatedQuery<TData, TKey>, "gate"> & {
   patronScoped?: boolean
-  requires?: boolean
-}): UseQueryResult<TData, Error> => {
-  const config = useServiceLayerConfig()
-  const { enabled = true, ...restOptions } = options ?? {}
-  return useQuery({
-    ...query(config),
-    ...restOptions,
-    enabled: (!patronScoped || canUseDigitalLoans(config)) && enabled && requires,
+}): UseQueryResult<TData, Error> =>
+  useGatedQuery({
+    ...gatedQuery,
+    gate: config => !patronScoped || canUseDigitalLoans(config),
   })
-}
 
 export type IdMutationOptions<TResult> = Omit<
   UseMutationOptions<TResult, Error, string>,

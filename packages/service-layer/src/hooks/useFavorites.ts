@@ -1,31 +1,19 @@
 "use client"
 
-import { type UseQueryOptions, type UseQueryResult, useQuery } from "@tanstack/react-query"
+import type { UseQueryResult } from "@tanstack/react-query"
 
-import { useServiceLayerConfig } from "../context/ServiceLayerContext"
+import { canUseFavorites } from "../favorites"
 import { favoritesQuery } from "../queries/favorites"
 import type { favoritesQueryKey } from "../queries/favorites"
 import type { FavoritesList } from "../types"
-import { canUseFavorites } from "./internal"
-
-type FavoritesQueryKey = ReturnType<typeof favoritesQueryKey>
-
-type UseFavoritesOptions = Omit<
-  UseQueryOptions<FavoritesList, Error, FavoritesList, FavoritesQueryKey>,
-  "queryKey" | "queryFn" | "enabled"
-> & { enabled?: boolean }
+import { type GatedQueryOptions, useGatedQuery } from "./internal"
 
 export const useFavorites = (
   limit: number,
-  options?: UseFavoritesOptions
-): UseQueryResult<FavoritesList, Error> => {
-  const config = useServiceLayerConfig()
-  const { enabled = true, ...restOptions } = options ?? {}
-  return useQuery({
-    ...favoritesQuery(config, limit),
-    ...restOptions,
-    // Never fires without a session that may use the favorites, regardless of
-    // the consumer's own `enabled` condition.
-    enabled: canUseFavorites(config) && enabled,
+  options?: GatedQueryOptions<FavoritesList, ReturnType<typeof favoritesQueryKey>>
+): UseQueryResult<FavoritesList, Error> =>
+  useGatedQuery({
+    query: config => favoritesQuery(config, limit),
+    options,
+    gate: canUseFavorites,
   })
-}
