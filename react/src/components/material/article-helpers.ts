@@ -1,4 +1,4 @@
-import { first, sortBy } from "lodash";
+import { first, sortBy, uniqBy } from "lodash";
 import {
   AccessTypeCodeEnum,
   LinkStatusEnum
@@ -10,7 +10,8 @@ import { hasCorrectMaterialType } from "./material-buttons/helper";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
-  getWorkingAccessUrls
+  getWorkingAccessUrls,
+  ManifestationAccessUrl
 } from "./manifestation-access-helpers";
 
 export const articleTypes = [
@@ -40,74 +41,114 @@ export const isArticle = (manifestations: Manifestation[]) =>
 
 /**
  * An access to an article online, as FBI's `access` offers it: read it in
- * Retriever, follow a working link to it, or order a digital copy.
+ * Retriever, follow a working link to it, or order a digital copy. A link
+ * carries the access url it was found in.
  */
-export type ArticleAccess = "retriever" | "external-link" | "digital-copy";
+export type ArticleAccess =
+  | { kind: "retriever" }
+  | { kind: "external-link"; accessUrl: ManifestationAccessUrl }
+  | { kind: "digital-copy" };
 
 // The default article and its button both follow this order.
-const preferredAccessOrder: ArticleAccess[] = [
+const preferredAccessOrder: ArticleAccess["kind"][] = [
   "retriever",
   "external-link",
   "digital-copy"
 ];
 
-const hasArticleAccess = (
-  articleAccess: ArticleAccess,
-  articles: Manifestation[]
-) => {
-  switch (articleAccess) {
-    case "retriever":
-      return hasCorrectAccess("RetrieverService", articles);
-    case "external-link": {
-      const article = first(articles);
+/**
+ * The site an access url links to, without "www.", e.g. "doi.org".
+ */
+export const getAccessUrlHost = (accessUrl: ManifestationAccessUrl) =>
+  new URL(accessUrl.url).hostname.replace(/^www\./, "");
 
-      return article ? getWorkingAccessUrls(article).length > 0 : false;
-    }
+/**
+ * The working links to the article, one per site, with DBC Webarkiv first.
+ */
+const getExternalLinks = (article: Manifestation): ArticleAccess[] => {
+  const workingAccessUrls = getWorkingAccessUrls(article);
+  const linksPerSite = uniqBy(workingAccessUrls, getAccessUrlHost);
+
+  return linksPerSite.map((accessUrl) => ({
+    kind: "external-link",
+    accessUrl
+  }));
+};
+
+const getAccessesOfKind = (
+  kind: ArticleAccess["kind"],
+  article: Manifestation
+): ArticleAccess[] => {
+  switch (kind) {
+    case "retriever":
+      return hasCorrectAccess("RetrieverService", [article])
+        ? [{ kind: "retriever" }]
+        : [];
+    case "external-link":
+      return getExternalLinks(article);
     case "digital-copy":
-      return (
-        hasCorrectAccess("DigitalArticleService", articles) &&
-        hasCorrectMaterialType(ManifestationMaterialType.article, articles)
-      );
+      return hasCorrectAccess("DigitalArticleService", [article]) &&
+        hasCorrectMaterialType(ManifestationMaterialType.article, [article])
+        ? [{ kind: "digital-copy" }]
+        : [];
   }
 };
 
 // A paper article carries both access types, so its digital copy counts too.
-const canBeAccessedOnline = (articles: Manifestation[]) =>
-  hasCorrectAccessType(AccessTypeCodeEnum.Online, articles) ||
-  hasCorrectAccess("DigitalArticleService", articles);
+const canBeAccessedOnline = (article: Manifestation) =>
+  hasCorrectAccessType(AccessTypeCodeEnum.Online, [article]) ||
+  hasCorrectAccess("DigitalArticleService", [article]);
 
 /**
- * The preferred access to the articles online, or null when there is none.
+ * Every access to the article online, preferred first.
  */
-export const findPreferredArticleAccess = (
-  articles: Manifestation[]
-): ArticleAccess | null => {
-  if (!canBeAccessedOnline(articles)) {
-    return null;
+export const getArticleAccesses = (article: Manifestation): ArticleAccess[] =>
+  canBeAccessedOnline(article)
+    ? preferredAccessOrder.flatMap((kind) => getAccessesOfKind(kind, article))
+    : [];
+
+/**
+ * The access the page uses for the article when none is chosen, or null when
+ * it cannot be accessed online.
+ */
+export const findPreferredArticleAccess = (article: Manifestation) =>
+  first(getArticleAccesses(article)) ?? null;
+
+/**
+ * Names an access among its article's accesses, e.g. "retriever" or
+ * "external-link:doi.org". Links are told apart by their site.
+ */
+export const getArticleAccessKey = (access: ArticleAccess) => {
+  switch (access.kind) {
+    case "retriever":
+    case "digital-copy":
+      return access.kind;
+    case "external-link":
+      return `external-link:${getAccessUrlHost(access.accessUrl)}`;
   }
-
-  const availableAccess = preferredAccessOrder.filter((articleAccess) =>
-    hasArticleAccess(articleAccess, articles)
-  );
-
-  return first(availableAccess) ?? null;
 };
 
 const getAccessRank = (article: Manifestation) => {
-  const articleAccess = findPreferredArticleAccess([article]);
+  const articleAccess = findPreferredArticleAccess(article);
 
   return articleAccess
-    ? preferredAccessOrder.indexOf(articleAccess)
+    ? preferredAccessOrder.indexOf(articleAccess.kind)
     : preferredAccessOrder.length;
 };
+
+/**
+ * The articles, newest first. Leaves the given list as it is.
+ */
+export const getNewestFirst = (articles: Manifestation[]) =>
+  // Copied, since the ordering sorts in place.
+  orderManifestationsByYear([...articles]);
 
 /**
  * The article to show when none is requested: the newest of those with the
  * best access, or the newest article when none can be accessed.
  */
 export const getDefaultArticle = (articles: Manifestation[]) => {
-  // Copied, since the ordering sorts in place.
-  const newestFirst = orderManifestationsByYear([...articles]);
+  const newestFirst = getNewestFirst(articles);
   // sortBy is stable, so articles with the same rank stay newest first.
   const bestAccessFirst = sortBy(newestFirst, getAccessRank);
 
@@ -188,6 +229,73 @@ if (import.meta.vitest) {
       getDefaultArticle(articles);
 
       expect(articles).toEqual([older, newer]);
+    });
+  });
+
+  describe("getArticleAccesses", () => {
+    const createArticle = (
+      access: {
+        __typename: string;
+        status?: string;
+        url?: string;
+        origin?: string;
+      }[],
+      accessTypeCode = AccessTypeCodeEnum.Online
+    ) =>
+      ({
+        pid: "870971-tsart:1",
+        materialTypes: [{ materialTypeSpecific: { display: "artikel" } }],
+        accessTypes: [{ code: accessTypeCode }],
+        access,
+        edition: { publicationYear: { display: "2020" } }
+      }) as unknown as Manifestation;
+
+    const link = (
+      url: string,
+      origin = "Tidsskrift",
+      status = LinkStatusEnum.Ok
+    ) => ({
+      __typename: "AccessUrl",
+      status,
+      url,
+      origin
+    });
+
+    it("lists every access, preferred first", () => {
+      const article = createArticle([
+        { __typename: "DigitalArticleService" },
+        link("https://tidsskrift.dk/a"),
+        { __typename: "RetrieverService" }
+      ]);
+
+      expect(getArticleAccesses(article).map(getArticleAccessKey)).toEqual([
+        "retriever",
+        "external-link:tidsskrift.dk",
+        "digital-copy"
+      ]);
+    });
+
+    it("offers one link per site, DBC Webarkiv first, and skips broken links", () => {
+      const article = createArticle([
+        link("https://www.doi.org/1"),
+        link("https://doi.org/2"),
+        link("https://broken.dk", "Broken", LinkStatusEnum.Gone),
+        link("https://webarkiv.dbc.dk/1", "DBC Webarkiv")
+      ]);
+
+      expect(getArticleAccesses(article).map(getArticleAccessKey)).toEqual([
+        "external-link:webarkiv.dbc.dk",
+        "external-link:doi.org"
+      ]);
+    });
+
+    it("offers nothing for an article that cannot be accessed online", () => {
+      const article = createArticle(
+        [{ __typename: "RetrieverService" }],
+        AccessTypeCodeEnum.Physical
+      );
+
+      expect(getArticleAccesses(article)).toEqual([]);
     });
   });
 }
