@@ -513,7 +513,7 @@ export type GetDashboardBlueRecommendationsQuery = {
           };
         };
         titles: { full: Array<string> };
-        creators: Array<{ display: string } | { display: string }>;
+        creators: Array<{ display: string }>;
       };
     }>;
   };
@@ -542,7 +542,7 @@ export type GetDashboardBlueRecommendationsQuery = {
           };
         };
         titles: { full: Array<string> };
-        creators: Array<{ display: string } | { display: string }>;
+        creators: Array<{ display: string }>;
       };
     }>;
   };
@@ -571,7 +571,7 @@ export type GetDashboardBlueRecommendationsQuery = {
           };
         };
         titles: { full: Array<string> };
-        creators: Array<{ display: string } | { display: string }>;
+        creators: Array<{ display: string }>;
       };
     }>;
   };
@@ -598,7 +598,7 @@ export type DashboardBlueRecommendationWorkFragment = {
     bestRepresentation: { cover: { large: { url: string | null } | null } };
   };
   titles: { full: Array<string> };
-  creators: Array<{ display: string } | { display: string }>;
+  creators: Array<{ display: string }>;
 };
 
 export type GetDashboardRecommendationSourceQueryVariables = Exact<{
@@ -631,7 +631,7 @@ export type GetDashboardRecommendationsQuery = {
       work: {
         workId: string;
         titles: { full: Array<string> };
-        creators: Array<{ display: string } | { display: string }>;
+        creators: Array<{ display: string }>;
         manifestations: {
           bestRepresentation: {
             cover: { large: { url: string | null } | null };
@@ -645,7 +645,7 @@ export type GetDashboardRecommendationsQuery = {
 export type DashboardRecommendationWorkFragment = {
   workId: string;
   titles: { full: Array<string> };
-  creators: Array<{ display: string } | { display: string }>;
+  creators: Array<{ display: string }>;
   manifestations: {
     bestRepresentation: { cover: { large: { url: string | null } | null } };
   };
@@ -688,18 +688,7 @@ export type GetSmallWorkQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -711,16 +700,10 @@ export type GetSmallWorkQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -809,18 +792,7 @@ export type GetSmallWorkQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -832,16 +804,10 @@ export type GetSmallWorkQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -930,18 +896,7 @@ export type GetSmallWorkQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -953,16 +908,10 @@ export type GetSmallWorkQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -1055,7 +1004,7 @@ export type ManifestationBasicDetailsFragment = {
   abstract: Array<string>;
   titles: { full: Array<string> };
   materialTypes: Array<{ materialTypeSpecific: { display: string } }>;
-  creators: Array<{ display: string } | { display: string }>;
+  creators: Array<{ display: string }>;
   edition: { publicationYear: { display: string } | null } | null;
   series: Array<{ title: string; numberInSeries: string | null }>;
   languages: {
@@ -1073,7 +1022,7 @@ export type GetManifestationViaMaterialByFaustQuery = {
     abstract: Array<string>;
     titles: { full: Array<string> };
     materialTypes: Array<{ materialTypeSpecific: { display: string } }>;
-    creators: Array<{ display: string } | { display: string }>;
+    creators: Array<{ display: string }>;
     edition: { publicationYear: { display: string } | null } | null;
     series: Array<{ title: string; numberInSeries: string | null }>;
     languages: {
@@ -1095,7 +1044,7 @@ export type GetManifestationViaBestRepresentationByFaustQuery = {
           abstract: Array<string>;
           titles: { full: Array<string> };
           materialTypes: Array<{ materialTypeSpecific: { display: string } }>;
-          creators: Array<{ display: string } | { display: string }>;
+          creators: Array<{ display: string }>;
           edition: { publicationYear: { display: string } | null } | null;
           series: Array<{ title: string; numberInSeries: string | null }>;
           languages: {
@@ -1130,26 +1079,8 @@ export type GetMaterialQuery = {
     }>;
     mainLanguages: Array<{ display: string; iso639Set1: string }>;
     subjects: {
-      all: Array<
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-      >;
-      dbcVerified: Array<
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-      >;
+      all: Array<{ display: string }>;
+      dbcVerified: Array<{ display: string }>;
     };
     fictionNonfiction: {
       display: string;
@@ -1186,18 +1117,7 @@ export type GetMaterialQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -1209,16 +1129,10 @@ export type GetMaterialQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -1307,18 +1221,7 @@ export type GetMaterialQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -1330,16 +1233,10 @@ export type GetMaterialQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -1428,18 +1325,7 @@ export type GetMaterialQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -1451,16 +1337,10 @@ export type GetMaterialQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -1571,26 +1451,8 @@ export type GetMaterialGloballyQuery = {
     }>;
     mainLanguages: Array<{ display: string; iso639Set1: string }>;
     subjects: {
-      all: Array<
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-      >;
-      dbcVerified: Array<
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-      >;
+      all: Array<{ display: string }>;
+      dbcVerified: Array<{ display: string }>;
     };
     fictionNonfiction: {
       display: string;
@@ -1627,18 +1489,7 @@ export type GetMaterialGloballyQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -1650,16 +1501,10 @@ export type GetMaterialGloballyQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -1748,18 +1593,7 @@ export type GetMaterialGloballyQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -1771,16 +1605,10 @@ export type GetMaterialGloballyQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -1869,18 +1697,7 @@ export type GetMaterialGloballyQuery = {
         genreAndForm: Array<string>;
         source: Array<string>;
         publisher: Array<string>;
-        subjects: {
-          all: Array<
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-            | { display: string }
-          >;
-        };
+        subjects: { all: Array<{ display: string }> };
         titles: { main: Array<string>; original: Array<string> | null };
         fictionNonfiction: {
           display: string;
@@ -1892,16 +1709,10 @@ export type GetMaterialGloballyQuery = {
           | { __typename: "Person"; display: string }
         >;
         identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-        contributors: Array<
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-          | {
-              display: string;
-              roles: Array<{ function: { singular: string } }>;
-            }
-        >;
+        contributors: Array<{
+          display: string;
+          roles: Array<{ function: { singular: string } }>;
+        }>;
         contents: Array<{
           heading: string;
           type: ContentsEntityEnum;
@@ -2014,7 +1825,7 @@ export type GetReviewManifestationsQuery = {
   manifestations: Array<{
     pid: string;
     recordCreationDate: string;
-    creators: Array<{ display: string } | { display: string }>;
+    creators: Array<{ display: string }>;
     access: Array<
       | { __typename: "AccessUrl"; url: string; origin: string }
       | { __typename: "DigitalArticleService"; issn: string }
@@ -2096,18 +1907,7 @@ export type RecommendFromFaustQuery = {
             genreAndForm: Array<string>;
             source: Array<string>;
             publisher: Array<string>;
-            subjects: {
-              all: Array<
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-              >;
-            };
+            subjects: { all: Array<{ display: string }> };
             titles: { main: Array<string>; original: Array<string> | null };
             fictionNonfiction: {
               display: string;
@@ -2119,16 +1919,10 @@ export type RecommendFromFaustQuery = {
               | { __typename: "Person"; display: string }
             >;
             identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-            contributors: Array<
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-            >;
+            contributors: Array<{
+              display: string;
+              roles: Array<{ function: { singular: string } }>;
+            }>;
             contents: Array<{
               heading: string;
               type: ContentsEntityEnum;
@@ -2217,18 +2011,7 @@ export type RecommendFromFaustQuery = {
             genreAndForm: Array<string>;
             source: Array<string>;
             publisher: Array<string>;
-            subjects: {
-              all: Array<
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-              >;
-            };
+            subjects: { all: Array<{ display: string }> };
             titles: { main: Array<string>; original: Array<string> | null };
             fictionNonfiction: {
               display: string;
@@ -2240,16 +2023,10 @@ export type RecommendFromFaustQuery = {
               | { __typename: "Person"; display: string }
             >;
             identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-            contributors: Array<
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-            >;
+            contributors: Array<{
+              display: string;
+              roles: Array<{ function: { singular: string } }>;
+            }>;
             contents: Array<{
               heading: string;
               type: ContentsEntityEnum;
@@ -2338,18 +2115,7 @@ export type RecommendFromFaustQuery = {
             genreAndForm: Array<string>;
             source: Array<string>;
             publisher: Array<string>;
-            subjects: {
-              all: Array<
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-              >;
-            };
+            subjects: { all: Array<{ display: string }> };
             titles: { main: Array<string>; original: Array<string> | null };
             fictionNonfiction: {
               display: string;
@@ -2361,16 +2127,10 @@ export type RecommendFromFaustQuery = {
               | { __typename: "Person"; display: string }
             >;
             identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-            contributors: Array<
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-            >;
+            contributors: Array<{
+              display: string;
+              roles: Array<{ function: { singular: string } }>;
+            }>;
             contents: Array<{
               heading: string;
               type: ContentsEntityEnum;
@@ -2544,18 +2304,7 @@ export type SearchWithPaginationQuery = {
           genreAndForm: Array<string>;
           source: Array<string>;
           publisher: Array<string>;
-          subjects: {
-            all: Array<
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-            >;
-          };
+          subjects: { all: Array<{ display: string }> };
           titles: { main: Array<string>; original: Array<string> | null };
           fictionNonfiction: {
             display: string;
@@ -2567,16 +2316,10 @@ export type SearchWithPaginationQuery = {
             | { __typename: "Person"; display: string }
           >;
           identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-          contributors: Array<
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-          >;
+          contributors: Array<{
+            display: string;
+            roles: Array<{ function: { singular: string } }>;
+          }>;
           contents: Array<{
             heading: string;
             type: ContentsEntityEnum;
@@ -2665,18 +2408,7 @@ export type SearchWithPaginationQuery = {
           genreAndForm: Array<string>;
           source: Array<string>;
           publisher: Array<string>;
-          subjects: {
-            all: Array<
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-            >;
-          };
+          subjects: { all: Array<{ display: string }> };
           titles: { main: Array<string>; original: Array<string> | null };
           fictionNonfiction: {
             display: string;
@@ -2688,16 +2420,10 @@ export type SearchWithPaginationQuery = {
             | { __typename: "Person"; display: string }
           >;
           identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-          contributors: Array<
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-          >;
+          contributors: Array<{
+            display: string;
+            roles: Array<{ function: { singular: string } }>;
+          }>;
           contents: Array<{
             heading: string;
             type: ContentsEntityEnum;
@@ -2786,18 +2512,7 @@ export type SearchWithPaginationQuery = {
           genreAndForm: Array<string>;
           source: Array<string>;
           publisher: Array<string>;
-          subjects: {
-            all: Array<
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-            >;
-          };
+          subjects: { all: Array<{ display: string }> };
           titles: { main: Array<string>; original: Array<string> | null };
           fictionNonfiction: {
             display: string;
@@ -2809,16 +2524,10 @@ export type SearchWithPaginationQuery = {
             | { __typename: "Person"; display: string }
           >;
           identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-          contributors: Array<
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-          >;
+          contributors: Array<{
+            display: string;
+            roles: Array<{ function: { singular: string } }>;
+          }>;
           contents: Array<{
             heading: string;
             type: ContentsEntityEnum;
@@ -2991,18 +2700,7 @@ export type ComplexSearchWithPaginationQuery = {
           genreAndForm: Array<string>;
           source: Array<string>;
           publisher: Array<string>;
-          subjects: {
-            all: Array<
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-            >;
-          };
+          subjects: { all: Array<{ display: string }> };
           titles: { main: Array<string>; original: Array<string> | null };
           fictionNonfiction: {
             display: string;
@@ -3014,16 +2712,10 @@ export type ComplexSearchWithPaginationQuery = {
             | { __typename: "Person"; display: string }
           >;
           identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-          contributors: Array<
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-          >;
+          contributors: Array<{
+            display: string;
+            roles: Array<{ function: { singular: string } }>;
+          }>;
           contents: Array<{
             heading: string;
             type: ContentsEntityEnum;
@@ -3112,18 +2804,7 @@ export type ComplexSearchWithPaginationQuery = {
           genreAndForm: Array<string>;
           source: Array<string>;
           publisher: Array<string>;
-          subjects: {
-            all: Array<
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-            >;
-          };
+          subjects: { all: Array<{ display: string }> };
           titles: { main: Array<string>; original: Array<string> | null };
           fictionNonfiction: {
             display: string;
@@ -3135,16 +2816,10 @@ export type ComplexSearchWithPaginationQuery = {
             | { __typename: "Person"; display: string }
           >;
           identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-          contributors: Array<
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-          >;
+          contributors: Array<{
+            display: string;
+            roles: Array<{ function: { singular: string } }>;
+          }>;
           contents: Array<{
             heading: string;
             type: ContentsEntityEnum;
@@ -3233,18 +2908,7 @@ export type ComplexSearchWithPaginationQuery = {
           genreAndForm: Array<string>;
           source: Array<string>;
           publisher: Array<string>;
-          subjects: {
-            all: Array<
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-              | { display: string }
-            >;
-          };
+          subjects: { all: Array<{ display: string }> };
           titles: { main: Array<string>; original: Array<string> | null };
           fictionNonfiction: {
             display: string;
@@ -3256,16 +2920,10 @@ export type ComplexSearchWithPaginationQuery = {
             | { __typename: "Person"; display: string }
           >;
           identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-          contributors: Array<
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-            | {
-                display: string;
-                roles: Array<{ function: { singular: string } }>;
-              }
-          >;
+          contributors: Array<{
+            display: string;
+            roles: Array<{ function: { singular: string } }>;
+          }>;
           contents: Array<{
             heading: string;
             type: ContentsEntityEnum;
@@ -3407,18 +3065,7 @@ export type GetSeriesQuery = {
             source: Array<string>;
             publisher: Array<string>;
             cover: { origin: string | null };
-            subjects: {
-              all: Array<
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-              >;
-            };
+            subjects: { all: Array<{ display: string }> };
             titles: { main: Array<string>; original: Array<string> | null };
             fictionNonfiction: {
               display: string;
@@ -3430,16 +3077,10 @@ export type GetSeriesQuery = {
               | { __typename: "Person"; display: string }
             >;
             identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-            contributors: Array<
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-            >;
+            contributors: Array<{
+              display: string;
+              roles: Array<{ function: { singular: string } }>;
+            }>;
             contents: Array<{
               heading: string;
               type: ContentsEntityEnum;
@@ -3528,18 +3169,7 @@ export type GetSeriesQuery = {
             genreAndForm: Array<string>;
             source: Array<string>;
             publisher: Array<string>;
-            subjects: {
-              all: Array<
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-              >;
-            };
+            subjects: { all: Array<{ display: string }> };
             titles: { main: Array<string>; original: Array<string> | null };
             fictionNonfiction: {
               display: string;
@@ -3551,16 +3181,10 @@ export type GetSeriesQuery = {
               | { __typename: "Person"; display: string }
             >;
             identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-            contributors: Array<
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-            >;
+            contributors: Array<{
+              display: string;
+              roles: Array<{ function: { singular: string } }>;
+            }>;
             contents: Array<{
               heading: string;
               type: ContentsEntityEnum;
@@ -3649,18 +3273,7 @@ export type GetSeriesQuery = {
             genreAndForm: Array<string>;
             source: Array<string>;
             publisher: Array<string>;
-            subjects: {
-              all: Array<
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-                | { display: string }
-              >;
-            };
+            subjects: { all: Array<{ display: string }> };
             titles: { main: Array<string>; original: Array<string> | null };
             fictionNonfiction: {
               display: string;
@@ -3672,16 +3285,10 @@ export type GetSeriesQuery = {
               | { __typename: "Person"; display: string }
             >;
             identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-            contributors: Array<
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-              | {
-                  display: string;
-                  roles: Array<{ function: { singular: string } }>;
-                }
-            >;
+            contributors: Array<{
+              display: string;
+              roles: Array<{ function: { singular: string } }>;
+            }>;
             contents: Array<{
               heading: string;
               type: ContentsEntityEnum;
@@ -3806,7 +3413,7 @@ export type SuggestionsFromQueryStringQuery = {
       work: {
         workId: string;
         titles: { main: Array<string> };
-        creators: Array<{ display: string } | { display: string }>;
+        creators: Array<{ display: string }>;
         manifestations: {
           all: Array<{ pid: string }>;
           bestRepresentation: {
@@ -3929,7 +3536,7 @@ export type WorkRecommendationsQuery = {
       work: {
         workId: string;
         titles: { main: Array<string> };
-        creators: Array<{ display: string } | { display: string }>;
+        creators: Array<{ display: string }>;
       };
     }>;
   };
@@ -3970,18 +3577,7 @@ export type ManifestationsSimpleFragment = {
     genreAndForm: Array<string>;
     source: Array<string>;
     publisher: Array<string>;
-    subjects: {
-      all: Array<
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-      >;
-    };
+    subjects: { all: Array<{ display: string }> };
     titles: { main: Array<string>; original: Array<string> | null };
     fictionNonfiction: {
       display: string;
@@ -3993,10 +3589,10 @@ export type ManifestationsSimpleFragment = {
       | { __typename: "Person"; display: string }
     >;
     identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-    contributors: Array<
-      | { display: string; roles: Array<{ function: { singular: string } }> }
-      | { display: string; roles: Array<{ function: { singular: string } }> }
-    >;
+    contributors: Array<{
+      display: string;
+      roles: Array<{ function: { singular: string } }>;
+    }>;
     contents: Array<{
       heading: string;
       type: ContentsEntityEnum;
@@ -4079,18 +3675,7 @@ export type ManifestationsSimpleFragment = {
     genreAndForm: Array<string>;
     source: Array<string>;
     publisher: Array<string>;
-    subjects: {
-      all: Array<
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-      >;
-    };
+    subjects: { all: Array<{ display: string }> };
     titles: { main: Array<string>; original: Array<string> | null };
     fictionNonfiction: {
       display: string;
@@ -4102,10 +3687,10 @@ export type ManifestationsSimpleFragment = {
       | { __typename: "Person"; display: string }
     >;
     identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-    contributors: Array<
-      | { display: string; roles: Array<{ function: { singular: string } }> }
-      | { display: string; roles: Array<{ function: { singular: string } }> }
-    >;
+    contributors: Array<{
+      display: string;
+      roles: Array<{ function: { singular: string } }>;
+    }>;
     contents: Array<{
       heading: string;
       type: ContentsEntityEnum;
@@ -4188,18 +3773,7 @@ export type ManifestationsSimpleFragment = {
     genreAndForm: Array<string>;
     source: Array<string>;
     publisher: Array<string>;
-    subjects: {
-      all: Array<
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-        | { display: string }
-      >;
-    };
+    subjects: { all: Array<{ display: string }> };
     titles: { main: Array<string>; original: Array<string> | null };
     fictionNonfiction: {
       display: string;
@@ -4211,10 +3785,10 @@ export type ManifestationsSimpleFragment = {
       | { __typename: "Person"; display: string }
     >;
     identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-    contributors: Array<
-      | { display: string; roles: Array<{ function: { singular: string } }> }
-      | { display: string; roles: Array<{ function: { singular: string } }> }
-    >;
+    contributors: Array<{
+      display: string;
+      roles: Array<{ function: { singular: string } }>;
+    }>;
     contents: Array<{
       heading: string;
       type: ContentsEntityEnum;
@@ -4325,18 +3899,7 @@ export type ManifestationsSimpleFieldsFragment = {
   genreAndForm: Array<string>;
   source: Array<string>;
   publisher: Array<string>;
-  subjects: {
-    all: Array<
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-    >;
-  };
+  subjects: { all: Array<{ display: string }> };
   titles: { main: Array<string>; original: Array<string> | null };
   fictionNonfiction: {
     display: string;
@@ -4348,10 +3911,10 @@ export type ManifestationsSimpleFieldsFragment = {
     | { __typename: "Person"; display: string }
   >;
   identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-  contributors: Array<
-    | { display: string; roles: Array<{ function: { singular: string } }> }
-    | { display: string; roles: Array<{ function: { singular: string } }> }
-  >;
+  contributors: Array<{
+    display: string;
+    roles: Array<{ function: { singular: string } }>;
+  }>;
   contents: Array<{
     heading: string;
     type: ContentsEntityEnum;
@@ -4433,7 +3996,7 @@ export type ManifestationsSimpleFieldsFragment = {
 export type ManifestationReviewFieldsFragment = {
   pid: string;
   recordCreationDate: string;
-  creators: Array<{ display: string } | { display: string }>;
+  creators: Array<{ display: string }>;
   access: Array<
     | { __typename: "AccessUrl"; url: string; origin: string }
     | { __typename: "DigitalArticleService"; issn: string }
@@ -4532,18 +4095,7 @@ export type WorkSmallFragment = {
       genreAndForm: Array<string>;
       source: Array<string>;
       publisher: Array<string>;
-      subjects: {
-        all: Array<
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-        >;
-      };
+      subjects: { all: Array<{ display: string }> };
       titles: { main: Array<string>; original: Array<string> | null };
       fictionNonfiction: {
         display: string;
@@ -4555,10 +4107,10 @@ export type WorkSmallFragment = {
         | { __typename: "Person"; display: string }
       >;
       identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-      contributors: Array<
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-      >;
+      contributors: Array<{
+        display: string;
+        roles: Array<{ function: { singular: string } }>;
+      }>;
       contents: Array<{
         heading: string;
         type: ContentsEntityEnum;
@@ -4647,18 +4199,7 @@ export type WorkSmallFragment = {
       genreAndForm: Array<string>;
       source: Array<string>;
       publisher: Array<string>;
-      subjects: {
-        all: Array<
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-        >;
-      };
+      subjects: { all: Array<{ display: string }> };
       titles: { main: Array<string>; original: Array<string> | null };
       fictionNonfiction: {
         display: string;
@@ -4670,10 +4211,10 @@ export type WorkSmallFragment = {
         | { __typename: "Person"; display: string }
       >;
       identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-      contributors: Array<
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-      >;
+      contributors: Array<{
+        display: string;
+        roles: Array<{ function: { singular: string } }>;
+      }>;
       contents: Array<{
         heading: string;
         type: ContentsEntityEnum;
@@ -4762,18 +4303,7 @@ export type WorkSmallFragment = {
       genreAndForm: Array<string>;
       source: Array<string>;
       publisher: Array<string>;
-      subjects: {
-        all: Array<
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-        >;
-      };
+      subjects: { all: Array<{ display: string }> };
       titles: { main: Array<string>; original: Array<string> | null };
       fictionNonfiction: {
         display: string;
@@ -4785,10 +4315,10 @@ export type WorkSmallFragment = {
         | { __typename: "Person"; display: string }
       >;
       identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-      contributors: Array<
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-      >;
+      contributors: Array<{
+        display: string;
+        roles: Array<{ function: { singular: string } }>;
+      }>;
       contents: Array<{
         heading: string;
         type: ContentsEntityEnum;
@@ -4893,26 +4423,8 @@ export type WorkMediumFragment = {
   }>;
   mainLanguages: Array<{ display: string; iso639Set1: string }>;
   subjects: {
-    all: Array<
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-    >;
-    dbcVerified: Array<
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-      | { display: string }
-    >;
+    all: Array<{ display: string }>;
+    dbcVerified: Array<{ display: string }>;
   };
   fictionNonfiction: {
     display: string;
@@ -4949,18 +4461,7 @@ export type WorkMediumFragment = {
       genreAndForm: Array<string>;
       source: Array<string>;
       publisher: Array<string>;
-      subjects: {
-        all: Array<
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-        >;
-      };
+      subjects: { all: Array<{ display: string }> };
       titles: { main: Array<string>; original: Array<string> | null };
       fictionNonfiction: {
         display: string;
@@ -4972,10 +4473,10 @@ export type WorkMediumFragment = {
         | { __typename: "Person"; display: string }
       >;
       identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-      contributors: Array<
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-      >;
+      contributors: Array<{
+        display: string;
+        roles: Array<{ function: { singular: string } }>;
+      }>;
       contents: Array<{
         heading: string;
         type: ContentsEntityEnum;
@@ -5064,18 +4565,7 @@ export type WorkMediumFragment = {
       genreAndForm: Array<string>;
       source: Array<string>;
       publisher: Array<string>;
-      subjects: {
-        all: Array<
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-        >;
-      };
+      subjects: { all: Array<{ display: string }> };
       titles: { main: Array<string>; original: Array<string> | null };
       fictionNonfiction: {
         display: string;
@@ -5087,10 +4577,10 @@ export type WorkMediumFragment = {
         | { __typename: "Person"; display: string }
       >;
       identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-      contributors: Array<
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-      >;
+      contributors: Array<{
+        display: string;
+        roles: Array<{ function: { singular: string } }>;
+      }>;
       contents: Array<{
         heading: string;
         type: ContentsEntityEnum;
@@ -5179,18 +4669,7 @@ export type WorkMediumFragment = {
       genreAndForm: Array<string>;
       source: Array<string>;
       publisher: Array<string>;
-      subjects: {
-        all: Array<
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-          | { display: string }
-        >;
-      };
+      subjects: { all: Array<{ display: string }> };
       titles: { main: Array<string>; original: Array<string> | null };
       fictionNonfiction: {
         display: string;
@@ -5202,10 +4681,10 @@ export type WorkMediumFragment = {
         | { __typename: "Person"; display: string }
       >;
       identifiers: Array<{ type: IdentifierTypeEnum; value: string }>;
-      contributors: Array<
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-        | { display: string; roles: Array<{ function: { singular: string } }> }
-      >;
+      contributors: Array<{
+        display: string;
+        roles: Array<{ function: { singular: string } }>;
+      }>;
       contents: Array<{
         heading: string;
         type: ContentsEntityEnum;

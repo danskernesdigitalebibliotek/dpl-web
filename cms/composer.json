@@ -131,7 +131,7 @@
         "drupal/restui": "^1.21",
         "drupal/scheduler": "^2.2",
         "drupal/search_api": "^1.31",
-        "drupal/selective_better_exposed_filters": "^3.0",
+        "drupal/selective_better_exposed_filters": "^4.0",
         "drupal/simple_menu_permissions": "^3.0",
         "drupal/simple_oauth": "^6",
         "drupal/simple_sitemap": "^4.2",
