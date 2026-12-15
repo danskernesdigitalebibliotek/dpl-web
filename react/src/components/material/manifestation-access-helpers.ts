@@ -1,3 +1,4 @@
+import { partition, sortBy } from "lodash";
 import { Manifestation } from "../../core/utils/types/entities";
 import {
   AccessTypeCodeEnum,
@@ -41,9 +42,23 @@ export const isActiveAccessUrl = (
   access.__typename === "AccessUrl" && access.status === LinkStatusEnum.Ok;
 
 /**
- * An active access url that is also a valid url, so it can be linked to.
+ * The manifestation's access urls that can be linked to, DBC Webarkiv first.
+ * Active urls that are not valid urls are skipped and logged.
  */
-export const isWorkingAccessUrl = (
-  access: ManifestationAccess
-): access is ManifestationAccessUrl =>
-  isActiveAccessUrl(access) && isUrlValid(access.url);
+export const getWorkingAccessUrls = (manifestation: Manifestation) => {
+  const [validAccessUrls, invalidAccessUrls] = partition(
+    manifestation.access.filter(isActiveAccessUrl),
+    (accessUrl: ManifestationAccessUrl) => isUrlValid(accessUrl.url)
+  );
+
+  invalidAccessUrls.forEach(({ origin, url }) => {
+    // eslint-disable-next-line no-console
+    console.error("AccessUrl is invalid", {
+      pid: manifestation.pid,
+      origin,
+      url
+    });
+  });
+
+  return sortBy(validAccessUrls, ({ origin }) => origin !== "DBC Webarkiv");
+};

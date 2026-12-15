@@ -1,12 +1,11 @@
-import { first, partition } from "lodash";
+import { first } from "lodash";
 import { AccessTypeCodeEnum } from "../../../../core/dbc-gateway/generated/graphql";
-import { isUrlValid } from "../../../../core/utils/helpers/url";
 import { Manifestation } from "../../../../core/utils/types/entities";
 import { findPreferredArticleAccess, isArticle } from "../../article-helpers";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
-  isActiveAccessUrl,
+  getWorkingAccessUrls,
   ManifestationAccessUrl
 } from "../../manifestation-access-helpers";
 import {
@@ -37,25 +36,8 @@ export type OnlineButtonType =
  */
 const findActiveAccessUrl = (manifestations: Manifestation[]) => {
   const manifestation = first(manifestations);
-  const [validAccessUrls, invalidAccessUrls] = partition(
-    (manifestation?.access ?? []).filter(isActiveAccessUrl),
-    (accessUrl: ManifestationAccessUrl) => isUrlValid(accessUrl.url)
-  );
 
-  // Invalid URLs are skipped and logged.
-  invalidAccessUrls.forEach(({ origin, url }) => {
-    // eslint-disable-next-line no-console
-    console.error("AccessUrl is invalid", {
-      pid: manifestation?.pid,
-      origin,
-      url
-    });
-  });
-
-  return (
-    validAccessUrls.find(({ origin }) => origin === "DBC Webarkiv") ??
-    first(validAccessUrls)
-  );
+  return manifestation ? first(getWorkingAccessUrls(manifestation)) : undefined;
 };
 
 /**

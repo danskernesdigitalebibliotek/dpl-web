@@ -10,7 +10,7 @@ import { hasCorrectMaterialType } from "./material-buttons/helper";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
-  isWorkingAccessUrl
+  getWorkingAccessUrls
 } from "./manifestation-access-helpers";
 
 export const articleTypes = [
@@ -58,8 +58,11 @@ const hasArticleAccess = (
   switch (articleAccess) {
     case "retriever":
       return hasCorrectAccess("RetrieverService", articles);
-    case "external-link":
-      return first(articles)?.access.some(isWorkingAccessUrl) ?? false;
+    case "external-link": {
+      const article = first(articles);
+
+      return article ? getWorkingAccessUrls(article).length > 0 : false;
+    }
     case "digital-copy":
       return (
         hasCorrectAccess("DigitalArticleService", articles) &&
