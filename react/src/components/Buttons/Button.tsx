@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useState } from "react";
 import {
   ButtonSize,
   ButtonType,
@@ -40,10 +40,10 @@ export const Button: React.FC<ButtonProps> = ({
   ariaDescribedBy,
   canOnlyBeClickedOnce = false
 }) => {
-  const isLoadingRef = useRef(false);
+  const [isClicked, setIsClicked] = useState(false);
   const handleClick = () => {
-    if (isLoadingRef.current) return;
-    if (canOnlyBeClickedOnce) isLoadingRef.current = true;
+    if (isClicked) return;
+    if (canOnlyBeClickedOnce) setIsClicked(true);
     if (onClick) onClick();
   };
 
@@ -54,7 +54,7 @@ export const Button: React.FC<ButtonProps> = ({
       className={`btn-primary btn-${variant} btn-${size} ${
         disabled ? "btn-outline" : ""
       } arrow__hover--right-small ${classNames ?? ""}`}
-      disabled={disabled || isLoadingRef.current}
+      disabled={disabled || isClicked}
       onMouseUp={handleClick}
       onKeyUp={(e) => {
         if (isEnterOrSpacePressed(e.key)) {

@@ -278,6 +278,8 @@ tasks:
       - react/pnpm-lock.yaml
       - packages/service-layer/package.json
       - packages/service-layer/pnpm-lock.yaml
+      - packages/service-layer-v2/package.json
+      - packages/service-layer-v2/pnpm-lock.yaml
       - packages/wedobooks/package.json
       - packages/wedobooks/pnpm-lock.yaml
     cmds:
