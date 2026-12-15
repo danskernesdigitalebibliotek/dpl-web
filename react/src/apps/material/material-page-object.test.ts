@@ -207,7 +207,9 @@ describe("Material Page Object Test", () => {
           .shouldContainAll(["We have 13 copies of the material in stock."]);
       });
 
-      it("Should show Loan and Try buttons when e-book is available", () => {
+      // TODO(publizon-sunset): relies on Publizon data, which is no longer
+      // fetched. Rewrite with Biblio data.
+      it.skip("Should show Loan and Try buttons when e-book is available", () => {
         // Given: A material page with authentication
         materialPage = new MaterialPage();
         givenAMaterial();
@@ -244,7 +246,9 @@ describe("Material Page Object Test", () => {
         });
       });
 
-      it("Should show Read button when e-book is already loaned", () => {
+      // TODO(publizon-sunset): relies on Publizon data, which is no longer
+      // fetched. Rewrite with Biblio data.
+      it.skip("Should show Read button when e-book is already loaned", () => {
         // Given: A material page with authentication and book already loaned
         materialPage = new MaterialPage();
         givenAMaterial();

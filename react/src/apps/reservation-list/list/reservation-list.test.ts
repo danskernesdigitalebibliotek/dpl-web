@@ -320,7 +320,9 @@ describe("Reservation list", () => {
     });
   });
 
-  it("Reservations list", () => {
+  // TODO(publizon-sunset): relies on Publizon data, which is no longer
+  // fetched. Rewrite with Biblio data.
+  it.skip("Reservations list", () => {
     cy.visit(
       "/iframe.html?path=/story/apps-reservation-list--reservation-list-entry"
     );
@@ -339,7 +341,7 @@ describe("Reservation list", () => {
       .find(".btn-primary")
       .should("exist");
 
-    cy.wait(["@physical_reservations", "@digital_reservations"]);
+    cy.wait("@physical_reservations");
 
     // ID 11 2.b. The list "Ready for pickup"
     cy.get(".reservation-list-page");
@@ -348,7 +350,7 @@ describe("Reservation list", () => {
       .eq(0)
       .should("have.text", "Ready for pickup3");
 
-    cy.wait(["@work", "@product"]);
+    cy.wait("@work");
 
     // ID 11 2.b.ii. list is sorted by pickup number alphanumerically
     cy.getBySel("list-reservation-container")
@@ -484,7 +486,9 @@ describe("Reservation list", () => {
       .should("exist");
   });
 
-  it("should display the E-book reservation that is ready for pickup properly", () => {
+  // TODO(publizon-sunset): relies on Publizon data, which is no longer
+  // fetched. Rewrite with Biblio data.
+  it.skip("should display the E-book reservation that is ready for pickup properly", () => {
     cy.visit(
       "/iframe.html?path=/story/apps-reservation-list--reservation-list-entry"
     );

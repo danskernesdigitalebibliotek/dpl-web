@@ -100,7 +100,7 @@ describe("Patron page", { testIsolation: false }, () => {
       }
     }).as("User");
     cy.visit("/iframe.html?path=/story/apps-patron-page--patron-page-entry");
-    cy.wait(["@LibraryProfile", "@Loans", "@User"]);
+    cy.wait("@User");
   });
 
   it("links to the dashboard below the header", () => {

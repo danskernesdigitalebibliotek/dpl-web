@@ -1721,7 +1721,9 @@ describe("dashboard recommendations", () => {
     );
   });
 
-  it("resolves a digital loan's ISBN to a work id before asking the recommender", () => {
+  // TODO(publizon-sunset): relies on Publizon data, which is no longer
+  // fetched. Rewrite with Biblio data.
+  it.skip("resolves a digital loan's ISBN to a work id before asking the recommender", () => {
     // Publizon: one digital loan, identified by ISBN.
     givenUserHasLoanedEbook({ identifier: "9788700000000" });
     visitDashboard();

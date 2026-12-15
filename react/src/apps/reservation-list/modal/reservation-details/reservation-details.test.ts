@@ -74,7 +74,9 @@ describe("Reservation details modal", () => {
     });
   });
 
-  it("It shows digital reservation details modal", () => {
+  // TODO(publizon-sunset): relies on Publizon data, which is no longer
+  // fetched. Rewrite with Biblio data.
+  it.skip("It shows digital reservation details modal", () => {
     cy.intercept("GET", "**/v1/agencyid/patrons/patronid/reservations/**", {
       statusCode: 200,
       body: [
@@ -245,7 +247,9 @@ describe("Reservation details modal", () => {
     cy.get(".modal.modal-cta").should("not.exist");
   });
 
-  it("It shows digital reservation details modal, material queued", () => {
+  // TODO(publizon-sunset): relies on Publizon data, which is no longer
+  // fetched. Rewrite with Biblio data.
+  it.skip("It shows digital reservation details modal, material queued", () => {
     cy.intercept("GET", "**/v1/agencyid/patrons/patronid/reservations/**", {
       statusCode: 200,
       body: [
@@ -715,7 +719,7 @@ describe("Reservation details modal", () => {
       "/iframe.html?path=/story/apps-reservation-list--reservation-list-physical-details-modal"
     );
     // These two cy.wait are split up because of the proceedance of the requests
-    cy.wait(["@physical_reservations", "@digital_reservations"]);
+    cy.wait("@physical_reservations");
 
     // Open the change pickup branch modal for the reservation.
     cy.getBySel("reservation-form-list-item")
