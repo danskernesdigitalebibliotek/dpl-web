@@ -297,6 +297,28 @@ $typo__body-copy-m: (
   ),
 );
 
+// "Body Copy - M - Medium"
+$typo__body-copy-m--medium: (
+  mobile: (
+    font-family: $font__body,
+    font-style: normal,
+    font-weight: $font__weight--semi-bold,
+    font-size: 16px,
+    line-height: 24px,
+  ),
+);
+
+// "Form label"
+$typo__form-label: (
+  mobile: (
+    font-family: $font__body,
+    font-style: normal,
+    font-weight: $font__weight--semi-bold,
+    font-size: 12px,
+    line-height: 24px,
+  ),
+);
+
 // "Label"
 $typo__label: (
   mobile: (

@@ -67,6 +67,7 @@ Article.args = {
   title: "Når byen holder vejret",
   author: "Signe Holmgaard",
   ctaText: undefined,
+  manifestationPickerSwitch: { year: "2024", switchText: "Skift udgave" },
   onlineButtonLabel: "Se online",
   helpText: "Du bliver sendt til tidsskrift.dk",
 };

@@ -9,6 +9,7 @@ import MaterialHeader from "../../Library/material-header/MaterialHeader";
 import { Review } from "../../Library/review/Review";
 import { MaterialMainfestationItem } from "../material-manifestation-item/MaterialMainfestationItem";
 import { Content } from "../../Library/material-contents/types";
+import { ManifestationPickerSwitchProps } from "../../Library/manifestation-picker-switch/ManifestationPickerSwitch";
 
 export interface MaterialPageProps {
   title: string;
@@ -18,6 +19,7 @@ export interface MaterialPageProps {
   description?: string;
   editionsDisclosureOpen?: boolean;
   contents?: Content[];
+  manifestationPickerSwitch?: ManifestationPickerSwitchProps;
   onlineButtonLabel?: string;
   helpText?: string;
 }
@@ -30,6 +32,7 @@ const MaterialPage: React.FC<MaterialPageProps> = ({
   description,
   editionsDisclosureOpen = false,
   contents,
+  manifestationPickerSwitch,
   onlineButtonLabel,
   helpText,
 }) => {
@@ -41,6 +44,7 @@ const MaterialPage: React.FC<MaterialPageProps> = ({
         author={author}
         periodical={periodical}
         ctaText={ctaText}
+        manifestationPickerSwitch={manifestationPickerSwitch}
         onlineButtonLabel={onlineButtonLabel}
         helpText={helpText}
       />
