@@ -32,7 +32,7 @@ const NavTeaser: FC<NavTeaserProps> = ({
 
         {subtitle ? <p className="nav-teaser__subtitle">{subtitle}</p> : ""}
 
-        <span className="nav-teaser__arrow">
+        <span className="nav-teaser__arrow" aria-hidden="true">
           <Arrow />
         </span>
       </a>
