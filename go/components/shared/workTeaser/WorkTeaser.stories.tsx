@@ -23,6 +23,7 @@ const meta = {
     ),
   ],
   args: {
+    workId: "work-of:870970-basis:stories",
     title: "Udgavens titel",
     creators,
     url: "/work/work-of:870970-basis:stories?type=EBOOK",

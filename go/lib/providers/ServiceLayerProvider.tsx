@@ -33,6 +33,8 @@ function ServiceLayerProvider({ children }: React.PropsWithChildren) {
       getAuthHeader: api => getServiceLayerAuthHeader(api as TServiceType),
       isPatronAuthenticated,
       canUseDigitalLoans,
+      // The favorites list takes an Adgangsplatformen user token.
+      canUseFavorites: isPatronAuthenticated,
     }),
     [isPatronAuthenticated, canUseDigitalLoans]
   )

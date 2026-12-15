@@ -1,6 +1,8 @@
 import React from "react"
 
+import { aspectClassName } from "@/components/shared/workCard/WorkCard"
 import { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
+import { cn } from "@/lib/helpers/helper.cn"
 
 import WorkTeaserContainer from "./WorkTeaserContainer"
 
@@ -9,12 +11,18 @@ const WorkTeaserStacked = ({ work }: { work: WorkTeaserSearchPageFragment }) => 
   return (
     <div className="relative">
       <div
-        className="rounded-base dark:bg-background-overlay-solid shadow-stacked-card absolute top-0
-          right-0 left-0 aspect-5/8 w-full rotate-3"
+        className={cn(
+          `rounded-base dark:bg-background-overlay-solid shadow-stacked-card absolute top-0 right-0
+          left-0 w-full rotate-3`,
+          aspectClassName(false)
+        )}
       />
       <div
-        className="rounded-base dark:bg-background-overlay-solid shadow-stacked-card absolute top-0
-          right-0 left-0 aspect-5/8 w-full -rotate-3"
+        className={cn(
+          `rounded-base dark:bg-background-overlay-solid shadow-stacked-card absolute top-0 right-0
+          left-0 w-full -rotate-3`,
+          aspectClassName(false)
+        )}
       />
       <WorkTeaserContainer
         key={work.workId}

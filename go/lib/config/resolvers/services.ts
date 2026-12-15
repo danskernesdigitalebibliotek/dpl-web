@@ -20,6 +20,12 @@ const services = {
       url: null,
       useLibraryTokenAlways: false,
     },
+    // The favorites list. One production service for every environment, like
+    // the CMS's own configuration.
+    materialList: {
+      url: "https://prod.materiallist.dandigbib.org",
+      useLibraryTokenAlways: false,
+    },
   },
 }
 
