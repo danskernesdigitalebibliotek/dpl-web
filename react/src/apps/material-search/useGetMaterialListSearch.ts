@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   SearchWithPaginationDocument,
@@ -28,10 +28,11 @@ const useGetMaterialListSearch = ({
     searchInput: "",
     page: 1
   });
-  const [searchListData, setSearchListData] = useState<
-    SearchWithPaginationQuery["search"]["works"]
-  >([]);
-  const [hitCount, setHitCount] = useState<number>(0);
+  const [results, setResults] = useState<{
+    data?: SearchWithPaginationQuery;
+    works: SearchWithPaginationQuery["search"]["works"];
+    hitCount: number;
+  }>({ works: [], hitCount: 0 });
 
   const { searchInput, page } = state;
 
@@ -61,14 +62,18 @@ const useGetMaterialListSearch = ({
     queryFn
   });
 
-  useEffect(() => {
-    if (data?.search?.works) {
-      setSearchListData((prevData) =>
-        page === 1 ? data.search.works : [...prevData, ...data.search.works]
-      );
-      setHitCount(data.search.hitcount);
-    }
-  }, [data, page]);
+  // Each loaded page is appended once, and a new search starts over. The
+  // previous results stay while the next page or search loads.
+  if (data?.search?.works && data !== results.data) {
+    setResults({
+      data,
+      works:
+        page === 1
+          ? data.search.works
+          : [...results.works, ...data.search.works],
+      hitCount: data.search.hitcount
+    });
+  }
 
   const setSearchInputAndResetPage = useCallback((input: string) => {
     setState({ searchInput: input, page: 1 });
@@ -79,12 +84,12 @@ const useGetMaterialListSearch = ({
   }, []);
 
   return {
-    searchListData,
+    searchListData: results.works,
     isLoading,
     searchInput,
     setSearchInput: setSearchInputAndResetPage,
     loadMore,
-    hitCount
+    hitCount: results.hitCount
   };
 };
 

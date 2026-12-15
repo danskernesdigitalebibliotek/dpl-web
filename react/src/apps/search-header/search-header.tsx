@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useCombobox, UseComboboxStateChange } from "downshift";
 import { useClickAway } from "react-use";
 import {
@@ -32,6 +32,9 @@ import HeaderDropdown from "../../components/header-dropdown/HeaderDropdown";
 import useFilterHandler from "../search-result/useFilterHandler";
 import { cleanCreatorName } from "../../core/utils/helpers/material";
 
+const noSuggestions: SuggestionsFromQueryStringQuery["localSuggest"]["result"] =
+  [];
+
 const SearchHeader: React.FC = () => {
   const t = useText();
   const u = useUrls();
@@ -41,9 +44,6 @@ const SearchHeader: React.FC = () => {
   const initialQuery = getInitialSearchQuery();
   const [q, setQ] = useState<string>(initialQuery);
   const [qWithoutQuery, setQWithoutQuery] = useState<string>(q);
-  const [suggestItems, setSuggestItems] = useState<
-    SuggestionsFromQueryStringQuery["localSuggest"]["result"] | []
-  >([]);
 
   const minimalAutosuggestCharacters = 3;
   // we need to convert between string and suggestion result object so
@@ -68,13 +68,13 @@ const SearchHeader: React.FC = () => {
   >(null);
   const { track } = useEventStatistics();
 
-  // Make sure to only assign the data once.
-  useEffect(() => {
-    if (data) {
-      const arrayOfResults = data.localSuggest.result;
-      setSuggestItems(arrayOfResults);
-    }
-  }, [data]);
+  // Keep the previous suggestions while new ones load or the query is too
+  // short to fetch any.
+  const [lastData, setLastData] = useState(data);
+  if (data && data !== lastData) {
+    setLastData(data);
+  }
+  const suggestItems = (data ?? lastData)?.localSuggest.result ?? noSuggestions;
 
   const originalData: Suggestion[] = suggestItems;
   const textData: Suggestion[] = [];
@@ -112,18 +112,27 @@ const SearchHeader: React.FC = () => {
     }
   }
 
-  // Autosuggest opening and closing based on input text length and user interaction.
-  useEffect(() => {
-    if (
+  // Autosuggest opening and closing based on input text length and user
+  // interaction. Any change of these overrides the user having closed it.
+  const [lastTrigger, setLastTrigger] = useState({
+    hasUserTyped,
+    status,
+    suggestItems,
+    qWithoutQuery
+  });
+  if (
+    hasUserTyped !== lastTrigger.hasUserTyped ||
+    status !== lastTrigger.status ||
+    suggestItems !== lastTrigger.suggestItems ||
+    qWithoutQuery !== lastTrigger.qWithoutQuery
+  ) {
+    setLastTrigger({ hasUserTyped, status, suggestItems, qWithoutQuery });
+    setIsAutosuggestOpen(
       hasUserTyped &&
-      suggestItems.length > 0 &&
-      (status === "success" || status === "pending")
-    ) {
-      setIsAutosuggestOpen(true);
-    } else {
-      setIsAutosuggestOpen(false);
-    }
-  }, [hasUserTyped, status, suggestItems, qWithoutQuery]);
+        suggestItems.length > 0 &&
+        (status === "success" || status === "pending")
+    );
+  }
 
   function handleSelectedItemChange(
     changes: UseComboboxStateChange<Suggestion>

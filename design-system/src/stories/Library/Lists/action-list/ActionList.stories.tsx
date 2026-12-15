@@ -30,7 +30,7 @@ export default {
     layout: "fullscreen",
     // Rows only stack below "x-small" (375px), which the global modes miss.
     viewport: {
-      viewports: {
+      options: {
         xxs: { name: "XXSmall", styles: { width: "300px", height: "900px" } },
       },
     },

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   useQueryStates,
   parseAsJson,
@@ -58,11 +58,22 @@ export const useSearchFormState = (): UseSearchFormStateReturn => {
     urlState.preSearchFacets
   );
 
-  // Sync local state with URL state on mount/URL change
-  useEffect(() => {
+  // Reset local state to the URL state whenever the URL state changes.
+  const [syncedUrlState, setSyncedUrlState] = useState({
+    filters: urlState.filters,
+    preSearchFacets: urlState.preSearchFacets
+  });
+  if (
+    syncedUrlState.filters !== urlState.filters ||
+    syncedUrlState.preSearchFacets !== urlState.preSearchFacets
+  ) {
+    setSyncedUrlState({
+      filters: urlState.filters,
+      preSearchFacets: urlState.preSearchFacets
+    });
     setFilters(urlState.filters);
     setPreSearchFacets(urlState.preSearchFacets);
-  }, [urlState.filters, urlState.preSearchFacets]);
+  }
 
   // Update a specific filter by index
   const updateFilter = (index: number, updates: Partial<FilterState>) => {
