@@ -21,7 +21,14 @@ export type TWorkCardProps = {
   compact?: boolean
 }
 
-const aspectClassName = (compact: boolean) => (compact ? "aspect-5/7" : "aspect-5/8")
+export const aspectClassName = (compact: boolean) => (compact ? "aspect-5/7" : "aspect-5/8")
+
+// The room above the cover for the favorite button in the corner of the card
+// (see WorkTeaser).
+const topSpaceClassName = (compact: boolean) =>
+  compact
+    ? "pt-[calc(15%+12px)] md:pt-[calc(15%+20px)]"
+    : "pt-[calc(15%+24px)] md:pt-[calc(15%+20px)]"
 
 const WorkCard = ({
   title,
@@ -39,9 +46,9 @@ const WorkCard = ({
       data-cy={cyKeys["work-card"]}
       className={cn(
         `rounded-base bg-background-overlay relative mb-6 flex w-full flex-col overflow-hidden
-        px-[15%] pb-1.5 md:pt-[calc(15%+20px)] md:pb-0`,
+        px-[15%] pb-1.5 md:pb-0`,
         aspectClassName(compact),
-        compact ? "pt-[calc(15%+12px)]" : "pt-[calc(15%+24px)]",
+        topSpaceClassName(compact),
         className
       )}>
       {isBlueTitle && (

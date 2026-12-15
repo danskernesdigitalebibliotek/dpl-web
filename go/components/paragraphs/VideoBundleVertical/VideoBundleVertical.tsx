@@ -2,8 +2,10 @@
 
 import CarouselSlider from "@/components/shared/carouselSlider/CarouselSlider"
 import VideoEmbed from "@/components/shared/videoEmbed/VideoEmbed"
+import { aspectClassName } from "@/components/shared/workCard/WorkCard"
 import type { GoVideoBundleVerticalManualFragment as VideoBundleVerticalManualType } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
+import { cn } from "@/lib/helpers/helper.cn"
 
 export type VideoBundleVerticalProps = {
   works?: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"]
@@ -76,8 +78,11 @@ export const VideoBundleVerticalSkeleton = () => {
                 </div>
                 <div className="col-span-4 lg:relative lg:w-full">
                   <div
-                    className="bg-background-skeleton rounded-base relative aspect-5/8 w-full
-                      animate-pulse md:w-[250px] lg:w-full"
+                    className={cn(
+                      `bg-background-skeleton rounded-base relative w-full animate-pulse
+                      md:w-[250px] lg:w-full`,
+                      aspectClassName(false)
+                    )}
                   />
                 </div>
                 <div className="col-span-1 flex justify-center lg:hidden">
