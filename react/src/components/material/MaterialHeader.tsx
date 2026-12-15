@@ -11,7 +11,6 @@ import { Cover } from "../cover/cover";
 import MaterialAvailabilityText from "./MaterialAvailabilityText/MaterialAvailabilityText";
 import MaterialHeaderText from "./MaterialHeaderText";
 import MaterialButtons from "./material-buttons/MaterialButtons";
-import { resolveMaterialButtonsType } from "./material-buttons/resolveMaterialButtonsType";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
 import MaterialPeriodical from "./periodical/MaterialPeriodical";
 import { Work } from "../../core/utils/types/entities";
@@ -20,7 +19,8 @@ import {
   getActionManifestations,
   getManifestationLanguageCode,
   getWorkTitle,
-  MaterialTypeSelection
+  MaterialTypeSelection,
+  resolveSelectionButtonsType
 } from "../../apps/material/helper";
 import { isPeriodical, shouldShowMaterialAvailabilityText } from "./helper";
 import { hasCorrectMaterialType } from "./material-buttons/helper";
@@ -77,7 +77,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
     );
 
   const buttonManifestations = getActionManifestations(selection);
-  const buttonsType = resolveMaterialButtonsType(buttonManifestations);
+  const buttonsType = resolveSelectionButtonsType(selection);
   // The manifestation the buttons lend, so the availability text asks about it too.
   const loanableManifestation =
     buttonsType?.type === "online" && buttonsType.online.type === "internal"
