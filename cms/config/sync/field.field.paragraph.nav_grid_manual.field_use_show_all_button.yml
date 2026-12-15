@@ -1,0 +1,23 @@
+uuid: 620706e8-8f24-4642-b0ce-adc90173c814
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_use_show_all_button
+    - paragraphs.paragraphs_type.nav_grid_manual
+id: paragraph.nav_grid_manual.field_use_show_all_button
+field_name: field_use_show_all_button
+entity_type: paragraph
+bundle: nav_grid_manual
+label: Expansion
+description: 'Grids with more than six items only show the first ones until the user clicks the button.'
+required: true
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Use show all button'
+  off_label: 'Show all at once'
+field_type: boolean

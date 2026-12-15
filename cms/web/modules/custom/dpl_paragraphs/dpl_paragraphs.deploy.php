@@ -288,13 +288,40 @@ function dpl_paragraphs_deploy_migrate_material_amount(): string {
  *   The batch sandbox.
  */
 function dpl_paragraphs_deploy_set_material_grid_show_all_button(array &$sandbox): string {
+  return _dpl_paragraphs_set_show_all_button($sandbox, [
+    'material_grid_automatic',
+    'material_grid_link_automatic',
+    'material_grid_manual',
+  ], 'material grid');
+}
+
+/**
+ * Set "Use show all button" to yes on existing navigation grids.
+ *
+ * Same reason as for material grids: keeps existing grids folded and lets
+ * editors save pages without picking a value first.
+ *
+ * @param array<mixed> $sandbox
+ *   The batch sandbox.
+ */
+function dpl_paragraphs_deploy_set_nav_grid_show_all_button(array &$sandbox): string {
+  return _dpl_paragraphs_set_show_all_button($sandbox, ['nav_grid_manual'], 'navigation grid');
+}
+
+/**
+ * Batch helper setting "Use show all button" to yes where it has no value.
+ *
+ * @param array<mixed> $sandbox
+ *   The batch sandbox.
+ * @param string[] $types
+ *   The paragraph types to update.
+ * @param string $label
+ *   What the paragraphs are called in the returned message.
+ */
+function _dpl_paragraphs_set_show_all_button(array &$sandbox, array $types, string $label): string {
   $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
   $query = fn () => $storage->getQuery()
-    ->condition('type', [
-      'material_grid_automatic',
-      'material_grid_link_automatic',
-      'material_grid_manual',
-    ], 'IN')
+    ->condition('type', $types, 'IN')
     ->notExists('field_use_show_all_button')
     ->accessCheck(FALSE);
 
@@ -321,5 +348,5 @@ function dpl_paragraphs_deploy_set_material_grid_show_all_button(array &$sandbox
     ? 1
     : min(1, $sandbox['updated'] / $sandbox['total']);
 
-  return "Set use show all button on {$sandbox['updated']} / {$sandbox['total']} material grid paragraphs.";
+  return "Set use show all button on {$sandbox['updated']} / {$sandbox['total']} {$label} paragraphs.";
 }

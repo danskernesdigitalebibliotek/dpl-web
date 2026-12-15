@@ -892,6 +892,7 @@ type ParagraphNavGridManual implements ParagraphInterface {
   showSubtitles: Boolean
   status: Boolean!
   title: String
+  useShowAllButton: Boolean!
 }
 
 union ParagraphNavGridManualContentReferencesUnion = NodeArticle | NodeGoArticle | NodeGoCategory | NodeGoPage | NodePage

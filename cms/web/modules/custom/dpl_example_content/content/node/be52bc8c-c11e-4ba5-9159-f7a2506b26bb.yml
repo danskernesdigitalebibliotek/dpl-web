@@ -1,0 +1,246 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: be52bc8c-c11e-4ba5-9159-f7a2506b26bb
+  bundle: page
+  default_langcode: da
+  depends:
+    982e0d87-f6b8-4b84-8de8-c8c8bcfef557: node
+    2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1: node
+    479ad4da-b402-4eab-801f-0d3db375df1c: node
+    d7698885-e81c-4bec-888f-71c786201b96: node
+    b0db20b5-da9c-4ac2-8272-6ad133ca66c3: node
+    33a56f4a-fa42-42e1-9097-84f759bbbe4c: node
+    3cf9181f-3102-4e3d-bb55-549754b6a2cc: node
+    c34d8793-1b81-44ab-bd25-3202202a1d7c: node
+    067bf9df-fd0f-4fce-9e5b-10ab2c23d7ca: node
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Eksempel: Udfoldede navigationsgrids'
+  created:
+    -
+      value: 1797255000
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  bnf_state:
+    -
+      value: 0
+  entity_clone_template_active:
+    -
+      value: false
+  path:
+    -
+      alias: /eksempel-udfoldede-navigationsgrids
+      langcode: und
+      pathauto: 0
+  field_paragraphs:
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: c4017fec-3fcd-4262-b663-4e735122b476
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1797255000
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: d7698885-e81c-4bec-888f-71c786201b96
+            -
+              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+            -
+              entity: 3cf9181f-3102-4e3d-bb55-549754b6a2cc
+            -
+              entity: c34d8793-1b81-44ab-bd25-3202202a1d7c
+            -
+              entity: 067bf9df-fd0f-4fce-9e5b-10ab2c23d7ca
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – 9 elementer, foldet (standard)'
+          field_use_show_all_button:
+            -
+              value: true
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: a82f5233-1167-4d8a-8d31-d95a95e93419
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1797255000
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: d7698885-e81c-4bec-888f-71c786201b96
+            -
+              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+            -
+              entity: 3cf9181f-3102-4e3d-bb55-549754b6a2cc
+            -
+              entity: c34d8793-1b81-44ab-bd25-3202202a1d7c
+            -
+              entity: 067bf9df-fd0f-4fce-9e5b-10ab2c23d7ca
+          field_show_images:
+            -
+              value: false
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – 9 elementer, udfoldet'
+          field_use_show_all_button:
+            -
+              value: false
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: b26c4453-c16d-47b6-815a-18534b2184ba
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1797255000
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: d7698885-e81c-4bec-888f-71c786201b96
+            -
+              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+            -
+              entity: 3cf9181f-3102-4e3d-bb55-549754b6a2cc
+            -
+              entity: c34d8793-1b81-44ab-bd25-3202202a1d7c
+            -
+              entity: 067bf9df-fd0f-4fce-9e5b-10ab2c23d7ca
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – med billeder, 9 elementer, foldet (standard)'
+          field_use_show_all_button:
+            -
+              value: true
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: 78ba78bc-ebde-4d43-b155-105fdc376331
+          bundle: nav_grid_manual
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1797255000
+          behavior_settings:
+            -
+              value: {  }
+          field_content_references:
+            -
+              entity: 982e0d87-f6b8-4b84-8de8-c8c8bcfef557
+            -
+              entity: 2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1
+            -
+              entity: 479ad4da-b402-4eab-801f-0d3db375df1c
+            -
+              entity: d7698885-e81c-4bec-888f-71c786201b96
+            -
+              entity: b0db20b5-da9c-4ac2-8272-6ad133ca66c3
+            -
+              entity: 33a56f4a-fa42-42e1-9097-84f759bbbe4c
+            -
+              entity: 3cf9181f-3102-4e3d-bb55-549754b6a2cc
+            -
+              entity: c34d8793-1b81-44ab-bd25-3202202a1d7c
+            -
+              entity: 067bf9df-fd0f-4fce-9e5b-10ab2c23d7ca
+          field_show_images:
+            -
+              value: true
+          field_show_subtitles:
+            -
+              value: true
+          field_title:
+            -
+              value: 'Navigationskomponent – med billeder, 9 elementer, udfoldet'
+          field_use_show_all_button:
+            -
+              value: false

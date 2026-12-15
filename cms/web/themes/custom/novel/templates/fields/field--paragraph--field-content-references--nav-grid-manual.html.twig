@@ -8,6 +8,11 @@
   {% if parent_entity.hasField('field_show_subtitles') %}
     {% set show_subtitles = parent_entity.get('field_show_subtitles').getString() == '1' %}
   {% endif %}
+
+  {# Grids saved before the field existed have no value and keep the button. #}
+  {% if parent_entity.hasField('field_use_show_all_button') %}
+    {% set show_all = parent_entity.get('field_use_show_all_button').getString() == '0' %}
+  {% endif %}
 {% endif %}
 
 {{ include('@novel/components/nav-grid.html.twig'
@@ -16,5 +21,6 @@
   title: title,
   items: items,
   show_subtitles: show_subtitles,
+  show_all: show_all,
   show_images: element['#view_mode'] == 'with_images',
 }, false) }}

@@ -63,6 +63,7 @@ query GetNode($id: ID!) {
           titleOptional: title
           showSubtitles
           showImages
+          useShowAllButton
           contentReferenceUuids
         }
 
@@ -323,6 +324,7 @@ query GetNode($id: ID!) {
           titleOptional: title
           showSubtitles
           showImages
+          useShowAllButton
           contentReferenceUuids
         }
 

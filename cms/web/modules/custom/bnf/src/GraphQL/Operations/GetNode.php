@@ -103,6 +103,7 @@ class GetNode extends \Spawnia\Sailor\Operation
                   titleOptional: title
                   showSubtitles
                   showImages
+                  useShowAllButton
                   contentReferenceUuids
                 }
                 ... on ParagraphNavSpotsManual {
@@ -390,6 +391,7 @@ class GetNode extends \Spawnia\Sailor\Operation
                   titleOptional: title
                   showSubtitles
                   showImages
+                  useShowAllButton
                   contentReferenceUuids
                 }
                 ... on ParagraphNavSpotsManual {

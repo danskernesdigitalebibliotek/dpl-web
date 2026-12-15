@@ -8,6 +8,7 @@ dependencies:
     - field.field.paragraph.nav_grid_manual.field_show_images
     - field.field.paragraph.nav_grid_manual.field_show_subtitles
     - field.field.paragraph.nav_grid_manual.field_title
+    - field.field.paragraph.nav_grid_manual.field_use_show_all_button
     - paragraphs.paragraphs_type.nav_grid_manual
   module:
     - dynamic_entity_reference
@@ -64,4 +65,5 @@ hidden:
   field_show_images: true
   field_show_subtitles: true
   field_title: true
+  field_use_show_all_button: true
   search_api_excerpt: true
