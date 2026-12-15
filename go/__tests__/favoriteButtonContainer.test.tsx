@@ -15,7 +15,8 @@ const removeMutate = vi.fn()
 const openModal = vi.fn()
 const toastError = vi.fn()
 
-vi.mock("@danskernesdigitalebibliotek/dpl-service-layer", () => ({
+vi.mock("@danskernesdigitalebibliotek/dpl-service-layer", async importOriginal => ({
+  ...(await importOriginal<typeof import("@danskernesdigitalebibliotek/dpl-service-layer")>()),
   useServiceLayerConfig: () => config(),
   useFavoriteIds: () => favoriteIds(),
   useAddFavorite: () => ({ mutate: addMutate, isPending: addPending() }),
@@ -101,6 +102,17 @@ describe("FavoriteButtonContainer", () => {
       expect(openModal).toHaveBeenCalledWith("FavoriteLoginModal", { title: TITLE })
       expect(addMutate).not.toHaveBeenCalled()
     })
+  })
+
+  it("asks for a login when only isPatronAuthenticated is set, and it is false", () => {
+    cleanup()
+    config.mockReturnValue({ isPatronAuthenticated: false })
+    render(<FavoriteButtonContainer workId={WORK_ID} title={TITLE} />)
+
+    fireEvent.click(button())
+
+    expect(openModal).toHaveBeenCalledWith("FavoriteLoginModal", { title: TITLE })
+    expect(addMutate).not.toHaveBeenCalled()
   })
 
   it("ignores a click until the list has arrived, without looking unavailable", () => {

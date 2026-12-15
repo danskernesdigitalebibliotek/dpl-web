@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  canUseFavorites,
   useAddFavorite,
   useFavoriteIds,
   useRemoveFavorite,
@@ -22,7 +23,8 @@ type TFavoriteButtonContainerProps = {
 // Puts the work on the favorites list, or takes it off when it is already
 // there. A user who cannot use the list is asked to log in instead.
 const FavoriteButtonContainer = ({ workId, title, className }: TFavoriteButtonContainerProps) => {
-  const { canUseFavorites } = useServiceLayerConfig()
+  const config = useServiceLayerConfig()
+  const mayUseFavorites = canUseFavorites(config)
   const favoriteIds = useFavoriteIds()
   const addFavorite = useAddFavorite()
   const removeFavorite = useRemoveFavorite()
@@ -30,14 +32,14 @@ const FavoriteButtonContainer = ({ workId, title, className }: TFavoriteButtonCo
   const isFavorite = favoriteIds.data?.includes(workId) ?? false
   const isChanging = addFavorite.isPending || removeFavorite.isPending
   // Until the list has arrived the heart cannot tell whether a click adds or removes.
-  const isReadingList = Boolean(canUseFavorites) && favoriteIds.isPending
+  const isReadingList = mayUseFavorites && favoriteIds.isPending
 
   const handleClick = () => {
     if (isReadingList) {
       return
     }
 
-    if (!canUseFavorites) {
+    if (!mayUseFavorites) {
       openModal("FavoriteLoginModal", { title })
       return
     }
