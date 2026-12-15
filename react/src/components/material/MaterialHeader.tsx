@@ -1,4 +1,4 @@
-import React, { useEffect, useId } from "react";
+import React, { useId } from "react";
 import {
   convertPostIdToFaustId,
   getManifestationsPids,
@@ -16,8 +16,6 @@ import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnava
 import MaterialPeriodical from "./periodical/MaterialPeriodical";
 import { Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "./periodical/helper";
-import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
-import { statistics } from "../../core/statistics/statistics";
 import {
   getActionManifestations,
   getManifestationLanguageCode,
@@ -25,7 +23,6 @@ import {
   MaterialTypeSelection
 } from "../../apps/material/helper";
 import { isPeriodical, shouldShowMaterialAvailabilityText } from "./helper";
-import { first } from "lodash";
 import { hasCorrectMaterialType } from "./material-buttons/helper";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useAddFavorite } from "../button-favourite/useAddFavorite";
@@ -66,7 +63,6 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   const title = getWorkTitle(work);
   const pid = getWorkPid(work);
   const coverPids = getManifestationsPids(selectedManifestations);
-  const { collectPageStatistics } = useCollectPageStatistics();
 
   const languageCode = getManifestationLanguageCode(selectedManifestations);
 
@@ -79,20 +75,6 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
       ManifestationMaterialType.yearBookOnline,
       manifestations
     );
-
-  useEffect(() => {
-    collectPageStatistics({
-      ...statistics.materialType,
-      trackedData: selectedMaterialType
-    });
-    collectPageStatistics({
-      ...statistics.materialSource,
-      trackedData: first(first(selectedManifestations)?.source) ?? "No source"
-    });
-    // We just want to track if the currently selected manifestation changes (which should be once - on initial render)
-    // and when the currently selected manifestation's material type changes - on availability button click.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedMaterialType]);
 
   const buttonManifestations = getActionManifestations(selection);
   const buttonsType = resolveMaterialButtonsType(buttonManifestations);

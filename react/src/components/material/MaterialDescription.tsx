@@ -16,7 +16,7 @@ import { constructAdvancedSearchSubjectUrl } from "../../core/advanced-search/ur
 import { useConfig } from "../../core/utils/config";
 import { useText } from "../../core/utils/text";
 import { Work } from "../../core/utils/types/entities";
-import { Pid, WorkId } from "../../core/utils/types/ids";
+import { WorkId } from "../../core/utils/types/ids";
 import { useUrls } from "../../core/utils/url";
 import HorizontalTermLine from "../horizontal-term-line/HorizontalTermLine";
 import {
@@ -28,7 +28,6 @@ import MaterialContents from "./MaterialContents/MaterialContents";
 import ButtonShare from "../button-share/button-share";
 
 export interface MaterialDescriptionProps {
-  pid: Pid;
   work: Work;
 }
 
