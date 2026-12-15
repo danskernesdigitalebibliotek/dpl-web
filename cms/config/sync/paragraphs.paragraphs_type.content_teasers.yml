@@ -1,0 +1,16 @@
+uuid: 11ff1004-4f4a-4aa8-9ad2-d1efa4073d16
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs_ee
+third_party_settings:
+  paragraphs_ee:
+    paragraphs_categories:
+      structural_elements: structural_elements
+id: content_teasers
+label: 'Content teasers'
+icon_uuid: null
+icon_default: null
+description: 'Shows selected pages, articles and events as teasers in a row.'
+behavior_plugins: {  }

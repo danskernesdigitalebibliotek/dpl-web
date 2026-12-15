@@ -1,0 +1,47 @@
+uuid: e65c2b91-540a-4ea9-8b96-4ab3c19afa93
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.content_teasers.field_content_references
+    - field.field.paragraph.content_teasers.field_more_link
+    - field.field.paragraph.content_teasers.field_show_subtitles
+    - field.field.paragraph.content_teasers.field_underlined_title
+    - paragraphs.paragraphs_type.content_teasers
+  module:
+    - dynamic_entity_reference
+    - text
+id: paragraph.content_teasers.preview
+targetEntityType: paragraph
+bundle: content_teasers
+mode: preview
+content:
+  field_content_references:
+    type: dynamic_entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_show_subtitles:
+    type: boolean
+    label: above
+    settings:
+      format: unicode-yes-no
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_underlined_title:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_more_link: true
+  search_api_excerpt: true

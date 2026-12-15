@@ -1,0 +1,24 @@
+uuid: 9b921d9e-df76-4e14-adb2-24af9c027c7c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_underlined_title
+    - filter.format.underlined_title
+    - paragraphs.paragraphs_type.content_teasers
+  module:
+    - text
+id: paragraph.content_teasers.field_underlined_title
+field_name: field_underlined_title
+entity_type: paragraph
+bundle: content_teasers
+label: Title
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - underlined_title
+field_type: text_long

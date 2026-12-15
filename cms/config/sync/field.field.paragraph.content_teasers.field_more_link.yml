@@ -1,0 +1,23 @@
+uuid: 992235b8-73b3-4b6e-92ef-974965f5b95b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_more_link
+    - paragraphs.paragraphs_type.content_teasers
+  module:
+    - link
+id: paragraph.content_teasers.field_more_link
+field_name: field_more_link
+entity_type: paragraph
+bundle: content_teasers
+label: 'Link to more content'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 1
+field_type: link

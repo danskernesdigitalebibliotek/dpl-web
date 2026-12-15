@@ -1,0 +1,102 @@
+// A list of navigation teasers with media: a list on mobile, and a row of
+// cards with the image on top on larger screens. The list decides the
+// teasers' layout.
+.teaser-list {
+  @include layout-container($block-max-width__x-large);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "title"
+    "items"
+    "link";
+
+  // On larger screens the link sits next to the title instead of below the
+  // list.
+  @include media-query__medium {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title link"
+      "items items";
+    column-gap: $s-2xl;
+  }
+}
+
+.teaser-list__title {
+  @include typography($typo__h2);
+  @include u-extending-underline-style;
+
+  grid-area: title;
+  align-self: baseline;
+  margin-bottom: $s-xl;
+
+  @include media-query__medium {
+    margin-bottom: $s-3xl;
+  }
+}
+
+.teaser-list__link {
+  @include typography($typo__links);
+
+  grid-area: link;
+  justify-self: start;
+  align-self: baseline;
+  margin-top: $s-xl;
+  color: $color__global-black;
+
+  @include media-query__medium {
+    margin-top: 0;
+  }
+}
+
+// On mobile the teasers keep the nav teaser's own list layout.
+.teaser-list__items {
+  display: grid;
+  grid-area: items;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid $color__global-tertiary-1;
+
+  @include media-query__medium {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: $s-xl;
+    row-gap: $s-3xl;
+    border-top: 0;
+  }
+}
+
+.teaser-list__item {
+  border-bottom: 1px solid $color__global-tertiary-1;
+}
+
+.teaser-list--simple .nav-teaser__subtitle {
+  display: none;
+}
+
+// The subtitle row takes up the remaining height, so the arrows in a row of
+// cards line up.
+.teaser-list .nav-teaser--with-media .nav-teaser__link {
+  @include media-query__medium {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "media"
+      "title"
+      "subtitle"
+      "arrow";
+    padding: 0 0 $s-xl;
+  }
+}
+
+.teaser-list .nav-teaser__media {
+  @include media-query__medium {
+    aspect-ratio: 3/2;
+    margin-bottom: $s-lg;
+  }
+}
+
+.teaser-list .nav-teaser__arrow {
+  @include media-query__medium {
+    align-self: start;
+    margin-top: $s-lg;
+  }
+}
