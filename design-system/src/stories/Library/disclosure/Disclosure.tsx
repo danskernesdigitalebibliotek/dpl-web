@@ -2,7 +2,7 @@ import { useState } from "react";
 import { clsx } from "clsx";
 import AvailabilityLabel from "../availability-label/AvailabilityLabel";
 import Heading, { HeadingLevelType } from "../heading/Heading";
-import { ReactComponent as ExpandMoreIcon } from "../../../public/icons/collection/ExpandMore.svg";
+import { ReactComponent as ExpandMoreIcon } from "../../../../public/icons/collection/ExpandMore.svg";
 
 export type DisclosureProps = {
   headline: string;

@@ -1,6 +1,6 @@
 import { FC } from "react";
-import { ReactComponent as ArrowLeft } from "../../../public/icons/collection/ArrowLeft.svg";
-import { ReactComponent as ArrowRight } from "../../../public/icons/collection/ArrowRight.svg";
+import { ReactComponent as ArrowLeft } from "../../../../public/icons/collection/ArrowLeft.svg";
+import { ReactComponent as ArrowRight } from "../../../../public/icons/collection/ArrowRight.svg";
 import { GroupedOpeningHours } from "./OpeningHoursExampleData";
 import OpeningHoursWeekList from "./OpeningHoursWeekList";
 
