@@ -209,6 +209,24 @@ const AdvancedSearch: React.FC<AdvancedSearchProps> = ({ pageSize }) => {
     }
   });
 
+  // The query that changed last is executed. When both change at once the CQL
+  // query wins, as it does in the URL.
+  const [prevSearchObject, setPrevSearchObject] = useState(searchObject);
+  const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
+  if (searchObject !== prevSearchObject) {
+    setPrevSearchObject(searchObject);
+    const cql = searchObject ? translateSearchObjectToCql(searchObject) : "";
+    if (cql.trim() !== "") {
+      setExecutedQuery(cql);
+    }
+  }
+  if (searchQuery !== prevSearchQuery) {
+    setPrevSearchQuery(searchQuery);
+    if (searchQuery) {
+      setExecutedQuery(searchQuery);
+    }
+  }
+
   useEffect(() => {
     if (!searchObject) return;
     const cql = translateSearchObjectToCql(searchObject);
@@ -220,7 +238,6 @@ const AdvancedSearch: React.FC<AdvancedSearchProps> = ({ pageSize }) => {
       advancedSearchQuery: JSON.stringify(searchObject)
     });
     removeQueryParametersFromUrl("advancedSearchCql");
-    setExecutedQuery(cql);
   }, [searchObject]);
 
   useEffect(() => {
@@ -229,7 +246,6 @@ const AdvancedSearch: React.FC<AdvancedSearchProps> = ({ pageSize }) => {
     // mixing the two.
     setQueryParametersInUrl({ advancedSearchCql: searchQuery });
     removeQueryParametersFromUrl("advancedSearchQuery");
-    setExecutedQuery(searchQuery);
   }, [searchQuery]);
 
   return (

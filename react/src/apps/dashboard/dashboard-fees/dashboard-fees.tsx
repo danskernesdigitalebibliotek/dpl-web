@@ -1,4 +1,4 @@
-import React, { FC, useState, useEffect } from "react";
+import React, { FC } from "react";
 import { useGetFeesV2 } from "../../../core/fbs/fbs";
 import { tallyUpFees } from "../../../core/utils/helpers/general";
 import { useText } from "../../../core/utils/text";
@@ -15,15 +15,10 @@ const DashboardFees: FC = () => {
     includepaid: false,
     includenonpayable: true
   });
-  const [totalFeeAmount, setTotalFeeAmount] = useState<string>("0");
-
-  useEffect(() => {
-    if (fbsFees && Array.isArray(fbsFees)) {
-      setTotalFeeAmount(tallyUpFees(fbsFees));
-    }
-  }, [fbsFees, totalFeeAmount]);
 
   if (isLoading || (!isLoading && fbsFees.length === 0)) return null;
+
+  const totalFeeAmount = Array.isArray(fbsFees) ? tallyUpFees(fbsFees) : "0";
 
   return (
     <div className="fee-container">

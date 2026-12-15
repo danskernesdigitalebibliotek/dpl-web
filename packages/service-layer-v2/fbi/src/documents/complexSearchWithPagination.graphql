@@ -1,0 +1,11 @@
+# One page of the works a CQL search finds, as WorkSummary is built from.
+query complexSearchWithPagination($cql: String!, $offset: Int!, $limit: PaginationLimitScalar!) {
+  complexSearch(cql: $cql) {
+    # FBI answers a rejected CQL with HTTP 200 and this field rather than an
+    # error, which would otherwise read as "nothing found".
+    errorMessage
+    works(offset: $offset, limit: $limit) {
+      ...FbiWorkSummary
+    }
+  }
+}

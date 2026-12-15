@@ -3,8 +3,8 @@ import ResultPager from "../../Library/card-list-page/ResultPager";
 import ReservationListEmptyState from "../reservation-page/ReservationListEmptyState";
 import ReservationListItem from "../reservation-page/ReservationListItem";
 import LoanPageSkeleton from "./LoanPageSkeleton";
-import { ReactComponent as ListIcon } from "../../../public/icons/collection/List.svg";
-import { ReactComponent as VariousIcon } from "../../../public/icons/collection/Various.svg";
+import { ReactComponent as ListIcon } from "../../../../public/icons/collection/List.svg";
+import { ReactComponent as VariousIcon } from "../../../../public/icons/collection/Various.svg";
 
 export interface LoanPageProps {
   headline: string;

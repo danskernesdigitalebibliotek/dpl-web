@@ -17,7 +17,7 @@ export const parameters = {
     },
   },
   viewport: {
-    viewports: {
+    options: {
       xs: { name: "XSmall", styles: { width: "400px", height: "900px" } },
       sm: { name: "Small", styles: { width: "640px", height: "900px" } },
       md: { name: "Medium", styles: { width: "768px", height: "900px" } },

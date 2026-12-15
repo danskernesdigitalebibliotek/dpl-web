@@ -12,10 +12,10 @@
     "src/**/*.js",
     "test-runner-jest.config.js",
   ],
-  // Referenced from build/test config strings (Babel, Jest, Storybook
-  // docgen) or invoked in CI via full paths, none of which Knip can trace.
+  // Referenced from build/test config strings (Jest, Storybook docgen, the
+  // SVG loader) or invoked in CI via full paths, none of which Knip can trace.
   "ignoreDependencies": [
-    "@babel/preset-env",
+    "@svgr/webpack",
     "playwright",
     "react-docgen-typescript",
     "@argos-ci/cli",
