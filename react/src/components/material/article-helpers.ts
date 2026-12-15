@@ -86,11 +86,25 @@ const getAccessesOfKind = (
         : [];
     case "external-link":
       return getExternalLinks(article);
-    case "digital-copy":
-      return hasCorrectAccess("DigitalArticleService", [article]) &&
-        hasCorrectMaterialType(ManifestationMaterialType.article, [article])
-        ? [{ kind: "digital-copy" }]
-        : [];
+    case "digital-copy": {
+      const isArticleLike =
+        hasCorrectMaterialType(ManifestationMaterialType.article, [article]) ||
+        hasCorrectMaterialType(ManifestationMaterialType.review, [article]) ||
+        hasCorrectMaterialType(ManifestationMaterialType.onlineReview, [
+          article
+        ]);
+
+      const canBeAccessedThroughDigitalArticleService = hasCorrectAccess(
+        "DigitalArticleService",
+        [article]
+      );
+
+      if (isArticleLike && canBeAccessedThroughDigitalArticleService) {
+        return [{ kind: "digital-copy" }];
+      }
+
+      return [];
+    }
   }
 };
 
@@ -240,11 +254,12 @@ if (import.meta.vitest) {
         url?: string;
         origin?: string;
       }[],
-      accessTypeCode = AccessTypeCodeEnum.Online
+      accessTypeCode = AccessTypeCodeEnum.Online,
+      materialType = "artikel"
     ) =>
       ({
         pid: "870971-tsart:1",
-        materialTypes: [{ materialTypeSpecific: { display: "artikel" } }],
+        materialTypes: [{ materialTypeSpecific: { display: materialType } }],
         accessTypes: [{ code: accessTypeCode }],
         access,
         edition: { publicationYear: { display: "2020" } }
@@ -297,5 +312,18 @@ if (import.meta.vitest) {
 
       expect(getArticleAccesses(article)).toEqual([]);
     });
+
+    it.each(["anmeldelse", "anmeldelse (online)"])(
+      "offers a digital copy of a review (%s)",
+      (materialType) => {
+        const review = createArticle(
+          [{ __typename: "DigitalArticleService" }],
+          AccessTypeCodeEnum.Online,
+          materialType
+        );
+
+        expect(getArticleAccesses(review)).toEqual([{ kind: "digital-copy" }]);
+      }
+    );
   });
 }
