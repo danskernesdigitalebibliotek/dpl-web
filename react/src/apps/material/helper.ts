@@ -6,7 +6,7 @@ import {
   getDefaultArticle,
   isArticle,
   isArticleMaterialType
-} from "../../components/material/article";
+} from "../../components/material/article-helpers";
 import { hasCorrectAccessType } from "../../components/material/material-buttons/helper";
 import {
   AccessTypeCodeEnum,

@@ -2,7 +2,7 @@ import { first, partition } from "lodash";
 import { AccessTypeCodeEnum } from "../../../../core/dbc-gateway/generated/graphql";
 import { isUrlValid } from "../../../../core/utils/helpers/url";
 import { Manifestation } from "../../../../core/utils/types/entities";
-import { findPreferredArticleAccess, isArticle } from "../../article";
+import { findPreferredArticleAccess, isArticle } from "../../article-helpers";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,

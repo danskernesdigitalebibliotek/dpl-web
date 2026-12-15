@@ -1,7 +1,7 @@
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
 import { Manifestation } from "../../core/utils/types/entities";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
-import { isArticle } from "./article";
+import { isArticle } from "./article-helpers";
 import { hasCorrectMaterialType } from "./material-buttons/helper";
 import { DigitalLoanableManifestation } from "../../core/utils/helpers/digital-loanable-manifestation";
 
