@@ -186,3 +186,22 @@ describe("ap-service proxy session teardown", () => {
     )
   })
 })
+
+describe("ap-service proxy and Publizon", () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it("refuses the Publizon adapter without calling it", async () => {
+    vi.mocked(sessionFunctions.getSession).mockResolvedValue(liveAdgangsplatformenSession())
+    const fetchMock = mockUpstream(200)
+
+    const response = await GET(
+      new NextRequest("http://localhost/ap-service/pubhub-adapter/v1/user/loans"),
+      { params: Promise.resolve({ slug: ["pubhub-adapter", "v1", "user", "loans"] }) }
+    )
+
+    expect(response.status).toBe(410)
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+})
