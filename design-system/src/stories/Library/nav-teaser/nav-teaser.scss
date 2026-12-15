@@ -28,7 +28,7 @@ $_arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
     grid-template-columns: minmax(0, 1fr) $_arrow-width;
     grid-template-areas:
       "title arrow"
-      "subtitle arrow";
+      "subtitle .";
     column-gap: $s-xl;
     padding: $s-xl 0;
   }
@@ -46,7 +46,7 @@ $_arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
       $_arrow-width;
     grid-template-areas:
       "media title arrow"
-      "media subtitle arrow";
+      "media subtitle .";
   }
 }
 
@@ -92,13 +92,18 @@ $_arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
   color: $color__text-secondary-gray;
 }
 
+// The arrow lines up with the first line of the title. It gets the title's
+// typography, so one line height of it is the height of that line.
 .nav-teaser__arrow {
+  @include typography($typo__h4);
+
   display: none;
   grid-area: arrow;
-  align-self: center;
-  line-height: 0;
+  align-self: start;
+  align-items: center;
+  height: 1lh;
 
   @include media-query__medium {
-    display: block;
+    display: flex;
   }
 }

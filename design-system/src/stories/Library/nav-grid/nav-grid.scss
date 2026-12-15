@@ -87,7 +87,7 @@ $_arrow-width: 33px;
   @include media-query__medium {
     grid-template-areas:
       "title arrow"
-      "subtitle arrow";
+      "subtitle .";
     column-gap: $s-2xl;
   }
 }
@@ -97,13 +97,14 @@ $_arrow-width: 33px;
     grid-template-columns: $_thumbnail-width--large minmax(0, 1fr) $_arrow-width;
     grid-template-areas:
       "media title arrow"
-      "media subtitle arrow";
+      "media subtitle .";
   }
 }
 
 // The larger list rows only apply on larger screens. On mobile the rows
 // keep the nav teaser's own sizes.
-.nav-grid--has-few .nav-teaser__title {
+.nav-grid--has-few .nav-teaser__title,
+.nav-grid--has-few .nav-teaser__arrow {
   @include media-query__medium {
     @include typography($typo__h3);
   }
