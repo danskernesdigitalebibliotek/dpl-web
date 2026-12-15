@@ -67,6 +67,16 @@ const getHeaders = (
   >
 }
 
+const jsonRequestOptions = <Method extends string>(
+  method: Method,
+  body: unknown,
+  headers: globalThis.Parameters<typeof getHeaders>[number]
+) => ({
+  method,
+  headers: getHeaders({ "Content-Type": "application/json" }, headers),
+  body: JSON.stringify(body),
+})
+
 export type getBranchesResponse200 = {
   data: AgencyBranch[]
   status: 200
@@ -339,9 +349,7 @@ export const addReservationsDeprecated = async (
 ): Promise<addReservationsDeprecatedResponse> => {
   const res = await fetch(getAddReservationsDeprecatedUrl(), {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(createReservationBatch),
+    ...jsonRequestOptions("POST", createReservationBatch, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
@@ -409,9 +417,7 @@ export const updateReservations = async (
 ): Promise<updateReservationsResponse> => {
   const res = await fetch(getUpdateReservationsUrl(), {
     ...options,
-    method: "PUT",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(updateReservationBatch),
+    ...jsonRequestOptions("PUT", updateReservationBatch, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
@@ -594,9 +600,7 @@ export const addReservationsV2 = async (
 ): Promise<addReservationsV2Response> => {
   const res = await fetch(getAddReservationsV2Url(), {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(createReservationBatchV2),
+    ...jsonRequestOptions("POST", createReservationBatchV2, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
@@ -883,9 +887,7 @@ export const createV9 = async (
 ): Promise<createV9Response> => {
   const res = await fetch(getCreateV9Url(), {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(createPatronRequestV7),
+    ...jsonRequestOptions("POST", createPatronRequestV7, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
@@ -949,9 +951,7 @@ export const createWithGuardian = async (
 ): Promise<createWithGuardianResponse> => {
   const res = await fetch(getCreateWithGuardianUrl(), {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(patronWithGuardianRequest),
+    ...jsonRequestOptions("POST", patronWithGuardianRequest, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
@@ -1014,9 +1014,7 @@ export const updateGuardian = async (
 ): Promise<updateGuardianResponse> => {
   const res = await fetch(getUpdateGuardianUrl(), {
     ...options,
-    method: "PUT",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(updateGuardianRequest),
+    ...jsonRequestOptions("PUT", updateGuardianRequest, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
@@ -1098,9 +1096,7 @@ export const renewLoansV2 = async (
 ): Promise<renewLoansV2Response> => {
   const res = await fetch(getRenewLoansV2Url(), {
     ...options,
-    method: "POST",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(renewLoansV2Body),
+    ...jsonRequestOptions("POST", renewLoansV2Body, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
@@ -1313,9 +1309,7 @@ export const updateV4 = async (
 ): Promise<updateV4Response> => {
   const res = await fetch(getUpdateV4Url(), {
     ...options,
-    method: "PUT",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(updatePatronRequestV3),
+    ...jsonRequestOptions("PUT", updatePatronRequestV3, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
@@ -1393,9 +1387,7 @@ export const updateV8 = async (
 ): Promise<updateV8Response> => {
   const res = await fetch(getUpdateV8Url(), {
     ...options,
-    method: "PUT",
-    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
-    body: JSON.stringify(updatePatronRequestV6),
+    ...jsonRequestOptions("PUT", updatePatronRequestV6, options?.headers),
   })
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useDplOpeningHoursListGET } from "../../core/dpl-cms/dpl-cms";
 import {
   GroupedOpeningHours,
@@ -25,29 +25,19 @@ function useOpeningHours(
   const [currentWeekRange, setCurrentWeekRange] = useState(() =>
     getWeekStartAndEndDate(initialDate)
   );
-  const [groupedOpeningHours, setGroupedOpeningHours] =
-    useState<GroupedOpeningHours>([]);
-
-  const {
-    data: openingHours,
-    error,
-    isLoading
-  } = useDplOpeningHoursListGET({
+  const { data: openingHours, isLoading } = useDplOpeningHoursListGET({
     branch_id: branchId,
     from_date: formatDateForAPI(currentWeekRange.start),
     to_date: formatDateForAPI(currentWeekRange.end)
   });
 
-  useEffect(() => {
-    if (!isLoading && !error && openingHours) {
-      const newGroupedOpeningHours = groupOpeningHoursByWeekday(
+  const groupedOpeningHours: GroupedOpeningHours = openingHours
+    ? groupOpeningHoursByWeekday(
         currentWeekRange.start,
         currentWeekRange.end,
         openingHours
-      );
-      setGroupedOpeningHours(newGroupedOpeningHours);
-    }
-  }, [openingHours, currentWeekRange, isLoading, error]);
+      )
+    : [];
 
   const navigateToPreviousWeek = useCallback(() => {
     setCurrentWeekRange((prev) => {

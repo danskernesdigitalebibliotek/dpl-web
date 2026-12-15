@@ -1,4 +1,4 @@
-import React, { FC, useCallback, useEffect, useMemo, useState } from "react";
+import React, { FC, useCallback, useMemo, useState } from "react";
 import Link from "../../components/atoms/links/Link";
 import { useGetFeesV2 } from "../../core/fbs/fbs";
 import { FeeV2 } from "../../core/fbs/model";
@@ -50,7 +50,10 @@ const FeeList: FC<FeeListProps> = ({ pageSize }) => {
     fbs: { overdue: loansOverduePhysical, isLoading: isLoadingFbs },
     digital: { overdue: loansOverdueDigital, isLoading: isLoadingDigital }
   } = useLoans();
-  const [overdueLoans, setOverdueLoans] = useState<LoanType[]>([]);
+  const overdueLoans =
+    isLoadingFbs || isLoadingDigital
+      ? []
+      : [...loansOverduePhysical, ...loansOverdueDigital];
   const [feeDetailsData, setFeeDetailsData] = useState<FeeV2[]>();
   const dueDate: string | number = "yesterday";
   const { dueDateModal, allLoansId } = getModalIds();
@@ -82,15 +85,6 @@ const FeeList: FC<FeeListProps> = ({ pageSize }) => {
     },
     [open]
   );
-
-  useEffect(() => {
-    if (!isLoadingFbs && !isLoadingDigital) {
-      setOverdueLoans([...loansOverduePhysical, ...loansOverdueDigital]);
-    }
-    // We don't want to call this when loansOverduePhysical or loansOverdueDigital
-    // change, because then the component rerenders indefinitely.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoadingFbs, isLoadingDigital]);
 
   const openLoanModal = useCallback(
     (loans: LoanType[]) => {
