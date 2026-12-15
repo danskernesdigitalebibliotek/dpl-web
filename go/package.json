@@ -121,7 +121,7 @@
     "eslint-plugin-storybook": "^10.6.9",
     "fishery": "^2.4.0",
     "http-server": "^14.1.1",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "knip": "^6.55.0",
     "mockdate": "^3.0.5",
     "mockttp": "^4.7.0",
