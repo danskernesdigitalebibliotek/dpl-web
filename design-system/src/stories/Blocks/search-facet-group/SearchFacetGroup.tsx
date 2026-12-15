@@ -1,5 +1,5 @@
 import React from "react";
-import { ReactComponent as ExpandMoreIcon } from "../../../public/icons/collection/ExpandMore.svg";
+import { ReactComponent as ExpandMoreIcon } from "../../../../public/icons/collection/ExpandMore.svg";
 
 const SearchFacetGroup: React.FC<{ open?: boolean }> = ({ open }) => {
   return (

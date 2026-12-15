@@ -1,4 +1,4 @@
-import { ReactComponent as CheckIcon } from "../../../public/icons/collection/Check.svg";
+import { ReactComponent as CheckIcon } from "../../../../public/icons/collection/Check.svg";
 
 export type CounterProps = {
   value: number;

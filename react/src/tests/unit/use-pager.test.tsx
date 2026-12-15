@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   act,
   cleanup,
@@ -22,8 +22,11 @@ type PagerProps = Parameters<typeof usePager>[0];
 // Renders the pager like its callers do, and exposes the hook's result.
 let pager: ReturnType<typeof usePager>;
 const Pager = (props: PagerProps) => {
-  pager = usePager(props);
-  return <pager.PagerComponent />;
+  const result = usePager(props);
+  useEffect(() => {
+    pager = result;
+  });
+  return <result.PagerComponent />;
 };
 
 const showMore = () =>
