@@ -46,6 +46,17 @@ export type WorksByIdQuery = {
   works: Array<{
     titles: { full: Array<string> }
     creators: Array<{ display: string } | { display: string }>
+    manifestations: {
+      bestRepresentation: {
+        cover: {
+          thumbnail: string | null
+          xSmall: { url: string | null; width: number | null; height: number | null } | null
+          small: { url: string | null; width: number | null; height: number | null } | null
+          medium: { url: string | null; width: number | null; height: number | null } | null
+          large: { url: string | null; width: number | null; height: number | null } | null
+        }
+      }
+    }
   } | null>
 }
 
@@ -102,6 +113,33 @@ export const WorksByIdDocument = new TypedDocumentString(`
     }
     creators {
       display
+    }
+    manifestations {
+      bestRepresentation {
+        cover {
+          thumbnail
+          xSmall {
+            url
+            width
+            height
+          }
+          small {
+            url
+            width
+            height
+          }
+          medium {
+            url
+            width
+            height
+          }
+          large {
+            url
+            width
+            height
+          }
+        }
+      }
     }
   }
 }

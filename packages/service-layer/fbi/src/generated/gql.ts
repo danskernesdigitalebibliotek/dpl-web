@@ -14,12 +14,12 @@ import * as types from "./graphql"
  */
 type Documents = {
   "query catalogueDetailsByIsbn($cql: String!, $limit: PaginationLimitScalar!) {\n  complexSearch(cql: $cql) {\n    errorMessage\n    works(offset: 0, limit: $limit) {\n      titles {\n        full\n      }\n      creators {\n        display\n      }\n      manifestations {\n        all {\n          identifiers {\n            type\n            value\n          }\n        }\n      }\n    }\n  }\n}": typeof types.CatalogueDetailsByIsbnDocument
-  "query worksById($ids: [String!]!) {\n  works(id: $ids) {\n    titles {\n      full\n    }\n    creators {\n      display\n    }\n  }\n}": typeof types.WorksByIdDocument
+  "query worksById($ids: [String!]!) {\n  works(id: $ids) {\n    titles {\n      full\n    }\n    creators {\n      display\n    }\n    manifestations {\n      bestRepresentation {\n        cover {\n          thumbnail\n          xSmall {\n            url\n            width\n            height\n          }\n          small {\n            url\n            width\n            height\n          }\n          medium {\n            url\n            width\n            height\n          }\n          large {\n            url\n            width\n            height\n          }\n        }\n      }\n    }\n  }\n}": typeof types.WorksByIdDocument
 }
 const documents: Documents = {
   "query catalogueDetailsByIsbn($cql: String!, $limit: PaginationLimitScalar!) {\n  complexSearch(cql: $cql) {\n    errorMessage\n    works(offset: 0, limit: $limit) {\n      titles {\n        full\n      }\n      creators {\n        display\n      }\n      manifestations {\n        all {\n          identifiers {\n            type\n            value\n          }\n        }\n      }\n    }\n  }\n}":
     types.CatalogueDetailsByIsbnDocument,
-  "query worksById($ids: [String!]!) {\n  works(id: $ids) {\n    titles {\n      full\n    }\n    creators {\n      display\n    }\n  }\n}":
+  "query worksById($ids: [String!]!) {\n  works(id: $ids) {\n    titles {\n      full\n    }\n    creators {\n      display\n    }\n    manifestations {\n      bestRepresentation {\n        cover {\n          thumbnail\n          xSmall {\n            url\n            width\n            height\n          }\n          small {\n            url\n            width\n            height\n          }\n          medium {\n            url\n            width\n            height\n          }\n          large {\n            url\n            width\n            height\n          }\n        }\n      }\n    }\n  }\n}":
     types.WorksByIdDocument,
 }
 
@@ -33,7 +33,7 @@ export function graphql(
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(
-  source: "query worksById($ids: [String!]!) {\n  works(id: $ids) {\n    titles {\n      full\n    }\n    creators {\n      display\n    }\n  }\n}"
+  source: "query worksById($ids: [String!]!) {\n  works(id: $ids) {\n    titles {\n      full\n    }\n    creators {\n      display\n    }\n    manifestations {\n      bestRepresentation {\n        cover {\n          thumbnail\n          xSmall {\n            url\n            width\n            height\n          }\n          small {\n            url\n            width\n            height\n          }\n          medium {\n            url\n            width\n            height\n          }\n          large {\n            url\n            width\n            height\n          }\n        }\n      }\n    }\n  }\n}"
 ): typeof import("./graphql").WorksByIdDocument
 
 export function graphql(source: string) {

@@ -5,6 +5,7 @@ import {
   catalogueWork,
   fbiWork,
   mockJsonResponse,
+  noCover,
   worksByIdResponse,
 } from "../../src/test-utils"
 import { createFbiClient } from "./client"
@@ -167,8 +168,8 @@ describe("createFbiClient.getWorksById", () => {
     expect(bodyOf(0).variables).toEqual({ ids })
     expect(result).toEqual(
       new Map([
-        [ids[0], { title: "Ilddåb", authors: ["Andrzej Sapkowski"] }],
-        [ids[1], { title: "Tættere end man tror", authors: ["Brad Parks"] }],
+        [ids[0], { title: "Ilddåb", authors: ["Andrzej Sapkowski"], cover: noCover }],
+        [ids[1], { title: "Tættere end man tror", authors: ["Brad Parks"], cover: noCover }],
       ])
     )
   })

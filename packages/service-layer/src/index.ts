@@ -17,6 +17,8 @@ export type {
   RenewedLoanSuccess,
   RenewedLoanFailed,
   RenewalFailureReason,
+  Cover,
+  CoverImage,
   Favorite,
   FavoritesList,
   FavoritesProvider,

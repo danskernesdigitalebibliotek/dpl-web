@@ -4,6 +4,9 @@ import type {
   CanLoanResponseType,
   SampleFormat,
 } from "../biblio/src/generated/model"
+import type { Cover } from "../fbi/src"
+
+export type { Cover, CoverImage } from "../fbi/src"
 
 // Backends this package knows how to talk to. Apps never name these in
 // hook calls — only in the resolvers they implement on ServiceLayerConfig.
@@ -189,6 +192,9 @@ export type Favorite = {
   workId: string
   title: string
   authors: string[]
+  // The cover of the work's best representation; every size is null when the
+  // catalogue has no image of it.
+  cover: Cover
 }
 
 // The most recently added favorites, and how many the list holds in all.

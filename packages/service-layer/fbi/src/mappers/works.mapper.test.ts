@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { fbiWork, worksByIdResult } from "../../../src/test-utils"
+import { fbiWork, noCover, worksByIdResult } from "../../../src/test-utils"
 import { parseAndMapWorksById } from "./works.mapper"
 
 describe("parseAndMapWorksById", () => {
@@ -12,8 +12,8 @@ describe("parseAndMapWorksById", () => {
 
     expect(parseAndMapWorksById(raw, ["work-of:1", "work-of:2"])).toEqual(
       new Map([
-        ["work-of:1", { title: "Ilddåb", authors: ["Andrzej Sapkowski"] }],
-        ["work-of:2", { title: "Tættere end man tror", authors: ["Brad Parks"] }],
+        ["work-of:1", { title: "Ilddåb", authors: ["Andrzej Sapkowski"], cover: noCover }],
+        ["work-of:2", { title: "Tættere end man tror", authors: ["Brad Parks"], cover: noCover }],
       ])
     )
   })
@@ -67,7 +67,7 @@ describe("parseAndMapWorksById", () => {
       new Map([
         [
           "work-of:870970-basis:54871910",
-          { title: "Harry Potter og de vises sten", authors: ["J.K. Rowling"] },
+          { title: "Harry Potter og de vises sten", authors: ["J.K. Rowling"], cover: noCover },
         ],
       ])
     )
@@ -81,5 +81,18 @@ describe("parseAndMapWorksById", () => {
 
   it("throws when the response is not a list of works at all", () => {
     expect(() => parseAndMapWorksById({ data: null }, [])).toThrow()
+  })
+
+  it("carries the cover of the best representation as FBI gives it", () => {
+    const cover = {
+      thumbnail: "https://cover.test/thumb.jpg",
+      xSmall: null,
+      small: { url: "https://cover.test/s.jpg", width: 240, height: 320 },
+      medium: null,
+      large: { url: "https://cover.test/l.jpg", width: null, height: null },
+    }
+    const raw = worksByIdResult([fbiWork("Ilddåb", [], cover)])
+
+    expect(parseAndMapWorksById(raw, ["work-of:1"]).get("work-of:1")?.cover).toStrictEqual(cover)
   })
 })

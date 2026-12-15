@@ -6,7 +6,7 @@ import {
 } from "./generated/graphql"
 import type { CatalogueDetails } from "./mappers/catalogue-details.mapper"
 import { parseAndMapCatalogueDetails } from "./mappers/catalogue.mapper"
-import { parseAndMapWorksById } from "./mappers/works.mapper"
+import { type WorkDetails, parseAndMapWorksById } from "./mappers/works.mapper"
 import type { FbiConfig } from "./types"
 
 // FBI caps a complexSearch page at 100 works. The page is counted in works,
@@ -99,7 +99,7 @@ export function createFbiClient(config: FbiConfig) {
      * map omits what FBI does not know. Throws for more ids than one request
      * holds.
      */
-    getWorksById: async (ids: string[]): Promise<Map<string, CatalogueDetails>> => {
+    getWorksById: async (ids: string[]): Promise<Map<string, WorkDetails>> => {
       if (ids.length === 0) {
         return new Map()
       }

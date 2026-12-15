@@ -7,8 +7,8 @@ import {
   getFavorites,
   removeFavorite,
 } from "./favorites"
-import { fbiWork, mockJsonResponse, worksByIdResponse } from "./test-utils"
-import type { ServiceLayerConfig } from "./types"
+import { fbiWork, mockJsonResponse, noCover, worksByIdResponse } from "./test-utils"
+import type { Cover, ServiceLayerConfig } from "./types"
 
 const config: ServiceLayerConfig = {
   getBaseUrl: api => `https://${api}.example`,
@@ -22,15 +22,22 @@ const idOf = (n: number) => `work-of:870970-basis:${n}`
 const idsUpTo = (count: number) => Array.from({ length: count }, (_, index) => idOf(index + 1))
 
 // The list answers with `list`; FBI answers one entry per id it is asked for,
-// null for an id with no title in `titles`.
-const givenServices = (list: string[], titles: Record<string, string> = {}) =>
+// null for an id with no title in `titles`, and with the cover in `covers`
+// when there is one.
+const givenServices = (
+  list: string[],
+  titles: Record<string, string> = {},
+  covers: Record<string, Cover> = {}
+) =>
   vi.mocked(fetch).mockImplementation(async (input, init) => {
     if (String(input).startsWith(listUrl)) {
       return mockJsonResponse({ id: "default", collections: list })
     }
     const { ids } = JSON.parse(init?.body as string).variables as { ids: string[] }
     return mockJsonResponse(
-      worksByIdResponse(ids.map(id => (titles[id] ? fbiWork(titles[id], ["Forfatter"]) : null)))
+      worksByIdResponse(
+        ids.map(id => (titles[id] ? fbiWork(titles[id], ["Forfatter"], covers[id]) : null))
+      )
     )
   })
 
@@ -74,11 +81,26 @@ describe("favorites", () => {
 
       expect(await getFavorites(config, { limit: 25 })).toEqual({
         favorites: [
-          { workId: idOf(2), title: "Hobbitten", authors: ["Forfatter"] },
-          { workId: idOf(1), title: "Ilddåb", authors: ["Forfatter"] },
+          { workId: idOf(2), title: "Hobbitten", authors: ["Forfatter"], cover: noCover },
+          { workId: idOf(1), title: "Ilddåb", authors: ["Forfatter"], cover: noCover },
         ],
         total: 2,
       })
+    })
+
+    it("carries the cover the catalogue has of each work", async () => {
+      const cover: Cover = {
+        thumbnail: null,
+        xSmall: null,
+        small: null,
+        medium: null,
+        large: { url: "https://cover.test/l.jpg", width: 480, height: 640 },
+      }
+      givenServices([idOf(1)], { [idOf(1)]: "Ilddåb" }, { [idOf(1)]: cover })
+
+      const { favorites } = await getFavorites(config, { limit: 25 })
+
+      expect(favorites[0].cover).toStrictEqual(cover)
     })
 
     it("asks the catalogue for the first `limit` works only, but counts them all", async () => {
@@ -108,7 +130,9 @@ describe("favorites", () => {
       givenServices([idOf(1), idOf(2)], { [idOf(2)]: "Hobbitten" })
 
       expect(await getFavorites(config, { limit: 25 })).toEqual({
-        favorites: [{ workId: idOf(2), title: "Hobbitten", authors: ["Forfatter"] }],
+        favorites: [
+          { workId: idOf(2), title: "Hobbitten", authors: ["Forfatter"], cover: noCover },
+        ],
         total: 2,
       })
     })

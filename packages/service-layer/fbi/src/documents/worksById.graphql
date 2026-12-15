@@ -6,5 +6,32 @@ query worksById($ids: [String!]!) {
     creators {
       display
     }
+    manifestations {
+      bestRepresentation {
+        cover {
+          thumbnail
+          xSmall {
+            url
+            width
+            height
+          }
+          small {
+            url
+            width
+            height
+          }
+          medium {
+            url
+            width
+            height
+          }
+          large {
+            url
+            width
+            height
+          }
+        }
+      }
+    }
   }
 }

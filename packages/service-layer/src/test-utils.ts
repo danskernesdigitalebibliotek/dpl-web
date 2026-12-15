@@ -1,3 +1,5 @@
+import type { Cover } from "../fbi/src"
+
 // Helpers for the per-API client tests. Test-only: not exported from the
 // package entry point.
 
@@ -13,9 +15,20 @@ export const mockJsonResponse = (body: unknown, status = 200) =>
 
 const graphqlResponse = (data: unknown) => ({ data })
 
-export const fbiWork = (title: string, authors: string[]) => ({
+/** A cover with no image in any size. */
+export const noCover: Cover = {
+  thumbnail: null,
+  xSmall: null,
+  small: null,
+  medium: null,
+  large: null,
+}
+
+/** A work as `worksById` returns it: the catalogue's details and its cover. */
+export const fbiWork = (title: string, authors: string[], cover: Cover = noCover) => ({
   titles: { full: [title] },
   creators: authors.map(display => ({ display })),
+  manifestations: { bestRepresentation: { cover } },
 })
 
 // A work as `catalogueDetailsByIsbn` returns it. The FBI adapter matches a
