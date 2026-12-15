@@ -35,9 +35,8 @@ function ReadPageLayout() {
     return notFound()
   }
 
-  // The loan decides the reader, not the flag: a Publizon loan (orderId) keeps
-  // opening in pubhub's reader even after the switch to the Biblio adapter,
-  // while a service layer loan (loanId) only exists once it is switched on.
+  // A service layer loan (loanId) opens in the WeDoBooks reader. A Publizon
+  // loan (orderId) or preview only opens without the Biblio adapter.
   //
   // The WeDoBooks readers render bare, in normal page flow: this route lives
   // in the chrome-less (reader) group, so the SDK's own viewport sizing fills
@@ -54,6 +53,11 @@ function ReadPageLayout() {
 
   if (id && viaBiblioAdapter) {
     return <DigitalSampleReader identifier={id} onClose={() => handleBack()} />
+  }
+
+  // Publizon is shut down: an old link to a Publizon loan opens nothing.
+  if (viaBiblioAdapter) {
+    return notFound()
   }
 
   return (
