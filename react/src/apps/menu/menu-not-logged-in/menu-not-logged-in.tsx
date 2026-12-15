@@ -21,7 +21,7 @@ const MenuNotLoggedInContent: FC = () => {
       screenReaderModalDescriptionText={t(
         "menuNotAuthenticatedModalDescriptionText"
       )}
-      isSlider
+      closeButtonPosition="corner"
     >
       <div className="modal-login modal-login--anonymous">
         <Link
