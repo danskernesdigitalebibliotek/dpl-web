@@ -462,23 +462,26 @@ export const getBestMaterialTypeForWork = (work: Work) => {
     .materialTypes[0].materialTypeSpecific.display;
 };
 
+type SelectionByMaterialType = {
+  kind: "by-material-type";
+  materialType: string;
+  manifestations: Manifestation[];
+};
+
+type SelectionByManifestationId = {
+  kind: "by-manifestation-id";
+  materialType: string;
+  manifestations: Manifestation[];
+  selectedManifestation: Manifestation;
+};
+
 /**
  * What the material page shows: an article, selected on its own, or a
  * material type with all its manifestations. Both carry the type's
  * manifestations, which the rest of the page works on.
  */
 export type MaterialTypeSelection =
-  | {
-      kind: "article";
-      materialType: string;
-      manifestations: Manifestation[];
-      article: Manifestation;
-    }
-  | {
-      kind: "material-type";
-      materialType: string;
-      manifestations: Manifestation[];
-    };
+  SelectionByMaterialType | SelectionByManifestationId;
 
 /**
  * The request that names a selection: an article by its manifestation id, any
@@ -487,8 +490,11 @@ export type MaterialTypeSelection =
 export const getSelectionRequest = (
   selection: MaterialTypeSelection
 ): RequestedMaterialSelection =>
-  selection.kind === "article"
-    ? { materialType: null, manifestationId: selection.article.pid }
+  selection.kind === "by-manifestation-id"
+    ? {
+        materialType: null,
+        manifestationId: selection.selectedManifestation.pid
+      }
     : { materialType: selection.materialType, manifestationId: null };
 
 /**
@@ -496,7 +502,9 @@ export const getSelectionRequest = (
  * article, or every manifestation of the selected material type.
  */
 export const getActionManifestations = (selection: MaterialTypeSelection) =>
-  selection.kind === "article" ? [selection.article] : selection.manifestations;
+  selection.kind === "by-manifestation-id"
+    ? [selection.selectedManifestation]
+    : selection.manifestations;
 
 export type RequestedMaterialSelection = {
   materialType: string | null;
@@ -565,8 +573,13 @@ export const resolveMaterialTypeSelection = (
     : null;
 
   return article
-    ? { kind: "article", materialType, manifestations, article }
-    : { kind: "material-type", materialType, manifestations };
+    ? {
+        kind: "by-manifestation-id",
+        materialType,
+        manifestations,
+        selectedManifestation: article
+      }
+    : { kind: "by-material-type", materialType, manifestations };
 };
 
 export const reservationModalId = (faustIds: FaustId[]) => {
@@ -831,7 +844,7 @@ if (import.meta.vitest) {
           manifestationId: null
         })
       ).toEqual({
-        kind: "material-type",
+        kind: "by-material-type",
         materialType: "e-bog",
         manifestations: [ebook, secondEbook]
       });
@@ -839,7 +852,7 @@ if (import.meta.vitest) {
 
     it("falls back to the best material type when no type is requested", () => {
       expect(resolveMaterialTypeSelection(work, noRequest)).toEqual({
-        kind: "material-type",
+        kind: "by-material-type",
         materialType: "bog",
         manifestations: [book]
       });
@@ -852,7 +865,7 @@ if (import.meta.vitest) {
           manifestationId: null
         })
       ).toEqual({
-        kind: "material-type",
+        kind: "by-material-type",
         materialType: "bog",
         manifestations: [book]
       });
@@ -865,7 +878,7 @@ if (import.meta.vitest) {
           manifestationId: "book-1"
         })
       ).toEqual({
-        kind: "material-type",
+        kind: "by-material-type",
         materialType: "e-bog",
         manifestations: [ebook, secondEbook]
       });
@@ -941,10 +954,10 @@ if (import.meta.vitest) {
             manifestationId: "review-2015"
           })
         ).toEqual({
-          kind: "article",
+          kind: "by-manifestation-id",
           materialType: "anmeldelse (online)",
           manifestations: [onlineReview],
-          article: onlineReview
+          selectedManifestation: onlineReview
         });
       });
 
@@ -955,10 +968,10 @@ if (import.meta.vitest) {
             manifestationId: null
           })
         ).toEqual({
-          kind: "article",
+          kind: "by-manifestation-id",
           materialType: "artikel",
           manifestations: [onlineArticle, retrieverArticle],
-          article: retrieverArticle
+          selectedManifestation: retrieverArticle
         });
       });
 
@@ -968,7 +981,10 @@ if (import.meta.vitest) {
             materialType: null,
             manifestationId: "unknown-pid"
           })
-        ).toMatchObject({ kind: "article", article: retrieverArticle });
+        ).toMatchObject({
+          kind: "by-manifestation-id",
+          selectedManifestation: retrieverArticle
+        });
       });
     });
   });
