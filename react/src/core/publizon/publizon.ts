@@ -124,7 +124,12 @@ export const getV1UserCardnumberFriendly = async (
 };
 
 export const getGetV1UserCardnumberFriendlyQueryKey = () => {
-  return [`/v1/user/cardnumber/friendly`] as const;
+  const queryKey = [`/v1/user/cardnumber/friendly`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1UserCardnumberFriendly>>,
+    ErrorType<ApiResult>
+  >;
 };
 
 export const getGetV1UserCardnumberFriendlyQueryOptions = <
@@ -154,7 +159,13 @@ export const getGetV1UserCardnumberFriendlyQueryOptions = <
     Awaited<ReturnType<typeof getV1UserCardnumberFriendly>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserCardnumberFriendly>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1UserCardnumberFriendlyQueryResult = NonNullable<
@@ -195,7 +206,11 @@ export function useGetV1UserCardnumberFriendly<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserCardnumberFriendly>>,
+    TError
+  >;
 };
 /**
  * Sample **request**:
@@ -230,7 +245,11 @@ export function useGetV1UserCardnumberFriendly<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserCardnumberFriendly>>,
+    TError
+  >;
 };
 /**
  * Sample **request**:
@@ -257,7 +276,11 @@ export function useGetV1UserCardnumberFriendly<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserCardnumberFriendly>>,
+    TError
+  >;
 };
 /**
  * Sample **request**:
@@ -284,14 +307,24 @@ export function useGetV1UserCardnumberFriendly<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserCardnumberFriendly>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1UserCardnumberFriendlyQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserCardnumberFriendly>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -313,7 +346,12 @@ export const getV1UserChecklist = async (
 };
 
 export const getGetV1UserChecklistQueryKey = () => {
-  return [`/v1/user/checklist`] as const;
+  const queryKey = [`/v1/user/checklist`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1UserChecklist>>,
+    ErrorType<unknown>
+  >;
 };
 
 export const getGetV1UserChecklistQueryOptions = <
@@ -341,7 +379,13 @@ export const getGetV1UserChecklistQueryOptions = <
     Awaited<ReturnType<typeof getV1UserChecklist>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserChecklist>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1UserChecklistQueryResult = NonNullable<
@@ -374,7 +418,11 @@ export function useGetV1UserChecklist<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserChecklist>>,
+    TError
+  >;
 };
 /** @summary List all checklist items of the user. */
 export function useGetV1UserChecklist<
@@ -401,7 +449,11 @@ export function useGetV1UserChecklist<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserChecklist>>,
+    TError
+  >;
 };
 /** @summary List all checklist items of the user. */
 export function useGetV1UserChecklist<
@@ -420,7 +472,11 @@ export function useGetV1UserChecklist<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserChecklist>>,
+    TError
+  >;
 };
 /** @summary List all checklist items of the user. */
 export function useGetV1UserChecklist<
@@ -439,14 +495,24 @@ export function useGetV1UserChecklist<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserChecklist>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1UserChecklistQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserChecklist>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -653,7 +719,12 @@ export const getV1LibraryProfile = async (
 };
 
 export const getGetV1LibraryProfileQueryKey = () => {
-  return [`/v1/library/profile`] as const;
+  const queryKey = [`/v1/library/profile`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1LibraryProfile>>,
+    ErrorType<unknown>
+  >;
 };
 
 export const getGetV1LibraryProfileQueryOptions = <
@@ -681,7 +752,13 @@ export const getGetV1LibraryProfileQueryOptions = <
     Awaited<ReturnType<typeof getV1LibraryProfile>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1LibraryProfile>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1LibraryProfileQueryResult = NonNullable<
@@ -713,7 +790,11 @@ export function useGetV1LibraryProfile<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1LibraryProfile>>,
+    TError
+  >;
 };
 export function useGetV1LibraryProfile<
   TData = Awaited<ReturnType<typeof getV1LibraryProfile>>,
@@ -739,7 +820,11 @@ export function useGetV1LibraryProfile<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1LibraryProfile>>,
+    TError
+  >;
 };
 export function useGetV1LibraryProfile<
   TData = Awaited<ReturnType<typeof getV1LibraryProfile>>,
@@ -757,7 +842,11 @@ export function useGetV1LibraryProfile<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1LibraryProfile>>,
+    TError
+  >;
 };
 export function useGetV1LibraryProfile<
   TData = Awaited<ReturnType<typeof getV1LibraryProfile>>,
@@ -775,14 +864,24 @@ export function useGetV1LibraryProfile<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1LibraryProfile>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1LibraryProfileQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1LibraryProfile>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -817,7 +916,12 @@ export const getV1UserLoans = async (
 };
 
 export const getGetV1UserLoansQueryKey = (params?: GetV1UserLoansParams) => {
-  return [`/v1/user/loans`, ...(params ? [params] : [])] as const;
+  const queryKey = [`/v1/user/loans`, ...(params ? [params] : [])] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1UserLoans>>,
+    ErrorType<unknown>
+  >;
 };
 
 export const getGetV1UserLoansQueryOptions = <
@@ -844,7 +948,13 @@ export const getGetV1UserLoansQueryOptions = <
     Awaited<ReturnType<typeof getV1UserLoans>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserLoans>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1UserLoansQueryResult = NonNullable<
@@ -874,7 +984,11 @@ export function useGetV1UserLoans<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserLoans>>,
+    TError
+  >;
 };
 /** @summary Lists all active loans of the user. */
 export function useGetV1UserLoans<
@@ -898,7 +1012,11 @@ export function useGetV1UserLoans<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserLoans>>,
+    TError
+  >;
 };
 /** @summary Lists all active loans of the user. */
 export function useGetV1UserLoans<
@@ -914,7 +1032,11 @@ export function useGetV1UserLoans<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserLoans>>,
+    TError
+  >;
 };
 /** @summary Lists all active loans of the user. */
 export function useGetV1UserLoans<
@@ -930,14 +1052,24 @@ export function useGetV1UserLoans<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserLoans>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1UserLoansQueryOptions(params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserLoans>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -960,7 +1092,12 @@ export const getV1UserLoansIdentifier = async (
 };
 
 export const getGetV1UserLoansIdentifierQueryKey = (identifier: string) => {
-  return [`/v1/user/loans/${identifier}`] as const;
+  const queryKey = [`/v1/user/loans/${identifier}`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1UserLoansIdentifier>>,
+    ErrorType<unknown>
+  >;
 };
 
 export const getGetV1UserLoansIdentifierQueryOptions = <
@@ -998,7 +1135,13 @@ export const getGetV1UserLoansIdentifierQueryOptions = <
     Awaited<ReturnType<typeof getV1UserLoansIdentifier>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserLoansIdentifier>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1UserLoansIdentifierQueryResult = NonNullable<
@@ -1032,7 +1175,11 @@ export function useGetV1UserLoansIdentifier<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserLoansIdentifier>>,
+    TError
+  >;
 };
 /** @summary Gets details of a specific loan. */
 export function useGetV1UserLoansIdentifier<
@@ -1060,7 +1207,11 @@ export function useGetV1UserLoansIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserLoansIdentifier>>,
+    TError
+  >;
 };
 /** @summary Gets details of a specific loan. */
 export function useGetV1UserLoansIdentifier<
@@ -1080,7 +1231,11 @@ export function useGetV1UserLoansIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserLoansIdentifier>>,
+    TError
+  >;
 };
 /** @summary Gets details of a specific loan. */
 export function useGetV1UserLoansIdentifier<
@@ -1100,7 +1255,11 @@ export function useGetV1UserLoansIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserLoansIdentifier>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1UserLoansIdentifierQueryOptions(
     identifier,
@@ -1110,7 +1269,13 @@ export function useGetV1UserLoansIdentifier<
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserLoansIdentifier>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1250,7 +1415,12 @@ export const getV1LoanstatusIdentifier = async (
 };
 
 export const getGetV1LoanstatusIdentifierQueryKey = (identifier: string) => {
-  return [`/v1/loanstatus/${identifier}`] as const;
+  const queryKey = [`/v1/loanstatus/${identifier}`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1LoanstatusIdentifier>>,
+    ErrorType<unknown>
+  >;
 };
 
 export const getGetV1LoanstatusIdentifierQueryOptions = <
@@ -1288,7 +1458,13 @@ export const getGetV1LoanstatusIdentifierQueryOptions = <
     Awaited<ReturnType<typeof getV1LoanstatusIdentifier>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1LoanstatusIdentifier>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1LoanstatusIdentifierQueryResult = NonNullable<
@@ -1322,7 +1498,11 @@ export function useGetV1LoanstatusIdentifier<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1LoanstatusIdentifier>>,
+    TError
+  >;
 };
 /** @summary Get loan status of a specific product. */
 export function useGetV1LoanstatusIdentifier<
@@ -1350,7 +1530,11 @@ export function useGetV1LoanstatusIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1LoanstatusIdentifier>>,
+    TError
+  >;
 };
 /** @summary Get loan status of a specific product. */
 export function useGetV1LoanstatusIdentifier<
@@ -1370,7 +1554,11 @@ export function useGetV1LoanstatusIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1LoanstatusIdentifier>>,
+    TError
+  >;
 };
 /** @summary Get loan status of a specific product. */
 export function useGetV1LoanstatusIdentifier<
@@ -1390,7 +1578,11 @@ export function useGetV1LoanstatusIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1LoanstatusIdentifier>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1LoanstatusIdentifierQueryOptions(
     identifier,
@@ -1400,7 +1592,13 @@ export function useGetV1LoanstatusIdentifier<
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1LoanstatusIdentifier>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1517,7 +1715,12 @@ export const getV1ProductsIdentifier = async (
 };
 
 export const getGetV1ProductsIdentifierQueryKey = (identifier: string) => {
-  return [`/v1/products/${identifier}`] as const;
+  const queryKey = [`/v1/products/${identifier}`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1ProductsIdentifier>>,
+    ErrorType<unknown>
+  >;
 };
 
 export const getGetV1ProductsIdentifierQueryOptions = <
@@ -1555,7 +1758,13 @@ export const getGetV1ProductsIdentifierQueryOptions = <
     Awaited<ReturnType<typeof getV1ProductsIdentifier>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1ProductsIdentifier>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1ProductsIdentifierQueryResult = NonNullable<
@@ -1589,7 +1798,11 @@ export function useGetV1ProductsIdentifier<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1ProductsIdentifier>>,
+    TError
+  >;
 };
 /** @summary Get a specific product. */
 export function useGetV1ProductsIdentifier<
@@ -1617,7 +1830,11 @@ export function useGetV1ProductsIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1ProductsIdentifier>>,
+    TError
+  >;
 };
 /** @summary Get a specific product. */
 export function useGetV1ProductsIdentifier<
@@ -1637,7 +1854,11 @@ export function useGetV1ProductsIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1ProductsIdentifier>>,
+    TError
+  >;
 };
 /** @summary Get a specific product. */
 export function useGetV1ProductsIdentifier<
@@ -1657,7 +1878,11 @@ export function useGetV1ProductsIdentifier<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1ProductsIdentifier>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1ProductsIdentifierQueryOptions(
     identifier,
@@ -1667,7 +1892,13 @@ export function useGetV1ProductsIdentifier<
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1ProductsIdentifier>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1689,7 +1920,12 @@ export const getV1Products = async (
 };
 
 export const getGetV1ProductsQueryKey = () => {
-  return [`/v1/products`] as const;
+  const queryKey = [`/v1/products`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1Products>>,
+    ErrorType<unknown>
+  >;
 };
 
 export const getGetV1ProductsQueryOptions = <
@@ -1713,7 +1949,13 @@ export const getGetV1ProductsQueryOptions = <
     Awaited<ReturnType<typeof getV1Products>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1Products>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1ProductsQueryResult = NonNullable<
@@ -1742,7 +1984,11 @@ export function useGetV1Products<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1Products>>,
+    TError
+  >;
 };
 /** @summary List all products. */
 export function useGetV1Products<
@@ -1765,7 +2011,11 @@ export function useGetV1Products<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1Products>>,
+    TError
+  >;
 };
 /** @summary List all products. */
 export function useGetV1Products<
@@ -1780,7 +2030,11 @@ export function useGetV1Products<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1Products>>,
+    TError
+  >;
 };
 /** @summary List all products. */
 export function useGetV1Products<
@@ -1795,14 +2049,24 @@ export function useGetV1Products<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1Products>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1ProductsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1Products>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1824,7 +2088,12 @@ export const getV1UserReservations = async (
 };
 
 export const getGetV1UserReservationsQueryKey = () => {
-  return [`/v1/user/reservations`] as const;
+  const queryKey = [`/v1/user/reservations`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getV1UserReservations>>,
+    ErrorType<unknown>
+  >;
 };
 
 export const getGetV1UserReservationsQueryOptions = <
@@ -1852,7 +2121,13 @@ export const getGetV1UserReservationsQueryOptions = <
     Awaited<ReturnType<typeof getV1UserReservations>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserReservations>>,
+      TError
+    >;
+  };
 };
 
 export type GetV1UserReservationsQueryResult = NonNullable<
@@ -1885,7 +2160,11 @@ export function useGetV1UserReservations<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserReservations>>,
+    TError
+  >;
 };
 /** @summary Lists all reservations of the user. */
 export function useGetV1UserReservations<
@@ -1912,7 +2191,11 @@ export function useGetV1UserReservations<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserReservations>>,
+    TError
+  >;
 };
 /** @summary Lists all reservations of the user. */
 export function useGetV1UserReservations<
@@ -1931,7 +2214,11 @@ export function useGetV1UserReservations<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserReservations>>,
+    TError
+  >;
 };
 /** @summary Lists all reservations of the user. */
 export function useGetV1UserReservations<
@@ -1950,14 +2237,24 @@ export function useGetV1UserReservations<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof getV1UserReservations>>,
+    TError
+  >;
 } {
   const queryOptions = getGetV1UserReservationsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof getV1UserReservations>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
