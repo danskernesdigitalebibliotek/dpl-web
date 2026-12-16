@@ -7,6 +7,7 @@ import UserFavorites, {
   UserFavoritesError,
   UserFavoritesSkeleton,
 } from "@/components/shared/userFavorites/UserFavorites"
+import { BOOKS_NEEDED } from "@/components/shared/userFavorites/helper"
 import { coverFactory } from "@/cypress/factories/fbi/factory-parts/cover"
 import { placeholderImageUrl } from "@/cypress/factories/placeholder-image"
 
@@ -40,8 +41,8 @@ const booksOf = (count: number): TFavoriteBook[] =>
     cover: coverOf(index),
   }))
 
-// The list holds 35 books; 13 of them are fetched.
-const fetched = booksOf(13)
+// The list holds 35 books; as many of them as the shelves and the crate need are fetched.
+const fetched = booksOf(BOOKS_NEEDED)
 
 const meta = {
   title: "profile/UserFavorites",
@@ -67,7 +68,7 @@ export const WithCrateDarkMode: Story = {
   decorators: [darkModeDecorator],
 }
 
-// Up to nine books have no crate, only the button to the whole list.
+// Up to seven books on the tablet, and up to nine on mobile and desktop, have no crate, only the button to the whole list.
 export const WithoutCrate: Story = {
   args: { books: booksOf(7), total: 7 },
 }

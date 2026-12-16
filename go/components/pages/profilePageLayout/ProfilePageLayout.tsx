@@ -103,7 +103,8 @@ const ProfilePageLayout = async () => {
           <PhysicalLoans />
         </Suspense>
         {/* The favorites list takes a library login — skipped entirely for
-            sessions that can never read it. */}
+            sessions that can never read it. useFavorites does not run for a
+            session canUseFavorites refuses, which would leave a skeleton. */}
         {session.type === "adgangsplatformen" && <UserFavoritesContainer />}
       </div>
     </HydrationBoundary>

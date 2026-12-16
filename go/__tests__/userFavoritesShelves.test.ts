@@ -13,14 +13,14 @@ const sizes = (shelves: string[][]) => shelves.map(shelf => shelf.length)
 const withButton = { withButton: true }
 
 describe("splitIntoShelves", () => {
-  describe("a list of up to nine books whose last shelf has room for the button", () => {
+  describe("a list that has no crate and whose last shelf has room for the button", () => {
     it("fills the shelves and leaves the last place to the button", () => {
       const desktop = splitIntoShelves(books(9), 9, DESKTOP_SHELVES, withButton)
-      const tablet = splitIntoShelves(books(9), 9, TABLET_SHELVES, withButton)
+      const tablet = splitIntoShelves(books(7), 7, TABLET_SHELVES, withButton)
       const mobile = splitIntoShelves(books(7), 7, MOBILE_SHELVES, withButton)
 
       expect(sizes(desktop.shelves)).toEqual([5, 4])
-      expect(sizes(tablet.shelves)).toEqual([4, 4, 1])
+      expect(sizes(tablet.shelves)).toEqual([4, 3])
       expect(sizes(mobile.shelves)).toEqual([3, 3, 1])
       expect([desktop, tablet, mobile].map(split => split.hasCrate)).toEqual([false, false, false])
     })
@@ -44,14 +44,25 @@ describe("splitIntoShelves", () => {
       expect([hasCrate, crateOnOwnShelf]).toEqual([true, false])
     })
 
-    it("does so on every reol, also where the crate stands on a shelf of its own", () => {
-      expect(sizes(splitIntoShelves(books(8), 8, TABLET_SHELVES, withButton).shelves)).toEqual([
-        4, 2,
-      ])
-      const mobile = splitIntoShelves(books(9), 9, MOBILE_SHELVES, withButton)
-      expect(sizes(mobile.shelves)).toEqual([3, 3, 1])
-      expect(mobile.crateItems).toEqual(["book-8", "book-9"])
-      expect(mobile.crateOnOwnShelf).toBe(false)
+    it("moves the last two books into a crate beside the button on the tablet", () => {
+      const tablet = splitIntoShelves(books(4), 4, TABLET_SHELVES, withButton)
+
+      expect(sizes(tablet.shelves)).toEqual([2])
+      expect(tablet.crateItems).toEqual(["book-3", "book-4"])
+      expect(tablet.crateOnOwnShelf).toBe(false)
+    })
+
+    it("moves the last book into a crate on a shelf of its own on mobile, where two columns are too narrow", () => {
+      const { shelves, crateItems, crateOnOwnShelf } = splitIntoShelves(
+        books(9),
+        9,
+        MOBILE_SHELVES,
+        withButton
+      )
+
+      expect(sizes(shelves)).toEqual([3, 3, 2])
+      expect(crateItems).toEqual(["book-9"])
+      expect(crateOnOwnShelf).toBe(true)
     })
 
     it("leaves the shelves as they are when there is no button", () => {
@@ -80,11 +91,11 @@ describe("splitIntoShelves", () => {
       expect(crateItems).toEqual(["book-9", "book-10", "book-11", "book-12"])
     })
 
-    it("puts four, four and one book on the tablet shelves", () => {
+    it("puts four and two books on the tablet shelves, the two beside the crate", () => {
       const { shelves, crateItems } = splitIntoShelves(fetched, 35, TABLET_SHELVES, withButton)
 
-      expect(sizes(shelves)).toEqual([4, 4, 1])
-      expect(crateItems).toEqual(["book-10", "book-11", "book-12", "book-13"])
+      expect(sizes(shelves)).toEqual([4, 2])
+      expect(crateItems).toEqual(["book-7", "book-8", "book-9", "book-10"])
     })
 
     it("fills three mobile shelves and gives the crate a shelf of its own", () => {
@@ -98,6 +109,13 @@ describe("splitIntoShelves", () => {
       expect(sizes(shelves)).toEqual([3, 3, 3])
       expect(crateItems).toEqual(["book-10", "book-11", "book-12", "book-13"])
       expect(crateOnOwnShelf).toBe(true)
+    })
+
+    it("has a crate at eight books on the tablet shelves, with the two books that do not fit", () => {
+      const { shelves, crateItems } = splitIntoShelves(books(8), 8, TABLET_SHELVES, withButton)
+
+      expect(sizes(shelves)).toEqual([4, 2])
+      expect(crateItems).toEqual(["book-7", "book-8"])
     })
 
     it("has a crate at ten books, with the two books that do not fit in it", () => {

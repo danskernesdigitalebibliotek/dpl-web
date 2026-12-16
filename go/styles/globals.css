@@ -140,6 +140,7 @@
     --background-skeleton: var(--beige-skeleton);
     --foreground: var(--black);
     --foreground-muted: hsla(0, 0%, 10.2%, 0.7);
+    --crate-tint: var(--warning-orange-100);
 
     /* TRANSITION DURATIONS */
     --dark-mode-transition: 1000ms;

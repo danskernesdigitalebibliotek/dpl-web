@@ -7,11 +7,10 @@ import { Button } from "@/components/shared/button/Button"
 import StatusLabel from "@/components/shared/statusLabel/StatusLabel"
 import { cyKeys } from "@/cypress/support/constants"
 import usePatronShelf from "@/hooks/usePatronShelf"
+import { bookCount } from "@/lib/helpers/helper.count"
 import { dueStatus } from "@/lib/helpers/helper.due-status"
 import { formatAmount, summarizeFees } from "@/lib/helpers/helper.fees"
 import { openModal } from "@/store/modal.store"
-
-const bookCount = (count: number) => (count === 1 ? "1 bog" : `${count} bøger`)
 
 export type Notification = {
   key: string

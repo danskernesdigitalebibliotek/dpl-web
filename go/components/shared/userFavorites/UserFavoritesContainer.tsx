@@ -26,7 +26,8 @@ const UserFavoritesContainer = () => {
     cover,
   }))
 
-  // The whole list will open in a modal of its own, which is not built yet.
+  // The whole list will open in a modal of its own, which is not built yet. Until then
+  // the crate and the button open nothing.
   return (
     <UserFavorites
       books={books}

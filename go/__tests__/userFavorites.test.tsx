@@ -14,7 +14,9 @@ import { BOOKS_NEEDED } from "@/components/shared/userFavorites/helper"
 // SVG files and cover images do not load in tests.
 vi.mock("@/components/shared/icon/Icon", () => ({ default: () => <svg /> }))
 vi.mock("@/components/shared/coverPicture/CoverPicture", () => ({
-  CoverPicture: () => <span data-testid="cover" />,
+  CoverPicture: ({ covers }: { covers: { thumbnail: string | null } }) => (
+    <span data-testid="cover" data-thumbnail={covers.thumbnail} />
+  ),
 }))
 
 const books = (count: number): TFavoriteBook[] =>
@@ -22,7 +24,13 @@ const books = (count: number): TFavoriteBook[] =>
     workId: `work-${index + 1}`,
     url: `/work/work-${index + 1}`,
     label: `Tilgå værket Bog ${index + 1}`,
-    cover: { thumbnail: null, xSmall: null, small: null, medium: null, large: null },
+    cover: {
+      thumbnail: `cover-${index + 1}`,
+      xSmall: null,
+      small: null,
+      medium: null,
+      large: null,
+    },
   }))
 
 describe("FavoriteShelves", () => {
@@ -50,7 +58,7 @@ describe("FavoriteShelves", () => {
     expect(screen.getByRole("button", { name: "Se alle 35 bøger på din liste" })).toBeTruthy()
   })
 
-  it("shows nine books on the tablet shelves, the last of them beside the crate", () => {
+  it("shows six books on the tablet shelves, the last two of them beside the crate", () => {
     render(
       <FavoriteShelves
         books={books(BOOKS_NEEDED)}
@@ -60,7 +68,7 @@ describe("FavoriteShelves", () => {
       />
     )
 
-    expect(screen.getAllByRole("link")).toHaveLength(9)
+    expect(screen.getAllByRole("link")).toHaveLength(6)
     expect(screen.getAllByRole("button")).toHaveLength(1)
   })
 
@@ -78,7 +86,7 @@ describe("FavoriteShelves", () => {
     expect(screen.getAllByRole("button")).toHaveLength(1)
   })
 
-  it("opens the whole list from the crate and its button, which are one click target", () => {
+  it("opens the whole list from the button and from the crate", () => {
     const onShowAll = vi.fn()
     render(
       <FavoriteShelves
@@ -91,8 +99,9 @@ describe("FavoriteShelves", () => {
 
     const target = screen.getByRole("button", { name: "Se alle 35 bøger på din liste" })
     fireEvent.click(target)
+    fireEvent.click(screen.getByTestId("crate-front").closest("button")!)
 
-    expect(onShowAll).toHaveBeenCalledOnce()
+    expect(onShowAll).toHaveBeenCalledTimes(2)
     expect(within(target).getByText("Se alle 35")).toBeTruthy()
   })
 
@@ -101,7 +110,7 @@ describe("FavoriteShelves", () => {
 
     expect(screen.getAllByRole("link")).toHaveLength(7)
     expect(screen.getByRole("button", { name: "Se alle 7 bøger på din liste" })).toBeTruthy()
-    expect(document.querySelector("img[src='/images/favorite-crate-front.svg']")).toBeNull()
+    expect(screen.queryByTestId("crate-front")).toBeNull()
   })
 
   it("moves the last two books into the crate when a full shelf leaves no room for the button", () => {
@@ -109,6 +118,24 @@ describe("FavoriteShelves", () => {
 
     expect(screen.getAllByRole("link")).toHaveLength(3)
     expect(screen.getByRole("button", { name: "Se alle 5 bøger på din liste" })).toBeTruthy()
+  })
+
+  it("stacks the books of the crate in the order of the list, the first on top", () => {
+    render(
+      <FavoriteShelves
+        books={books(BOOKS_NEEDED)}
+        total={35}
+        layout="desktop"
+        onShowAll={() => {}}
+      />
+    )
+
+    const crate = screen.getByTestId("crate-front").closest("button")!
+    const stack = within(crate)
+      .getAllByTestId("cover")
+      .map(cover => cover.getAttribute("data-thumbnail"))
+    // The last in the document is the one on top.
+    expect(stack).toEqual(["cover-12", "cover-11", "cover-10", "cover-9"])
   })
 
   it("leaves out the crate and the button when nothing opens the whole list", () => {

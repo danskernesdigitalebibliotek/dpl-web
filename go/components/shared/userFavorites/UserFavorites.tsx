@@ -4,9 +4,11 @@ import React from "react"
 import { Button } from "@/components/shared/button/Button"
 import Icon from "@/components/shared/icon/Icon"
 import { cn } from "@/lib/helpers/helper.cn"
+import { bookCount } from "@/lib/helpers/helper.count"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 
-import FavoriteShelves, { type TFavoriteBook } from "./FavoriteShelves"
+import FavoriteShelves, { ShelfEdge, type TFavoriteBook } from "./FavoriteShelves"
+import { RESPONSIVE_SHELF_SPACING } from "./shelfGrid"
 
 type TUserFavoritesProps = {
   books: TFavoriteBook[]
@@ -22,11 +24,10 @@ type TUserFavoritesProps = {
 
 const HEADING_ID = "user-favorites-heading"
 
-const ShelfEdge = () => (
-  <div className="bg-background dark:bg-background-overlay-solid shadow-shelf h-2.5 w-full" />
-)
+const HEADING_TEXT = "Bøger, jeg vil huske til senere"
 
-const Heading = ({ total }: { total: number }) => (
+// The heading, with what is only on the adult site under it, in line with it.
+const Heading = ({ total, children }: { total: number; children?: React.ReactNode }) => (
   <div className="flex items-center gap-3 md:gap-6">
     <span
       aria-hidden
@@ -34,15 +35,18 @@ const Heading = ({ total }: { total: number }) => (
         rounded-full border">
       <Icon name="favorite" className="size-3/4 fill-current" />
     </span>
-    <h2 id={HEADING_ID} className="text-typo-heading-4">
-      Bøger, jeg vil huske til senere ({total})
-    </h2>
+    <div className="space-y-1">
+      <h2 id={HEADING_ID} className="text-typo-heading-4">
+        {HEADING_TEXT} ({total})
+      </h2>
+      {children}
+    </div>
   </div>
 )
 
 const OnAdultSite = ({ count, url }: { count: number; url?: string | null }) => (
   <p className="text-typo-body-md text-foreground-muted">
-    {count === 1 ? "1 bog er gemt på voksensiden" : `${count} bøger er gemt på voksensiden`}
+    {bookCount(count)} mere er gemt på voksensiden
     {url && (
       <>
         {". "}
@@ -67,8 +71,10 @@ const EmptyShelf = () => (
     </div>
     <div>
       <div
-        className="relative grid grid-cols-3 items-end gap-x-2 px-[4%] md:grid-cols-4 md:px-[5%]
-          lg:gap-x-4">
+        className={cn(
+          "relative grid grid-cols-3 items-end md:grid-cols-4",
+          RESPONSIVE_SHELF_SPACING
+        )}>
         {[
           "h-32 w-22 md:h-62.75 md:w-43.5",
           "h-35 w-23.5 md:h-68 md:w-45",
@@ -84,7 +90,7 @@ const EmptyShelf = () => (
         <div
           className="absolute top-15 left-1/2 -translate-x-1/2 md:static md:flex md:translate-x-0
             md:items-center md:justify-center md:self-center">
-          <Button asChild variant="default" size="lg" className="tracking-widest uppercase">
+          <Button asChild variant="default" size="lg">
             <Link href={resolveUrl({ routeParams: { search: "search" } })}>Find din næste bog</Link>
           </Button>
         </div>
@@ -95,7 +101,8 @@ const EmptyShelf = () => (
 )
 
 // The books a user wants to remember, on shelves. Every size of screen has its
-// own reol and the screen shows one of them.
+// own reol and CSS shows one of them, so the server and the browser render the
+// same markup and the page does not jump when it is hydrated.
 const UserFavorites = ({
   books,
   total,
@@ -104,21 +111,20 @@ const UserFavorites = ({
   onShowAll,
 }: TUserFavoritesProps) => (
   <section aria-labelledby={HEADING_ID} className="col-span-full space-y-10 md:space-y-14">
-    <div className="space-y-3">
-      <Heading total={total} />
+    <Heading total={total}>
       {unavailable > 0 && <OnAdultSite count={unavailable} url={adultSiteFavoritesUrl} />}
-    </div>
+    </Heading>
     {total === 0 ? (
       <EmptyShelf />
     ) : (
       <>
-        <div className="md:hidden">
+        <div className="animate-reol-in md:hidden">
           <FavoriteShelves books={books} total={total} layout="mobile" onShowAll={onShowAll} />
         </div>
-        <div className="hidden md:block lg:hidden">
+        <div className="animate-reol-in hidden md:block 2xl:hidden">
           <FavoriteShelves books={books} total={total} layout="tablet" onShowAll={onShowAll} />
         </div>
-        <div className="hidden lg:block">
+        <div className="animate-reol-in hidden 2xl:block">
           <FavoriteShelves books={books} total={total} layout="desktop" onShowAll={onShowAll} />
         </div>
       </>
@@ -130,8 +136,10 @@ const UserFavorites = ({
 const SkeletonShelf = () => (
   <div>
     <div
-      className="grid grid-cols-3 items-end gap-x-2 px-[4%] md:grid-cols-4 md:px-[5%] lg:grid-cols-5
-        lg:gap-x-4">
+      className={cn(
+        "grid grid-cols-3 items-end md:grid-cols-4 2xl:grid-cols-5",
+        RESPONSIVE_SHELF_SPACING
+      )}>
       {[0, 1, 2, 3, 4].map(index => (
         <div
           key={index}
@@ -139,7 +147,7 @@ const SkeletonShelf = () => (
             `bg-background-skeleton mx-auto aspect-5/7 w-full max-w-26 animate-pulse rounded-xs
             md:max-w-50`,
             index === 3 && "hidden md:block",
-            index === 4 && "hidden lg:block"
+            index === 4 && "hidden 2xl:block"
           )}
         />
       ))}
@@ -165,7 +173,7 @@ export const UserFavoritesSkeleton = () => (
 export const UserFavoritesError = () => (
   <section aria-labelledby={HEADING_ID} className="col-span-full space-y-4">
     <h2 id={HEADING_ID} className="text-typo-heading-4">
-      Bøger, jeg vil huske til senere
+      {HEADING_TEXT}
     </h2>
     <p className="text-typo-body-md text-foreground-muted">
       Din huskeliste kunne ikke hentes lige nu. Prøv igen senere.
