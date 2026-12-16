@@ -1,7 +1,7 @@
 const MaterialPageSkeleton: React.FC = () => {
   return (
     <section className="material-page ssc">
-      <header className="border-bottom">
+      <header>
         <div className="material-header">
           <div className="material-header__cover">
             <div className="ssc-square cover cover--size-xlarge cover--aspect-xlarge" />

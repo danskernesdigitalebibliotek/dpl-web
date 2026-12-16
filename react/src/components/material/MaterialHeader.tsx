@@ -96,7 +96,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   );
 
   return (
-    <header className="border-bottom">
+    <header>
       <div className="material-header">
         <div className="material-header__cover">
           <Cover

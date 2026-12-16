@@ -1,7 +1,3 @@
-.border-bottom {
-  border-bottom: 1px solid $color__global-tertiary-1;
-}
-
 .material-header {
   max-width: 1440px;
   margin-left: auto;
@@ -27,10 +23,6 @@
       box-sizing: border-box;
       width: 100%;
       padding: $hero-padding-large;
-    }
-
-    &__content {
-      border-right: 1px solid $color__global-tertiary-1;
     }
   }
 
