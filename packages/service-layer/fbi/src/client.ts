@@ -18,6 +18,11 @@ const MAX_WORKS = 100
 // The most ids sent in one worksById request.
 const MAX_WORKS_BY_ID = 100
 
+const chunk = <T>(items: T[], size: number): T[][] =>
+  Array.from({ length: Math.ceil(items.length / size) }, (_, index) =>
+    items.slice(index * size, (index + 1) * size)
+  )
+
 // Ids are interpolated into CQL, and the whole batch travels as one query, so
 // one id that is not an ISBN would cost every material in the list its
 // correction. A DigitalLoan's materialId is an ISBN-13, but the older
@@ -95,22 +100,19 @@ export function createFbiClient(config: FbiConfig) {
     },
 
     /**
-     * How the catalogue describes the works with these ids, as one request. The
-     * map omits what FBI does not know. Throws for more ids than one request
-     * holds.
+     * How the catalogue describes the works with these ids, in as many requests
+     * as the ids need. The map omits what FBI does not know.
      */
     getWorksById: async (ids: string[]): Promise<Map<string, WorkDetails>> => {
-      if (ids.length === 0) {
-        return new Map()
-      }
-      if (ids.length > MAX_WORKS_BY_ID) {
-        throw new Error(`FBI worksById takes at most ${MAX_WORKS_BY_ID} ids, got ${ids.length}`)
-      }
+      const works = await Promise.all(
+        chunk(ids, MAX_WORKS_BY_ID).map(async idsInRequest => {
+          const variables: WorksByIdQueryVariables = { ids: idsInRequest }
+          const raw = await request(WorksByIdDocument.toString(), variables)
+          return parseAndMapWorksById(raw, idsInRequest)
+        })
+      )
 
-      const variables: WorksByIdQueryVariables = { ids }
-      const raw = await request(WorksByIdDocument.toString(), variables)
-
-      return parseAndMapWorksById(raw, ids)
+      return new Map(works.flatMap(inRequest => [...inRequest]))
     },
   }
 }

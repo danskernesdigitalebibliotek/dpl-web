@@ -4,15 +4,15 @@ import { getFavoriteIds, getFavorites } from "../favorites"
 import type { ServiceLayerConfig } from "../types"
 import { serviceLayerNamespace } from "./namespace"
 
-// Prefix of favoritesQueryKey: every page of the list.
+// Prefix of favoritesQueryKey: everything read from the list.
 export const favoritesQueryKeyPrefix = () => [serviceLayerNamespace, "favorites"] as const
 
-export const favoritesQueryKey = (limit: number) => [...favoritesQueryKeyPrefix(), limit] as const
+export const favoritesQueryKey = () => [...favoritesQueryKeyPrefix(), "list"] as const
 
-export const favoritesQuery = (config: ServiceLayerConfig, limit: number) =>
+export const favoritesQuery = (config: ServiceLayerConfig) =>
   queryOptions({
-    queryKey: favoritesQueryKey(limit),
-    queryFn: () => getFavorites(config, { limit }),
+    queryKey: favoritesQueryKey(),
+    queryFn: () => getFavorites(config),
   })
 
 export const favoriteIdsQueryKey = () => [...favoritesQueryKeyPrefix(), "ids"] as const

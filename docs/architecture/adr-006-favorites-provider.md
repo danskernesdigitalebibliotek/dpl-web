@@ -30,8 +30,9 @@ functions, the hooks and their callers stay as they are. The adapter follows
 [ADR-003](adr-003-service-layer-validation-boundary.md).
 
 A provider supplies ids only. The service layer describes the works itself, by
-asking FBI for the first `limit` ids of the list in one request. The FBI
-adapter refuses more ids than one request is set to hold. FBI answers one entry per id, in the order asked,
+asking FBI for every id of the list, each id once. The FBI adapter sends
+them in as many requests as it needs, each holding at most the number of ids
+one request is set to hold. FBI answers one entry per id, in the order asked,
 with null for a work it does not know. The adapter pairs the answer with the
 ids by position and hands the details back keyed by the id asked for, and a
 different number of entries than ids is an error. The work id FBI answers with
@@ -42,7 +43,7 @@ A `Favorite`'s `workId` is therefore the id the list holds, which is the id
 A favorite is the list's content, not a correction of something the caller
 already has, so a list that cannot be read and a catalogue that cannot be
 reached both fail the whole call. A work FBI does not know is left out of the
-favorites, and is still counted in `total`.
+favorites, and is counted in `unavailable`.
 
 A host supplies a `materialList` base url and auth header like for any other
 upstream, and sets the flag. The hooks read the list only for a patron session.

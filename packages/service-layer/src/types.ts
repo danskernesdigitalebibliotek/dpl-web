@@ -197,10 +197,11 @@ export type Favorite = {
   cover: Cover
 }
 
-// The most recently added favorites, and how many the list holds in all.
+// The works on the list that the catalogue knows, newest first, and how many
+// ids on the list it does not know.
 export type FavoritesList = {
   favorites: Favorite[]
-  total: number
+  unavailable: number
 }
 
 // The types below describe what an app reasons about — a digital loan, a

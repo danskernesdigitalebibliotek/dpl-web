@@ -9,11 +9,10 @@ import type { FavoritesList } from "../types"
 import { type GatedQueryOptions, useGatedQuery } from "./internal"
 
 export const useFavorites = (
-  limit: number,
   options?: GatedQueryOptions<FavoritesList, ReturnType<typeof favoritesQueryKey>>
 ): UseQueryResult<FavoritesList, Error> =>
   useGatedQuery({
-    query: config => favoritesQuery(config, limit),
+    query: config => favoritesQuery(config),
     options,
     gate: canUseFavorites,
   })

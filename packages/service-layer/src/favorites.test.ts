@@ -44,12 +44,12 @@ const givenServices = (
 const callTo = (prefix: string) =>
   vi.mocked(fetch).mock.calls.find(([url]) => String(url).startsWith(prefix))
 
-const idsAskedOfFbi = () => {
-  const call = callTo(fbiUrl)
-  return call
-    ? (JSON.parse((call[1] as RequestInit).body as string).variables.ids as string[])
-    : undefined
-}
+// The ids of each request made to FBI, in the order they were sent.
+const idsAskedOfFbi = () =>
+  vi
+    .mocked(fetch)
+    .mock.calls.filter(([url]) => String(url).startsWith(fbiUrl))
+    .map(([, init]) => JSON.parse(init?.body as string).variables.ids as string[])
 
 describe("favorites", () => {
   beforeEach(() => {
@@ -65,7 +65,13 @@ describe("favorites", () => {
       givenServices(idsUpTo(150))
 
       expect(await getFavoriteIds(config)).toEqual(idsUpTo(150))
-      expect(callTo(fbiUrl)).toBeUndefined()
+      expect(idsAskedOfFbi()).toEqual([])
+    })
+
+    it("gives an id the list holds more than once a single time", async () => {
+      givenServices([idOf(1), idOf(2), idOf(1)])
+
+      expect(await getFavoriteIds(config)).toEqual([idOf(1), idOf(2)])
     })
 
     it("fails when the list cannot be read", async () => {
@@ -79,12 +85,12 @@ describe("favorites", () => {
     it("describes each work the list holds, in the list's order, under the list's id", async () => {
       givenServices([idOf(2), idOf(1)], { [idOf(1)]: "Ilddåb", [idOf(2)]: "Hobbitten" })
 
-      expect(await getFavorites(config, { limit: 25 })).toEqual({
+      expect(await getFavorites(config)).toEqual({
         favorites: [
           { workId: idOf(2), title: "Hobbitten", authors: ["Forfatter"], cover: noCover },
           { workId: idOf(1), title: "Ilddåb", authors: ["Forfatter"], cover: noCover },
         ],
-        total: 2,
+        unavailable: 0,
       })
     })
 
@@ -98,56 +104,53 @@ describe("favorites", () => {
       }
       givenServices([idOf(1)], { [idOf(1)]: "Ilddåb" }, { [idOf(1)]: cover })
 
-      const { favorites } = await getFavorites(config, { limit: 25 })
+      const { favorites } = await getFavorites(config)
 
       expect(favorites[0].cover).toStrictEqual(cover)
     })
 
-    it("asks the catalogue for the first `limit` works only, but counts them all", async () => {
-      givenServices(idsUpTo(30))
+    it("describes every work on the list, in the list's order", async () => {
+      givenServices(idsUpTo(250), Object.fromEntries(idsUpTo(250).map(id => [id, id])))
 
-      const { total } = await getFavorites(config, { limit: 25 })
+      const { favorites } = await getFavorites(config)
 
-      expect(idsAskedOfFbi()).toEqual(idsUpTo(25))
-      expect(total).toBe(30)
+      expect(favorites.map(favorite => favorite.workId)).toEqual(idsUpTo(250))
     })
 
-    it("fails rather than ask the catalogue for more than one request holds", async () => {
-      givenServices(idsUpTo(120))
+    it("counts an id the list holds more than once as one work", async () => {
+      givenServices([idOf(1), idOf(2), idOf(1), idOf(1)], {
+        [idOf(1)]: "Ilddåb",
+        [idOf(2)]: "Hobbitten",
+      })
 
-      await expect(getFavorites(config, { limit: 200 })).rejects.toThrow(/at most 100 ids/)
-      expect(callTo(fbiUrl)).toBeUndefined()
+      const { unavailable } = await getFavorites(config)
+
+      expect(idsAskedOfFbi()).toEqual([[idOf(1), idOf(2)]])
+      expect(unavailable).toBe(0)
     })
 
-    it("asks the catalogue for nothing when the limit is not positive", async () => {
-      givenServices(idsUpTo(3))
-
-      expect(await getFavorites(config, { limit: -1 })).toEqual({ favorites: [], total: 3 })
-      expect(idsAskedOfFbi()).toBeUndefined()
-    })
-
-    it("leaves out a work the catalogue does not know, and still counts it", async () => {
+    it("leaves out a work the catalogue does not know, and counts it as unavailable", async () => {
       givenServices([idOf(1), idOf(2)], { [idOf(2)]: "Hobbitten" })
 
-      expect(await getFavorites(config, { limit: 25 })).toEqual({
+      expect(await getFavorites(config)).toEqual({
         favorites: [
           { workId: idOf(2), title: "Hobbitten", authors: ["Forfatter"], cover: noCover },
         ],
-        total: 2,
+        unavailable: 1,
       })
     })
 
     it("asks the catalogue for nothing when the list is empty", async () => {
       givenServices([])
 
-      expect(await getFavorites(config, { limit: 25 })).toEqual({ favorites: [], total: 0 })
-      expect(callTo(fbiUrl)).toBeUndefined()
+      expect(await getFavorites(config)).toEqual({ favorites: [], unavailable: 0 })
+      expect(idsAskedOfFbi()).toEqual([])
     })
 
     it("sends each service its own token", async () => {
       givenServices([idOf(1)], { [idOf(1)]: "Ilddåb" })
 
-      await getFavorites(config, { limit: 25 })
+      await getFavorites(config)
 
       expect(callTo(listUrl)?.[1]).toMatchObject({
         headers: { authorization: "Bearer materialList-token" },
@@ -160,7 +163,7 @@ describe("favorites", () => {
     it("fails when the list cannot be read", async () => {
       vi.mocked(fetch).mockResolvedValueOnce(mockJsonResponse({}, 401))
 
-      await expect(getFavorites(config, { limit: 25 })).rejects.toThrow(/401/)
+      await expect(getFavorites(config)).rejects.toThrow(/401/)
     })
 
     it("fails when the catalogue cannot be read", async () => {
@@ -168,7 +171,7 @@ describe("favorites", () => {
         .mockResolvedValueOnce(mockJsonResponse({ id: "default", collections: [idOf(1)] }))
         .mockResolvedValueOnce(mockJsonResponse({}, 503))
 
-      await expect(getFavorites(config, { limit: 25 })).rejects.toThrow(/503/)
+      await expect(getFavorites(config)).rejects.toThrow(/503/)
     })
   })
 

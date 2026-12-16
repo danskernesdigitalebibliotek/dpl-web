@@ -179,15 +179,34 @@ describe("createFbiClient.getWorksById", () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
-  it("asks for as many ids as one request holds, and refuses more", async () => {
-    const idsUpTo = (count: number) => Array.from({ length: count }, (_, i) => `work-of:${i}`)
-    vi.mocked(fetch).mockResolvedValueOnce(
-      mockJsonResponse(worksByIdResponse(idsUpTo(100).map(() => null)))
-    )
+  describe("with more ids than one request holds", () => {
+    const idsUpTo = (count: number) =>
+      Array.from({ length: count }, (_, index) => `work-of:${index}`)
 
-    await buildClient().getWorksById(idsUpTo(100))
-    await expect(buildClient().getWorksById(idsUpTo(101))).rejects.toThrow(/at most 100 ids/)
-    expect(fetch).toHaveBeenCalledTimes(1)
+    it("sends them in several requests, and merges the answers", async () => {
+      vi.mocked(fetch).mockImplementation(async (_url, init) => {
+        const { ids } = JSON.parse(init?.body as string).variables as { ids: string[] }
+        return mockJsonResponse(worksByIdResponse(ids.map(id => fbiWork(id, []))))
+      })
+
+      const result = await buildClient().getWorksById(idsUpTo(250))
+
+      expect(
+        vi
+          .mocked(fetch)
+          .mock.calls.map((_, index) => (bodyOf(index).variables.ids as string[]).length)
+      ).toEqual([100, 100, 50])
+      expect([...result.keys()]).toEqual(idsUpTo(250))
+    })
+
+    it("fails when one of the requests fails", async () => {
+      vi.mocked(fetch)
+        .mockResolvedValueOnce(mockJsonResponse(worksByIdResponse(idsUpTo(100).map(() => null))))
+        .mockResolvedValueOnce(mockJsonResponse({}, 503))
+        .mockResolvedValueOnce(mockJsonResponse(worksByIdResponse(idsUpTo(50).map(() => null))))
+
+      await expect(buildClient().getWorksById(idsUpTo(250))).rejects.toThrow(/503/)
+    })
   })
 
   it("applies the auth header", async () => {
