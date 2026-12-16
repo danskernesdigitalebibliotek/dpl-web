@@ -27,7 +27,8 @@ const useReaderPlayer = (identifier: PublizonIdentifier) => {
 
   const publizon = usePublizonReaderPlayerState({
     identifier,
-    // Publizon is only asked while it is still the lending provider.
+    // Publizon may only decide on a new loan while it is still the lending
+    // provider.
     canAcquire: !viaBiblioAdapter
   });
 
