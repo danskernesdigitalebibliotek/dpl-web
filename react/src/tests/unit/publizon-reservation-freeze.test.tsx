@@ -32,6 +32,10 @@ vi.mock("../../core/utils/helpers/user", () => ({ isAnonymous: vi.fn() }));
 vi.mock("../../core/utils/usePublizonReservationsClosed", () => ({
   default: vi.fn()
 }));
+// The freeze only matters while the library still lends through Publizon.
+vi.mock("../../core/utils/useBiblioAdapter", () => ({
+  default: () => false
+}));
 
 const IDENTIFIER = "9788727319346";
 const RESERVATION_ID = "e5b4bbd1-6d63-4a24-9a25-2f0f4e9b1f11";

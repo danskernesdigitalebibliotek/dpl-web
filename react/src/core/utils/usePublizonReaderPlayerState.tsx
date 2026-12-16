@@ -15,14 +15,16 @@ import {
 import { isAnonymous } from "./helpers/user";
 import { ReaderPlayerState } from "./types/reader-player-state";
 import usePublizonReservationsClosed from "./usePublizonReservationsClosed";
+import useBiblioAdapter from "./useBiblioAdapter";
 import { PublizonIdentifier } from "./types/ids";
 
 /**
  * What Publizon says about a digital material - the Publizon half of the
  * transition, to be deleted with it; see `ReaderPlayerState`.
  *
- * `canAcquire` is whether Publizon is still the library's lending provider.
- * Publizon is shut down, so without it Publizon is not asked at all.
+ * `canAcquire` gates the loan decision. Holdings are only read without the
+ * Biblio adapter: PubHub is shut down, so a switched library's old Publizon
+ * loans and reservations are no longer looked up.
  */
 const usePublizonReaderPlayerState = ({
   identifier,
@@ -33,12 +35,14 @@ const usePublizonReaderPlayerState = ({
   canAcquire: boolean;
 }): ReaderPlayerState => {
   const isUserAnonymous = isAnonymous();
+  const viaBiblioAdapter = useBiblioAdapter();
   // TEMPORARY: the queue stands still while Biblio migrates it, so Publizon
   // may still decide on a loan but no longer on a reservation.
   const reservationQueueFrozen = usePublizonReservationsClosed();
-  // An anonymous user has no holdings to look up, and the endpoints need a
-  // user token anyway.
-  const canReadHoldings = canAcquire && !isUserAnonymous;
+  // PubHub is shut down: with the Biblio adapter on, Publizon is not asked,
+  // not even for loans and reservations from before the switch. An anonymous
+  // user has no holdings to look up, and the endpoints need a user token anyway.
+  const canReadHoldings = !viaBiblioAdapter && !isUserAnonymous;
 
   const { data: loansPublizon, isLoading: isLoadingLoans } = useGetV1UserLoans(
     {},
