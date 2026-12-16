@@ -9,6 +9,7 @@ import PhysicalLoans from "@/components/shared/physicalLoans/PhysicalLoans"
 import ProfileNotifications, {
   ProfileNotificationsSkeleton,
 } from "@/components/shared/profileNotifications/ProfileNotifications"
+import UserFavoritesContainer from "@/components/shared/userFavorites/UserFavoritesContainer"
 import UserLoans from "@/components/shared/userLoans/UserLoans"
 import { getDplCmsPublicConfig } from "@/lib/config/dpl-cms/dplCmsConfig"
 import { getBaseURL } from "@/lib/config/getBaseURL"
@@ -101,6 +102,9 @@ const ProfilePageLayout = async () => {
         <Suspense fallback={<PhysicalLoanSliderSkeleton />}>
           <PhysicalLoans />
         </Suspense>
+        {/* The favorites list takes a library login — skipped entirely for
+            sessions that can never read it. */}
+        {session.type === "adgangsplatformen" && <UserFavoritesContainer />}
       </div>
     </HydrationBoundary>
   )
