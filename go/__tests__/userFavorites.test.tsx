@@ -105,6 +105,36 @@ describe("FavoriteShelves", () => {
     expect(within(target).getByText("Se alle 35")).toBeTruthy()
   })
 
+  it("marks the places on the last shelf that nothing takes with outlines", () => {
+    const outlines = (layout: "mobile" | "tablet" | "desktop", count: number) => {
+      const { unmount } = render(
+        <FavoriteShelves books={books(count)} total={count} layout={layout} onShowAll={() => {}} />
+      )
+      const found = screen.queryAllByTestId("shelf-outline").length
+      unmount()
+      return found
+    }
+
+    // Two books and the button take three of the five places on a desktop shelf.
+    expect(outlines("desktop", 7)).toBe(2)
+    // One book and the button take two of the three places on a mobile shelf.
+    expect(outlines("mobile", 4)).toBe(1)
+    expect(outlines("tablet", 5)).toBe(2)
+    // The button stands in the last place, after the outlines.
+    render(<FavoriteShelves books={books(7)} total={7} layout="desktop" onShowAll={() => {}} />)
+    const lastOutline = screen.getAllByTestId("shelf-outline").at(-1)!
+    const button = screen.getByRole("button", { name: "Se alle 7 bøger på din liste" })
+    expect(
+      lastOutline.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+    cleanup()
+
+    // A full last shelf, the crate and a shelf with the button in the last place have none.
+    expect(outlines("desktop", 35)).toBe(0)
+    expect(outlines("desktop", 9)).toBe(0)
+    expect(outlines("mobile", 8)).toBe(0)
+  })
+
   it("has only the button, and no crate, for a list of nine books or fewer", () => {
     render(<FavoriteShelves books={books(7)} total={7} layout="desktop" onShowAll={() => {}} />)
 

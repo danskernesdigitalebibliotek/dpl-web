@@ -8,6 +8,7 @@ import { bookCount } from "@/lib/helpers/helper.count"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 
 import FavoriteShelves, { ShelfEdge, type TFavoriteBook } from "./FavoriteShelves"
+import ShelfOutline from "./ShelfOutline"
 import { RESPONSIVE_SHELF_SPACING } from "./shelfGrid"
 
 type TUserFavoritesProps = {
@@ -81,16 +82,13 @@ const EmptyShelf = () => (
           "size-24 md:size-42.5",
         ].map((size, index) => (
           <div key={index} className="flex justify-center">
-            <div
-              aria-hidden
-              className={cn("border-foreground rounded-sm border border-dashed opacity-35", size)}
-            />
+            <ShelfOutline className={size} />
           </div>
         ))}
         <div
           className="absolute top-15 left-1/2 -translate-x-1/2 md:static md:flex md:translate-x-0
             md:items-center md:justify-center md:self-center">
-          <Button asChild variant="default" size="lg">
+          <Button asChild variant="default" size="lg" className="bg-background">
             <Link href={resolveUrl({ routeParams: { search: "search" } })}>Find din næste bog</Link>
           </Button>
         </div>

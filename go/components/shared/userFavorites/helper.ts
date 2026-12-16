@@ -60,7 +60,7 @@ export const BOOKS_NEEDED =
   ) + CRATE_COVERS
 
 // The crate and the button together take two columns when they take the room of books.
-const CRATE_AND_BUTTON_COLUMNS = 2
+export const CRATE_AND_BUTTON_COLUMNS = 2
 
 // A crate on a shelf of its own, which has the whole shelf for it and its button, takes one book.
 const BOOKS_FOR_CRATE_ON_OWN_SHELF = 1

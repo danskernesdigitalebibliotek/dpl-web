@@ -8,7 +8,14 @@ import { cn } from "@/lib/helpers/helper.cn"
 import { getCoverAspectRatio } from "@/lib/helpers/helper.cover"
 
 import FavoriteCrate from "./FavoriteCrate"
-import { DESKTOP_SHELVES, MOBILE_SHELVES, TABLET_SHELVES, splitIntoShelves } from "./helper"
+import ShelfOutline from "./ShelfOutline"
+import {
+  CRATE_AND_BUTTON_COLUMNS,
+  DESKTOP_SHELVES,
+  MOBILE_SHELVES,
+  TABLET_SHELVES,
+  splitIntoShelves,
+} from "./helper"
 import { SHELF_SPACING } from "./shelfGrid"
 
 export type TFavoriteBook = {
@@ -110,6 +117,13 @@ const FavoriteShelves = ({ books, total, layout, onShowAll }: TFavoriteShelvesPr
   // The button of a list with no crate: it stands where a book would.
   const button = !hasCrate && onShowAll && showAllButton("self-center justify-self-center")
 
+  // The places on the last shelf that neither a book, the crate nor the button takes.
+  const emptyPlaces = (books: number) =>
+    config.shelves.columns -
+    books -
+    (hasCrate && onShowAll && !crateOnOwnShelf ? CRATE_AND_BUTTON_COLUMNS : 0) -
+    (button ? 1 : 0)
+
   return (
     <div className={cn("@container space-y-6 md:space-y-12", config.measures)}>
       {shelves.map((shelf, index) => {
@@ -135,6 +149,12 @@ const FavoriteShelves = ({ books, total, layout, onShowAll }: TFavoriteShelvesPr
               {isLast && !crateOnOwnShelf && crate && (
                 <div className={cn("col-span-2 flex items-end", config.crateOffset)}>{crate}</div>
               )}
+              {isLast &&
+                Array.from({ length: emptyPlaces(shelf.length) }, (_, place) => (
+                  <div key={place} className="flex justify-center">
+                    <ShelfOutline className="aspect-5/7 w-11/12" />
+                  </div>
+                ))}
               {isLast && button}
             </div>
             <ShelfEdge />
