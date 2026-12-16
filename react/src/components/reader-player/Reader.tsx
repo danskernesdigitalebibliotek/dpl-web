@@ -19,10 +19,8 @@ export type ReaderProps = {
  * Opens whatever the reader page was pointed at.
  *
  * Callers hand over the url parameters and get the reader that can open them;
- * which one that is stays in here. The choice follows the loan rather than the
- * library's current provider, because a patron whose library has switched
- * still holds loans from before it, and each provider only recognises its own
- * keys.
+ * which one that is stays in here. With the Biblio adapter on, Publizon is
+ * never opened: PubHub is shut down.
  */
 const Reader: React.FC<ReaderProps> = ({
   identifier,
@@ -42,6 +40,10 @@ const Reader: React.FC<ReaderProps> = ({
   // - see DigitalSample, which also decides whether it reads or plays.
   if (identifier && !orderid && viaBiblioAdapter) {
     return <DigitalSample identifier={identifier} onClose={onClose} />;
+  }
+
+  if (viaBiblioAdapter) {
+    return null;
   }
 
   return <PublizonReader identifier={identifier} orderid={orderid} />;

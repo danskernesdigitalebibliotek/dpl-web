@@ -76,7 +76,10 @@ const useLoans: UseLoans = () => {
     data: loansPublizon,
     isLoading: isLoadingPublizon,
     isError: isErrorPublizon
-  } = useGetV1UserLoans(undefined, { query: { enabled: userIsPatron } });
+  } = useGetV1UserLoans(undefined, {
+    // Publizon is shut down: only asked while the library still lends through it.
+    query: { enabled: userIsPatron && !viaBiblioAdapter }
+  });
   const {
     data: loansServiceLayer,
     isLoading: isLoadingServiceLayer,

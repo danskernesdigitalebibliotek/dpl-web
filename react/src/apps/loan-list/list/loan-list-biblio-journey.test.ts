@@ -25,8 +25,9 @@ import {
 
 /**
  * A user journey through the loan list during the Publizon → Biblio
- * transition: the library has switched, so the user holds two older Publizon
- * loans and two made through Biblio, in one list.
+ * transition: the user holds two older Publizon loans and two made through
+ * Biblio. Publizon is shut down, so a library that has switched lists only
+ * the Biblio ones.
  *
  * The central assertion follows from the contract. `title`, `author` and
  * `publish_date` are required on a Biblio loan, so the provider is never
@@ -37,8 +38,8 @@ import {
  */
 
 /**
- * The four loans the user holds, in the order the list renders them - by due
- * date, oldest first. `row` is each material's place on screen.
+ * The four loans the user holds. `row` is a Biblio loan's place on screen at
+ * a library that has switched - by due date, oldest first.
  */
 // The ids the WeDoBooks reader and player open the two Biblio loans by.
 const BIBLIO_EBOOK_LOAN_ID = "3f7b1c62-9d4e-4a71-b0c3-1d5a8e2f4b90";
@@ -51,17 +52,15 @@ const MATERIAL = {
   },
   publizonAudiobook: {
     isbn: "9788702319361",
-    title: "Mordet i det blå tog",
-    row: 1 // due 26 Oct
+    title: "Mordet i det blå tog"
   },
   publizonEbook: {
     isbn: "9788771076940",
-    title: "Tættere end man tror",
-    row: 2 // due 8 Nov
+    title: "Tættere end man tror"
   },
   digitalEbookQuota: {
     ...BIBLIO_MATERIAL.ebook,
-    row: 3 // due 16 Nov
+    row: 1 // due 16 Nov
   }
 } as const;
 
@@ -204,7 +203,7 @@ const stubBackends = () => {
   givenCatalogueKnowsNothing();
 };
 
-describe("Loan list journey - Publizon and Biblio side by side", () => {
+describe("Loan list journey - a library on the Biblio adapter", () => {
   let loanList: LoanListPage;
 
   beforeEach(() => {
@@ -213,28 +212,14 @@ describe("Loan list journey - Publizon and Biblio side by side", () => {
 
     // When: the user opens the loan list
     loanList.visit([]);
-    cy.wait(["@publizonLoans", "@biblioLoans"]);
+    cy.wait("@biblioLoans");
   });
 
-  it("Shows the loans from both providers as one digital list", () => {
-    // Then: a single count covers both providers
+  it("Lists only the Biblio loans, without asking Publizon", () => {
     loanList.elements
       .digitalLoansHeader()
-      .should("have.text", "Digital loans4");
-
-    loanList.elements
-      .digitalLoanContainer()
-      .find(".list-reservation")
-      .should("have.length", 4);
-
-    // And: every loan is present regardless of which provider it came from,
-    // each in the row its due date puts it in
-    Object.values(MATERIAL).forEach(({ title, row }) => {
-      loanList.components.DigitalLoanRow(
-        (r) => r.elements.title().should("have.text", title),
-        row
-      );
-    });
+      .should("have.text", "Digital loans2");
+    cy.get("@publizonLoans.all").should("have.length", 0);
   });
 
   it("Opens a Biblio loan in the reader by its loan id, not an order id", () => {
@@ -372,12 +357,7 @@ describe("Loan list journey - Publizon and Biblio side by side", () => {
     loanList.elements
       .digitalLoanContainer()
       .find(".list-reservation")
-      .should("have.length", 4);
-    cy.get("@publizonProductEbook.all").should("have.length.greaterThan", 0);
-    cy.get("@publizonProductAudiobook.all").should(
-      "have.length.greaterThan",
-      0
-    );
+      .should("have.length", 2);
 
     // A Biblio loan is never looked up - it carries what the row renders.
     cy.get(`@biblioMetadata_${MATERIAL.digitalEbookQuota.isbn}.all`).should(
@@ -388,18 +368,6 @@ describe("Loan list journey - Publizon and Biblio side by side", () => {
       "have.length",
       0
     );
-
-    // Nor is Biblio asked about a Publizon loan. Probing first would cost a
-    // 404 per row, and once both providers carry the same isbn - the normal
-    // case during a transition - would describe an old Publizon loan with
-    // Biblio's metadata.
-    cy.get(`@biblioMetadataMissing_${MATERIAL.publizonEbook.isbn}.all`).should(
-      "have.length",
-      0
-    );
-    cy.get(
-      `@biblioMetadataMissing_${MATERIAL.publizonAudiobook.isbn}.all`
-    ).should("have.length", 0);
   });
 });
 
