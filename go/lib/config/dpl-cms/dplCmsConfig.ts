@@ -85,7 +85,8 @@ const publicConfigFallback = () => ({
   mapp: null,
   blacklistedAvailabilityBranches: [],
   biblio: {
-    enabled: false,
+    // Publizon is shut down, so GO must not fall back to it either.
+    enabled: true,
     baseUrl: null,
     sdk: null,
   },
