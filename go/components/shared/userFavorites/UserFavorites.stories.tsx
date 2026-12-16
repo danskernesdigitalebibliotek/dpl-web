@@ -90,6 +90,11 @@ export const WithoutShowAll: Story = {
   args: { onShowAll: undefined },
 }
 
+// Some of the list is only on the adult site: the heading counts what GO shows.
+export const WithBooksOnAdultSite: Story = {
+  args: { unavailable: 7, adultSiteFavoritesUrl: "https://bibliotek.example/user/me/favorites" },
+}
+
 export const Empty: Story = {
   args: { books: [], total: 0 },
 }

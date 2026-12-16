@@ -10,8 +10,12 @@ import FavoriteShelves, { type TFavoriteBook } from "./FavoriteShelves"
 
 type TUserFavoritesProps = {
   books: TFavoriteBook[]
-  // The books on the whole list, not only the fetched ones.
+  // The books on the list that GO can show, not only the fetched ones.
   total: number
+  // The books on the list that only the adult site can show.
+  unavailable?: number
+  // The adult site's page with the whole list.
+  adultSiteFavoritesUrl?: string | null
   // Opens the whole list. Without it the crate and the button are left out.
   onShowAll?: () => void
 }
@@ -34,6 +38,24 @@ const Heading = ({ total }: { total: number }) => (
       Bøger, jeg vil huske til senere ({total})
     </h2>
   </div>
+)
+
+const OnAdultSite = ({ count, url }: { count: number; url?: string | null }) => (
+  <p className="text-typo-body-md text-foreground-muted">
+    {count === 1 ? "1 bog er gemt på voksensiden" : `${count} bøger er gemt på voksensiden`}
+    {url && (
+      <>
+        {". "}
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="focus-visible underline underline-offset-4">
+          Se dem her
+        </a>
+      </>
+    )}
+  </p>
 )
 
 // A shelf with outlines where books will stand, and the way to find the first one.
@@ -74,9 +96,18 @@ const EmptyShelf = () => (
 
 // The books a user wants to remember, on shelves. Every size of screen has its
 // own reol and the screen shows one of them.
-const UserFavorites = ({ books, total, onShowAll }: TUserFavoritesProps) => (
+const UserFavorites = ({
+  books,
+  total,
+  unavailable = 0,
+  adultSiteFavoritesUrl,
+  onShowAll,
+}: TUserFavoritesProps) => (
   <section aria-labelledby={HEADING_ID} className="col-span-full space-y-10 md:space-y-14">
-    <Heading total={total} />
+    <div className="space-y-3">
+      <Heading total={total} />
+      {unavailable > 0 && <OnAdultSite count={unavailable} url={adultSiteFavoritesUrl} />}
+    </div>
     {total === 0 ? (
       <EmptyShelf />
     ) : (
