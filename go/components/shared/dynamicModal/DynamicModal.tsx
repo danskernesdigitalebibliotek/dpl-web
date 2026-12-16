@@ -9,6 +9,7 @@ import CompensationModal from "@/components/shared/compensationModal/Compensatio
 import DigitalLoansModal from "@/components/shared/digitalLoansModal/DigitalLoansModal"
 import EditionsSelectModal from "@/components/shared/editionsSelectModal/EditionsSelectModal"
 import FavoriteLoginModal from "@/components/shared/favoriteLoginModal/FavoriteLoginModal"
+import FavoritesModal from "@/components/shared/favoritesModal/FavoritesModal"
 import FeesModal from "@/components/shared/feesModal/FeesModal"
 import PhysicalLoansModal from "@/components/shared/physicalLoansModal/PhysicalLoansModal"
 import ReservationsModal from "@/components/shared/reservationsModal/ReservationsModal"
@@ -42,6 +43,7 @@ const ModalComponents: {
   DigitalLoansModal,
   EditionsSelectModal,
   FavoriteLoginModal,
+  FavoritesModal,
   FeesModal,
   LoanDetailsModal,
   PhysicalLoansModal,

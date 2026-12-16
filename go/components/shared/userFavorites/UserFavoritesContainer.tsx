@@ -6,6 +6,7 @@ import React, { useContext } from "react"
 import { adultSiteUrl } from "@/lib/helpers/helper.adult-site"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
+import { openModal } from "@/store/modal.store"
 
 import UserFavorites, { UserFavoritesError, UserFavoritesSkeleton } from "./UserFavorites"
 import { BOOKS_NEEDED } from "./helper"
@@ -26,15 +27,13 @@ const UserFavoritesContainer = () => {
     cover,
   }))
 
-  // The whole list will open in a modal of its own, which is not built yet. Until then
-  // the crate and the button open nothing.
   return (
     <UserFavorites
       books={books}
       total={data.favorites.length}
       unavailable={data.unavailable}
       adultSiteFavoritesUrl={adultSiteUrl(dplCmsConfig?.libraryInfo?.baseURL, "/user/me/favorites")}
-      onShowAll={() => {}}
+      onShowAll={() => openModal("FavoritesModal", { favorites: data.favorites })}
     />
   )
 }
