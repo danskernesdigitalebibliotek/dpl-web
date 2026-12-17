@@ -36,6 +36,8 @@ const manifestation: ManifestationWorkPageFragment = {
   titles: { full: ["Vildheks"], main: ["Vildheks"], identifyingAddition: null },
   series: [],
   subjects: { all: [] },
+  languages: null,
+  audience: null,
 }
 
 // The button derives the record id from the work query, so that has to answer

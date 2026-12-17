@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import globalConfigArgs, {
   argTypes as globalConfigArgTypes
 } from "../../core/storybook/globalConfigArgs";
@@ -20,27 +20,21 @@ const meta: Meta<typeof OpeningHours> = {
     ...globalTextArgTypes,
     ...serviceUrlArgTypes,
     initialDate: {
-      defaultValue: new Date("2024-03-25"),
       control: { type: "date" }
     },
     branchId: {
-      defaultValue: 12,
       control: { type: "number" }
     },
     showOpeningHoursForWeekText: {
-      defaultValue: "Show opening hours for week",
       control: { type: "text" }
     },
     weekText: {
-      defaultValue: "Week",
       control: { type: "text" }
     },
     libraryIsClosedText: {
-      defaultValue: "The library is closed this day",
       control: { type: "text" }
     },
     openingHoursHeadingText: {
-      defaultValue: "Opening hours",
       control: { type: "text" }
     }
   }

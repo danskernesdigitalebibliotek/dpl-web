@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
-import { DatesSetInfo, EventInput } from "@fullcalendar/react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import { DatesSetInfo } from "@fullcalendar/react";
+import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
 import { formatCmsEventsToFullCalendar } from "./helper";
 import {
   getDplOpeningHoursListGETQueryKey,
@@ -32,7 +32,13 @@ const useOpeningHoursEditor = () => {
         to_date: formatDateForAPI(datesSet.end)
       })
     },
-    { query: { enabled: !!datesSet } }
+    {
+      query: {
+        enabled: !!datesSet,
+        // Keep showing the events in view while another date range loads.
+        placeholderData: keepPreviousData
+      }
+    }
   );
   const { mutate: removeOpeningHours, isPending: removeOpeningHoursLoading } =
     useDplOpeningHoursDeleteDELETE();
@@ -40,14 +46,12 @@ const useOpeningHoursEditor = () => {
     useDplOpeningHoursCreatePOST();
   const { mutate: updateOpeningHours, isPending: updateOpeningHoursLoading } =
     useDplOpeningHoursUpdatePATCH();
-  const [events, setEvents] = useState<EventInput[]>([]);
-
-  useEffect(() => {
-    if (openingHoursData) {
-      const formattedEvents = formatCmsEventsToFullCalendar(openingHoursData);
-      setEvents(formattedEvents);
-    }
-  }, [openingHoursData]);
+  // A new array on every render would make FullCalendar reset its events.
+  const events = useMemo(
+    () =>
+      openingHoursData ? formatCmsEventsToFullCalendar(openingHoursData) : [],
+    [openingHoursData]
+  );
 
   const handleDatesSet = (datesInView: DatesSetInfo) => {
     setDatseSet(datesInView);

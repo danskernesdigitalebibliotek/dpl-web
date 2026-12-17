@@ -1,6 +1,6 @@
 import React from "react"
 
-import { ParagraphUnion } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { NodeGoPageFragment } from "@/lib/graphql/generated/dpl-cms/graphql"
 
 import ParagraphGoImages from "./Images/Images"
 import ParagraphGoMaterialSliderAutomatic from "./MaterialSlider/MaterialSliderAutomatic"
@@ -14,7 +14,11 @@ import ParagraphGoVideoBundleManual from "./VideoBundle/VideoBundleManual"
 import ParagraphGoVideoBundleVerticalAuto from "./VideoBundleVertical/VideoBundleVerticalAutomatic"
 import ParagraphGoVideoBundleVerticalManual from "./VideoBundleVertical/VideoBundleVerticalManual"
 
-function ParagraphResolver({ paragraphs }: { paragraphs: ParagraphUnion[] }) {
+function ParagraphResolver({
+  paragraphs,
+}: {
+  paragraphs: NonNullable<NodeGoPageFragment["paragraphs"]>
+}) {
   const components = {
     ParagraphGoVideo,
     ParagraphGoLinkbox,

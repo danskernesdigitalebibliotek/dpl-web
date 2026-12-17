@@ -50,33 +50,6 @@ const eslintConfig = [
             "Do not use process.env directly. Use getEnv() or getServerEnv() from env.ts instead.",
         },
       ],
-      "no-restricted-properties": [
-        "warn",
-        {
-          object: "cy",
-          property: "setViewport",
-          message:
-            "Beware that setViewport should only be used while debugging Cypress locally. Otherwise it forces the viewport to a fixed size, which is not what we want for responsive testing.",
-        },
-        {
-          object: "describe",
-          property: "only",
-          message:
-            "describe.only() should not be used in production code. Remove .only() to run all tests.",
-        },
-        {
-          object: "it",
-          property: "only",
-          message:
-            "it.only() should not be used in production code. Remove .only() to run all tests.",
-        },
-        {
-          object: "test",
-          property: "only",
-          message:
-            "test.only() should not be used in production code. Remove .only() to run all tests.",
-        },
-      ],
       "no-restricted-syntax": [
         "error",
         {
@@ -112,6 +85,47 @@ const eslintConfig = [
       "react-hooks/static-components": "off",
       "react-hooks/immutability": "off",
       "cypress/no-unnecessary-waiting": "off",
+    },
+  },
+  {
+    // Tests and tooling run outside the app and read their own variables, so
+    // process.env is allowed here. These warnings need their own block: a rule
+    // has one severity per file, and in the block above they would replace the
+    // process.env error.
+    files: [
+      "cypress/**/*.{js,ts}",
+      "**/*.cy.{js,ts}",
+      "**/*.test.{ts,tsx}",
+      ".storybook/**/*.{js,mjs,ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-properties": [
+        "warn",
+        {
+          object: "cy",
+          property: "setViewport",
+          message:
+            "Beware that setViewport should only be used while debugging Cypress locally. Otherwise it forces the viewport to a fixed size, which is not what we want for responsive testing.",
+        },
+        {
+          object: "describe",
+          property: "only",
+          message:
+            "describe.only() should not be used in production code. Remove .only() to run all tests.",
+        },
+        {
+          object: "it",
+          property: "only",
+          message:
+            "it.only() should not be used in production code. Remove .only() to run all tests.",
+        },
+        {
+          object: "test",
+          property: "only",
+          message:
+            "test.only() should not be used in production code. Remove .only() to run all tests.",
+        },
+      ],
     },
   },
   {

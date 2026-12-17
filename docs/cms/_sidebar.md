@@ -5,6 +5,7 @@
   - [Local development](/cms/local-development.md)
   - [Code guidelines](/cms/code-guidelines.md)
   - [API development](/cms/api-development.md)
+  - [Architecture diagrams](/cms/architecture-diagrams.md)
   - [Bibliotekernes Nationale Formidling](/cms/bnf.md)
   - [BNF: Content import/export](/cms/bnf-import-export.md)
   - [Caching](/cms/caching.md)

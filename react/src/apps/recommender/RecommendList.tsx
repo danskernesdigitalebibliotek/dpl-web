@@ -1,8 +1,6 @@
-import React, { useEffect, FC, useState } from "react";
-import {
-  useRecommendFromFaustQuery,
-  RecommendFromFaustQuery
-} from "../../core/dbc-gateway/generated/graphql";
+import React, { FC } from "react";
+import { keepPreviousData } from "@tanstack/react-query";
+import { useRecommendFromFaustQuery } from "../../core/dbc-gateway/generated/graphql";
 import fetchMaterial, {
   MaterialProps
 } from "../loan-list/materials/utils/material-fetch-hoc";
@@ -25,19 +23,15 @@ const RecommendList: FC<RecommendListProps & MaterialProps> = ({
 }) => {
   const t = useText();
   const { recommender: recommenderLimit } = getRecommenderMaterialLimits();
-  const { data } = useRecommendFromFaustQuery({
-    faust: loanOrReservationFaust,
-    limit: recommenderLimit as number
-  });
-
-  const [recommendedMaterials, setRecommendedMaterials] =
-    useState<RecommendFromFaustQuery | null>(null);
-
-  useEffect(() => {
-    if (data) {
-      setRecommendedMaterials(data);
-    }
-  }, [data]);
+  const { data: recommendedMaterials } = useRecommendFromFaustQuery(
+    {
+      faust: loanOrReservationFaust,
+      limit: recommenderLimit as number
+    },
+    // Keep the current recommendations on screen while those for a newer
+    // loan or reservation load.
+    { placeholderData: keepPreviousData }
+  );
 
   return (
     <>

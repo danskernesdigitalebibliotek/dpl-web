@@ -2,7 +2,7 @@ import React from "react"
 
 import { CoverPicture } from "@/components/shared/coverPicture/CoverPicture"
 import MaterialTypeIconWrapper from "@/components/shared/workCard/MaterialTypeIconWrapper"
-import type { Cover } from "@/lib/graphql/generated/fbi/graphql"
+import type { CoverImagesFragment as Cover } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 import type { MaterialTypeIconNamesType } from "@/lib/types/icons"
 

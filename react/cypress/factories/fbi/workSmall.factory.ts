@@ -19,7 +19,8 @@ export const workSmallFactory = Factory.define<WorkSmall>(() => {
     workId: "work-of:870970-basis:12345678",
     titles: {
       full: ["Test Titel"],
-      original: ["Original Title"]
+      original: ["Original Title"],
+      titlePlusLanguage: null
     },
     abstract: ["En beskrivelse af værket"],
     creators: [

@@ -60,10 +60,7 @@ function _dpl_event_port_wysiwyg(string $entity_type, string $source_field, stri
     $numEntitiesUpdated++;
   }
 
-  return t("Updated @count description fields on @entity_type \r\n", [
-    "@count" => $numEntitiesUpdated,
-    "@entity_type" => $entity_type,
-  ])->render();
+  return "Updated $numEntitiesUpdated description fields on $entity_type\n";
 }
 
 /**

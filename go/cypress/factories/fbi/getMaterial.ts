@@ -196,6 +196,7 @@ export default Factory.define<GetMaterialQuery, Params>(() => {
             },
             physicalDescription: {
               summaryFull: "706 sider",
+              numberOfPages: null,
             },
             dateFirstEdition: {
               display: "2016",
@@ -331,6 +332,7 @@ export default Factory.define<GetMaterialQuery, Params>(() => {
             },
             physicalDescription: {
               summaryFull: "20 t., 44 min.",
+              numberOfPages: null,
             },
             dateFirstEdition: {
               display: "2016",
@@ -622,6 +624,7 @@ export default Factory.define<GetMaterialQuery, Params>(() => {
           },
           physicalDescription: {
             summaryFull: "706 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2016",

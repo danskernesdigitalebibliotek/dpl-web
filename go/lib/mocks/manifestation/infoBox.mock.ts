@@ -1,7 +1,7 @@
 import { coverFactory } from "@/cypress/factories/fbi/factory-parts/cover"
 import { ManifestationWorkPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 
-const manifestationMock = {
+const manifestationMock: ManifestationWorkPageFragment = {
   pid: "870970-basis:51579623",
   accessTypes: [],
   identifiers: [
@@ -75,6 +75,7 @@ const manifestationMock = {
   },
   physicalDescription: {
     summaryFull: "112 sider, ill.",
+    numberOfPages: null,
   },
   dateFirstEdition: {
     display: "2015",
@@ -93,6 +94,7 @@ const manifestationMock = {
     },
   ],
   contributorsFromDescription: [],
-} as ManifestationWorkPageFragment
+  edition: null,
+}
 
 export default manifestationMock

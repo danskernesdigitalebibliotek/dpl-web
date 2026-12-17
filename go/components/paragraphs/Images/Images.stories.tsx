@@ -4,7 +4,7 @@ import React from "react"
 import { darkModeDecorator } from "@/.storybook/decorators"
 import Images from "@/components/paragraphs/Images/Images"
 import { placeholderImageUrl } from "@/cypress/factories/placeholder-image"
-import { MediaImage } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { ImageFragmentFragment as MediaImage } from "@/lib/graphql/generated/dpl-cms/graphql"
 
 const withContentContainer = (Story: React.ComponentType): React.ReactElement => (
   <div className="content-container py-10">

@@ -11,14 +11,22 @@ query searchFacet(
     includeOnlineMaterials: $includeOnlineMaterials
   ) {
     facets(facets: $facets) {
-      name
-      type
-      values(limit: $facetLimit) {
-        key
-        term
-        score
-        traceId
-      }
+      ...FacetResultFields
     }
   }
+}
+
+fragment FacetResultFields on FacetResult {
+  name
+  type
+  values(limit: $facetLimit) {
+    ...FacetValueFields
+  }
+}
+
+fragment FacetValueFields on FacetValue {
+  key
+  term
+  score
+  traceId
 }

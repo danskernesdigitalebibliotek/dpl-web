@@ -1,4 +1,4 @@
-import { Cover } from "../../core/dbc-gateway/generated/graphql";
+import { CoverImagesFragment as Cover } from "../../core/dbc-gateway/generated/graphql";
 
 /**
  * The keys in the GraphQL `Cover` object that refer to the actual image sizes.

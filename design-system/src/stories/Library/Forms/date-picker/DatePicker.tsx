@@ -6,7 +6,7 @@ import { Danish } from "flatpickr/dist/l10n/da";
 import { Instance } from "flatpickr/dist/types/instance";
 import { useCallback, useRef } from "react";
 import { BaseOptions } from "flatpickr/dist/types/options";
-import { ReactComponent as ExpandMoreIcon } from "../../../../public/icons/collection/ExpandMore.svg";
+import { ReactComponent as ExpandMoreIcon } from "../../../../../public/icons/collection/ExpandMore.svg";
 
 export type DatePickerProps = {
   locale?: "en" | "da";

@@ -1,6 +1,9 @@
 import ImageBase from "@/components/shared/image/ImageBase"
 import ImageCaptionWrapper from "@/components/shared/image/ImageCaptionWrapper"
-import { MediaImage, ParagraphGoImages } from "@/lib/graphql/generated/dpl-cms/graphql"
+import {
+  ImageFragmentFragment as MediaImage,
+  GoImagesFragment as ParagraphGoImages,
+} from "@/lib/graphql/generated/dpl-cms/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
 type TParagraphGoImagesProps = {

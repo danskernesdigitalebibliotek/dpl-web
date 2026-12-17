@@ -61,9 +61,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     code
   }
   materialTypes {
-    materialTypeSpecific {
-      display
-    }
+    ...ManifestationMaterialType
   }
   creators {
     display
@@ -159,12 +157,7 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   access {
     __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
-    }
+    ...ManifestationAccessUrl
     ... on RetrieverService {
       id
     }
@@ -181,8 +174,7 @@ fragment ManifestationsSimpleFields on Manifestation {
     }
   }
   shelfmark {
-    postfix
-    shelfmark
+    ...ManifestationShelfmark
   }
   workYear {
     year
@@ -201,16 +193,11 @@ fragment ManifestationReviewFields on Manifestation {
   }
   access {
     __typename
-    ... on RetrieverService {
-      id
-    }
+    ...ReviewRetrieverService
     ... on DigitalArticleService {
       issn
     }
-    ... on AccessUrl {
-      url
-      origin
-    }
+    ...ReviewAccessUrl
   }
   edition {
     publicationYear {
@@ -335,18 +322,7 @@ fragment WorkMedium on Work {
     code
   }
   relations {
-    hasReview {
-      pid
-    }
-    hasAdaptation {
-      ownerWork {
-        workId
-        workTypes
-        titles {
-          main
-        }
-      }
-    }
+    ...WorkRelations
   }
 }
 
@@ -359,6 +335,48 @@ fragment WithLanguages on Manifestation {
     main {
       display
       iso639Set1
+    }
+  }
+}
+
+fragment ReviewAccessUrl on AccessUrl {
+  url
+  origin
+}
+
+fragment ReviewRetrieverService on RetrieverService {
+  id
+}
+
+fragment ManifestationMaterialType on MaterialType {
+  materialTypeSpecific {
+    display
+  }
+}
+
+fragment ManifestationAccessUrl on AccessUrl {
+  origin
+  url
+  loginRequired
+  status
+}
+
+fragment ManifestationShelfmark on Shelfmark {
+  postfix
+  shelfmark
+}
+
+fragment WorkRelations on Relations {
+  hasReview {
+    pid
+  }
+  hasAdaptation {
+    ownerWork {
+      workId
+      workTypes
+      titles {
+        main
+      }
     }
   }
 }

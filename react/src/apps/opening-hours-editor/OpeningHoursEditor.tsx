@@ -40,7 +40,6 @@ const OpeningHoursEditor: React.FC<OpeningHoursEditorType> = ({
   );
 
   const fullCalendarRef = React.useRef<CalendarRef>(null);
-  const fullCalendarApi = fullCalendarRef.current?.getApi();
 
   const {
     events,
@@ -54,7 +53,7 @@ const OpeningHoursEditor: React.FC<OpeningHoursEditorType> = ({
   const { dialogContent, openDialogWithContent, closeDialog, dialogRef } =
     useDialog({
       onClose: () => {
-        if (fullCalendarApi) fullCalendarApi.unselect();
+        fullCalendarRef.current?.getApi().unselect();
       }
     });
 
@@ -146,7 +145,7 @@ const OpeningHoursEditor: React.FC<OpeningHoursEditorType> = ({
           // for `aspectRatio` makes smaller heights.
           viewDidMount={(view) => {
             if (view.view.type === "dayGridMonth") {
-              fullCalendarApi?.setOption("aspectRatio", 3);
+              view.view.calendar.setOption("aspectRatio", 3);
             }
           }}
           selectMirror

@@ -1,8 +1,8 @@
 import {
   ComplexSearchFacetsEnum,
-  ComplexSearchFacetValue,
+  ComplexSearchFacetValueFieldsFragment as ComplexSearchFacetValue,
   FacetFieldEnum,
-  FacetValue
+  FacetValueFieldsFragment as FacetValue
 } from "../../../core/dbc-gateway/generated/graphql";
 
 // Union type for facet values from both search APIs
