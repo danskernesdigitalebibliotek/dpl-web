@@ -1,5 +1,5 @@
 describe("Reservation list pagination", { testIsolation: false }, () => {
-  before(() => {
+  beforeEach(() => {
     cy.createFakeAuthenticatedSession();
     cy.createFakeLibrarySession();
 
