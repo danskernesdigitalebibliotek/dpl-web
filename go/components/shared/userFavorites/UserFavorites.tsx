@@ -47,16 +47,16 @@ const Heading = ({ total, children }: { total: number; children?: React.ReactNod
 
 const OnAdultSite = ({ count, url }: { count: number; url?: string | null }) => (
   <p className="text-typo-body-md text-foreground-muted">
-    {bookCount(count)} mere er gemt på voksensiden
+    Du har også gemt {bookCount(count, "voksen")}. Se dem på
     {url && (
       <>
-        {". "}
+        {" "}
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
           className="focus-visible underline underline-offset-4">
-          Se dem her
+          voksensiden
         </a>
       </>
     )}

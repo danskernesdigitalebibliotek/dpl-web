@@ -107,8 +107,8 @@ describe("UserFavoritesContainer", () => {
       </DplCmsConfigContext.Provider>
     )
 
-    expect(screen.getByText(/7 bøger mere er gemt på voksensiden/)).toBeTruthy()
-    expect(screen.getByRole("link", { name: "Se dem her" }).getAttribute("href")).toBe(
+    expect(screen.getByText(/Du har også gemt 7 voksenbøger. Se dem på/)).toBeTruthy()
+    expect(screen.getByRole("link", { name: "voksensiden" }).getAttribute("href")).toBe(
       "https://bibliotek.example/user/me/favorites"
     )
   })
