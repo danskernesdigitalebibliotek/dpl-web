@@ -1,12 +1,10 @@
-// Figma's colour for a checked access; it has no token.
-$manifestation-picker-card__checked-color: #f0efea;
-
 .manifestation-picker-card {
   display: flex;
   flex-direction: column;
   gap: $s-md;
-  padding: $s-lg $s-lg $s-md;
+  padding: $s-md;
   border: 1px solid $color__global-tertiary-1;
+  border-radius: 12px;
 }
 
 .manifestation-picker-card--selected {
@@ -17,7 +15,7 @@ $manifestation-picker-card__checked-color: #f0efea;
 .manifestation-picker-card__info {
   display: flex;
   align-items: flex-start;
-  gap: $s-md + $s-xs;
+  gap: $s-md;
 }
 
 .manifestation-picker-card__cover {
@@ -27,16 +25,22 @@ $manifestation-picker-card__checked-color: #f0efea;
 .manifestation-picker-card__text {
   display: flex;
   flex-direction: column;
+  gap: $s-xs;
   min-width: 0;
 }
 
 .manifestation-picker-card__title {
-  @include typography($typo__body-copy-m--medium);
+  @include typography($typo__h5);
+  font-size: 18px;
+
+  @include media-query__small {
+    font-size: 20px;
+  }
 }
 
 .manifestation-picker-card__material-type {
-  @include typography($typo__small-caption);
-  color: $color__text-secondary-gray;
+  @include typography($typo__body-small);
+  color: $color__global-tertiary-2;
 }
 
 .manifestation-picker-card__access {
@@ -50,7 +54,6 @@ $manifestation-picker-card__checked-color: #f0efea;
 
 .manifestation-picker-card__legend {
   @include typography($typo__form-label);
-  margin-bottom: $s-xs;
   padding: 0;
   color: $color__text-secondary-gray;
 }
@@ -60,16 +63,12 @@ $manifestation-picker-card__checked-color: #f0efea;
   grid-template-columns: auto 1fr;
   align-items: center;
   column-gap: $s-sm;
-  padding: $s-sm $s-sm + $s-xs;
+  padding: $s-sm 0;
   cursor: pointer;
 
   &:has(.manifestation-picker-card__radio:focus-visible) {
     outline: 2px solid $color__global-black;
   }
-}
-
-.manifestation-picker-card__option--checked {
-  background-color: $manifestation-picker-card__checked-color;
 }
 
 .manifestation-picker-card__radio {
@@ -86,9 +85,9 @@ $manifestation-picker-card__checked-color: #f0efea;
 }
 
 .manifestation-picker-card__option-help-text {
-  @include typography($typo__small-caption);
+  @include typography($typo__body-small);
   grid-column: 2;
-  color: $color__text-secondary-gray;
+  color: $color__global-tertiary-2;
 }
 
 // A single access is shown as text; its radio is only there for keyboards
