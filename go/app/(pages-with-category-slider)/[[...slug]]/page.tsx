@@ -7,9 +7,8 @@ import RedirectNotFoundOrRenderPage from "@/components/global/dplCmsPage/Redirec
 import BasicPageLayout from "@/components/pages/basicPageLayout/BasicPageLayout"
 import PageLoading from "@/components/shared/pageLoading/PageLoading"
 import goConfig from "@/lib/config/goConfig"
-import { NodeGoPage } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { NodeGoPageFragment as NodeGoPage } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { getEntityFromPageData, loadPageData } from "@/lib/helpers/dpl-cms-content"
-import { setPageMetadata } from "@/lib/helpers/helper.metadata"
 
 async function getPage(slug: string[]) {
   "use cache"
@@ -30,18 +29,6 @@ async function getPage(slug: string[]) {
   }
 
   return { go: { cacheTags }, ...data }
-}
-
-export async function generateMetadata(props: { params: Promise<{ slug: string[] }> }) {
-  const data = await getPage((await props.params).slug)
-
-  if (data.route?.__typename === "RouteInternal") {
-    const { title } = data.route.entity as NodeGoPage
-
-    return setPageMetadata(title)
-  }
-
-  return null
 }
 
 async function BasicPage(props: { params: Promise<{ slug: string[] }> }) {

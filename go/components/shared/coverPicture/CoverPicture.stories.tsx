@@ -75,7 +75,10 @@ export const WithTiltDarkMode: Story = {
 }
 
 export const WithoutCover: Story = {
-  args: { ...defaultArgs, covers: {} },
+  args: {
+    ...defaultArgs,
+    covers: { thumbnail: null, xSmall: null, small: null, medium: null, large: null },
+  },
   render: args => (
     <div
       className="rounded-base flex aspect-1/1 h-auto w-[90vw] flex-col items-center justify-center
@@ -86,7 +89,10 @@ export const WithoutCover: Story = {
 }
 
 export const WithoutCoverDarkMode: Story = {
-  args: { ...defaultArgs, covers: {} },
+  args: {
+    ...defaultArgs,
+    covers: { thumbnail: null, xSmall: null, small: null, medium: null, large: null },
+  },
   decorators: [darkModeDecorator],
   render: args => (
     <div

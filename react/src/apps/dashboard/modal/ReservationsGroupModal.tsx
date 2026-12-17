@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from "react";
+import React, { FC, useState } from "react";
 import Modal from "../../../core/utils/modal";
 import { useText } from "../../../core/utils/text";
 import GroupModalContent from "../../../components/GroupModal/GroupModalContent";
@@ -32,6 +32,11 @@ const ReservationGroupModal: FC<ReservationGroupModalProps> = ({
   const [materialsToDelete, setMaterialsToDelete] = useState<ReservationType[]>(
     []
   );
+  const [prevModalId, setPrevModalId] = useState(modalId);
+  if (modalId !== prevModalId) {
+    setPrevModalId(modalId);
+    setMaterialsToDelete([]);
+  }
 
   let physicalReservations: ReservationType[] = [];
   let digitalReservations: ReservationType[] = [];
@@ -45,10 +50,6 @@ const ReservationGroupModal: FC<ReservationGroupModalProps> = ({
     physicalReservations = fbs.queued;
     digitalReservations = digital.queued;
   }
-
-  useEffect(() => {
-    setMaterialsToDelete([]);
-  }, [modalId]);
 
   // TEMPORARY: the reason is given per reservation in its details rather than
   // over the whole list, because this group mixes providers and a list-wide

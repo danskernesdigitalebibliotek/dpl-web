@@ -2,7 +2,6 @@
 
 import {
   type DigitalLoan,
-  isCostFreeLoan,
   useDigitalLoanDecision,
 } from "@danskernesdigitalebibliotek/dpl-service-layer"
 import { useEffect } from "react"
@@ -19,9 +18,9 @@ import DigitalExpiryStatusLabel from "@/components/shared/loanCard/DigitalExpiry
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
 import { ManifestationSearchPageTeaserFragment } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
+import { getDigitalMaterialId, isCostFree } from "@/lib/helpers/helper.costFree"
 import { getBiblioDueDate } from "@/lib/helpers/helper.due-status"
 import { biblioLoanForManifestation } from "@/lib/helpers/helper.patron"
-import { getPublizonIdentifierFromManifestation } from "@/lib/helpers/ids"
 import useGetV1UserLoans from "@/lib/rest/publizon/useGetV1UserLoans"
 
 export type LoanCardProps = {
@@ -52,7 +51,7 @@ const LoanCard = ({
   const manifestationIsbn = manifestation.identifiers.find(
     identifier => identifier.type === "ISBN"
   )?.value
-  const materialId = getPublizonIdentifierFromManifestation(manifestation)
+  const materialId = getDigitalMaterialId(manifestation)
   const {
     data: loanDecision,
     isPending: isDecisionPending,
@@ -65,8 +64,7 @@ const LoanCard = ({
 
   const materialTypeCode = manifestation.materialTypes[0]?.materialTypeSpecific.code
 
-  const isCostFree =
-    isCostFreeLoan(loanDecision?.loanProvider) || isPodcastMaterialType(materialTypeCode)
+  const isLoanCostFree = isCostFree(manifestation, loanDecision)
 
   // A decision that is pending with nothing in flight is one that will never
   // arrive: no patron session, or a material with no id to ask about.
@@ -80,7 +78,7 @@ const LoanCard = ({
       return
     }
     // TODO: Maybe we could move this logic to the parent component (?)
-    if (!isCostFree) {
+    if (!isLoanCostFree) {
       if (isAudioMaterialType(materialTypeCode)) {
         setAudioLoans(prev =>
           prev.includes(String(manifestationIsbn))
@@ -104,7 +102,7 @@ const LoanCard = ({
     }
     // We only want to run this useEffect if the manifestation changes or when the products are loaded
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [manifestation, isCostFree, isAwaitingDecision])
+  }, [manifestation, isLoanCostFree, isAwaitingDecision])
 
   if (isLoadingLoans) {
     return (
@@ -124,9 +122,9 @@ const LoanCard = ({
           iconName={getManifestationMaterialTypeIcon(manifestation) || "book"}
           alt={title}
           className="w-full"
-          costFree={isCostFree}
+          costFree={isLoanCostFree}
           iconClassName={
-            isCostFree
+            isLoanCostFree
               ? "bg-content-blue-100 dark:text-blue-title-dark"
               : "bg-background-overlay-solid"
           }
@@ -137,12 +135,12 @@ const LoanCard = ({
         </div>
         {/* Always rendered so the card height is stable — the badge fades in
             when the loan decision marks the title as cost-free. */}
-        <div className="flex w-full justify-center" aria-hidden={!isCostFree}>
+        <div className="flex w-full justify-center" aria-hidden={!isLoanCostFree}>
           <Badge
             variant={"blue-title"}
             className={cn(
               "mb-1 transition-opacity duration-300 lg:mb-2",
-              isCostFree ? "opacity-100" : "opacity-0"
+              isLoanCostFree ? "opacity-100" : "opacity-0"
             )}>
             BLÅ
           </Badge>

@@ -1,0 +1,36 @@
+diff --git a/src/Plugin/GraphQL/Schema/GraphQLComposeSchema.php b/src/Plugin/GraphQL/Schema/GraphQLComposeSchema.php
+index 5b50f6a02c351040658e93e7f54cdbc6c47750a5..8ebebedf05980b8a2e4823ffc53ecbc34924ecb0 100644
+--- a/src/Plugin/GraphQL/Schema/GraphQLComposeSchema.php
++++ b/src/Plugin/GraphQL/Schema/GraphQLComposeSchema.php
+@@ -8,6 +8,7 @@ use Drupal\Core\Form\FormStateInterface;
+ use Drupal\Core\Messenger\MessengerTrait;
+ use Drupal\Core\StringTranslation\StringTranslationTrait;
+ use Drupal\Core\Url;
++use Drupal\graphql\GraphQL\ResolverRegistryInterface;
+ use Drupal\graphql\Plugin\GraphQL\Schema\AlterableComposableSchema;
+ 
+ /**
+@@ -43,6 +44,23 @@ class GraphQLComposeSchema extends AlterableComposableSchema {
+     return ['extensions' => array_keys($extensions)];
+   }
+ 
++  /**
++   * {@inheritdoc}
++   */
++  public function getSchema(ResolverRegistryInterface $registry) {
++    // Sanity check. Has any critical component been dropped from cache?
++    $has_full_ast = $this->astCache->get($this->getCacheId('full'));
++    $has_schema_ast = $this->astCache->get($this->getCacheId('schema'));
++
++    // If so, build the schema document again. Our types and extensions are
++    // only registered while it is built, and the full document needs them.
++    if (empty($this->inDevelopment) && (!$has_full_ast || !$has_schema_ast)) {
++      $this->astCache->delete($this->getCacheId('schema'));
++    }
++
++    return parent::getSchema($registry);
++  }
++
+   /**
+    * {@inheritdoc}
+    */

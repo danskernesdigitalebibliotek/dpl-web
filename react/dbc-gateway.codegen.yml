@@ -8,10 +8,9 @@ generates:
         func: "../graphql-fetcher#fetcher"
       defaultScalarType: unknown
       identifierName: operationNames
-      useConsts: true
+      enumType: native
       reactQueryVersion: 5
     plugins:
-      - "typescript"
       - "typescript-operations"
       - "typescript-react-query"
       - "named-operations-object"

@@ -6,7 +6,7 @@ import BookQuizWatermark from "@/components/shared/bookQuizModal/BookQuizWaterma
 import { QUIZ_COLOR_CLASSES } from "@/components/shared/bookQuizModal/colors"
 import { Button } from "@/components/shared/button/Button"
 import { cyKeys } from "@/cypress/support/constants"
-import { ParagraphGoBookQuiz } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { GoBookQuizFragment as ParagraphGoBookQuiz } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 import { openModal } from "@/store/modal.store"
 

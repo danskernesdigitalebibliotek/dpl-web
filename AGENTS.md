@@ -54,5 +54,5 @@ The repo is a mono-repo of four projects that together form the platform:
 Code style and conventions live in
 [`docs/code-guidelines.md`](./docs/code-guidelines.md), which links to the
 guidelines of each project. Read the relevant ones before writing code. The
-shared file also covers third party code, including the rule against
-`pnpm dlx`.
+shared file covers rules for every project, e.g.
+[accessibility](./docs/code-guidelines.md#accessibility) and third party code.

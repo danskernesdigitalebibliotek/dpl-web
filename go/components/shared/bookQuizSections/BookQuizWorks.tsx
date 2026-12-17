@@ -4,8 +4,7 @@ import { motion } from "framer-motion"
 import React from "react"
 
 import { WorkCardSkeleton } from "@/components/shared/workCard/WorkCard"
-import WorkTeaser from "@/components/shared/workTeaser/WorkTeaser"
-import { getWorkTeaserProps } from "@/components/shared/workTeaser/helper"
+import WorkTeaserContainer from "@/components/shared/workTeaser/WorkTeaserContainer"
 import { BOOKS_PER_ROW } from "@/lib/book-quiz/rank"
 import { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 
@@ -28,33 +27,24 @@ const BookQuizWorks = ({ works }: TBookQuizWorksProps) => (
     whileInView="shown"
     exit="exit"
     viewport={{ once: true, amount: 0.15 }}>
-    {works.map(work => {
-      const { title, creators, url, cover, manifestations } = getWorkTeaserProps(work)
-      return (
-        // Two per row on small screens, BOOKS_PER_ROW on large.
-        <motion.div
-          key={work.workId}
-          className="col-span-3"
-          variants={{
-            hidden: { opacity: 0, y: 24, scale: 0.94 },
-            shown: {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              transition: { type: "spring", stiffness: 260, damping: 22 },
-            },
-            exit: { opacity: 0, scale: 0.94, transition: { duration: 0.15 } },
-          }}>
-          <WorkTeaser
-            title={title}
-            creators={creators}
-            url={url}
-            cover={cover}
-            manifestations={manifestations}
-          />
-        </motion.div>
-      )
-    })}
+    {works.map(work => (
+      // Two per row on small screens, BOOKS_PER_ROW on large.
+      <motion.div
+        key={work.workId}
+        className="col-span-3"
+        variants={{
+          hidden: { opacity: 0, y: 24, scale: 0.94 },
+          shown: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: { type: "spring", stiffness: 260, damping: 22 },
+          },
+          exit: { opacity: 0, scale: 0.94, transition: { duration: 0.15 } },
+        }}>
+        <WorkTeaserContainer work={work} />
+      </motion.div>
+    ))}
   </motion.div>
 )
 

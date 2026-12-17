@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import React from "react";
 import serviceUrlArgs, {
   argTypes as serviceUrlArgTypes
@@ -12,28 +12,22 @@ const meta: Meta<typeof OpeningHoursSidebar> = {
     ...serviceUrlArgTypes,
     openingHoursSidebarTitleText: {
       name: "Today's opening hours",
-      defaultValue: "Today's opening hours",
       control: { type: "text" }
     },
     openingHoursText: {
       name: "Opening hours text",
-      defaultValue: "Opening hours",
       control: { type: "text" }
     },
     openingHoursSidebarLinkText: {
       name: "Opening hours link text",
-      defaultValue: "Go to @branchName",
       control: { type: "text" }
     },
     openingHoursSidebarBranchesConfig: {
       name: "Opening hours sidebar branches",
-      defaultValue:
-        '[{"branch_id":"10","name":"Hovedbiblioteket","link":"/hovedbiblioteket","promoted":true},{"branch_id":"12","name":"Brønshøj Bibliotek","link":"/bronshoj-bibliotek","promoted":false},{"branch_id":"18","name":"Læsefilialen","link":"/laesefilialen","promoted":false},{"branch_id":"24","name":"Det virtuelle bibliotek","link":"/det-virtuelle-bibliotek","promoted":false}]',
       control: { type: "text" }
     },
     size: {
       name: "Size",
-      defaultValue: "small",
       control: {
         type: "select",
         options: ["small", "large"]

@@ -8,8 +8,6 @@ import {
   BIBLIO_QUEUED_ISBN,
   BIBLIO_QUEUED_RESERVATION_ID,
   BIBLIO_QUEUED_TITLE,
-  PUBLIZON_ISBN,
-  PUBLIZON_TITLE,
   stubReservationListBackends
 } from "../../../../cypress/intercepts/reservation-list-page";
 
@@ -28,8 +26,7 @@ import {
 // digital ones sorted by the date they can be borrowed.
 const ROW = {
   biblioOffered: 0, // ready for pickup
-  publizonQueued: 1, // can be borrowed 5 Nov
-  biblioQueued: 2 // can be borrowed 10 Nov
+  biblioQueued: 1 // can be borrowed 10 Nov
 };
 
 const GROUP = {
@@ -69,7 +66,7 @@ describe("Reservation list journey - cancelling a Biblio reservation", () => {
 
     // When: the user opens their reservations
     reservationList.visit([]);
-    cy.wait(["@publizonReservations", "@biblioReservations"]);
+    cy.wait("@biblioReservations");
   });
 
   it("Sorts an offered Biblio reservation into the group that is ready to borrow", () => {
@@ -85,13 +82,11 @@ describe("Reservation list journey - cancelling a Biblio reservation", () => {
       ROW.biblioOffered
     );
 
-    // And: the two still waiting are listed together regardless of provider
-    reservationList.elements.headers().eq(GROUP.digital).should("contain", "2");
+    // And: the one still waiting is listed with the digital reservations -
+    // Publizon's are no longer asked for, as it is shut down
+    reservationList.elements.headers().eq(GROUP.digital).should("contain", "1");
+    cy.get("@publizonReservations.all").should("have.length", 0);
 
-    reservationList.components.ReservationRow(
-      (row) => row.elements.title().should("have.text", PUBLIZON_TITLE),
-      ROW.publizonQueued
-    );
     reservationList.components.ReservationRow(
       (row) => row.elements.title().should("have.text", BIBLIO_QUEUED_TITLE),
       ROW.biblioQueued
@@ -158,18 +153,5 @@ describe("Reservation list journey - cancelling a Biblio reservation", () => {
     // Asserted through the raw selector because the page object's container()
     // waits for the element to exist.
     cy.get(deleteReservationModalSelector).should("not.exist");
-  });
-
-  it("Still cancels a Publizon reservation through Publizon", () => {
-    // The transition must not break the reservations a user already had.
-    openDetails(reservationList, ROW.publizonQueued, PUBLIZON_TITLE);
-    reservationList.detailsModal().elements.removeReservationButton().click();
-    reservationList.deleteModal().elements.confirmButton().click();
-
-    cy.wait("@publizonCancelReservation")
-      .its("request.url")
-      .should("contain", PUBLIZON_ISBN);
-
-    cy.get("@biblioCancelReservation.all").should("have.length", 0);
   });
 });

@@ -91,8 +91,30 @@ Judge an alert by where the package ends up and who can reach it, not by its
 severity, and handle the alerts in that order. A package that only runs in CI
 or development tools is a low risk, whatever its severity.
 
+Dependabot often cannot update a vulnerable package that is not a direct
+dependency. The alert then has no pull request, and the `Dependabot Updates`
+run for it fails with `security_update_not_possible`. When the parent packages
+already allow the fixed version, update the lockfile of the affected project
+only:
+
+```sh
+cd react
+pnpm update <package> --lockfile-only
+pnpm install --frozen-lockfile
+```
+
+- Read the lockfile diff. Packages that move along with the fix, and packages
+  that are new to the lockfile, belong in the pull request description.
+- `minimumReleaseAge` decides how far the package moves: a release younger
+  than two days is skipped.
+- Do not use `--fix-lockfile` or `pnpm dedupe`. They rewrite the lockfiles of
+  every project and move unrelated packages.
+- Run the builds of the project, not only the type check and unit tests. A
+  dev dependency can still end up in a webpack or Storybook build when source
+  code imports it.
+
 When the fix is only released in a version that a parent package does not
-allow:
+allow, `pnpm update` changes nothing:
 
 - In the npm projects, force the fixed version with `overrides:` in
   `pnpm-workspace.yaml`.
@@ -112,8 +134,12 @@ payloads.
 
 An alert closes by itself when the version changes. When it is fixed without a
 version change, or the vulnerable code is not used, dismiss it with a reason
-and a comment that explains why. Dismissed alerts are listed under
-`is:closed`, filtered by `resolution:fix-started` or `resolution:not-used`.
+and a comment that explains why. When the package is only used by build, test
+or code generation tools and does not end up in a production bundle or image,
+and the fix needs a major version that a parent package does not allow,
+dismiss it as `tolerable_risk`. Dismissed alerts are listed under
+`is:closed`, filtered by `resolution:fix-started`, `resolution:not-used` or
+`resolution:tolerable-risk`.
 
 ## When another package blocks an update
 

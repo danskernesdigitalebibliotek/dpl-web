@@ -1,9 +1,7 @@
-import React, { useId } from "react";
-import { useDeepCompareEffect } from "react-use";
+import React, { useEffect, useId } from "react";
 import {
   convertPostIdToFaustId,
   getManifestationsPids,
-  getMaterialTypes,
   getWorkPid
 } from "../../core/utils/helpers/general";
 import { WorkId } from "../../core/utils/types/ids";
@@ -34,7 +32,8 @@ interface MaterialHeaderProps {
   wid: WorkId;
   work: Work;
   selectedManifestations: Manifestation[];
-  setSelectedManifestations: (manifestations: Manifestation[]) => void;
+  selectedMaterialType: string;
+  onSelectMaterialType: (materialType: string) => void;
   selectedPeriodical: PeriodicalEdition | null;
   selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void;
   children: React.ReactNode;
@@ -50,7 +49,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   },
   work,
   selectedManifestations,
-  setSelectedManifestations,
+  selectedMaterialType,
+  onSelectMaterialType,
   selectedPeriodical,
   selectPeriodicalHandler,
   children,
@@ -63,8 +63,6 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   const pid = getWorkPid(work);
   const coverPids = getManifestationsPids(selectedManifestations);
   const { collectPageStatistics } = useCollectPageStatistics();
-  // This is used to track whether the user is changing between material types or just clicking the same button over
-  const manifestationMaterialTypes = getMaterialTypes(selectedManifestations);
 
   const languageCode = getManifestationLanguageCode(selectedManifestations);
 
@@ -78,10 +76,10 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
       manifestations
     );
 
-  useDeepCompareEffect(() => {
+  useEffect(() => {
     collectPageStatistics({
       ...statistics.materialType,
-      trackedData: manifestationMaterialTypes.join(", ")
+      trackedData: selectedMaterialType
     });
     collectPageStatistics({
       ...statistics.materialSource,
@@ -90,7 +88,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
     // We just want to track if the currently selected manifestation changes (which should be once - on initial render)
     // and when the currently selected manifestation's material type changes - on availability button click.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [manifestationMaterialTypes]);
+  }, [selectedMaterialType]);
 
   const buttonsType = resolveMaterialButtonsType(selectedManifestations);
   // The manifestation the buttons lend, so the availability text asks about it too.
@@ -139,8 +137,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
                 cursorPointer
                 workId={wid}
                 manifestations={manifestations}
-                selectedManifestations={selectedManifestations}
-                setSelectedManifestations={setSelectedManifestations}
+                selectedMaterialType={selectedMaterialType}
+                onSelectMaterialType={onSelectMaterialType}
               />
             )}
           </div>

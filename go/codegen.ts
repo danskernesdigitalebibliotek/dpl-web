@@ -16,14 +16,8 @@ const config: CodegenConfig = {
     "lib/graphql/generated/dpl-cms/graphql.ts": {
       documents: "**/*.dpl-cms.graphql",
       schema: DPL_CMS_SCHEMA_PATH,
-      plugins: [
-        "typescript",
-        "typescript-operations",
-        "typescript-react-query",
-        "named-operations-object",
-      ],
+      plugins: ["typescript-operations", "typescript-react-query", "named-operations-object"],
       config: {
-        enumsAsTypes: true,
         withHooks: true,
         defaultScalarType: "unknown",
         reactQueryVersion: 5,
@@ -47,14 +41,8 @@ const config: CodegenConfig = {
     "lib/graphql/generated/fbi/graphql.ts": {
       documents: "**/*.fbi.graphql",
       schema: FBI_SCHEMA_PATH,
-      plugins: [
-        "typescript",
-        "typescript-operations",
-        "typescript-react-query",
-        "named-operations-object",
-      ],
+      plugins: ["typescript-operations", "typescript-react-query", "named-operations-object"],
       config: {
-        enumsAsTypes: true,
         withHooks: true,
         defaultScalarType: "unknown",
         reactQueryVersion: 5,
@@ -67,7 +55,6 @@ const config: CodegenConfig = {
         },
         fetcher: "@/lib/graphql/fetchers/fbi.fetcher#fetchData",
         identifierName: "operationNames",
-        useConsts: true,
       },
       hooks: {
         afterOneFileWrite: ["pnpm run lint --fix"],

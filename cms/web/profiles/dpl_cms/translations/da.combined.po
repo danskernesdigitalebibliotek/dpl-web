@@ -213,6 +213,9 @@ msgstr "%title er planlagt til publicering @publish_time"
 msgid "%title is scheduled to be unpublished @unpublish_time."
 msgstr "%title er planlagt til afpublicering @unpublish_time"
 
+msgid "%title must be a valid HTML element name, e.g. div or h3."
+msgstr ""
+
 msgid ""
 "%type is used by 1 piece of content on your site. You can not remove this "
 "content type until you have removed all of the %type content."
@@ -525,12 +528,6 @@ msgctxt "views.view.files:display:page_2:display_options:fields:count:format_plu
 msgid "1@count"
 msgstr ""
 
-msgctxt "dpl_service_message"
-msgid "1 branch"
-msgid_plural "@count branches"
-msgstr[0] "1 bibliotek"
-msgstr[1] "@count biblioteker"
-
 msgctxt "Work Page"
 msgid "1 copy has been reserved"
 msgstr "Der er 1 reservering til dette materiale."
@@ -545,6 +542,12 @@ msgstr "1 lån blev fornyet"
 msgctxt "Global"
 msgid "1 month"
 msgstr "1 måned"
+
+msgctxt "dpl_service_message"
+msgid "1 page"
+msgid_plural "@count pages"
+msgstr[0] ""
+msgstr[1] ""
 
 msgctxt "views.view.files:display:default:display_options:fields:count:format_plural_string"
 msgid "1 place@count places"
@@ -1367,12 +1370,6 @@ msgstr "@entity_type_label type er aktiveret for planlagt afpublicering"
 
 msgid "@field_name"
 msgstr "@field_name"
-
-msgid ""
-"@field_name has been set to basic format on @count paragraphs of type @type"
-msgstr ""
-"@field_name er sat til grundlæggende format på @count paragraphs af typen "
-"@type"
 
 msgid "@field_name to @target_label entities"
 msgstr "@field_name til @target_label enheder"
@@ -2446,6 +2443,12 @@ msgstr "Ovenover"
 
 msgid "Absolute URL"
 msgstr "Absolut URL"
+
+msgid "Absolute year (e.g. 1980) or offset from current year (e.g. -10)."
+msgstr ""
+
+msgid "Absolute year (e.g. 2030) or offset from current year (e.g. +10)."
+msgstr ""
 
 msgid "Abstract"
 msgstr "Resume"
@@ -4614,7 +4617,7 @@ msgstr "Lydbøger"
 
 msgctxt "Dashboard"
 msgid "Audiobooks you can always borrow"
-msgstr ""
+msgstr "Lydbøger udenfor kvoten"
 
 msgid "August"
 msgstr "August"
@@ -5069,11 +5072,11 @@ msgstr "Fordi du har lånt @title kan du måske også lide"
 
 msgctxt "Dashboard"
 msgid "Because you have used up your audiobook quota"
-msgstr ""
+msgstr "Fordi du har brugt denne måneds lånekvote for lydbøger"
 
 msgctxt "Dashboard"
 msgid "Because you have used up your e-book quota"
-msgstr ""
+msgstr "Fordi du har brugt denne måneds lånekvote for e-bøger"
 
 msgctxt "Dashboard"
 msgid "Because you reserved"
@@ -5091,34 +5094,22 @@ msgstr "Better Exposed Filters"
 
 msgid ""
 "Better Exposed Filters (BEF) modifies the use of Views by replacing the "
-"'single'  or 'multi' <em>select boxes</em> with <em>radio buttons or "
+"'single' or 'multi' <em>select boxes</em> with <em>radio buttons or "
 "checkboxes</em>. Views offers the ability to expose filters to the end user. "
 "When you expose a filter, you allow the user to interact with the view "
-"making it easy to build an advanced search.  Better Exposed Filters gives "
-"you greater control over the rendering of exposed filters. For more "
-"information, see the <a href=\":online\">online documentation for the Better "
-"Exposed Filters module</a>."
+"making it easy to build an advanced search. Better Exposed Filters gives you "
+"greater control over the rendering of exposed filters. For more information, "
+"see the <a href=\":online\">online documentation for the Better Exposed "
+"Filters module</a>."
 msgstr ""
-"Better Exposed Filters (BEF) ændrer brugen af Views ved at erstatte 'enkelt' "
-"eller 'multi' <em>select boxes</em> med <em>radio buttons eller checkboxes</"
-"em>. Views tilbyder muligheden for at udsætte filtre for slutbrugeren. Når "
-"du udsætter et filter, tillader du brugeren at interagere med visningen, "
-"hvilket gør det nemt at opbygge en avanceret søgning. Better Exposed Filters "
-"giver dig større kontrol af disse filtre. For mere information, se <a "
-"href=\":online\">online dokumentation for Better Exposed Filters-modulet</a>."
 
 msgid ""
 "Better Exposed Filters is used on <a href=\":views\">Views</a> that use an "
-"exposed filter.  Views filters are used to reduce the result set of a View "
-"to a manageable amount of data. BEF only operates on fields that have a "
-"limited number of options such as <a href=\":node\">Node</a>:Type or <a "
+"exposed filter. Views filters are used to reduce the result set of a View to "
+"a manageable amount of data. BEF only operates on fields that have a limited "
+"number of options such as <a href=\":node\">Node</a>:Type or <a "
 "href=\":taxonomy\">Taxonomy</a>:TermID."
 msgstr ""
-"Better Exposed Filters bruges på <a href=\":views\">Views</a>, der bruger et "
-"udsat filter. Views-filtre bruges til at reducere resultatmængden af en "
-"visning til en håndterbar mængde data. BEF fungerer kun på felter, der har "
-"et begrænset antal muligheder, såsom<a href=\":node\">Node</a>:Type or <a "
-"href=\":taxonomy\">Taxonomy</a>:TermID."
 
 msgid "Better, faster, stronger types"
 msgstr "Bedre, hurtigere, stærkere typer"
@@ -7634,6 +7625,9 @@ msgstr "Denne side, hvor formularen vises"
 msgid "Custom"
 msgstr "Tilpasset"
 
+msgid "Custom CSS classes"
+msgstr ""
+
 msgctxt "dpl_classes"
 msgid "Custom CSS classes"
 msgstr "Custom CSS klasser"
@@ -8038,6 +8032,12 @@ msgstr "Ændret dato"
 msgid "Date Picker"
 msgstr "Datovælger"
 
+msgid "Date Select"
+msgstr ""
+
+msgid "Date Select (Experimental)"
+msgstr ""
+
 msgid "Date Submitted"
 msgstr "Indsendt dato"
 
@@ -8179,6 +8179,9 @@ msgstr ""
 
 msgid "Datetime Timestamp for Scheduler"
 msgstr "Datetime Timestamp for Scheduler"
+
+msgid "Day"
+msgstr "Dag"
 
 msgid "Day Occurrence"
 msgstr "Dag i måneden"
@@ -9264,6 +9267,12 @@ msgstr ""
 "Pin ikke noget fra denne side. Når valgt, vil denne indstilling have forrang "
 "for alle indstillinger nedenfor."
 
+msgid "Do not reset the exposed sort"
+msgstr ""
+
+msgid "Do not reset this filter"
+msgstr ""
+
 msgid ""
 "Do not show hovering Save or Search buttons, generated by the Pinterest "
 "browser extensions."
@@ -9645,7 +9654,7 @@ msgstr "E-bøger"
 
 msgctxt "Dashboard"
 msgid "E-books you can always borrow"
-msgstr ""
+msgstr "E-bøger udenfor kvoten"
 
 msgid "E-mail"
 msgstr "E-mail"
@@ -10238,6 +10247,9 @@ msgctxt "dpl_instant_loan"
 msgid "Enabled"
 msgstr "Tilvælg"
 
+msgid "Enabled @modules for existing selective filters."
+msgstr ""
+
 msgid "Enabled Recur Field Types"
 msgstr "Aktiverede tilbagevendende felttyper"
 
@@ -10723,9 +10735,6 @@ msgstr ""
 msgctxt "Material search"
 msgid "Error retrieving saved data. Inputs not found."
 msgstr "Fejl ved hentning af gemte data. Intet indhold fundet."
-
-msgid "Error saving @view_id"
-msgstr ""
 
 msgctxt "Global error handling"
 msgid "Error warning icon"
@@ -12373,7 +12382,7 @@ msgid "Front page"
 msgstr ""
 
 msgctxt "field.storage.node.field_svcmsg_placement:settings:allowed_values:1:label"
-msgid "Front page and branch pages"
+msgid "Front page and/or pages"
 msgstr ""
 
 msgctxt "core.entity_view_mode.media.full:label"
@@ -13029,6 +13038,9 @@ msgstr "Skjul afkrydsningsfelter"
 msgid "Hide filter, if no options"
 msgstr "Skjul filter, hvis der ikke er nogen muligheder"
 
+msgid "Hide filter, if one option"
+msgstr ""
+
 msgctxt "field.field.eventseries.default.field_automatic_list_hide:label"
 msgid "Hide in automatic lists"
 msgstr ""
@@ -13041,6 +13053,13 @@ msgstr "Skjul sidepanel i dialog"
 
 msgid "Hide submit button"
 msgstr "Skjul submit-knap"
+
+msgid "Hide the day dropdown"
+msgstr ""
+
+msgid ""
+"Hide the filter when exactly one choice remains, excluding the All option."
+msgstr ""
 
 msgid "Hide the label"
 msgstr "Skjul mærkat"
@@ -14492,6 +14511,11 @@ msgstr "Juni"
 msgctxt "taxonomy.vocabulary.opening_hours_categories:description"
 msgid "Kategorier af åbningstider, f.eks. \"Åbent\" eller \"Telefontid\""
 msgstr "Kategorier af åbningstider, f.eks. \"Åbent\" eller \"Telefontid\""
+
+msgid ""
+"Keep pre-existing query parameters (e.g. utm_source) on the URL after the "
+"exposed form is submitted or reset."
+msgstr ""
 
 msgctxt "BNF"
 msgid ""
@@ -16336,6 +16360,16 @@ msgid ""
 "Missing event instance in default language. Translation could not be created"
 msgstr ""
 
+msgid ""
+"Missing year skips the filter. For between filters, missing month or day "
+"widens the min side to the start of the year/month and the max side to the "
+"end. For single-value operators, direction is inferred: <code>&gt;</code> "
+"and <code>&lt;=</code> widen toward the end of the period (e.g. year 2027 → "
+"2027-12-31), <code>&gt;=</code> and <code>&lt;</code> widen toward the start "
+"(e.g. year 2027 → 2027-01-01), and <code>=</code>/<code>!=</code> require a "
+"full date."
+msgstr ""
+
 msgid "Mobile & UI Adjustments"
 msgstr "Mobil & UI justeringer"
 
@@ -16445,6 +16479,9 @@ msgstr "Module used for handling graphql functionality."
 
 msgid "Monday"
 msgstr "Mandag"
+
+msgid "Month"
+msgstr "Måned"
 
 msgid "Monthly"
 msgstr "Månedligt"
@@ -16874,6 +16911,9 @@ msgstr ""
 
 msgid "No hover"
 msgstr "Ingen hover"
+
+msgid "No integration submodules were needed."
+msgstr ""
 
 msgid "No key defined @module notifications. Call @function before proceeding."
 msgstr ""
@@ -17592,6 +17632,17 @@ msgid "On-shelf filter"
 msgstr ""
 
 msgid "On-shelf filter."
+msgstr ""
+
+msgid ""
+"One or more CSS classes, separated by spaces, to add to the exposed form "
+"wrapper. Useful for grid or flexbox based layouts."
+msgstr ""
+
+msgid ""
+"One parameter name per line. Leave empty to preserve every non-form "
+"parameter. Reserved keys (token, _csrf, password, form_token, form_build_id, "
+"form_id, ajax_page_state, page, _dc) are never preserved."
 msgstr ""
 
 msgctxt "Global"
@@ -18534,6 +18585,9 @@ msgctxt "Global"
 msgid "Part of the series"
 msgstr "En del af serien"
 
+msgid "Partial input behavior"
+msgstr ""
+
 msgid "Partners"
 msgstr "I samarbejde med"
 
@@ -19114,6 +19168,12 @@ msgstr "Foretrukket brugernavn"
 msgid "Prepend"
 msgstr "Prepend"
 
+msgid "Preserve URL query parameters"
+msgstr ""
+
+msgid "Preserved parameter allowlist"
+msgstr ""
+
 msgid "Prevent saving a series if the threshold is exceeded"
 msgstr ""
 
@@ -19346,6 +19406,12 @@ msgid ""
 msgstr ""
 "Lever ekstra mulighed for bedre eksponerede filtre for at vise kun anvendte "
 "betingelser i filter."
+
+msgid "Provide integration with Search API."
+msgstr ""
+
+msgid "Provide integration with Views Entity Reference Filter."
+msgstr ""
 
 msgid "Provided by"
 msgstr "Stillet til rådighed af"
@@ -20836,6 +20902,9 @@ msgstr "Begræns forslag til de valgte bundter"
 msgid "Restrict to the selected roles"
 msgstr "Begræns til de valgte roller"
 
+msgid "Restrict to these parameters"
+msgstr ""
+
 msgid "Retailer Item ID"
 msgstr "Forhandler vare-ID"
 
@@ -21733,8 +21802,8 @@ msgid ""
 msgstr "Vælg de felter som autocomplete widget skal søge i."
 
 msgid ""
-"Select the front page, one or more branches, or both. Otherwise the message "
-"has nowhere to appear."
+"Select the front page, one or more pages, or both. Otherwise the message has "
+"nowhere to appear."
 msgstr ""
 
 msgid "Select the material type."
@@ -21905,6 +21974,13 @@ msgstr "Valg af referencetype"
 
 msgid "Selective Better Exposed Filters"
 msgstr "Selective Better Exposed Filters"
+
+msgid "Selective Better Exposed Filters: Search API integration"
+msgstr ""
+
+msgid ""
+"Selective Better Exposed Filters: Views Entity Reference Filter integration"
+msgstr ""
 
 msgid "Selects referenceable entities for an entity reference revisions field."
 msgstr ""
@@ -22484,6 +22560,10 @@ msgstr ""
 
 msgctxt "field.field.node.service_message.field_svcmsg_branches:label"
 msgid "Show on these branch pages"
+msgstr ""
+
+msgctxt "field.field.node.service_message.field_svcmsg_nodes:label"
+msgid "Show on these pages"
 msgstr ""
 
 msgid "Show only used items"
@@ -25489,10 +25569,12 @@ msgctxt "field.field.node.service_message.field_svcmsg_branches:description"
 msgid "The message appears at the top of each branch page you pick."
 msgstr ""
 
+msgctxt "field.field.node.service_message.field_svcmsg_nodes:description"
+msgid "The message appears at the top of each page you pick."
+msgstr ""
+
 msgctxt "field.field.node.service_message.field_svcmsg_frontpage:description"
-msgid ""
-"The message appears at the top of the front page. Pick the front page, one "
-"or more branch pages, or both."
+msgid "The message appears at the top of the front page."
 msgstr ""
 
 msgid "The message for the email to send to the registrant"
@@ -26525,7 +26607,7 @@ msgstr ""
 msgctxt "field.field.node.service_message.field_svcmsg_placement:description"
 msgid ""
 "The whole site: a red bar above the menu on every page, for something "
-"urgent. Front page and branch pages: a message in the page itself."
+"urgent. Front page and/or pages: a message in the page itself."
 msgstr ""
 
 msgid ""
@@ -28754,16 +28836,6 @@ msgstr ""
 msgid "Updated %label Custom tag."
 msgstr "Updateret %label brugerdefineret tag."
 
-msgid "Updated @count automatic paragraphs, setting 'article' as CT default."
-msgstr ""
-"Opdateret @count automatiske afsnit, indstillet 'artikel' som CT standard."
-
-msgid "Updated @count description fields on @entity_type \r\n"
-msgstr ""
-
-msgid "Updated @count entities, @source_field => @target_field"
-msgstr "Opdaterede @count enheder, @source_field => @target_field"
-
 msgid "Updated at"
 msgstr "Opdateret på"
 
@@ -29024,7 +29096,7 @@ msgid ""
 "  On|Yes\n"
 "  Off|No\n"
 "  </pre> Leave the replacement text blank to remove an option altogether. If "
-"using hierarchical taxonomy filters, do not including leading hyphens in the "
+"using hierarchical taxonomy filters, do not include leading hyphens in the "
 "current text.\n"
 "          "
 msgstr ""
@@ -29359,9 +29431,6 @@ msgstr "Verificér SSL certifikat"
 msgid ""
 "Verify the id_token signature and standard claims before its identity is "
 "trusted."
-msgstr ""
-
-msgid "Version file in libraries/dpl-react is missing!"
 msgstr ""
 
 msgid "Vertical"
@@ -29810,6 +29879,9 @@ msgid "When entering a time, only show hours and minutes in the input field."
 msgstr ""
 "Når der indtastet et klokkeslæt, vis kun timer og minutter i inputfeltet."
 
+msgid "When hidden, the day defaults to the 1st of the selected month."
+msgstr ""
+
 msgid ""
 "When initially loading a page beyond the first, this option will load all "
 "pages up to the requested page instead of just the requested page. So, if "
@@ -29836,6 +29908,16 @@ msgid ""
 msgstr ""
 "Når du vælger et bibliotek, bruger arrangementet bibliotekets adresse som "
 "afholdelsessted, medmindre du også vælger \"Anden lokation\"."
+
+msgid ""
+"When the user clicks the reset button, the exposed sort keeps its current "
+"value instead of being cleared."
+msgstr ""
+
+msgid ""
+"When the user clicks the reset button, the value of this filter is preserved "
+"instead of being cleared."
+msgstr ""
 
 msgid ""
 "When this option is checked, Scheduler will write an entry to the log every "
@@ -30136,6 +30218,9 @@ msgstr ""
 msgid "Yandex"
 msgstr "Yandex"
 
+msgid "Year"
+msgstr "År"
+
 msgctxt "Search Result"
 msgid "Year"
 msgstr "Udgivelsesår"
@@ -30153,6 +30238,18 @@ msgstr "Årsinterval"
 
 msgid "Year interval"
 msgstr "Årsinterval"
+
+msgid "Year range end"
+msgstr ""
+
+msgid "Year range end (absolute year 2030, or relative offset +10)"
+msgstr ""
+
+msgid "Year range start"
+msgstr ""
+
+msgid "Year range start (absolute year 1980, or relative offset -10)"
+msgstr ""
 
 msgid "Yearly"
 msgstr ""
@@ -31135,9 +31232,6 @@ msgstr ""
 
 msgctxt "views.view.user_admin_people:display:default:display_options:exposed_form:options:text_input_required_format"
 msgid "basic"
-msgstr ""
-
-msgid "bef_number"
 msgstr ""
 
 msgid "before the event starts"

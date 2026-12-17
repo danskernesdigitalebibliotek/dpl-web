@@ -13,7 +13,14 @@ export default Factory.define<ComplexSearchForBookQuizQuery, Params>(({ transien
 
   return {
     complexSearch: {
-      works: CombinedWorkFactory.buildList(count),
+      // Without ages, so FBI's order is kept.
+      works: CombinedWorkFactory.buildList(count).map(work => ({
+        ...work,
+        manifestations: {
+          ...work.manifestations,
+          all: work.manifestations.all.map(manifestation => ({ ...manifestation, audience: null })),
+        },
+      })),
     },
   }
 })
