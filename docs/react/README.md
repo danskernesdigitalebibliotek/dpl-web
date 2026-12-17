@@ -201,8 +201,9 @@ appropriate.
 
 ### Style using the DPL design system
 
-React has no stylesheets of its own. Apps and components are styled with the
-classes from its sibling in the monorepo,
+React has no stylesheets of its own, apart from the CSS that some third-party
+libraries ship. Apps and components are styled with the classes from its
+sibling in the monorepo,
 [the design system](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/main/design-system).
 It is a pnpm workspace dependency (`workspace:*`), so React always builds
 against the design system source in the same checkout — there is no separate
@@ -289,7 +290,7 @@ const MyNewApplication: FC<MyNewApplicationProps> = ({
 }) => {
   return (
     <>
-      <h2 className="warm">{text}</h2>
+      <h2>{text}</h2>
       <MyNewAtom className="additional-class">Click me!</MyNewAtom>
     </>
   );
@@ -360,7 +361,7 @@ this:
     <!-- Data attributes will be camelCased on the react side aka.
          props.errorText and props.text -->
     <div
-      data-dpl-app="add-to-checklist"
+      data-dpl-app="my-new-application"
       data-text="Chromatic dragon"
       data-error-text="Minor mistake"
     ></div>
@@ -371,7 +372,7 @@ this:
     <script src="/dist/bundle.js"></script>
     <script src="/dist/mount.js"></script>
     <!-- After the necessary scripts you can start loading applications -->
-    <script src="/dist/add-to-checklist.js"></script>
+    <script src="/dist/my-new-application.js"></script>
     <script>
       // For making successful requests to the different services we need one or
       // more valid tokens.
@@ -389,16 +390,18 @@ this:
 
 </details>
 
-As a minimum you will need the `runtime.js` and `bundle.js`.
+As a minimum you will need `runtime.js`, `bundle.js` and `mount.js`. The
+styling comes from the design system's `base.css`, which the CMS loads through
+the `novel` theme.
 
 Each application also has its own JavaScript artifact, such as
-`add-to-checklist.js`.
+`my-new-application.js`.
 
 To mount the application you need an HTML element with the correct data
 attribute.
 
 ```html
-<div data-dpl-app="add-to-checklist"></div>
+<div data-dpl-app="my-new-application"></div>
 ```
 
 The name of the data attribute should be `data-dpl-app` and the value should be
@@ -414,7 +417,7 @@ would be passed in by the serverside platform e.g. Drupal, Wordpress etc.
 
 ```html
 <div
-  data-dpl-app="add-to-checklist"
+  data-dpl-app="my-new-application"
   data-id="870970-basis:54172613"
   data-error-text="A mistake was made"
 ></div>
