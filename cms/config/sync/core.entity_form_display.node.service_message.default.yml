@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.service_message.field_svcmsg_frontpage
     - field.field.node.service_message.field_svcmsg_heading
     - field.field.node.service_message.field_svcmsg_link
+    - field.field.node.service_message.field_svcmsg_nodes
     - field.field.node.service_message.field_svcmsg_placement
     - node.type.service_message
   module:
@@ -34,16 +35,6 @@ content:
       rows: 3
       placeholder: ''
     third_party_settings: {  }
-  field_svcmsg_branches:
-    type: select2_entity_reference
-    weight: 6
-    region: content
-    settings:
-      width: 100%
-      autocomplete: false
-      match_operator: CONTAINS
-      match_limit: 10
-    third_party_settings: {  }
   field_svcmsg_frontpage:
     type: boolean_checkbox
     weight: 5
@@ -69,6 +60,16 @@ content:
       linkit_profile: default
       linkit_auto_link_text: 0
       target_blank: 0
+    third_party_settings: {  }
+  field_svcmsg_nodes:
+    type: select2_entity_reference
+    weight: 6
+    region: content
+    settings:
+      width: 100%
+      autocomplete: true
+      match_operator: CONTAINS
+      match_limit: 10
     third_party_settings: {  }
   field_svcmsg_placement:
     type: options_buttons
@@ -126,6 +127,7 @@ content:
     settings: {  }
     third_party_settings: {  }
 hidden:
+  field_svcmsg_branches: true
   path: true
   promote: true
   simple_sitemap: true
