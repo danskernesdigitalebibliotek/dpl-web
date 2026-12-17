@@ -4,7 +4,7 @@ import { useFavorites } from "@danskernesdigitalebibliotek/dpl-service-layer"
 import React, { useContext } from "react"
 
 import { adultSiteUrl } from "@/lib/helpers/helper.adult-site"
-import { resolveUrl } from "@/lib/helpers/helper.routes"
+import { getFavoriteUrl } from "@/lib/helpers/helper.favorites"
 import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
 import { openModal } from "@/store/modal.store"
 
@@ -22,7 +22,7 @@ const UserFavoritesContainer = () => {
 
   const books = data.favorites.slice(0, BOOKS_NEEDED).map(({ workId, title, authors, cover }) => ({
     workId,
-    url: resolveUrl({ routeParams: { work: "work", wid: workId } }),
+    url: getFavoriteUrl(workId),
     label: authors[0] ? `Tilgå værket ${title} af ${authors[0]}` : `Tilgå værket ${title}`,
     cover,
   }))

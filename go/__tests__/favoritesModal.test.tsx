@@ -7,7 +7,7 @@ import FavoritesModal from "@/components/shared/favoritesModal/FavoritesModal"
 import { REMOVE_DELAY_MS } from "@/components/shared/favoritesModal/useRemoveFavoriteWithUndo"
 
 const removeFavorite = vi.fn()
-const toastInfo = vi.fn()
+const toastWarning = vi.fn()
 const toastDismiss = vi.fn()
 const toastError = vi.fn()
 
@@ -17,7 +17,7 @@ vi.mock("@danskernesdigitalebibliotek/dpl-service-layer", async importOriginal =
 }))
 vi.mock("@/components/shared/toaster/Toaster", () => ({
   toast: {
-    info: (...args: unknown[]) => toastInfo(...args),
+    warning: (...args: unknown[]) => toastWarning(...args),
     dismiss: (...args: unknown[]) => toastDismiss(...args),
     error: (...args: unknown[]) => toastError(...args),
   },
@@ -50,12 +50,8 @@ const heartOf = (title: string) =>
 
 const rowOf = (title: string) => screen.getByRole("link", { name: new RegExp(title) })
 
-// The toast is a message; rendering it gives the button the user would press.
-const undoButton = () => {
-  const message = toastInfo.mock.calls.at(-1)?.[0]
-  render(<div data-testid="toast">{message}</div>)
-  return screen.getByRole("button", { name: "Fortryd" })
-}
+// The button the toast offers the user.
+const undo = () => act(() => toastWarning.mock.calls.at(-1)?.[1].button.onClick())
 
 const waitFor = (ms: number) =>
   act(async () => {
@@ -66,7 +62,7 @@ describe("FavoritesModal", () => {
   beforeEach(() => {
     vi.useFakeTimers()
     removeFavorite.mockResolvedValue(undefined)
-    toastInfo.mockReturnValue("toast-1")
+    toastWarning.mockReturnValue("toast-1")
   })
 
   afterEach(() => {
@@ -93,28 +89,45 @@ describe("FavoritesModal", () => {
     fireEvent.click(heartOf("Ilddåb"))
 
     expect(rowOf("Ilddåb").className).toContain("opacity-35")
-    expect(toastInfo).toHaveBeenCalledWith(expect.anything(), { duration: REMOVE_DELAY_MS })
+    expect(toastWarning).toHaveBeenCalledWith("Ilddåb er fjernet fra din huskeliste", {
+      button: { label: "Fortryd", onClick: expect.any(Function) },
+      duration: Infinity,
+    })
     await waitFor(REMOVE_DELAY_MS - 1)
     expect(removeFavorite).not.toHaveBeenCalled()
   })
 
-  it("takes the work off the list when the time is up, and only then stops counting it", async () => {
+  it("takes the work off the list when the time is up, and only then drops its row and stops counting it", async () => {
     renderModal()
 
     fireEvent.click(heartOf("Ilddåb"))
     expect(screen.getByRole("heading", { name: /\(2\)/ })).toBeTruthy()
+    expect(screen.getByText("Ilddåb")).toBeTruthy()
     await waitFor(REMOVE_DELAY_MS)
 
     expect(removeFavorite).toHaveBeenCalledExactlyOnceWith("work-of:870970-basis:1")
     expect(screen.getByRole("heading", { name: /\(1\)/ })).toBeTruthy()
-    expect(rowOf("Ilddåb").className).toContain("opacity-35")
+    expect(screen.queryByText("Ilddåb")).toBeNull()
+    expect(toastDismiss).toHaveBeenCalledWith("toast-1")
   })
 
   it("keeps the work when the user undoes the removal in time", async () => {
     renderModal()
 
     fireEvent.click(heartOf("Ilddåb"))
-    fireEvent.click(undoButton())
+    undo()
+    await waitFor(REMOVE_DELAY_MS * 2)
+
+    expect(removeFavorite).not.toHaveBeenCalled()
+    expect(toastDismiss).toHaveBeenCalledWith("toast-1")
+    expect(rowOf("Ilddåb").className).not.toContain("opacity-35")
+  })
+
+  it("keeps the work when the user clicks the heart of a work on its way off the list", async () => {
+    renderModal()
+
+    fireEvent.click(heartOf("Ilddåb"))
+    fireEvent.click(heartOf("Ilddåb"))
     await waitFor(REMOVE_DELAY_MS * 2)
 
     expect(removeFavorite).not.toHaveBeenCalled()

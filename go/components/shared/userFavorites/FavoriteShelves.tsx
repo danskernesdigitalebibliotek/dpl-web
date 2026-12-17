@@ -2,10 +2,9 @@ import Link from "next/link"
 import React from "react"
 
 import { Button } from "@/components/shared/button/Button"
-import { CoverPicture } from "@/components/shared/coverPicture/CoverPicture"
+import CoverFrame from "@/components/shared/coverFrame/CoverFrame"
 import { CoverImagesFragment } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
-import { getCoverAspectRatio } from "@/lib/helpers/helper.cover"
 
 import FavoriteCrate from "./FavoriteCrate"
 import ShelfOutline from "./ShelfOutline"
@@ -137,13 +136,8 @@ const FavoriteShelves = ({ books, total, layout, onShowAll }: TFavoriteShelvesPr
                   prefetch={false}
                   href={book.url}
                   aria-label={book.label}
-                  style={{ aspectRatio: getCoverAspectRatio(book.cover) }}
-                  className="focus-visible grid w-full grid-cols-1 grid-rows-1">
-                  <CoverPicture
-                    covers={book.cover}
-                    alt=""
-                    className="col-start-1 row-start-1 h-auto w-auto"
-                  />
+                  className="focus-visible block w-full">
+                  <CoverFrame cover={book.cover} />
                 </Link>
               ))}
               {isLast && !crateOnOwnShelf && crate && (

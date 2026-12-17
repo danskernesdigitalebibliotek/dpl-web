@@ -36,7 +36,7 @@ const favorites: Favorite[] = Array.from({ length: 8 }, (_, index) => ({
   cover: coverOf(index),
 }))
 
-// The whole list, where a work can be taken off it. A removal waits ten seconds
+// The whole list, where a work can be taken off it. A removal waits six seconds
 // before it is carried out; the story has no list behind it, so the carrying out
 // ends in the error toast.
 const meta = {
