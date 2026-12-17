@@ -63,29 +63,6 @@ jobs:
   # design-system build artifact (see below).
   # PR-only, matching the original react-pull_request.yml / react-codegen.yml.
   # ---------------------------------------------------------------------------
-  stylelint:
-    name: React / Lint .scss
-    if: github.event_name == 'pull_request' && !github.event.deleted
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: react
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/common-setup-js
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          wedobooks-token: ${{ secrets.WEDOBOOKS_NPM_TOKEN }}
-      - name: stylelint
-        uses: reviewdog/action-stylelint@v1
-        with:
-          github_token: ${{ secrets.github_token }}
-          reporter: github-pr-check
-          stylelint_input: "src/**/*.scss"
-          workdir: "react"
-      - name: Lint SCSS
-        run: pnpm run lint:scss
-
   typescript:
     name: React / Typescript compile check
     if: github.event_name == 'pull_request'
@@ -320,7 +297,6 @@ jobs:
           path: design-system/build
       - name: Build artifacts
         run: |
-          pnpm run build:css:prod
           pnpm run build:js:prod --json webpack-stats.json
       - name: Send webpack stats to RelativeCI
         uses: relative-ci/agent-action@v3

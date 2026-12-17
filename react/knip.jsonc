@@ -7,7 +7,6 @@
   "ignoreExportsUsedInFile": true,
   "entry": [
     "src/apps/**/*.mount.ts",
-    "src/components/design-system/_system.scss",
     ".storybook/webpack.config.js"
   ],
   // Generated API clients.
@@ -16,12 +15,7 @@
     "src/core/dpl-cms/dpl-cms.ts",
     "src/core/material-list-api/material-list.ts"
   ],
-  // Pulled in by build tooling (browserslist, Webpack, PostCSS) rather
-  // than imported from source.
-  "ignoreDependencies": [
-    "core-js",
-    "caniuse-lite",
-    "postcss-scss",
-    "postcss-loader"
-  ]
+  // Pulled in by build tooling (browserslist, Webpack) rather than
+  // imported from source.
+  "ignoreDependencies": ["core-js", "caniuse-lite"]
 }

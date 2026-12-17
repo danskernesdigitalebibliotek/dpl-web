@@ -9,7 +9,7 @@ describes the scope. In short:
   [the shared code guidelines](../code-guidelines.md): language, comments and
   third party code.
 - What the linters enforce is not repeated here. The rules are in
-  `eslint.config.mjs`, `.stylelintrc` and `.prettierrc` in `react/`.
+  `eslint.config.mjs` and `.prettierrc` in `react/`.
   `task dev:lint` runs them and `task dev:format` fixes what can be fixed.
   [ADR-009](./architecture/adr-009-remove-airbnb-lint-rules.md) describes the
   choice of rules.
