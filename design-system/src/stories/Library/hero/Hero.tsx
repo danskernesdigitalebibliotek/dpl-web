@@ -42,6 +42,7 @@ const Hero: React.FunctionComponent<HeroProps> = ({
   const ArrowLink = url && !cta;
   const ContentWrapper = ArrowLink ? "a" : "div";
   const ContentClasses = clsx("hero__content", {
+    "hero__content--link": ArrowLink,
     arrow: ArrowLink,
     "arrow__hover--right-large": ArrowLink,
   });

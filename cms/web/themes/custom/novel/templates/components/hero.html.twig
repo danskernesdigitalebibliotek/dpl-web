@@ -12,6 +12,7 @@
 {% set content_tag = arrow_link ? 'a' : 'div' %}
 {% set content_classes = [
   'hero__content',
+  arrow_link ? 'hero__content--link',
   arrow_link ? 'arrow',
   arrow_link ? 'arrow__hover--right-large',
 ] %}

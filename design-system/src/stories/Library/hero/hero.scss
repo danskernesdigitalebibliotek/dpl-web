@@ -1,6 +1,7 @@
 .hero {
   @include layout-container($layout__max-width--large, $s-xl);
 
+  position: relative;
   display: flex;
   flex-direction: column-reverse;
 
@@ -92,6 +93,14 @@
       margin-bottom: $s-lg;
     }
   }
+}
+
+.hero__content--link::after {
+  // Stretch the link over the whole hero so the image is clickable too,
+  // without a second link to the same place for screen readers.
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .hero__cta {
