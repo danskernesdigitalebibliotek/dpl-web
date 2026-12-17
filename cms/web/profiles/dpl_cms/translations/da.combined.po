@@ -528,12 +528,6 @@ msgctxt "views.view.files:display:page_2:display_options:fields:count:format_plu
 msgid "1@count"
 msgstr ""
 
-msgctxt "dpl_service_message"
-msgid "1 branch"
-msgid_plural "@count branches"
-msgstr[0] "1 bibliotek"
-msgstr[1] "@count biblioteker"
-
 msgctxt "Work Page"
 msgid "1 copy has been reserved"
 msgstr "Der er 1 reservering til dette materiale."
@@ -548,6 +542,12 @@ msgstr "1 lån blev fornyet"
 msgctxt "Global"
 msgid "1 month"
 msgstr "1 måned"
+
+msgctxt "dpl_service_message"
+msgid "1 page"
+msgid_plural "@count pages"
+msgstr[0] ""
+msgstr[1] ""
 
 msgctxt "views.view.files:display:default:display_options:fields:count:format_plural_string"
 msgid "1 place@count places"
@@ -1370,12 +1370,6 @@ msgstr "@entity_type_label type er aktiveret for planlagt afpublicering"
 
 msgid "@field_name"
 msgstr "@field_name"
-
-msgid ""
-"@field_name has been set to basic format on @count paragraphs of type @type"
-msgstr ""
-"@field_name er sat til grundlæggende format på @count paragraphs af typen "
-"@type"
 
 msgid "@field_name to @target_label entities"
 msgstr "@field_name til @target_label enheder"
@@ -12388,7 +12382,7 @@ msgid "Front page"
 msgstr ""
 
 msgctxt "field.storage.node.field_svcmsg_placement:settings:allowed_values:1:label"
-msgid "Front page and branch pages"
+msgid "Front page and/or pages"
 msgstr ""
 
 msgctxt "core.entity_view_mode.media.full:label"
@@ -21808,8 +21802,8 @@ msgid ""
 msgstr "Vælg de felter som autocomplete widget skal søge i."
 
 msgid ""
-"Select the front page, one or more branches, or both. Otherwise the message "
-"has nowhere to appear."
+"Select the front page, one or more pages, or both. Otherwise the message has "
+"nowhere to appear."
 msgstr ""
 
 msgid "Select the material type."
@@ -22566,6 +22560,10 @@ msgstr ""
 
 msgctxt "field.field.node.service_message.field_svcmsg_branches:label"
 msgid "Show on these branch pages"
+msgstr ""
+
+msgctxt "field.field.node.service_message.field_svcmsg_nodes:label"
+msgid "Show on these pages"
 msgstr ""
 
 msgid "Show only used items"
@@ -25571,10 +25569,12 @@ msgctxt "field.field.node.service_message.field_svcmsg_branches:description"
 msgid "The message appears at the top of each branch page you pick."
 msgstr ""
 
+msgctxt "field.field.node.service_message.field_svcmsg_nodes:description"
+msgid "The message appears at the top of each page you pick."
+msgstr ""
+
 msgctxt "field.field.node.service_message.field_svcmsg_frontpage:description"
-msgid ""
-"The message appears at the top of the front page. Pick the front page, one "
-"or more branch pages, or both."
+msgid "The message appears at the top of the front page."
 msgstr ""
 
 msgid "The message for the email to send to the registrant"
@@ -26607,7 +26607,7 @@ msgstr ""
 msgctxt "field.field.node.service_message.field_svcmsg_placement:description"
 msgid ""
 "The whole site: a red bar above the menu on every page, for something "
-"urgent. Front page and branch pages: a message in the page itself."
+"urgent. Front page and/or pages: a message in the page itself."
 msgstr ""
 
 msgid ""
@@ -28835,16 +28835,6 @@ msgstr ""
 
 msgid "Updated %label Custom tag."
 msgstr "Updateret %label brugerdefineret tag."
-
-msgid "Updated @count automatic paragraphs, setting 'article' as CT default."
-msgstr ""
-"Opdateret @count automatiske afsnit, indstillet 'artikel' som CT standard."
-
-msgid "Updated @count description fields on @entity_type \r\n"
-msgstr ""
-
-msgid "Updated @count entities, @source_field => @target_field"
-msgstr "Opdaterede @count enheder, @source_field => @target_field"
 
 msgid "Updated at"
 msgstr "Opdateret på"
