@@ -17,8 +17,8 @@ const FavoriteCrateFront = ({ className }: { className?: string }) => {
       fill="none"
       className={className}>
       <g filter={`url(#${filterId})`}>
-        <path d={FRONT_PATH} className="fill-border" />
-        <path d={FRONT_PATH} className="fill-crate-tint" fillOpacity={0.3} />
+        <path d={FRONT_PATH} className="fill-crate-base" />
+        <path d={FRONT_PATH} className="fill-crate-tint" />
       </g>
       <defs>
         <filter
