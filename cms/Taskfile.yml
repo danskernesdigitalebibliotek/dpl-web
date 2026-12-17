@@ -1,0 +1,16 @@
+version: "3"
+
+vars:
+  DRAWIO_EXPORT_VERSION: v4.60.1
+
+tasks:
+  render:
+    desc: Render png and svg versions of the draw.io diagrams
+    cmds:
+      - mkdir -p diagrams/render-png diagrams/render-svg
+      - |
+        docker run \
+          -v "${PWD}/diagrams:/data" rlespinasse/drawio-export:{{.DRAWIO_EXPORT_VERSION}} --remove-page-suffix --format png --output render-png --scale 2 --border 20
+      - |
+        docker run \
+          -v "${PWD}/diagrams:/data" rlespinasse/drawio-export:{{.DRAWIO_EXPORT_VERSION}} --remove-page-suffix --format svg --output render-svg --scale 2 --border 20
