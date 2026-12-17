@@ -199,73 +199,10 @@ Applications using optimistic feedback will render this state the same as the
 Applications can use additional states if desired, but prefer the above if
 appropriate.
 
-### Style your application
-
-<details>
-  <summary>1. Create an application specific stylesheet</summary>
-
-```scss
-// ./src/apps/my-new-application/my-new-application.scss
-.dpl-warm {
-  color: maroon;
-}
-```
-
-</details>
-
-<details>
-  <summary>2. Add the class to your application</summary>
-
-```tsx
-// ./src/apps/my-new-application/my-new-application.tsx
-import React, { FC } from "react";
-
-type MyNewApplicationProps = {
-  text?: string;
-};
-
-const MyNewApplication: FC<MyNewApplicationProps> = ({
-  text = "The fastest man alive!"
-}) => {
-  return <h2 className="warm">{text}</h2>;
-};
-
-export default MyNewApplication;
-```
-
-</details>
-
-<details>
-  <summary>3. Import the scss into your story</summary>
-
-```javascript
-// ./src/apps/my-new-application/my-new-application.dev.jsx
-import React from "react";
-import MyNewApplicationEntry from "./my-new-application.entry";
-import MyNewApplication from "./my-new-application";
-
-import "./my-new-application.scss";
-
-export default { title: "Apps|My new application" };
-
-export function Entry() {
-  // Testing the version that will be shipped.
-  return <MyNewApplicationEntry />;
-}
-
-export function WithoutData() {
-  // Play around with the application itself without server side data.
-  return <MyNewApplication />;
-}
-```
-
-</details>
-
-**Cowabunga!** You now got styling in your application
-
 ### Style using the DPL design system
 
-This project is styled by its sibling in the monorepo,
+React has no stylesheets of its own. Apps and components are styled with the
+classes from its sibling in the monorepo,
 [the design system](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/main/design-system).
 It is a pnpm workspace dependency (`workspace:*`), so React always builds
 against the design system source in the same checkout — there is no separate
@@ -318,30 +255,7 @@ export default MyNewAtom;
 </details>
 
 <details>
-  <summary>2. Create styles for the atom</summary>
-
-```scss
-// ./src/components/atoms/my-new-atom/my-new-atom.scss
-.dpl-btn {
-  color: blue;
-}
-```
-
-</details>
-
-<details>
-  <summary>3. Import the atom's styles into the component stylesheet</summary>
-
-```scss
-// ./src/components/components.scss
-@import "atoms/button/button.scss";
-@import "atoms/my-new-atom/my-new-atom.scss";
-```
-
-</details>
-
-<details>
-  <summary>4. Create a story for your atom</summary>
+  <summary>2. Create a story for your atom</summary>
 
 ```javascript
 // ./src/components/atoms/my-new-atom/my-new-atom.dev.jsx
@@ -358,7 +272,7 @@ export function WithText() {
 </details>
 
 <details>
-  <summary>5. Import the atom into the applications or other components where
+  <summary>3. Import the atom into the applications or other components where
 you would want to use it</summary>
 
 ```tsx
@@ -440,8 +354,6 @@ this:
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Naive mount</title>
-    <!-- Include CSS files to provide default styling -->
-    <link rel="stylesheet" href="/dist/components.css" />
   </head>
   <body>
     <b>Here be dragons!</b>
@@ -477,11 +389,10 @@ this:
 
 </details>
 
-As a minimum you will need the `runtime.js` and `bundle.js`. For styling
-of atoms and components you will need to import `components.css`.
+As a minimum you will need the `runtime.js` and `bundle.js`.
 
-Each application also has its own JavaScript artifact and it might have a CSS
-artifact as well. Such as `add-to-checklist.js` and `add-to-checklist.css`.
+Each application also has its own JavaScript artifact, such as
+`add-to-checklist.js`.
 
 To mount the application you need an HTML element with the correct data
 attribute.
@@ -584,7 +495,7 @@ can reuse various levels of infrastructure provided by the project such as:
 2. [User authentication and token management](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/core)
 3. [Visual atoms or components](#cross-application-components)
 4. Visual representations of [existing applications](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/apps)
-5. [Styling using SCSS](#style-your-application)
+5. [Styling using the DPL design system](#style-using-the-dpl-design-system)
 6. Test infrastructure
 7. [Application mounting](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/core)
 

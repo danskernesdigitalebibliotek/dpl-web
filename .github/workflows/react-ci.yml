@@ -320,7 +320,6 @@ jobs:
           path: design-system/build
       - name: Build artifacts
         run: |
-          pnpm run build:css:prod
           pnpm run build:js:prod --json webpack-stats.json
       - name: Send webpack stats to RelativeCI
         uses: relative-ci/agent-action@v3
