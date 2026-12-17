@@ -74,6 +74,9 @@ entity_config:
     filtered_event_list:
       enabled: true
       query_load_enabled: true
+    go_book_quiz:
+      enabled: true
+      query_load_enabled: true
     go_images:
       enabled: true
       query_load_enabled: true
@@ -364,6 +367,15 @@ field_config:
         enabled: true
       field_max_item_amount:
         enabled: true
+      field_title:
+        enabled: true
+    go_book_quiz:
+      field_go_button_text:
+        enabled: true
+        name_sdl: buttonText
+      field_go_description:
+        enabled: true
+        name_sdl: subtitle
       field_title:
         enabled: true
     go_images:

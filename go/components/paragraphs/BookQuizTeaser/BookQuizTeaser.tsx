@@ -6,21 +6,13 @@ import BookQuizWatermark from "@/components/shared/bookQuizModal/BookQuizWaterma
 import { QUIZ_COLOR_CLASSES } from "@/components/shared/bookQuizModal/colors"
 import { Button } from "@/components/shared/button/Button"
 import { cyKeys } from "@/cypress/support/constants"
-import { QUESTIONS } from "@/lib/book-quiz/questions"
+import { ParagraphGoBookQuiz } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 import { openModal } from "@/store/modal.store"
 
 import BookQuizTeaserQuestion from "./BookQuizTeaserQuestion"
 
-// The emojis that burst out of the question. For each: where it sits from the
-// top left corner of the question and its size, its tilt (r), how far it moves
-// (dx, dy) and when it starts (delay).
-//
-// From md the question is 390px wide, and the emojis sit at fixed places.
-// Below md the question is as wide as the teaser, so they are placed in % of
-// its width, the places they have at 300px. The first and the last one are
-// then moved in over the question, so they stay clear of the sides of the
-// teaser, and on the narrowest screens the planet is moved clear of the ghost.
+// Over the top edge of the question. In % of its width below md, in px from md.
 const EMOJIS = [
   {
     emoji: "📚",
@@ -68,18 +60,14 @@ const EMOJIS = [
   },
 ]
 
-// The way into the book quiz from a page: a heading, what the quiz gives, the
-// button that opens it, and its first question as a taste, in the colour the
-// quiz opens in. Not a paragraph in the CMS yet, see BasicPageLayout.
-//
-// Below md the question comes first and fills the width, with the texts and
-// the button below it. From md the texts and the button are to the left of
-// the question. From xl the teaser is ten columns wide, like the link box.
-// The padding is the same on all four sides.
-//
-// The emojis take up no room of their own. They reach out over the top edge of
-// the teaser, so it has more room above it where the page leaves too little.
-const BookQuizTeaser = () => (
+type TBookQuizTeaserProps = {
+  title: ParagraphGoBookQuiz["title"]
+  subtitle: ParagraphGoBookQuiz["subtitle"]
+  buttonText: ParagraphGoBookQuiz["buttonText"]
+}
+
+// The way into the book quiz, with its first question as a taste.
+const BookQuizTeaser = ({ title, subtitle, buttonText }: TBookQuizTeaserProps) => (
   <div className="content-container mt-6 lg:mt-0">
     <div className="grid-go">
       <div
@@ -88,10 +76,7 @@ const BookQuizTeaser = () => (
           `relative isolate col-span-full grid items-center gap-6 p-6 md:grid-cols-[1fr_auto]
           md:gap-8 md:p-8 lg:gap-10 lg:p-10 xl:col-span-10 xl:col-start-2`
         )}>
-        {/* The colour and the watermark, cut to the rounded corners. On a layer
-            of their own, as the emojis reach out over the edge of the teaser.
-            The watermark is placed from the top, so its peak stays behind the
-            question, and it runs off the bottom right corner as in the quiz. */}
+        {/* On its own layer, so the emojis can reach out over the edge. */}
         <div
           className="dark:bg-background-overlay-solid absolute inset-0 -z-10 overflow-hidden
             rounded-xl bg-(--quiz-bg)">
@@ -100,36 +85,21 @@ const BookQuizTeaser = () => (
           />
         </div>
         <div>
-          {/* When the heading takes two lines, it breaks before the last word.
-              Left to itself the browser breaks after "Find din", which leaves
-              a short first line. */}
-          <h2 className="text-typo-heading-1 lg:text-typo-heading-2">
-            <span className="whitespace-nowrap">Find din næste</span> yndlingsbog
-          </h2>
-          <p className="text-typo-body-lg mt-1 text-balance lg:mt-2">
-            {QUESTIONS.length} spørgsmål. Masser af vildt gode bøger.
-          </p>
+          <h2 className="text-typo-heading-1 lg:text-typo-heading-2 text-balance">{title}</h2>
+          <p className="text-typo-body-lg mt-1 text-balance lg:mt-2">{subtitle}</p>
           <Button
             theme="primary"
             size="lg"
             className="mt-6 w-full sm:w-auto"
             data-cy={cyKeys["open-book-quiz-button"]}
             onClick={() => openModal("BookQuizModal", {})}>
-            Tag quizzen
+            {buttonText}
           </Button>
         </div>
-        {/* Shown first below md. The heading stays first in the markup, so the
-            headings come in order for screen readers. The emojis are tilted
-            with the question, and are shown in front of it, so none of them is
-            hidden where it reaches in over a corner. The margins are the room
-            the tilt takes: it moves the corners of the question out, about 2%
-            of its width up and down and a little to the sides. With them the
-            question is as far from the edges of the teaser as the padding
-            says. */}
+        {/* First below md. The margins make room for the tilt. */}
         <div
           className="relative order-first mx-1 my-[2%] rotate-[2.5deg] md:order-none md:my-2
             md:w-[390px]">
-          {/* Reduced motion keeps them still, with their tilt. */}
           {EMOJIS.map(({ emoji, position, r, dx, dy, delay }) => (
             <span
               key={emoji}

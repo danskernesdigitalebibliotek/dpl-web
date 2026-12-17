@@ -782,6 +782,17 @@ export type ParagraphFilteredEventList = ParagraphInterface & {
   title?: Maybe<Scalars['String']['output']>;
 };
 
+export type ParagraphGoBookQuiz = ParagraphInterface & {
+  __typename?: 'ParagraphGoBookQuiz';
+  buttonText: Scalars['String']['output'];
+  created: DateTime;
+  id: Scalars['ID']['output'];
+  langcode: Language;
+  status: Scalars['Boolean']['output'];
+  subtitle: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
 export type ParagraphGoImages = ParagraphInterface & {
   __typename?: 'ParagraphGoImages';
   created: DateTime;
@@ -1064,7 +1075,7 @@ export type ParagraphTextBody = ParagraphInterface & {
   status: Scalars['Boolean']['output'];
 };
 
-export type ParagraphUnion = ParagraphAccordion | ParagraphBanner | ParagraphBreadcrumbChildren | ParagraphCampaignRule | ParagraphCardGridAutomatic | ParagraphCardGridManual | ParagraphContentSlider | ParagraphContentSliderAutomatic | ParagraphEventTicketCategory | ParagraphFiles | ParagraphFilteredEventList | ParagraphGoImages | ParagraphGoLink | ParagraphGoLinkbox | ParagraphGoMaterialSliderAutomatic | ParagraphGoMaterialSliderManual | ParagraphGoTextBody | ParagraphGoVideo | ParagraphGoVideoBundleAutomatic | ParagraphGoVideoBundleManual | ParagraphGoVideoBundleVerticalAuto | ParagraphGoVideoBundleVerticalManual | ParagraphHero | ParagraphLanguageSelector | ParagraphLinks | ParagraphManualEventList | ParagraphMaterialGridAutomatic | ParagraphMaterialGridLinkAutomatic | ParagraphMaterialGridManual | ParagraphMedias | ParagraphNavGridManual | ParagraphNavSpotsManual | ParagraphOpeningHours | ParagraphRecommendation | ParagraphSimpleLinks | ParagraphTextBody | ParagraphUserRegistrationItem | ParagraphUserRegistrationLinklist | ParagraphUserRegistrationSection | ParagraphVideo | ParagraphWebform;
+export type ParagraphUnion = ParagraphAccordion | ParagraphBanner | ParagraphBreadcrumbChildren | ParagraphCampaignRule | ParagraphCardGridAutomatic | ParagraphCardGridManual | ParagraphContentSlider | ParagraphContentSliderAutomatic | ParagraphEventTicketCategory | ParagraphFiles | ParagraphFilteredEventList | ParagraphGoBookQuiz | ParagraphGoImages | ParagraphGoLink | ParagraphGoLinkbox | ParagraphGoMaterialSliderAutomatic | ParagraphGoMaterialSliderManual | ParagraphGoTextBody | ParagraphGoVideo | ParagraphGoVideoBundleAutomatic | ParagraphGoVideoBundleManual | ParagraphGoVideoBundleVerticalAuto | ParagraphGoVideoBundleVerticalManual | ParagraphHero | ParagraphLanguageSelector | ParagraphLinks | ParagraphManualEventList | ParagraphMaterialGridAutomatic | ParagraphMaterialGridLinkAutomatic | ParagraphMaterialGridManual | ParagraphMedias | ParagraphNavGridManual | ParagraphNavSpotsManual | ParagraphOpeningHours | ParagraphRecommendation | ParagraphSimpleLinks | ParagraphTextBody | ParagraphUserRegistrationItem | ParagraphUserRegistrationLinklist | ParagraphUserRegistrationSection | ParagraphVideo | ParagraphWebform;
 
 export type ParagraphUserRegistrationItem = ParagraphInterface & {
   __typename?: 'ParagraphUserRegistrationItem';
@@ -1457,6 +1468,7 @@ export type NodeGoPageFragment = { __typename: 'NodeGoPage', paragraphs?: Array<
     | { __typename?: 'ParagraphEventTicketCategory' }
     | { __typename?: 'ParagraphFiles' }
     | { __typename?: 'ParagraphFilteredEventList' }
+    | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
     | { __typename: 'ParagraphGoImages', goImages: Array<
         | { __typename?: 'MediaAudio' }
         | { __typename?: 'MediaDocument' }
@@ -1485,6 +1497,7 @@ export type NodeGoPageFragment = { __typename: 'NodeGoPage', paragraphs?: Array<
         | { __typename?: 'ParagraphEventTicketCategory' }
         | { __typename?: 'ParagraphFiles' }
         | { __typename?: 'ParagraphFilteredEventList' }
+        | { __typename?: 'ParagraphGoBookQuiz' }
         | { __typename?: 'ParagraphGoImages' }
         | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
         | { __typename?: 'ParagraphGoLinkbox' }
@@ -1599,6 +1612,7 @@ export type NodeGoArticleFragment = { __typename: 'NodeGoArticle', id: string, t
     | { __typename?: 'ParagraphEventTicketCategory' }
     | { __typename?: 'ParagraphFiles' }
     | { __typename?: 'ParagraphFilteredEventList' }
+    | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
     | { __typename: 'ParagraphGoImages', goImages: Array<
         | { __typename?: 'MediaAudio' }
         | { __typename?: 'MediaDocument' }
@@ -1627,6 +1641,7 @@ export type NodeGoArticleFragment = { __typename: 'NodeGoArticle', id: string, t
         | { __typename?: 'ParagraphEventTicketCategory' }
         | { __typename?: 'ParagraphFiles' }
         | { __typename?: 'ParagraphFilteredEventList' }
+        | { __typename?: 'ParagraphGoBookQuiz' }
         | { __typename?: 'ParagraphGoImages' }
         | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
         | { __typename?: 'ParagraphGoLinkbox' }
@@ -1734,6 +1749,7 @@ export type NodeGoCategoryFragment = { __typename: 'NodeGoCategory', id: string,
     | { __typename?: 'ParagraphEventTicketCategory' }
     | { __typename?: 'ParagraphFiles' }
     | { __typename?: 'ParagraphFilteredEventList' }
+    | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
     | { __typename: 'ParagraphGoImages', goImages: Array<
         | { __typename?: 'MediaAudio' }
         | { __typename?: 'MediaDocument' }
@@ -1762,6 +1778,7 @@ export type NodeGoCategoryFragment = { __typename: 'NodeGoCategory', id: string,
         | { __typename?: 'ParagraphEventTicketCategory' }
         | { __typename?: 'ParagraphFiles' }
         | { __typename?: 'ParagraphFilteredEventList' }
+        | { __typename?: 'ParagraphGoBookQuiz' }
         | { __typename?: 'ParagraphGoImages' }
         | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
         | { __typename?: 'ParagraphGoLinkbox' }
@@ -1906,6 +1923,8 @@ export type GoMaterialSliderAutomaticFragment = { __typename: 'ParagraphGoMateri
 
 export type GoMaterialSliderManualFragment = { __typename: 'ParagraphGoMaterialSliderManual', titleOptional: string, materialSliderWorkIds: Array<{ __typename?: 'WorkId', material_type?: string | null, work_id?: string | null }> };
 
+export type GoBookQuizFragment = { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string };
+
 export type GoLinkboxFragment = { __typename: 'ParagraphGoLinkbox', title: string, goColor?: string | null, goDescription: string, goImage?:
     | { __typename?: 'MediaAudio' }
     | { __typename?: 'MediaDocument' }
@@ -1925,6 +1944,7 @@ export type GoLinkboxFragment = { __typename: 'ParagraphGoLinkbox', title: strin
     | { __typename?: 'ParagraphEventTicketCategory' }
     | { __typename?: 'ParagraphFiles' }
     | { __typename?: 'ParagraphFilteredEventList' }
+    | { __typename?: 'ParagraphGoBookQuiz' }
     | { __typename?: 'ParagraphGoImages' }
     | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
     | { __typename?: 'ParagraphGoLinkbox' }
@@ -1997,6 +2017,7 @@ export type GetArticleByPathQuery = { go: { cacheTags: string[] } } & { __typena
             | { __typename?: 'ParagraphEventTicketCategory' }
             | { __typename?: 'ParagraphFiles' }
             | { __typename?: 'ParagraphFilteredEventList' }
+            | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
             | { __typename: 'ParagraphGoImages', goImages: Array<
                 | { __typename?: 'MediaAudio' }
                 | { __typename?: 'MediaDocument' }
@@ -2025,6 +2046,7 @@ export type GetArticleByPathQuery = { go: { cacheTags: string[] } } & { __typena
                 | { __typename?: 'ParagraphEventTicketCategory' }
                 | { __typename?: 'ParagraphFiles' }
                 | { __typename?: 'ParagraphFilteredEventList' }
+                | { __typename?: 'ParagraphGoBookQuiz' }
                 | { __typename?: 'ParagraphGoImages' }
                 | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
                 | { __typename?: 'ParagraphGoLinkbox' }
@@ -2179,6 +2201,7 @@ export type GetCategoryPageByPathQuery = { go: { cacheTags: string[] } } & { __t
             | { __typename?: 'ParagraphEventTicketCategory' }
             | { __typename?: 'ParagraphFiles' }
             | { __typename?: 'ParagraphFilteredEventList' }
+            | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
             | { __typename: 'ParagraphGoImages', goImages: Array<
                 | { __typename?: 'MediaAudio' }
                 | { __typename?: 'MediaDocument' }
@@ -2207,6 +2230,7 @@ export type GetCategoryPageByPathQuery = { go: { cacheTags: string[] } } & { __t
                 | { __typename?: 'ParagraphEventTicketCategory' }
                 | { __typename?: 'ParagraphFiles' }
                 | { __typename?: 'ParagraphFilteredEventList' }
+                | { __typename?: 'ParagraphGoBookQuiz' }
                 | { __typename?: 'ParagraphGoImages' }
                 | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
                 | { __typename?: 'ParagraphGoLinkbox' }
@@ -2339,6 +2363,7 @@ export type GetPageByPathQuery = { go: { cacheTags: string[] } } & { __typename?
             | { __typename?: 'ParagraphEventTicketCategory' }
             | { __typename?: 'ParagraphFiles' }
             | { __typename?: 'ParagraphFilteredEventList' }
+            | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
             | { __typename: 'ParagraphGoImages', goImages: Array<
                 | { __typename?: 'MediaAudio' }
                 | { __typename?: 'MediaDocument' }
@@ -2367,6 +2392,7 @@ export type GetPageByPathQuery = { go: { cacheTags: string[] } } & { __typename?
                 | { __typename?: 'ParagraphEventTicketCategory' }
                 | { __typename?: 'ParagraphFiles' }
                 | { __typename?: 'ParagraphFilteredEventList' }
+                | { __typename?: 'ParagraphGoBookQuiz' }
                 | { __typename?: 'ParagraphGoImages' }
                 | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
                 | { __typename?: 'ParagraphGoLinkbox' }
@@ -2493,6 +2519,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
         | { __typename?: 'ParagraphEventTicketCategory' }
         | { __typename?: 'ParagraphFiles' }
         | { __typename?: 'ParagraphFilteredEventList' }
+        | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
         | { __typename: 'ParagraphGoImages', goImages: Array<
             | { __typename?: 'MediaAudio' }
             | { __typename?: 'MediaDocument' }
@@ -2521,6 +2548,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
             | { __typename?: 'ParagraphEventTicketCategory' }
             | { __typename?: 'ParagraphFiles' }
             | { __typename?: 'ParagraphFilteredEventList' }
+            | { __typename?: 'ParagraphGoBookQuiz' }
             | { __typename?: 'ParagraphGoImages' }
             | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
             | { __typename?: 'ParagraphGoLinkbox' }
@@ -2627,6 +2655,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
         | { __typename?: 'ParagraphEventTicketCategory' }
         | { __typename?: 'ParagraphFiles' }
         | { __typename?: 'ParagraphFilteredEventList' }
+        | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
         | { __typename: 'ParagraphGoImages', goImages: Array<
             | { __typename?: 'MediaAudio' }
             | { __typename?: 'MediaDocument' }
@@ -2655,6 +2684,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
             | { __typename?: 'ParagraphEventTicketCategory' }
             | { __typename?: 'ParagraphFiles' }
             | { __typename?: 'ParagraphFilteredEventList' }
+            | { __typename?: 'ParagraphGoBookQuiz' }
             | { __typename?: 'ParagraphGoImages' }
             | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
             | { __typename?: 'ParagraphGoLinkbox' }
@@ -2761,6 +2791,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
         | { __typename?: 'ParagraphEventTicketCategory' }
         | { __typename?: 'ParagraphFiles' }
         | { __typename?: 'ParagraphFilteredEventList' }
+        | { __typename: 'ParagraphGoBookQuiz', id: string, title: string, subtitle: string, buttonText: string }
         | { __typename: 'ParagraphGoImages', goImages: Array<
             | { __typename?: 'MediaAudio' }
             | { __typename?: 'MediaDocument' }
@@ -2789,6 +2820,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
             | { __typename?: 'ParagraphEventTicketCategory' }
             | { __typename?: 'ParagraphFiles' }
             | { __typename?: 'ParagraphFilteredEventList' }
+            | { __typename?: 'ParagraphGoBookQuiz' }
             | { __typename?: 'ParagraphGoImages' }
             | { __typename?: 'ParagraphGoLink', targetBlank?: boolean | null, ariaLabel?: string | null, link: { __typename?: 'Link', title?: string | null, url?: string | null } }
             | { __typename?: 'ParagraphGoLinkbox' }
@@ -3131,6 +3163,15 @@ export const GoImagesFragmentDoc = new TypedDocumentString(`
   }
   byline
 }`, {"fragmentName":"goImages"});
+export const GoBookQuizFragmentDoc = new TypedDocumentString(`
+    fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+  title
+  subtitle
+  buttonText
+}
+    `, {"fragmentName":"goBookQuiz"});
 export const NodeGoPageFragmentDoc = new TypedDocumentString(`
     fragment nodeGoPage on NodeGoPage {
   __typename
@@ -3145,6 +3186,7 @@ export const NodeGoPageFragmentDoc = new TypedDocumentString(`
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
     fragment imageFragment on MediaImage {
@@ -3246,6 +3288,13 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+  title
+  subtitle
+  buttonText
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -3301,6 +3350,7 @@ export const NodeGoArticleFragmentDoc = new TypedDocumentString(`
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
     fragment imageFragment on MediaImage {
@@ -3402,6 +3452,13 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+  title
+  subtitle
+  buttonText
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -3451,6 +3508,7 @@ export const NodeGoCategoryFragmentDoc = new TypedDocumentString(`
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
     fragment imageFragment on MediaImage {
@@ -3552,6 +3610,13 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+  title
+  subtitle
+  buttonText
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -3620,6 +3685,7 @@ export const GetArticleByPathDocument = new TypedDocumentString(`
             ...goLinkbox
             ...goTextBody
             ...goImages
+            ...goBookQuiz
           }
         }
       }
@@ -3725,6 +3791,13 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+  title
+  subtitle
+  buttonText
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -4021,6 +4094,7 @@ fragment nodeGoCategory on NodeGoCategory {
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
 fragment goVideo on ParagraphGoVideo {
@@ -4097,6 +4171,13 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+  title
+  subtitle
+  buttonText
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -4320,6 +4401,7 @@ export const GetPageByPathDocument = new TypedDocumentString(`
             ...goLinkbox
             ...goTextBody
             ...goImages
+            ...goBookQuiz
           }
         }
       }
@@ -4425,6 +4507,13 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+  title
+  subtitle
+  buttonText
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -4549,6 +4638,7 @@ fragment nodeGoPage on NodeGoPage {
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
 fragment nodeGoArticle on NodeGoArticle {
@@ -4573,6 +4663,7 @@ fragment nodeGoArticle on NodeGoArticle {
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
 fragment nodeGoCategory on NodeGoCategory {
@@ -4591,6 +4682,7 @@ fragment nodeGoCategory on NodeGoCategory {
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
 fragment goVideo on ParagraphGoVideo {
@@ -4667,6 +4759,13 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+  title
+  subtitle
+  buttonText
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -4980,6 +5079,7 @@ export const operationNames = {
     goVideoBundleVerticalAutomatic: 'goVideoBundleVerticalAutomatic',
     goMaterialSliderAutomatic: 'goMaterialSliderAutomatic',
     goMaterialSliderManual: 'goMaterialSliderManual',
+    goBookQuiz: 'goBookQuiz',
     goLinkbox: 'goLinkbox',
     goTextBody: 'goTextBody',
     goImages: 'goImages',

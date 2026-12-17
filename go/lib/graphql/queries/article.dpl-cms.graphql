@@ -27,6 +27,7 @@ query getArticleByPath($path: String!) {
             ...goLinkbox
             ...goTextBody
             ...goImages
+            ...goBookQuiz
           }
         }
       }

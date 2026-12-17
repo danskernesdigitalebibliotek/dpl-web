@@ -2,6 +2,7 @@ import React from "react"
 
 import { ParagraphUnion } from "@/lib/graphql/generated/dpl-cms/graphql"
 
+import ParagraphGoBookQuiz from "./BookQuizTeaser/BookQuizTeaser"
 import ParagraphGoImages from "./Images/Images"
 import ParagraphGoMaterialSliderAutomatic from "./MaterialSlider/MaterialSliderAutomatic"
 import ParagraphGoMaterialSliderManual from "./MaterialSlider/MaterialSliderManual"
@@ -26,6 +27,7 @@ function ParagraphResolver({ paragraphs }: { paragraphs: ParagraphUnion[] }) {
     ParagraphGoVideoBundleVerticalManual,
     ParagraphGoTextBody,
     ParagraphGoImages,
+    ParagraphGoBookQuiz,
   }
 
   return paragraphs.map((paragraph, index) => {

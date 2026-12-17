@@ -1,0 +1,39 @@
+uuid: 9cd83dd6-3af7-42d0-9dcb-b8fb75d31a34
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.go_book_quiz.field_go_button_text
+    - field.field.paragraph.go_book_quiz.field_go_description
+    - field.field.paragraph.go_book_quiz.field_title
+    - paragraphs.paragraphs_type.go_book_quiz
+id: paragraph.go_book_quiz.default
+targetEntityType: paragraph
+bundle: go_book_quiz
+mode: default
+content:
+  field_go_button_text:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_go_description:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true
