@@ -29,7 +29,6 @@ services:
     environment:
       VIRTUAL_HOST: ${COMPOSE_PROJECT_NAME}.local
       VIRTUAL_PORT: 6006
-      STORYBOOK_CLIENT_ID: bdc1d425-9117-4867-acb9-c7307ddc2e0f
       SHELL: /bin/sh
 
   # Browser for the Argos screenshots (task argos:capture), in the image CI

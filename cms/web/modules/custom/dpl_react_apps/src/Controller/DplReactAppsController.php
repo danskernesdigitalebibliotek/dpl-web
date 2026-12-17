@@ -616,8 +616,6 @@ class DplReactAppsController extends ControllerBase {
       'online-internal-response-error-title-text' => $this->t('Something went wrong.', [], ['context' => 'Work Page']),
       'online-internal-response-loaned-subtitle-text' => $this->t('@title is borrowed to you', [], ['context' => 'Work Page']),
       'online-internal-response-loaned-title-text' => $this->t('You have now borrowed the material!', [], ['context' => 'Work Page']),
-      'online-internal-response-reserved-subtitle-text' => $this->t('@title is reserved for you', [], ['context' => 'Work Page']),
-      'online-internal-response-reserved-title-text' => $this->t('The material is now reserved for you!', [], ['context' => 'Work Page']),
       'online-internal-errors-text' => $this->t('Something went wrong', [], ['context' => 'Work Page']),
       'online-internal-success-loaned-text' => $this->t('You can read/listen to the material until @expirationDate', [], ['context' => 'Work Page']),
       'online-internal-success-reserved-text' => $this->t('You have reserved the material. If you have provided an phonenumber or email during the reservation, you will receive a notification when the material is ready. Please note that the loan does not happen automatically.', [], ['context' => 'Work Page']),

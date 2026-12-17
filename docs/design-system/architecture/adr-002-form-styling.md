@@ -36,4 +36,4 @@ a long time ago and use the class `dpl-input`.
 
 ### Implementation in the dpl-design-system
 
-Here is the [link to our form css file](../src/stories/Blocks/form/form.scss).
+Here is the [link to our form css file](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/design-system/src/stories/Blocks/form/form.scss).

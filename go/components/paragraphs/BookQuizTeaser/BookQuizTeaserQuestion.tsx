@@ -2,8 +2,8 @@
 
 import React from "react"
 
-import { selectOption } from "@/components/shared/bookQuizModal/helper"
-import { Button } from "@/components/shared/button/Button"
+import BookQuizAnswer from "@/components/shared/bookQuizAnswer/BookQuizAnswer"
+import { selectOption } from "@/lib/book-quiz/answers"
 import { QUESTIONS } from "@/lib/book-quiz/questions"
 import { openModal } from "@/store/modal.store"
 
@@ -22,21 +22,15 @@ const BookQuizTeaserQuestion = () => {
       <ul className="mt-3 flex flex-wrap justify-center gap-2">
         {question.options.slice(0, OPTION_COUNT).map(option => (
           <li key={option.id}>
-            <Button
-              variant="option"
+            <BookQuizAnswer
+              option={option}
               className="px-4"
               onClick={() =>
                 openModal("BookQuizModal", {
                   initialAnswers: selectOption({}, question, option.id),
                 })
-              }>
-              {option.emoji && (
-                <span aria-hidden="true" className="text-[24px] leading-none">
-                  {option.emoji}
-                </span>
-              )}
-              {option.label}
-            </Button>
+              }
+            />
           </li>
         ))}
       </ul>

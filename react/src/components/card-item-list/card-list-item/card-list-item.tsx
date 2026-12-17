@@ -141,12 +141,16 @@ const CardListItem: React.FC<CardListItemProps> = ({
               addToListRequest={addToListRequest}
             />
           )}
-          <SeriesList
-            series={series}
-            searchUrl={searchUrl}
-            seriesUrl={seriesUrl}
-            t={t}
-          />
+          {series.length > 0 && (
+            <div className="card-list-item__series">
+              <SeriesList
+                series={series}
+                searchUrl={searchUrl}
+                seriesUrl={seriesUrl}
+                t={t}
+              />
+            </div>
+          )}
         </div>
         {!materialIsFiction(bestRepresentation) && shelfmark && (
           <SubjectNumber

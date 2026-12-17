@@ -133,7 +133,7 @@ database, not any files from the site.
    "[How do I download a database dump?](https://docs.lagoon.sh/lagoon/resources/tutorials-and-webinars#how-do-i-download-a-database-dump)"
    guide in the official Lagoon. Skip this step if you already have a
    database-dump.
-2. Place the dump in the [cms/restore/database](../../cms/restore/database) directory, be aware
+2. Place the dump in the [cms/restore/database](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/cms/restore/database) directory, be aware
    that the directory is only allowed to contain a single `.sql` file.
 3. Start a local environment using `task dev:reset:clean`
 4. Import the database by running `task dev:restore:database`
@@ -164,7 +164,7 @@ If you need to get new backup files from the remote site:
 
 Replace files locally:
 
-1. Place the files dump in the [cms/restore/files](../../cms/restore/files) directory, be aware
+1. Place the files dump in the [cms/restore/files](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/cms/restore/files) directory, be aware
    that the directory is only allowed to contain a single `.tar.gz` file.
 2. Start a local environment using `task dev:reset:clean`
 3. Restore the files by running `task dev:restore:files`

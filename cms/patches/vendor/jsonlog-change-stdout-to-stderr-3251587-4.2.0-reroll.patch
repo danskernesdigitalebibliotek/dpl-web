@@ -1,0 +1,234 @@
+diff --git a/config/install/jsonlog.settings.yml b/config/install/jsonlog.settings.yml
+index aea30b5..3e590db 100644
+--- a/config/install/jsonlog.settings.yml
++++ b/config/install/jsonlog.settings.yml
+@@ -5,6 +5,6 @@ jsonlog_siteid: ''
+ jsonlog_canonical: ''
+ jsonlog_file_time: 'Ymd'
+ jsonlog_dir: ''
+-jsonlog_stdout: false
++jsonlog_stderr: false
+ jsonlog_newline_prepend: false
+ jsonlog_tags: ''
+diff --git a/config/schema/jsonlog.schema.yml b/config/schema/jsonlog.schema.yml
+index 5bae954..1f2a6a0 100644
+--- a/config/schema/jsonlog.schema.yml
++++ b/config/schema/jsonlog.schema.yml
+@@ -25,10 +25,10 @@ jsonlog.settings:
+     jsonlog_dir:
+       type: string
+       label: 'Log directory'
+-    jsonlog_stdout:
++    jsonlog_stderr:
+       type: boolean
+       nullable: true
+-      label: 'Log to STDOUT'
++      label: 'Log to STDERR'
+     jsonlog_newline_prepend:
+       type: boolean
+       # Nullable because is addition to original schema.
+diff --git a/jsonlog.inc b/jsonlog.inc
+index 8b88ce8..1ecb038 100644
+--- a/jsonlog.inc
++++ b/jsonlog.inc
+@@ -188,32 +188,32 @@ function _jsonlog_form_system_logging_settings_alter(&$form, FormStateInterface
+     ];
+   }
+ 
+-  // STDOUT.
+-  if (($stdout = getenv('drupal_jsonlog_stdout'))) {
++  // STDERR.
++  if (($stderr = getenv('drupal_jsonlog_stderr'))) {
+     $overridden = TRUE;
+   }
+   else {
+-    $stdout = $config->get('jsonlog_stdout') ?? FALSE;
++    $stderr = $config->get('jsonlog_stderr') ?? FALSE;
+     $overridden = FALSE;
+   }
+-  $form['jsonlog']['jsonlog_stdout'] = [
++  $form['jsonlog']['jsonlog_stderr'] = [
+     '#type' => 'checkbox',
+     '#title' => t(
+-      'Output to stdout [jsonlog_stdout] @overridden',
++      'Output to stderr [jsonlog_stderr] @overridden',
+       ['@overridden' => $overridden ? $t_overridden : ''],
+       ['context' => 'module:jsonlog']
+     ),
+     '#title_display' => 'before',
+     '#description' => t(
+-      'In containerized environments like Docker it is way more convenient to send your logs to container stdout and let platform do the rest for you.',
++      'In containerized environments like Docker it is way more convenient to send your logs to container stderr and let platform do the rest for you.',
+       [],
+       ['context' => 'module:jsonlog']
+     ),
+     '#required' => FALSE,
+-    '#default_value' => $stdout,
++    '#default_value' => $stderr,
+   ];
+   if ($overridden) {
+-    $form['jsonlog']['jsonlog_stdout']['#attributes'] = [
++    $form['jsonlog']['jsonlog_stderr']['#attributes'] = [
+       'disabled' => 'disabled',
+     ];
+   }
+@@ -225,10 +225,10 @@ function _jsonlog_form_system_logging_settings_alter(&$form, FormStateInterface
+       [],
+       ['context' => 'module:jsonlog']
+     ),
+-    '#open' => !$stdout,
++    '#open' => !$stderr,
+     '#states' => [
+       'open' => [
+-        ':input[name="jsonlog_stdout"]' => ['checked' => FALSE],
++        ':input[name="jsonlog_stderr"]' => ['checked' => FALSE],
+       ],
+     ],
+   ];
+@@ -272,7 +272,7 @@ function _jsonlog_form_system_logging_settings_alter(&$form, FormStateInterface
+   }
+ 
+   // Dir.
+-  if (!($dir_default = jsonlog_default_dir()) && !$stdout) {
++  if (!($dir_default = jsonlog_default_dir()) && !$stderr) {
+     \Drupal::messenger()->addMessage(
+       t('Failed to establish the server\'s default logging directory.', [], ['context' => 'module:jsonlog']),
+       'warning'
+diff --git a/src/Hook/JsonlogHooks.php b/src/Hook/JsonlogHooks.php
+index ed4b06c..3dee8a1 100644
+--- a/src/Hook/JsonlogHooks.php
++++ b/src/Hook/JsonlogHooks.php
+@@ -95,7 +95,7 @@ class JsonlogHooks {
+       'jsonlog_truncate',
+       'jsonlog_siteid',
+       'jsonlog_dir',
+-      'jsonlog_stdout',
++      'jsonlog_stderr',
+       'jsonlog_file_time',
+     ];
+ 
+@@ -114,8 +114,8 @@ class JsonlogHooks {
+     if (!$values['jsonlog_truncate']) {
+       $values['jsonlog_truncate'] = 0;
+     }
+-    $stdout = $values['jsonlog_stdout'];
+-    if (!$stdout && !$values['jsonlog_dir']) {
++    $stderr = $values['jsonlog_stderr'];
++    if (!$stderr && !$values['jsonlog_dir']) {
+       $values['jsonlog_dir'] = jsonlog_default_dir();
+     }
+ 
+@@ -133,7 +133,7 @@ class JsonlogHooks {
+       ->set('jsonlog_truncate', $values['jsonlog_truncate'])
+       ->set('jsonlog_siteid', $values['jsonlog_siteid'])
+       ->set('jsonlog_canonical', $values['jsonlog_canonical'])
+-      ->set('jsonlog_stdout', $values['jsonlog_stdout'])
++      ->set('jsonlog_stderr', $values['jsonlog_stderr'])
+       ->set('jsonlog_file_time', $values['jsonlog_file_time'])
+       ->set('jsonlog_dir', $values['jsonlog_dir'])
+       ->set('jsonlog_newline_prepend', (bool) $values['jsonlog_newline_prepend'])
+@@ -154,7 +154,7 @@ class JsonlogHooks {
+       ];
+ 
+       $jsonlogger->log($values['jsonlog_severity_threshold'], $values['example_entry_data']['message'], $context);
+-      if (!$stdout) {
++      if (!$stderr) {
+         \Drupal::messenger()->addMessage(
+           t(
+             'An attempt was made to write a test entry to the json log at @file.',
+@@ -164,7 +164,7 @@ class JsonlogHooks {
+         );
+       }
+       else {
+-        \Drupal::messenger()->addMessage(t('An attempt was made to log a JSON-formatted test entry to stdout.', [], ['context' => 'module:jsonlog']));
++        \Drupal::messenger()->addMessage(t('An attempt was made to log a JSON-formatted test entry to stderr.', [], ['context' => 'module:jsonlog']));
+       }
+     }
+   }
+diff --git a/src/Logger/JsonLog.php b/src/Logger/JsonLog.php
+index 4248211..38005ac 100644
+--- a/src/Logger/JsonLog.php
++++ b/src/Logger/JsonLog.php
+@@ -68,11 +68,11 @@ class JsonLog implements LoggerInterface {
+   private $canonical;
+ 
+   /**
+-   * Log to STDOUT.
++   * Log to STDERR.
+    *
+    * @var bool
+    */
+-  private $stdout;
++  private $stderr;
+ 
+   /**
+    * @var string
+@@ -126,24 +126,26 @@ class JsonLog implements LoggerInterface {
+       return;
+     }
+ 
+-    if ($this->stdout) {
+-      if (FALSE === file_put_contents('php://stdout', $log_entry->getJson())) {
+-        error_log('Drupal jsonlog, site ID[' . $this->site_id . '], failed to write to STDOUT.');
++    // Log entry append/prepend.
++    $prepend = '';
++    $append = "\n";
++    if ($this->config->get('jsonlog_newline_prepend') ?? JsonLog::JSONLOG_NEWLINE_PREPEND) {
++      $prepend = "\n";
++      $append = '';
++    }
++    $log_entry_wrapped = $prepend . $log_entry->getJson() . $append;
++
++    if ($this->stderr) {
++      if (FALSE === file_put_contents('php://stderr', $log_entry_wrapped)) {
++        error_log('Drupal jsonlog, site ID[' . $this->site_id . '], failed to write to STDERR.');
+       }
+       unset($log_entry);
+       return;
+     }
+ 
+-    // File append, using lock (write, doesn't prevent reading).
++    // Logging to file if not stderr.
+     // If failure: log filing error to web server's default log.
+-    if ($this->config->get('jsonlog_newline_prepend') ?? JsonLog::JSONLOG_NEWLINE_PREPEND) {
+-      $prepend = "\n";
+-      $append = '';
+-    } else {
+-      $prepend = '';
+-      $append = "\n";
+-    }
+-    if (!file_put_contents($this->file, $prepend . $log_entry->getJson() . $append, FILE_APPEND | LOCK_EX)) {
++    if (!file_put_contents($this->file, $log_entry_wrapped, FILE_APPEND | LOCK_EX)) {
+       error_log('Drupal jsonlog, site ID[' . $this->site_id . '], failed to write to file[' . $this->file . '].');
+     }
+ 
+@@ -235,12 +237,12 @@ class JsonLog implements LoggerInterface {
+       $this->canonical = $this->config->get('jsonlog_canonical');
+     }
+ 
+-    // Send to STDOUT
+-    if (!($this->stdout = getenv('drupal_jsonlog_stdout'))) {
+-      $this->stdout = $this->config->get('jsonlog_stdout') ?? FALSE;
++    // Send to STDERR
++    if (!($this->stderr = getenv('drupal_jsonlog_stderr'))) {
++      $this->stderr = $this->config->get('jsonlog_stderr') ?? FALSE;
+     }
+ 
+-    if (!$this->stdout) {
++    if (!$this->stderr) {
+       // Dir
+       if (!($this->dir = getenv('drupal_jsonlog_dir'))) {
+         if (!($this->dir = $this->config->get('jsonlog_dir'))) {
+diff --git a/tests/src/Kernel/LoggingSettingsFormTest.php b/tests/src/Kernel/LoggingSettingsFormTest.php
+index 943abfa..761d751 100644
+--- a/tests/src/Kernel/LoggingSettingsFormTest.php
++++ b/tests/src/Kernel/LoggingSettingsFormTest.php
+@@ -48,7 +48,7 @@ class LoggingSettingsFormTest extends KernelTestBase {
+       'jsonlog_truncate' => '64',
+       'jsonlog_siteid' => 'kerneltest',
+       'jsonlog_canonical' => '',
+-      'jsonlog_stdout' => '',
++      'jsonlog_stderr' => '',
+       'jsonlog_file_time' => 'Ymd',
+       'jsonlog_dir' => sys_get_temp_dir(),
+       'jsonlog_newline_prepend' => 0,

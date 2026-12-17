@@ -59,10 +59,6 @@ updates:
           - "drupal/core*"
         update-types:
           - "patch"
-    ignore:
-      # Never attempt automated updates to major Drupal releases.
-      - dependency-name: "drupal/core*"
-        update-types: ["version-update:semver-major"]
     schedule:
       interval: weekly
       day: sunday
@@ -74,22 +70,21 @@ updates:
       - "drupal"
 
   # CMS - npm dependencies
+  #
+  # npm cooldowns match minimumReleaseAge in pnpm-workspace.yaml (2 days).
+  # Dependabot passes the cooldown to pnpm for transitive dependencies too, so
+  # a longer one makes version updates downgrade fresh security fixes.
   - package-ecosystem: npm
     directory: "/cms"
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     groups:
       typescript-eslint:
         patterns:
           - "@typescript-eslint/*"
-    ignore:
-      # @types/node are linked to the Node version used within the project.
-      # Bump the package manually when upgrading to a new Node version.
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
     schedule:
       interval: weekly
       day: sunday
@@ -106,7 +101,7 @@ updates:
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     versioning-strategy: increase
     schedule:
@@ -128,32 +123,6 @@ updates:
         patterns:
           - "storybook"
           - "@storybook/*"
-    ignore:
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react"
-        versions: [">=19"]
-      - dependency-name: "@types/react"
-        versions: [">=19"]
-      - dependency-name: "react-dom"
-        versions: [">=19"]
-      - dependency-name: "@types/react-dom"
-        versions: [">=19"]
-      - dependency-name: "stylelint-config-recommended-scss"
-        versions: [">=16"]
-      - dependency-name: "storybook"
-        versions: [">=10"]
-      - dependency-name: "@storybook/*"
-        versions: [">=10"]
-      # 0.24 and later require Storybook 10.
-      - dependency-name: "@storybook/test-runner"
-        versions: [">=0.24"]
-      # Storybook 9 loads @babel/preset-env with the `bugfixes` option, which
-      # Babel 8 removed, so 8.x breaks the Storybook build.
-      - dependency-name: "@babel/preset-env"
-        versions: [">=8"]
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
 
   # Go (Next.js) - npm dependencies
   - package-ecosystem: npm
@@ -161,7 +130,7 @@ updates:
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     versioning-strategy: increase
     schedule:
@@ -229,26 +198,6 @@ updates:
         patterns:
           - "eslint"
           - "@eslint/js"
-    ignore:
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-      # The Go lint stack still depends on packages that only support ESLint 8/9.
-      - dependency-name: "eslint"
-        versions: [">=10.0.0"]
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      # orval v8 requires breaking config/fetcher changes — upgrade tracked separately.
-      - dependency-name: "orval"
-        update-types: ["version-update:semver-major"]
-      # DDFNEXT-1609
-      - dependency-name: "jsdom"
-        versions: [">=30.1.0"]
-      # DDFNEXT-1616
-      - dependency-name: "@graphql-codegen/typescript"
-        versions: [">=6.0.0"]
-      # DDFNEXT-1616
-      - dependency-name: "@graphql-codegen/typescript-operations"
-        versions: [">=6.0.0"]
 
   # React - npm dependencies
   - package-ecosystem: npm
@@ -256,7 +205,7 @@ updates:
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     versioning-strategy: increase
     schedule:
@@ -306,47 +255,6 @@ updates:
         patterns:
           - "cypress"
           - "@cypress/*"
-    ignore:
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "storybook"
-        versions: [">=9"]
-      - dependency-name: "@storybook/react"
-        versions: [">=9.0.0"]
-      - dependency-name: "@storybook/react-webpack5"
-        versions: [">=9"]
-      - dependency-name: "@storybook/addon-queryparams"
-        versions: [">=9.0.0"]
-      - dependency-name: "dotenv"
-        update-types: ["version-update:semver-major"]
-      # The current React lint stack still depends on plugins that are not ESLint 10 compatible.
-      - dependency-name: "eslint"
-        versions: [">=10.0.0"]
-      # eslint-plugin-cypress v6 uses a flat-config shape that the current ESLint setup rejects.
-      - dependency-name: "eslint-plugin-cypress"
-        versions: [">=6.0.0"]
-      - dependency-name: "eslint-plugin-react-hooks"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      # orval v8 requires breaking config/fetcher changes — upgrade tracked separately.
-      - dependency-name: "orval"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "stylelint-config-recommended-scss"
-        update-types: ["version-update:semver-major"]
-      # codegen breaks with these versions. DDFNEXT-1455
-      # typescript-operations v6 emits the enums and inputs it uses itself and
-      # collides with the typescript plugin in the same file, so the output has
-      # to be split in two files. It also makes nullable fields required
-      # (`field: T | null`), which a handful of Cypress factories must follow.
-      # graphql 17 is also unsupported by the pinned codegen toolchain (all
-      # plugins peer-require graphql ^16), so codegen crashes on it.
-      - dependency-name: "graphql"
-        versions: [">=17.0.0"]
-      - dependency-name: "@graphql-codegen/typescript"
-        versions: [">=6.0.0"]
-      - dependency-name: "@graphql-codegen/typescript-operations"
-        versions: [">=6.0.0"]
 
   # Shared workspace packages - npm dependencies.
   # `directories` (plural) is the only form that supports globbing, so this
@@ -359,7 +267,7 @@ updates:
     registries:
       - wedobooks
     cooldown:
-      default-days: 3
+      default-days: 2
     open-pull-requests-limit: 20
     versioning-strategy: increase
     schedule:
@@ -381,14 +289,3 @@ updates:
         patterns:
           - "prettier"
           - "@trivago/prettier-plugin-sort-imports"
-    ignore:
-      # @types/node are linked to the Node version used within the project.
-      # Bump the package manually when upgrading to a new Node version.
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      # Orval majors change the config and the generated clients, so upgrade
-      # by hand and keep this package on the same major as react/ and go/.
-      - dependency-name: "orval"
-        update-types: ["version-update:semver-major"]

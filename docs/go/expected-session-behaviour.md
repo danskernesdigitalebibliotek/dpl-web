@@ -72,7 +72,7 @@ session and ends with it.
 #### The user token expires
 
 The user token cannot be renewed, so the Go session lives exactly as long as
-the token, for both session types (see ADR-012 and ADR-013). The Drupal
+the token, for both session types (see [ADR-012](./architecture/adr-012-session-follows-user-token.md) and [ADR-013](./architecture/adr-013-unilogin-via-adgangsplatformen.md)). The Drupal
 session cookie lives much longer.
 
 - A user logs into the Go Site with Adgangsplatformen or Unilogin

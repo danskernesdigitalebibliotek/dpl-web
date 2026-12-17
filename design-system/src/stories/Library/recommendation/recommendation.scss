@@ -17,13 +17,13 @@ $_recommendation-max-width: 896px;
 }
 .recommendation__title {
   @include typography($typo__h2);
-  word-wrap: break-word;
+  overflow-wrap: break-word;
   margin-bottom: $s-md;
 }
 .recommendation__description {
   @include typography($typo__body-medium);
   margin-bottom: $s-md;
-  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 @include media-query__small {

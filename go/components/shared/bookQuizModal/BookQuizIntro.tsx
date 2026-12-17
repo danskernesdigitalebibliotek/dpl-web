@@ -12,7 +12,6 @@ type TBookQuizIntroProps = {
 
 const INTRO_EMOJIS = ["🦄", "📚", "😂", "🪐", "🐶", "💣", "🕰️", "🧪", "👻", "✨"]
 
-// What the quiz is about, before the first question.
 const BookQuizIntro = ({ questionCount, onStart }: TBookQuizIntroProps) => (
   <div className="flex flex-col items-center gap-[clamp(12px,3dvh,24px)] text-center">
     {/* The photo shrinks on low screens, so the intro fits without scrolling. */}

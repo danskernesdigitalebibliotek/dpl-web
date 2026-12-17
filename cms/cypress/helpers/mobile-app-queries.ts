@@ -77,6 +77,7 @@ const APP_CONTENT_ELEMENT_FIELDS = `
     image
     contentId
     linkTitle
+    linkUrl
   }
 `;
 

@@ -3,22 +3,18 @@
 import { motion, useReducedMotion } from "framer-motion"
 import React, { useEffect, useState } from "react"
 
-import { buttonVariants } from "@/components/shared/button/Button"
+import BookQuizAnswer from "@/components/shared/bookQuizAnswer/BookQuizAnswer"
+import type { TBookQuizColor } from "@/lib/book-quiz/groups"
 import type { TBookQuizOption } from "@/lib/book-quiz/questions"
 import { cn } from "@/lib/helpers/helper.cn"
 
-import type { TBookQuizContentColor } from "./helper"
-
-// Shown one after the other while the books are found.
 const MESSAGES = ["Blander dine svar …", "Leder på hylderne …", "Finder dine bøger …"]
 const MESSAGE_INTERVAL = 1500
 
-// Seconds one item takes to fly across, and between two items taking off.
+// Seconds per flight, and between two take-offs.
 const FLIGHT_DURATION = 2.6
 const FLIGHT_STAGGER = 0.45
-// Where a flight starts (inside the left shape), peaks and ends (inside the
-// right shape), in % of the stage. The lists differ in length, so the
-// combinations vary from item to item.
+// In % of the stage. The lists differ in length, so the flights vary.
 const FLIGHT_STARTS = [
   { left: "26%", top: "39%" },
   { left: "31%", top: "50%" },
@@ -44,9 +40,12 @@ const FLIGHT_ENDS = [
   { left: "77%", top: "55%" },
 ]
 
-// The loader only uses content colours, in their strong shade. As text colour,
-// so both the SVGs and the masks can take it as currentColor. Pink's shades are
-// numbered differently: 300 is the strong one, see QUIZ_COLOR_CLASSES.
+type TBookQuizContentColor = Exclude<TBookQuizColor, "green">
+
+const CONTENT_COLORS: TBookQuizContentColor[] = ["orange", "blue", "purple", "pink"]
+
+// As text colour, so SVGs and masks both use it as currentColor. Pink's strong
+// shade is 300.
 const STRONG_SHADE_CLASSES: Record<TBookQuizContentColor, string> = {
   orange: "text-content-orange-200",
   blue: "text-content-blue-200",
@@ -54,12 +53,8 @@ const STRONG_SHADE_CLASSES: Record<TBookQuizContentColor, string> = {
   pink: "text-content-pink-300",
 }
 
-// The abstract shapes that fly along with the answers: the size and the mask
-// of each. They are always part of the stream, so there is something to look
-// at when no answers are chosen. The SVG is used as a mask, so its colour comes
-// from the background, and the aspect ratio is that of the SVG. Not Icon: SVGR
-// drops the viewBox, so Icon can't scale it. Literal classes, so Tailwind finds
-// them.
+// Always in the stream, so there is something to see without answers. Masks,
+// not Icon, as SVGR drops the viewBox.
 const SHAPES = [
   "aspect-[196/198] h-12 mask-[url(/icons/abstract-shape.svg)]",
   "aspect-[173/181] h-12 mask-[url(/icons/abstract-shape-3.svg)]",
@@ -68,21 +63,20 @@ const SHAPES = [
 ]
 
 type TBookQuizLoadingProps = {
-  // The colours of the shapes, see getLoadingColors. The first two are for the
-  // two big shapes.
-  colors: TBookQuizContentColor[]
-  // The chosen answers, which fly from one shape into the other.
+  // The quiz's colour.
+  color: TBookQuizColor
   options: TBookQuizOption[]
 }
 
-// An abstract loader: the answers, their emojis and a few abstract shapes fly
-// in arcs out of the left shape and into the right one, in an endless
-// stream. Without answers the shapes fly alone. With reduced motion only the
-// two big shapes and the text are shown.
-const BookQuizLoading = ({ colors, options }: TBookQuizLoadingProps) => {
+// The answers and some shapes fly from one big shape into the other. With
+// reduced motion only the big shapes and the text show.
+const BookQuizLoading = ({ color, options }: TBookQuizLoadingProps) => {
   const isReducedMotion = useReducedMotion()
+  // Without the quiz's own colour, so the shapes stand out. The first two are
+  // for the big shapes.
+  const colors = CONTENT_COLORS.filter(contentColor => contentColor !== color)
   const [sheetColor, ovalColor] = colors
-  // The small shapes start with the colours the big shapes do not have.
+  // Starting with the colours the big shapes do not have.
   const shapes = SHAPES.map((shape, index) => (
     <span
       key={shape}
@@ -102,8 +96,7 @@ const BookQuizLoading = ({ colors, options }: TBookQuizLoadingProps) => {
     return () => clearInterval(timer)
   }, [])
 
-  // Emoji, answer, shape, emoji, answer, shape … Every shape takes part at
-  // least once, so with few or no answers the rest of them follow at the end.
+  // Emoji, answer, shape … Every shape flies at least once.
   const rounds = Math.max(options.length, shapes.length)
   const items = Array.from({ length: rounds }, (_, index) => {
     const option = options.at(index)
@@ -117,36 +110,30 @@ const BookQuizLoading = ({ colors, options }: TBookQuizLoadingProps) => {
         : []),
       ...(option
         ? [
-            // Looks like the answer button in the quiz, in the same size.
-            <span
+            <BookQuizAnswer
               key={`label-${option.id}`}
-              className={cn(buttonVariants({ variant: "option" }), "whitespace-nowrap")}>
-              {option.emoji && <span className="text-[28px] leading-none">{option.emoji}</span>}
-              {option.label}
-            </span>,
+              option={option}
+              className="whitespace-nowrap"
+            />,
           ]
         : []),
       shapes[index % shapes.length],
     ]
   }).flat()
-  // Fills the pause, so the stream is evenly spaced when it loops.
+  // Keeps the stream evenly spaced when it loops.
   const repeatDelay = Math.max(0, items.length * FLIGHT_STAGGER - FLIGHT_DURATION)
 
   return (
-    // Nudged up: the modal's header above is empty, so centred content looks
-    // too low.
+    // Nudged up, as the empty header above makes it look too low.
     <div
       role="status"
       className="flex -translate-y-6 flex-col items-center gap-6 text-center lg:-translate-y-10">
-      {/* The width also follows the viewport height, so the stage and the text
-          below fit in the modal without scrolling: the modal is 85dvh, and
-          header, padding and text take about 300px of that. */}
+      {/* Follows the viewport height too, so it fits without scrolling. */}
       <div
         aria-hidden="true"
         className="relative aspect-[8/5] w-[min(100%,760px,max(280px,136dvh_-_480px))]">
-        {/* The two shapes, drawn in the coordinates of the design sketch: a
-            slanted sheet with round corners (the wide stroke rounds them) and
-            a tilted oval. */}
+        {/* In the coordinates of the design sketch. The wide stroke rounds
+            the corners. */}
         <motion.div
           className={cn("absolute inset-0", STRONG_SHADE_CLASSES[sheetColor])}
           style={{ originX: 0.28, originY: 0.48 }}
@@ -197,8 +184,6 @@ const BookQuizLoading = ({ colors, options }: TBookQuizLoadingProps) => {
                 animate={{
                   left: [start.left, peak.left, end.left],
                   top: [start.top, peak.top, end.top],
-                  // Grows out of the left shape, is full size over the middle
-                  // and shrinks into the right shape.
                   scale: [0, 1, 1, 0],
                   rotate: [-30, 0, index % 2 ? 40 : -40],
                 }}

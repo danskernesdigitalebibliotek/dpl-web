@@ -40,7 +40,7 @@ const SeriesList = ({
           <HorizontalTermLine
             key={index}
             title={numberInSeries || t("partOfSeriesText")}
-            subTitle={numberInSeries ? t("inSeriesText") : undefined}
+            subTitle={numberInSeries ? `${t("inSeriesText")}:` : undefined}
             linkList={[{ url, term: title }]}
             dataCy={`${dataCy}-${index}`}
           />

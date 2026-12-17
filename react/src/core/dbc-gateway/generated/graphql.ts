@@ -3262,6 +3262,213 @@ export type ComplexSuggestQuery = {
   };
 };
 
+export type GetDashboardBlueRecommendationsQueryVariables = Exact<{
+  firstId: Scalars["String"]["input"];
+  secondId: Scalars["String"]["input"];
+  thirdId: Scalars["String"]["input"];
+  limit: Scalars["Int"]["input"];
+}>;
+
+export type GetDashboardBlueRecommendationsQuery = {
+  __typename?: "Query";
+  first: {
+    __typename?: "RecommendationResponse";
+    result: Array<{
+      __typename?: "Recommendation";
+      work: {
+        __typename?: "Work";
+        workId: string;
+        manifestations: {
+          __typename?: "Manifestations";
+          all: Array<{
+            __typename?: "Manifestation";
+            materialTypes: Array<{
+              __typename?: "MaterialType";
+              materialTypeGeneral: {
+                __typename?: "GeneralMaterialType";
+                code: GeneralMaterialTypeCodeEnum;
+              };
+              materialTypeSpecific: {
+                __typename?: "SpecificMaterialType";
+                display: string;
+              };
+            }>;
+            access: Array<
+              | { __typename: "AccessUrl" }
+              | { __typename: "DigitalArticleService" }
+              | { __typename: "Ereol"; canAlwaysBeLoaned: boolean }
+              | { __typename: "InfomediaService" }
+              | { __typename: "InterLibraryLoan" }
+              | { __typename: "Publizon" }
+              | { __typename: "RetrieverService" }
+            >;
+          }>;
+          bestRepresentation: {
+            __typename?: "Manifestation";
+            cover: {
+              __typename?: "Cover";
+              large?: {
+                __typename?: "CoverDetails";
+                url?: string | null;
+              } | null;
+            };
+          };
+        };
+        titles: { __typename?: "WorkTitles"; full: Array<string> };
+        creators: Array<
+          | { __typename?: "Corporation"; display: string }
+          | { __typename?: "Person"; display: string }
+        >;
+      };
+    }>;
+  };
+  second: {
+    __typename?: "RecommendationResponse";
+    result: Array<{
+      __typename?: "Recommendation";
+      work: {
+        __typename?: "Work";
+        workId: string;
+        manifestations: {
+          __typename?: "Manifestations";
+          all: Array<{
+            __typename?: "Manifestation";
+            materialTypes: Array<{
+              __typename?: "MaterialType";
+              materialTypeGeneral: {
+                __typename?: "GeneralMaterialType";
+                code: GeneralMaterialTypeCodeEnum;
+              };
+              materialTypeSpecific: {
+                __typename?: "SpecificMaterialType";
+                display: string;
+              };
+            }>;
+            access: Array<
+              | { __typename: "AccessUrl" }
+              | { __typename: "DigitalArticleService" }
+              | { __typename: "Ereol"; canAlwaysBeLoaned: boolean }
+              | { __typename: "InfomediaService" }
+              | { __typename: "InterLibraryLoan" }
+              | { __typename: "Publizon" }
+              | { __typename: "RetrieverService" }
+            >;
+          }>;
+          bestRepresentation: {
+            __typename?: "Manifestation";
+            cover: {
+              __typename?: "Cover";
+              large?: {
+                __typename?: "CoverDetails";
+                url?: string | null;
+              } | null;
+            };
+          };
+        };
+        titles: { __typename?: "WorkTitles"; full: Array<string> };
+        creators: Array<
+          | { __typename?: "Corporation"; display: string }
+          | { __typename?: "Person"; display: string }
+        >;
+      };
+    }>;
+  };
+  third: {
+    __typename?: "RecommendationResponse";
+    result: Array<{
+      __typename?: "Recommendation";
+      work: {
+        __typename?: "Work";
+        workId: string;
+        manifestations: {
+          __typename?: "Manifestations";
+          all: Array<{
+            __typename?: "Manifestation";
+            materialTypes: Array<{
+              __typename?: "MaterialType";
+              materialTypeGeneral: {
+                __typename?: "GeneralMaterialType";
+                code: GeneralMaterialTypeCodeEnum;
+              };
+              materialTypeSpecific: {
+                __typename?: "SpecificMaterialType";
+                display: string;
+              };
+            }>;
+            access: Array<
+              | { __typename: "AccessUrl" }
+              | { __typename: "DigitalArticleService" }
+              | { __typename: "Ereol"; canAlwaysBeLoaned: boolean }
+              | { __typename: "InfomediaService" }
+              | { __typename: "InterLibraryLoan" }
+              | { __typename: "Publizon" }
+              | { __typename: "RetrieverService" }
+            >;
+          }>;
+          bestRepresentation: {
+            __typename?: "Manifestation";
+            cover: {
+              __typename?: "Cover";
+              large?: {
+                __typename?: "CoverDetails";
+                url?: string | null;
+              } | null;
+            };
+          };
+        };
+        titles: { __typename?: "WorkTitles"; full: Array<string> };
+        creators: Array<
+          | { __typename?: "Corporation"; display: string }
+          | { __typename?: "Person"; display: string }
+        >;
+      };
+    }>;
+  };
+};
+
+export type DashboardBlueRecommendationWorkFragment = {
+  __typename?: "Work";
+  workId: string;
+  manifestations: {
+    __typename?: "Manifestations";
+    all: Array<{
+      __typename?: "Manifestation";
+      materialTypes: Array<{
+        __typename?: "MaterialType";
+        materialTypeGeneral: {
+          __typename?: "GeneralMaterialType";
+          code: GeneralMaterialTypeCodeEnum;
+        };
+        materialTypeSpecific: {
+          __typename?: "SpecificMaterialType";
+          display: string;
+        };
+      }>;
+      access: Array<
+        | { __typename: "AccessUrl" }
+        | { __typename: "DigitalArticleService" }
+        | { __typename: "Ereol"; canAlwaysBeLoaned: boolean }
+        | { __typename: "InfomediaService" }
+        | { __typename: "InterLibraryLoan" }
+        | { __typename: "Publizon" }
+        | { __typename: "RetrieverService" }
+      >;
+    }>;
+    bestRepresentation: {
+      __typename?: "Manifestation";
+      cover: {
+        __typename?: "Cover";
+        large?: { __typename?: "CoverDetails"; url?: string | null } | null;
+      };
+    };
+  };
+  titles: { __typename?: "WorkTitles"; full: Array<string> };
+  creators: Array<
+    | { __typename?: "Corporation"; display: string }
+    | { __typename?: "Person"; display: string }
+  >;
+};
+
 export type GetDashboardRecommendationSourceQueryVariables = Exact<{
   faust?: InputMaybe<Scalars["String"]["input"]>;
   id?: InputMaybe<Scalars["String"]["input"]>;
@@ -3326,6 +3533,26 @@ export type GetDashboardRecommendationsQuery = {
         };
       };
     }>;
+  };
+};
+
+export type DashboardRecommendationWorkFragment = {
+  __typename?: "Work";
+  workId: string;
+  titles: { __typename?: "WorkTitles"; full: Array<string> };
+  creators: Array<
+    | { __typename?: "Corporation"; display: string }
+    | { __typename?: "Person"; display: string }
+  >;
+  manifestations: {
+    __typename?: "Manifestations";
+    bestRepresentation: {
+      __typename?: "Manifestation";
+      cover: {
+        __typename?: "Cover";
+        large?: { __typename?: "CoverDetails"; url?: string | null } | null;
+      };
+    };
   };
 };
 
@@ -8186,6 +8413,39 @@ export type PlaceCopyMutation = {
   };
 };
 
+export type GetDigitalReservationRecommendationsQueryVariables = Exact<{
+  id: Scalars["String"]["input"];
+  pid: Scalars["String"]["input"];
+  limit: Scalars["Int"]["input"];
+}>;
+
+export type GetDigitalReservationRecommendationsQuery = {
+  __typename?: "Query";
+  recommend: {
+    __typename?: "RecommendationResponse";
+    result: Array<{
+      __typename?: "Recommendation";
+      work: {
+        __typename?: "Work";
+        workId: string;
+        manifestations: {
+          __typename?: "Manifestations";
+          all: Array<{
+            __typename?: "Manifestation";
+            materialTypes: Array<{
+              __typename?: "MaterialType";
+              materialTypeSpecific: {
+                __typename?: "SpecificMaterialType";
+                display: string;
+              };
+            }>;
+          }>;
+        };
+      };
+    }>;
+  };
+};
+
 export type ManifestationsSimpleFragment = {
   __typename?: "Manifestations";
   all: Array<{
@@ -10298,6 +10558,73 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
+export const DashboardRecommendationWorkFragmentDoc = new TypedDocumentString(
+  `
+    fragment DashboardRecommendationWork on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+  manifestations {
+    bestRepresentation {
+      cover {
+        large {
+          url
+        }
+      }
+    }
+  }
+}
+    `,
+  { fragmentName: "DashboardRecommendationWork" }
+);
+export const DashboardBlueRecommendationWorkFragmentDoc =
+  new TypedDocumentString(
+    `
+    fragment DashboardBlueRecommendationWork on Work {
+  ...DashboardRecommendationWork
+  manifestations {
+    all {
+      materialTypes {
+        materialTypeGeneral {
+          code
+        }
+        materialTypeSpecific {
+          display
+        }
+      }
+      access {
+        __typename
+        ... on Ereol {
+          canAlwaysBeLoaned
+        }
+      }
+    }
+  }
+}
+    fragment DashboardRecommendationWork on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+  manifestations {
+    bestRepresentation {
+      cover {
+        large {
+          url
+        }
+      }
+    }
+  }
+}`,
+    { fragmentName: "DashboardBlueRecommendationWork" }
+  );
 export const WithLanguagesFragmentDoc = new TypedDocumentString(
   `
     fragment WithLanguages on Manifestation {
@@ -11375,6 +11702,96 @@ export const useComplexSuggestQuery = <
   });
 };
 
+export const GetDashboardBlueRecommendationsDocument = new TypedDocumentString(`
+    query getDashboardBlueRecommendations($firstId: String!, $secondId: String!, $thirdId: String!, $limit: Int!) {
+  first: recommend(id: $firstId, limit: $limit) {
+    result {
+      work {
+        ...DashboardBlueRecommendationWork
+      }
+    }
+  }
+  second: recommend(id: $secondId, limit: $limit) {
+    result {
+      work {
+        ...DashboardBlueRecommendationWork
+      }
+    }
+  }
+  third: recommend(id: $thirdId, limit: $limit) {
+    result {
+      work {
+        ...DashboardBlueRecommendationWork
+      }
+    }
+  }
+}
+    fragment DashboardBlueRecommendationWork on Work {
+  ...DashboardRecommendationWork
+  manifestations {
+    all {
+      materialTypes {
+        materialTypeGeneral {
+          code
+        }
+        materialTypeSpecific {
+          display
+        }
+      }
+      access {
+        __typename
+        ... on Ereol {
+          canAlwaysBeLoaned
+        }
+      }
+    }
+  }
+}
+fragment DashboardRecommendationWork on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+  manifestations {
+    bestRepresentation {
+      cover {
+        large {
+          url
+        }
+      }
+    }
+  }
+}`);
+
+export const useGetDashboardBlueRecommendationsQuery = <
+  TData = GetDashboardBlueRecommendationsQuery,
+  TError = unknown
+>(
+  variables: GetDashboardBlueRecommendationsQueryVariables,
+  options?: Omit<
+    UseQueryOptions<GetDashboardBlueRecommendationsQuery, TError, TData>,
+    "queryKey"
+  > & {
+    queryKey?: UseQueryOptions<
+      GetDashboardBlueRecommendationsQuery,
+      TError,
+      TData
+    >["queryKey"];
+  }
+) => {
+  return useQuery<GetDashboardBlueRecommendationsQuery, TError, TData>({
+    queryKey: ["getDashboardBlueRecommendations", variables],
+    queryFn: fetcher<
+      GetDashboardBlueRecommendationsQuery,
+      GetDashboardBlueRecommendationsQueryVariables
+    >(GetDashboardBlueRecommendationsDocument, variables),
+    ...options
+  });
+};
+
 export const GetDashboardRecommendationSourceDocument =
   new TypedDocumentString(`
     query getDashboardRecommendationSource($faust: String, $id: String) {
@@ -11461,27 +11878,29 @@ export const GetDashboardRecommendationsDocument = new TypedDocumentString(`
   recommend(id: $id, limit: $limit) {
     result {
       work {
-        workId
-        titles {
-          full
-        }
-        creators {
-          display
-        }
-        manifestations {
-          bestRepresentation {
-            cover {
-              large {
-                url
-              }
-            }
-          }
-        }
+        ...DashboardRecommendationWork
       }
     }
   }
 }
-    `);
+    fragment DashboardRecommendationWork on Work {
+  workId
+  titles {
+    full
+  }
+  creators {
+    display
+  }
+  manifestations {
+    bestRepresentation {
+      cover {
+        large {
+          url
+        }
+      }
+    }
+  }
+}`);
 
 export const useGetDashboardRecommendationsQuery = <
   TData = GetDashboardRecommendationsQuery,
@@ -14000,10 +14419,59 @@ export const usePlaceCopyMutation = <TError = unknown, TContext = unknown>(
   });
 };
 
+export const GetDigitalReservationRecommendationsDocument =
+  new TypedDocumentString(`
+    query getDigitalReservationRecommendations($id: String!, $pid: String!, $limit: Int!) {
+  recommend(id: $id, pid: $pid, limit: $limit) {
+    result {
+      work {
+        workId
+        manifestations {
+          all {
+            materialTypes {
+              materialTypeSpecific {
+                display
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+    `);
+
+export const useGetDigitalReservationRecommendationsQuery = <
+  TData = GetDigitalReservationRecommendationsQuery,
+  TError = unknown
+>(
+  variables: GetDigitalReservationRecommendationsQueryVariables,
+  options?: Omit<
+    UseQueryOptions<GetDigitalReservationRecommendationsQuery, TError, TData>,
+    "queryKey"
+  > & {
+    queryKey?: UseQueryOptions<
+      GetDigitalReservationRecommendationsQuery,
+      TError,
+      TData
+    >["queryKey"];
+  }
+) => {
+  return useQuery<GetDigitalReservationRecommendationsQuery, TError, TData>({
+    queryKey: ["getDigitalReservationRecommendations", variables],
+    queryFn: fetcher<
+      GetDigitalReservationRecommendationsQuery,
+      GetDigitalReservationRecommendationsQueryVariables
+    >(GetDigitalReservationRecommendationsDocument, variables),
+    ...options
+  });
+};
+
 export const operationNames = {
   Query: {
     complexFacetSearch: "complexFacetSearch" as const,
     complexSuggest: "complexSuggest" as const,
+    getDashboardBlueRecommendations: "getDashboardBlueRecommendations" as const,
     getDashboardRecommendationSource:
       "getDashboardRecommendationSource" as const,
     getDashboardRecommendationSourceByIsbn:
@@ -14029,13 +14497,17 @@ export const operationNames = {
     suggestionsFromQueryString: "suggestionsFromQueryString" as const,
     GetCoversByPids: "GetCoversByPids" as const,
     GetBestRepresentationPidByIsbn: "GetBestRepresentationPidByIsbn" as const,
-    WorkRecommendations: "WorkRecommendations" as const
+    WorkRecommendations: "WorkRecommendations" as const,
+    getDigitalReservationRecommendations:
+      "getDigitalReservationRecommendations" as const
   },
   Mutation: {
     openOrder: "openOrder" as const,
     placeCopy: "placeCopy" as const
   },
   Fragment: {
+    DashboardBlueRecommendationWork: "DashboardBlueRecommendationWork" as const,
+    DashboardRecommendationWork: "DashboardRecommendationWork" as const,
     ManifestationBasicDetails: "ManifestationBasicDetails" as const,
     ManifestationsSimple: "ManifestationsSimple" as const,
     ManifestationsAccess: "ManifestationsAccess" as const,

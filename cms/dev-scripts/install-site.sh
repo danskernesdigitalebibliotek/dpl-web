@@ -23,7 +23,7 @@ if [[ -n "$INSTALL_ONLY" && -n "$POST_INSTALL_ONLY" ]]; then
 fi
 
 site_is_installed() {
-  drush status --fields=bootstrap --format=list 2>/dev/null | grep -qi "Successful"
+  drush status --fields=bootstrap --format=list 2>/dev/null | grep -i "Successful" >/dev/null
 }
 
 if [[ -z "$POST_INSTALL_ONLY" ]]; then

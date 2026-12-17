@@ -49,9 +49,9 @@ Drupal:
 
 - This is an automatically generated API and specification. To avoid other
   changes leading to unintended changes this we keep the [latest version of the
-  specification](../../../cms/openapi.json) in VCS and [setup automations to ensure that the
-  generated specification matches the inteded one](../../../.github/workflows/cms-codegen.yml).
-  When developers update the API they have to use [the provided tasks](../../../cms/Taskfile.yml)
+  specification](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/cms/openapi.json) in VCS and [setup automations to ensure that the
+  generated specification matches the inteded one](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/workflows/cms-codegen.yml).
+  When developers update the API they have to use [the provided tasks](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/cms/Taskfile.yml)
   to update the stored API accordingly.
 - OpenAPI and OpenAPI REST are Drupal modules which have not seen updates for a
   while. We have to apply patches to get them to work for us. Also they do not

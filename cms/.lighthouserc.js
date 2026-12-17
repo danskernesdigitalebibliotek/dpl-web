@@ -1,16 +1,29 @@
+// Our quality standard requires all categories to be green. Green
+// translates to a score between 90 and 100 - or 0.9-1.
+// TODO: Implement inline critial CSS to raise score above 0.9
+// TODO: Implement depedency splitting to raise score above 0.75
+const categoryAssertions = {
+  "categories:performance": ["warn", { minScore: 0.75 }],
+  "categories:accessibility": ["error", { minScore: 0.9 }],
+  "categories:best-practices": ["error", { minScore: 0.9 }],
+  "categories:seo": ["error", { minScore: 0.9 }],
+};
+
 module.exports = {
   ci: {
     collect: {
+      // Use the final URLs: Lighthouse counts a redirect against the page and
+      // warns that it may not be testing the page it was given.
       url: [
         // TODO: Develop a test with representative homepage example content:
         // https://reload.atlassian.net/browse/DDFLSBP-668
         // "http://varnish:8080/",
         "http://varnish:8080/search?q=harry+potter&x=0&y=0",
         "http://varnish:8080/work/work-of:870970-basis:25245784?type=bog",
-        "http://varnish:8080/articles",
+        "http://varnish:8080/artikler",
         // TODO: Disabled because repeated events are not tap-friendly DDFFORM-929
         //"http://varnish:8080/events",
-        "http://varnish:8080/branches",
+        "http://varnish:8080/biblioteker",
         // Article page from DPL Example Content
         // TODO: Disabled because links in new window do not use rel="noopener" DDFFORM-925
         // "http://varnish:8080/by_uuid/node/2cd0fe5e-4159-4452-86aa-e1a1ac8db4a1",
@@ -18,18 +31,21 @@ module.exports = {
         // TODO: Disabled because links in new window do not use rel="noopener" DDFFORM-925
         // "http://varnish:8080/by_uuid/eventseries/c8177097-1438-493e-8177-e8ef968cc133",
         // Branch page from DPL Example Content
-        "http://varnish:8080/by_uuid/node/dac275e4-9b8c-4959-a13a-6b9fdbc1f6b0",
+        "http://varnish:8080/hovedbiblioteket",
         // Create user page from DPL Static Content
-        "http://varnish:8080/by_uuid/node/e68b90e6-cd35-44c6-9e32-c05c982ed315",
+        "http://varnish:8080/opret-bruger",
         // Contact page with webform from DPL Static Content
-        "http://varnish:8080/by_uuid/node/d50683cc-8011-49ba-a6ea-82e56de97b80",
+        "http://varnish:8080/kontakt",
       ],
       // Use only 1 run to improve test speed. Multiple runs to handle caching
       // should not be required while we have downgraded performance from
       // error to warning.
       numberOfRuns: 1,
       settings: {
-        chromeFlags: "--no-sandbox",
+        // Docker gives /dev/shm only 64 MB. On the GitHub runners Chrome ran
+        // out of it and failed many requests with ERR_INSUFFICIENT_RESOURCES,
+        // so let it use /tmp instead.
+        chromeFlags: "--no-sandbox --disable-dev-shm-usage",
         // Lighthouse best practices require HTTPS but we do not this available
         // on our CI environments so disable that check. It should not keep our
         // score down.
@@ -52,16 +68,31 @@ module.exports = {
       },
     },
     assert: {
-      assertions: {
-        // Our quality standard requires all categories to be green. Green
-        // translates to a score between 90 and 100 - or 0.9-1.
-        // TODO: Implement inline critial CSS to raise score above 0.9
-        // TODO: Implement depedency splitting to raise score above 0.75
-        "categories:performance": ["warn", { minScore: 0.75 }],
-        "categories:accessibility": ["error", { minScore: 0.9 }],
-        "categories:best-practices": ["error", { minScore: 0.9 }],
-        "categories:seo": ["error", { minScore: 0.9 }],
-      },
+      assertMatrix: [
+        {
+          matchingUrlPattern: "^(?!.*/search\\?)",
+          assertions: { ...categoryAssertions },
+        },
+        {
+          // robots.txt disallows /search on purpose, which fails the
+          // is-crawlable audit and pulls the SEO category below 0.9. Assert
+          // the remaining SEO audits one by one instead. meta-description is
+          // left out as it is missing on every page and only tolerated
+          // elsewhere because the category score absorbs it.
+          matchingUrlPattern: "/search\\?",
+          assertions: {
+            ...categoryAssertions,
+            "categories:seo": "off",
+            "document-title": "error",
+            "http-status-code": "error",
+            "link-text": "error",
+            "crawlable-anchors": "error",
+            "robots-txt": "error",
+            "image-alt": "error",
+            hreflang: "error",
+          },
+        },
+      ],
     },
     upload: {
       // Update to Googles public storage to make reports easily accessible.

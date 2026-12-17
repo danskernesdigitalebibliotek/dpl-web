@@ -1,4 +1,4 @@
-![GO logo](../public/icons/logo-white-readme.svg)
+![GO logo](https://raw.githubusercontent.com/danskernesdigitalebibliotek/dpl-web/develop/go/public/icons/logo-white-readme.svg)
 
 <p>
   <br/>
@@ -150,19 +150,19 @@ In the project, you'll see the following folders and files:
 
 ### UI components from shadcn/ui
 
-We use [shadcn/ui][shadcn] to speed up the development of UI components. Imported components are located in [/components/shadcn](./components/shadcn/).
+We use [shadcn/ui][shadcn] to speed up the development of UI components. Imported components are located in `/components/shadcn`.
 
-If you're developing a component that requires additional logic beyond the initially installed component styles or logic, copy the imported code into a new component in the [/components/shared](./components/shared/) folder. This ensures that components imported by shadcn do not replace previously installed components.
+See [the code guidelines](./code-guidelines.md#components) for how to extend an imported component.
 
 ### Tailwind
 
-We use Tailwind CSS to style the project. Tailwind's predefined classes are configured in the `tailwind.config.ts` file, which references CSS variables defined in the `globals.css` file. This ensures that CSS variables are accessible through both CSS and Tailwind classes when developing components. When creating new variables, add the style as a variable in the `globals.css` file and include this variable in the Tailwind config. Additionally, the [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss) extension provides autocomplete features for a smoother development experience.
+We use Tailwind CSS to style the project. The design tokens are CSS variables defined in `styles/globals.css` and made available as Tailwind classes in `styles/theme.css`. The [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss) extension provides autocomplete features for a smoother development experience.
 
-When introducing new classes, make sure to reuse existing ones and maintain consistency. Use the grid system for placing elements and apply the predefined spacing variables consistently.
+See [the code guidelines](./code-guidelines.md#styling) for how to add tokens and classes.
 
 ### Codegen
 
-In this project, we use codegen to generate REST clients (via `orval`) and GraphQL types and queries (via `graphql-codegen`) from API contracts. The contracts are **vendored** in the repo-root [`/schemas`](../../schemas/) directory — codegen never live-introspects a running service. See [`/schemas/README.md`](../../schemas/README.md) for the design rules and the `task schemas:refresh:*` flow that keeps the vendored contracts up to date.
+In this project, we use codegen to generate REST clients (via `orval`) and GraphQL types and queries (via `graphql-codegen`) from API contracts. The contracts are **vendored** in the repo-root [`/schemas`](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/schemas) directory — codegen never live-introspects a running service. See [`/schemas/README.md`](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/schemas/README.md) for the design rules and the `task schemas:refresh:*` flow that keeps the vendored contracts up to date.
 
 Run all generators via `task codegen` (or any of the per-generator subtasks listed by `task --list`):
 
@@ -178,11 +178,7 @@ Generated output lives in `lib/rest/` (REST), `lib/graphql/generated/` (GraphQL)
 
 ### Custom types
 
-Custom types are manually defined TypeScript types that are used throughout the application to ensure type safety and improve code readability.
-
-When creating a custom type, please write a `T` before the name of the type to refer to the variable as a type. This helps to avoid confusion between types and other functionalities.
-
-To add a custom type, create a new file in the `lib/types` directory and define your types using TypeScript's `type` or `interface` keywords.
+Custom types are manually defined TypeScript types that are used throughout the application to ensure type safety and improve code readability. See [the code guidelines](./code-guidelines.md#types) for how to name and place them.
 
 ### xState
 
@@ -209,7 +205,7 @@ pnpm run storybook
 
 This will launch the Storybook server, and you can view the component library in your browser at [http://localhost:6006](http://localhost:6006).
 
-**_We create Storybook stories strictly on a "render component" basis. This means focusing on smaller atomic components that are not specific to generated code._**
+See [the code guidelines](./code-guidelines.md#components) for which components get a story.
 
 ### Cypress
 
@@ -255,7 +251,7 @@ When creating a pull request, follow these steps:
 
 ### Reviewing a PR
 
-1. Review the code changes to ensure they meet the project's coding standards and requirements.
+1. Review the code changes to ensure they meet [the code guidelines](./code-guidelines.md) and requirements.
 2. Provide constructive feedback and request any necessary changes. **Suggestions** are optional for the creator to fix, while **change requests** must be addressed.
 3. Approve the PR if everything looks good, or request changes if there are issues that need to be addressed.
 

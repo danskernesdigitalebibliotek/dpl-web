@@ -107,6 +107,17 @@ module.exports = (_env, argv) => {
             chunks: "async",
             priority: 10,
             enforce: true
+          },
+          // FullCalendar is only used by the opening hours editor in the
+          // admin, but would otherwise make up a large part of the shared
+          // bundle on every page. The opening-hours-editor library in
+          // dpl_react.libraries.yml must load this chunk.
+          fullcalendar: {
+            test: /[\\/](@fullcalendar|@full-ui|temporal-polyfill|temporal-utils)[\\/]/,
+            name: "fullcalendar",
+            chunks: "all",
+            priority: 10,
+            enforce: true
           }
         }
       },

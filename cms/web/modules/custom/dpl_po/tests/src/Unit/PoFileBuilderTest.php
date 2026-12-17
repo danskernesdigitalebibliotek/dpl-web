@@ -75,15 +75,13 @@ class PoFileBuilderTest extends UnitTestCase {
    * every scan a change.
    */
   public function testRenderedFileReplacesPotxTemplateMarkup(): void {
-    $built = [
-      'header' => "# --VERSIONS--\n#\n#, fuzzy\nmsgid \"\"\nmsgstr \"\"\n\"POT-Creation-Date: 2026-11-02 14:41+0100\\n\"\n\n",
-      'strings' => "#: some/file.php:12\nmsgid \"Hello\"\nmsgstr \"Hej\"\n\n",
-    ];
+    $template = "# Danish translation of Drupal (general)\n# Generated from files:\n#  some/file.php\n#\n#, fuzzy\nmsgid \"\"\nmsgstr \"\"\n\"POT-Creation-Date: 2026-11-02 14:41+0100\\n\"\n\n"
+      . "#: some/file.php:12\nmsgid \"Hello\"\nmsgstr \"Hej\"\n\n";
 
-    $rendered = $this->builder->render($built, new DplPoHeader('da'));
+    $rendered = $this->builder->render($template, new DplPoHeader('da'));
 
     $this->assertStringStartsWith((string) new DplPoHeader('da'), $rendered);
-    $this->assertStringNotContainsString('--VERSIONS--', $rendered);
+    $this->assertStringNotContainsString('Generated from files', $rendered);
     $this->assertStringNotContainsString('#, fuzzy', $rendered);
     $this->assertStringNotContainsString('POT-Creation-Date', $rendered);
     $this->assertStringNotContainsString('#: some/file.php', $rendered);

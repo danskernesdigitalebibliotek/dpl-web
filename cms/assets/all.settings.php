@@ -37,7 +37,7 @@ if (InstallerKernel::installationAttempted()) {
   // During the installation we can end up in situations where both JSONLog ond
   // Drupal will output messages. Squash any messages coming from JSONLog by
   // setting a low (meaning high) threshold.
-  $config['jsonlog.settings']['jsonlog_stdout'] = TRUE;
+  $config['jsonlog.settings']['jsonlog_stderr'] = TRUE;
   $config['jsonlog.settings']['jsonlog_severity_threshold'] = 0;
 }
 
@@ -61,6 +61,16 @@ if (getenv('MARIADB_DATABASE_OVERRIDE')) {
     'prefix' => '',
   ];
 }
+
+// Show a user-friendly Danish error page instead of the core error
+// when Drupal fails hard. The handlers are registered here rather than by
+// the module, as the container may not be available when the error occurs.
+// @see https://www.drupal.org/project/error_page
+if (PHP_SAPI !== 'cli') {
+  set_error_handler(['Drupal\error_page\ErrorPageErrorHandler', 'handleError']);
+  set_exception_handler(['Drupal\error_page\ErrorPageErrorHandler', 'handleException']);
+}
+$settings['error_page']['template_dir'] = $app_root . '/../error_page';
 
 // Exclude certain modules from configuration export.
 $settings['config_exclude_modules'] = [
@@ -262,4 +272,15 @@ if (getenv('LAGOON')) {
       ],
     ];
   }
+}
+
+// TEMPORARY - DO NOT MERGE. Break the database connection for web requests on
+// the PR environment for DDF-849, to show the error page from a real failure.
+// CLI is left alone so drush deploy still works during the Lagoon build.
+if (
+  getenv('LAGOON_PROJECT') === 'dpl-web'
+  && getenv('LAGOON_ENVIRONMENT') === 'pr-2539'
+  && PHP_SAPI !== 'cli'
+) {
+  $databases['default']['default']['host'] = 'does-not-exist.invalid';
 }

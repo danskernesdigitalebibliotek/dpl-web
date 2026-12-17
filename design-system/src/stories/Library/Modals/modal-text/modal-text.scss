@@ -19,7 +19,7 @@ $MODAL_TEXT_CONTAINER_WIDTH: 550px;
 
 .modal-text__content {
   display: grid;
-  grid-row-gap: $s-md;
+  row-gap: $s-md;
   margin-top: $s-xl;
 }
 
@@ -43,7 +43,7 @@ $MODAL_TEXT_CONTAINER_WIDTH: 550px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  grid-column-gap: $s-lg;
+  column-gap: $s-lg;
   max-width: 1000px;
   width: 100%;
   height: 100%;

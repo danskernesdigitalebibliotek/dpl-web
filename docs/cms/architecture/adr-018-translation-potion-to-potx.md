@@ -37,7 +37,7 @@ strings need translating whether or not the site running the scan has them
 turned on.
 
 Contrib is covered by the list in
-[`scanned_modules.txt`](../../../cms/web/modules/custom/dpl_po/scanned_modules.txt),
+[`scanned_modules.txt`](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/cms/web/modules/custom/dpl_po/scanned_modules.txt),
 which the command reads. Core is left out either way; its translations come
 from localize.drupal.org.
 
@@ -59,7 +59,7 @@ Potx has a handful of bugs that cost us strings or produce a file gettext
 cannot read. Where the bug is potx', we patch potx rather than working around
 it in our own command, so that the fix disappears when it lands upstream.
 
-The patches live in [`cms/patches/`](../../../cms/patches/) and are listed in
+The patches live in [`cms/patches/`](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/cms/patches) and are listed in
 `composer.json`. Each one carries a header explaining what it changes, why we
 need it, and whether it is filed upstream - that is where to look, rather than
 here, so the two cannot drift apart.

@@ -31,6 +31,25 @@ docs first.
   `architecture/` as the next-numbered ADR.
 - Cross-project topics (working in the CMS + React + design-system loop)
   live at the docs root — see [`development.md`](./development.md).
+- Runbooks — step-by-step procedures for recurring work or troubleshooting —
+  go in `guides/` in the subproject folder, or in [`guides/`](./guides/) at
+  the docs root when they span several subprojects.
+- The docs are rendered with [docsify](https://docsify.js.org/) from
+  [`index.html`](./index.html). Navigation is not generated: add every new
+  doc to the `_sidebar.md` of its project folder (or the root one for
+  cross-project docs). Sidebar links are absolute from `docs/`
+  (`/cms/caching.md`); links inside docs stay relative.
+- Docs do not link to other sites. See
+  [Documentation](./README.md#documentation) in the README.
+- Code style goes in `code-guidelines.md` — one in each subproject folder,
+  and [a shared one](./code-guidelines.md) at the docs root for what applies
+  across the projects. Do not document what a lint rule enforces.
+
+## Docs are the source of truth
+
+`AGENTS.md` files and skills link to these docs instead of repeating them.
+When an agent needs context that a developer also needs, write it in the docs
+and link to it. The same information must not live in two places.
 
 ## Document the present, not the journey
 

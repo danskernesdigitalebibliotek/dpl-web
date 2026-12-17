@@ -3,6 +3,12 @@
 A set of React components and applications providing self-service features for
 Danish public libraries.
 
+## Gotchas worth knowing up front
+
+- **Error boundary uses a portal** whose container id comes from
+  `errorMessagesConfig`. If the host hasn't supplied that config, errors
+  fail silently — by design. Storybook default args provide one.
+
 ## Development
 
 ### Requirements
@@ -45,14 +51,6 @@ Usage of these systems require a valid client id and secret which must be
 obtained from your library partner or directly from DBC, the company responsible
 for running Adgangsplatformen and OpenPlatform.
 
-This project include a client id that matches the storybook setup which can be
-used for development purposes. You can use the `/auth` story to sign in to
-Adgangsplatformen for the storybook context.
-
-(Note: if you enter Adgangsplatformen again after signing it, you will get
-signed out, and need to log in again. This is not a bug, as you stay logged
-in otherwise.)
-
 #### Library token
 
 To test the apps that is indifferent to wether the user is authenticated or not
@@ -64,19 +62,7 @@ Workflow:
 
 ### Standard and style
 
-#### JavaScript + JSX
-
-For static code analysis, we use the recommended ESLint rules included in the
-ESLint package, and for formatting we make use of
-[Prettier](https://github.com/prettier/prettier) with the default configuration.
-The above choices have been influenced by a multitude of factors:
-
-- Historically Drupal core have been making use of the Airbnb JavaScript Style Guide.
-- We previously used Airbnb for linting. This change is documented in
-  [ADR-009: Remove Airbnb Lint Rules](../docs/adr/adr-009-remove-airbnb-lint-rules.md).
-
-This makes future adoption easier for onboarding contributors and support is to
-be expected for a long time.
+See [the code guidelines](./code-guidelines.md).
 
 ### Create a new application
 
@@ -594,13 +580,13 @@ In such a situation you should fork this project and extend it to your own needs
 by [implementing new applications](#create-a-new-application). New applications
 can reuse various levels of infrastructure provided by the project such as:
 
-1. [Integration with various webservices](src/core)
-2. [User authentication and token management](src/core)
+1. [Integration with various webservices](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/core)
+2. [User authentication and token management](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/core)
 3. [Visual atoms or components](#cross-application-components)
-4. Visual representations of [existing applications](src/apps)
+4. Visual representations of [existing applications](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/apps)
 5. [Styling using SCSS](#style-your-application)
 6. Test infrastructure
-7. [Application mounting](src/core)
+7. [Application mounting](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/core)
 
 Once the customization is complete the result can be packaged for distribution
 by pushing the changes to the forked repository:

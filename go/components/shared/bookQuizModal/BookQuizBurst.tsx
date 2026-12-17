@@ -6,12 +6,9 @@ import React, { useEffect, useState } from "react"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
-import BookQuizFloatingEmoji from "./BookQuizFloatingEmoji"
-
-// Where the emojis burst from: the light in the book, in % of the photo's size.
+// The light in the book, in % of the photo.
 const ORIGIN = { left: 53, top: 76 }
-// Where each emoji lands, as offsets from the origin in % of the photo's size,
-// so the burst keeps its shape when the photo is smaller on small screens.
+// Offsets from ORIGIN in % of the photo, so the burst scales with it.
 const POSITIONS = [
   { x: -51, y: -59 },
   { x: 47, y: -66 },
@@ -26,19 +23,15 @@ const POSITIONS = [
 ]
 
 type TBookQuizBurstProps = {
-  // Up to one per position, the rest are left out.
+  // Up to one per position.
   emojis: string[]
-  // The width of the photo. The burst scales with it.
   imageClassName?: string
 }
 
-// The girl from the quiz, with emojis bursting out of her book, where they then
-// float in place. With reduced motion the emojis are just shown in place.
-// Shared by the quiz intro and the hero on the result page.
+// The girl from the quiz with emojis bursting out of her book.
 const BookQuizBurst = ({ emojis, imageClassName = "w-48 lg:w-64" }: TBookQuizBurstProps) => {
   const isReducedMotion = useReducedMotion()
-  // The emojis are first rendered at the origin, and the burst is started
-  // after mount.
+  // Rendered at the origin, then burst after mount.
   const [hasBurst, setHasBurst] = useState(false)
   useEffect(() => setHasBurst(true), [])
 
@@ -58,9 +51,7 @@ const BookQuizBurst = ({ emojis, imageClassName = "w-48 lg:w-64" }: TBookQuizBur
           <motion.span
             key={index}
             aria-hidden="true"
-            // Starts hidden at the origin without animating there. Otherwise
-            // the emojis are first shown below the photo, where they sit in
-            // the layout, and fly out from there.
+            // Otherwise they first show where they sit in the layout.
             initial={false}
             className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 text-[28px]
               leading-none lg:text-[36px]"
@@ -79,7 +70,13 @@ const BookQuizBurst = ({ emojis, imageClassName = "w-48 lg:w-64" }: TBookQuizBur
                 ? { duration: 0 }
                 : { delay: 0.3 + index * 0.1, duration: 0.7, ease: "backOut" }
             }>
-            <BookQuizFloatingEmoji emoji={emoji} delay={(index % 5) * 0.4} />
+            {/* Floats on its own element, as the burst moves this one. Delayed, so
+                the emojis are out of step. */}
+            <span
+              className="animate-float inline-block motion-reduce:animate-none"
+              style={{ animationDelay: `${(index % 5) * 0.4}s` }}>
+              {emoji}
+            </span>
           </motion.span>
         )
       })}

@@ -57,6 +57,24 @@ happening in the deployment process you can query like this:
 
 [Grafana Link](https://grafana.lagoon.dplplat01.dpl.reload.dk/explore?schemaVersion=1&panes=%7B%22afu%22%3A%7B%22datasource%22%3A%22P8E80F9AEF21F6940%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22P8E80F9AEF21F6940%22%7D%2C%22editorMode%22%3A%22builder%22%2C%22expr%22%3A%22%7Bnamespace%3D%5C%22dpl-cms-pr-1707%5C%22%2C+container%3D%5C%22lagoon-build%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-5m%22%2C%22to%22%3A%22now%22%7D%7D%7D&orgId=1)
 
+## Go server errors
+
+### All errors from a Go site
+
+Go writes each server error as one JSON line, with the stack trace mapped to
+the original source in `err_stack` (see
+[ADR 015](../architecture/adr-015-server-logging.md)):
+
+```logql
+{service_name="node", namespace="..."} | json | level = `error`
+```
+
+Swap `error` for `warn` to see warnings. To follow one error message:
+
+```logql
+{service_name="node", namespace="..."} | json | level = `error` | msg =~ `.*library token.*`
+```
+
 ## General Query Patterns
 
 ### Label Selectors

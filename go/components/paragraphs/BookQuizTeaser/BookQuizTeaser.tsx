@@ -1,11 +1,14 @@
+"use client"
+
 import React from "react"
 
-import BookQuizFloatingEmoji from "@/components/shared/bookQuizModal/BookQuizFloatingEmoji"
 import BookQuizWatermark from "@/components/shared/bookQuizModal/BookQuizWatermark"
-import OpenBookQuizButton from "@/components/shared/bookQuizModal/OpenBookQuizButton"
 import { QUIZ_COLOR_CLASSES } from "@/components/shared/bookQuizModal/colors"
+import { Button } from "@/components/shared/button/Button"
+import { cyKeys } from "@/cypress/support/constants"
 import { QUESTIONS } from "@/lib/book-quiz/questions"
 import { cn } from "@/lib/helpers/helper.cn"
+import { openModal } from "@/store/modal.store"
 
 import BookQuizTeaserQuestion from "./BookQuizTeaserQuestion"
 
@@ -106,7 +109,14 @@ const BookQuizTeaser = () => (
           <p className="text-typo-body-lg mt-1 text-balance lg:mt-2">
             {QUESTIONS.length} spørgsmål. Masser af vildt gode bøger.
           </p>
-          <OpenBookQuizButton className="mt-6 w-full sm:w-auto">Tag quizzen</OpenBookQuizButton>
+          <Button
+            theme="primary"
+            size="lg"
+            className="mt-6 w-full sm:w-auto"
+            data-cy={cyKeys["open-book-quiz-button"]}
+            onClick={() => openModal("BookQuizModal", {})}>
+            Tag quizzen
+          </Button>
         </div>
         {/* Shown first below md. The heading stays first in the markup, so the
             headings come in order for screen readers. The emojis are tilted
@@ -119,16 +129,27 @@ const BookQuizTeaser = () => (
         <div
           className="relative order-first mx-1 my-[2%] rotate-[2.5deg] md:order-none md:my-2
             md:w-[390px]">
-          {EMOJIS.map(({ emoji, position, ...movement }) => (
-            <BookQuizFloatingEmoji
+          {/* Reduced motion keeps them still, with their tilt. */}
+          {EMOJIS.map(({ emoji, position, r, dx, dy, delay }) => (
+            <span
               key={emoji}
-              emoji={emoji}
-              {...movement}
+              aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute [filter:drop-shadow(0_3px_4px_var(--shadow-2))]",
+                `animate-float pointer-events-none absolute [transform:rotate(var(--r))]
+                leading-none [filter:drop-shadow(0_3px_4px_var(--shadow-2))]
+                motion-reduce:animate-none`,
                 position
               )}
-            />
+              style={
+                {
+                  "--r": `${r}deg`,
+                  "--dx": `${dx}px`,
+                  "--dy": `${dy}px`,
+                  animationDelay: `${delay}s`,
+                } as React.CSSProperties
+              }>
+              {emoji}
+            </span>
           ))}
           <BookQuizTeaserQuestion />
         </div>

@@ -1,10 +1,6 @@
-// A group gathers many FBI facet values under one child-friendly name. Each
-// genre, mood and subject answer points at one group (see questions.ts), and a
-// group matches a work when any of its clauses match (OR). The terms come from the
-// curated term list, all on the phrase index so multi-word values work.
-//
-// Terms that are commented out were not relevant in the client test. They are
-// kept so they can be switched back on for testing.
+// A group gathers FBI terms under one child-friendly name, and matches a work
+// when any clause matches. Commented-out terms were left out after the client
+// test, kept for testing.
 
 export type TBookQuizClause = { cqlIndex: string; cqlValues: string[] }
 
@@ -12,7 +8,7 @@ export type TBookQuizClause = { cqlIndex: string; cqlValues: string[] }
 export type TBookQuizColor = "green" | "pink" | "blue" | "purple" | "orange"
 
 export type TBookQuizGroup = {
-  // Short name for section titles, e.g. "Fantasy" in "Sjove fantasybøger".
+  // Short name, e.g. in the heading of the result page.
   label: string
   // The quiz takes this colour when an answer with the group is chosen.
   color?: TBookQuizColor

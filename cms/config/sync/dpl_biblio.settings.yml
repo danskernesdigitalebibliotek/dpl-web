@@ -1,4 +1,4 @@
 base_url: 'https://biblio-adapter.dbc.dk'
-enabled: false
-enabled_go: false
-publizon_reservations_closed: false
+enabled: true
+enabled_go: true
+publizon_reservations_closed: true

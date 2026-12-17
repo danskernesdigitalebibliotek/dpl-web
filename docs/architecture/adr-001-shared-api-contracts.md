@@ -38,7 +38,7 @@ external system. Generated clients stay in each sub-project; only the
 contracts move.
 
 Design rules, refresh tasks, and the per-spec table live in
-[`/schemas/README.md`](../../schemas/README.md). The short version:
+[`/schemas/README.md`](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/schemas/README.md). The short version:
 
 - One contract, one file. Generated code stays per-sub-project.
 - All GraphQL schemas are vendored as SDL — codegen never
@@ -50,9 +50,9 @@ Design rules, refresh tasks, and the per-spec table live in
 
 Drift between the vendored SDL and freshly-generated clients is
 enforced by per-sub-project codegen workflows
-([`cms-codegen.yml`](../../.github/workflows/cms-codegen.yml),
-[`go-codegen.yml`](../../.github/workflows/go-codegen.yml),
-[`react-codegen.yml`](../../.github/workflows/react-codegen.yml))
+([`cms-codegen.yml`](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/workflows/cms-codegen.yml),
+[`go-ci.yml`, `codegen` job](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/workflows/go-ci.yml),
+[`react-ci.yml`, `codegen` job](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/.github/workflows/react-ci.yml))
 that re-run codegen and `git diff --exit-code` the result.
 
 ## Consequences

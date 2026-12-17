@@ -109,6 +109,11 @@ tasks:
       - pnpm --dir go run knip
       - pnpm --dir design-system run knip
 
+  docs:check:sidebars:
+    desc: "Check that every doc in docs/ is linked from its _sidebar.md, and that all sidebar links resolve."
+    cmds:
+      - .github/scripts/docs-check-sidebars.sh
+
   prs:
     desc: "List open pull requests and who has to act next on each."
     silent: true

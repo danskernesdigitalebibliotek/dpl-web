@@ -22,3 +22,8 @@ from Varnish instantly.
 The configuration follows the Lagoon best practices - reference the
 [Lagoon documentation on Varnish](https://docs.lagoon.sh/lagoon/drupal/services/varnish)
 for further details.
+
+## Writing code
+
+See [the caching guidelines](./code-guidelines.md#caching) for the rules that
+code returning a response must follow.

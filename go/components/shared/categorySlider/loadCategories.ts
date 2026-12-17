@@ -16,8 +16,6 @@ const loadCategories = async () => {
   } = await useGetCategoriesQuery.fetcher()()
 
   if (cacheTags) {
-    // eslint-disable-next-line no-console
-    console.log("------- Storing [categories] cacheTags -----", cacheTags)
     cacheTag(...cacheTags)
   }
 

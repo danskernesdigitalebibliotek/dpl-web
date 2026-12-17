@@ -49,11 +49,71 @@ The logout route in Drupal is rewired to use the external logout as well.
 So if you click the logout link you will be logged out remotely as well.
 
 ## Login flow sequence
-![login flow](../../../../docs/diagrams/render-png/adgangsplatform-login.png)
+
+```mermaid
+sequenceDiagram
+  actor user as User
+  participant cms as DPL CMS
+  participant oc as OpenID Connect
+  participant ap as Adgangsplatformen
+
+  user ->> cms: Click login into Adgangsplatformen
+  cms ->> oc: Get authorization url and return url
+  oc ->> oc: Gets urls and creates oauth state hash
+
+  oc ->> user: Tell browser to redirect to authorization url
+  activate user
+  Note left of user: The authorization url contains:<br/>• return url<br/>• state hash<br/>• agency id
+  user ->> ap: Redirect to external site using the full authorization url
+  ap ->> ap: Internal authentication
+
+  ap ->> user: Redirect to the return url
+  deactivate user
+  user ->> cms: Send Adgangsplatformen response
+  cms ->> oc: Validate values from the Adgangsplatformen response
+
+  oc ->> ap: Request access token
+  activate oc
+  ap ->> oc: Returning access token with expire time stamp
+  oc ->> ap: Requesting user info
+  ap ->> oc: Returning user info (UUID)
+  deactivate oc
+
+  alt First time login - the user is not in Drupal yet
+    oc ->> cms: Create user
+    Note left of cms: • Random unique email/username set on user.<br/>• The UUID from Adgangsplatformen is encrypted<br/>and used for mapping external user to the Drupal user.<br/>• The Drupal user gets the Drupal role: Patron.
+  else Recurrent login - the user exists in Drupal
+    oc ->> cms: Update user
+    Note left of cms: Nothing is updated on the user
+  end
+
+  oc ->> cms: Begin Drupal user session.
+  oc ->> cms: Saving access token in active user session
+  oc ->> user: Redirecting logged in user to the frontpage
+```
 
 ## Logout flow sequence
-![logut flow](../../../../docs/diagrams/render-png/adgangsplatform-login.png)
+
+```mermaid
+sequenceDiagram
+  actor user as User
+  participant cms as DPL CMS
+  participant ap as Adgangsplatformen
+
+  user ->> cms: Clicks logout
+  alt The user has an access token
+    cms ->> ap: Requests the single logout service at Adgangsplatformen<br/>The access token is used in the request
+    ap ->> cms: Response to the cms
+    cms ->> cms: Logs user out by ending session
+    Note right of cms: The access token is a part of the user session<br/>and gets flushed in the procedure.
+    cms ->> user: Redirects to front page
+  else The user has no access token
+    cms ->> cms: Logs user out by ending session
+    cms ->> user: Redirects to front page
+    Note left of user: There can be two reasons why the user<br/>does not have an access token:<br/>• The user is a "non-adgangsplatformen" user, eg. an editor.<br/>• Something failed in the access token retrieval<br/>and the access token is missing.
+  end
+```
 
 
-[1]: <../../../../docs/architecture/adr-002-user-handling.md>
+[1]: <../../../../../docs/cms/architecture/adr-002-user-handling.md>
 [2]: <https://slks.dk/omraader/kulturinstitutioner/biblioteker/biblioteksstandardisering/biblioteksnumre>

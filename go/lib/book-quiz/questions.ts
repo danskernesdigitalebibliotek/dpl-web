@@ -15,19 +15,13 @@ import {
 } from "./groups"
 import type { TBookQuizGroup } from "./groups"
 
-// The quiz questions in the order they are asked. A question's id is also its
-// key in the result page URL, and an option's id is its value there.
-//
-// An option maps to at most one thing: a group (genre, mood or subject,
-// depending on the question), an age range or a reading level. Options without
-// a mapping add no filter. They are the "no answer" of their question ("Jeg
-// aner det ikke", "Det er forskelligt", "Ingen af delene", "Alle aldre", "Ved
-// ikke"), marked with isNone.
+// In the order they are asked. The ids are the keys and values in the result
+// page URL. An option maps to a group, an age range or a reading level, or to
+// nothing as the "no answer" of its question.
 
 export type TBookQuizRange = [number, number]
 
-// FBI only marks the books that are easy to read, and has no marker for hard
-// books. So "easy" gives only the marked books, and "advanced" all the others.
+// FBI only marks easy-to-read books, so "advanced" is every book without it.
 export type TBookQuizReadingLevel = "easy" | "advanced"
 
 export type TBookQuizOption = {
@@ -37,9 +31,7 @@ export type TBookQuizOption = {
   group?: TBookQuizGroup
   ageRange?: TBookQuizRange
   readingLevel?: TBookQuizReadingLevel
-  // The "no answer" of the question. Where several options can be chosen it
-  // stands alone: choosing it clears the other choices, and choosing another
-  // option clears it.
+  // The "no answer". In a multi question it clears the other choices.
   isNone?: boolean
 }
 
@@ -48,12 +40,8 @@ export type TBookQuizQuestionId = "genre" | "mood" | "subjects" | "age" | "level
 export type TBookQuizQuestion = {
   id: TBookQuizQuestionId
   title: string
-  // Several options can be chosen. Without it a new choice replaces the old
-  // one. Any question can be either: nothing else in the quiz depends on which.
-  //
-  // Mind the number of searches when turning it on for genre, mood or
-  // subjects: the result page searches on every combination of those answers,
-  // so each answer more doubles the number of combinations.
+  // Several options can be chosen. For genre, mood and subjects each extra
+  // answer doubles the number of searches.
   multi?: boolean
   options: TBookQuizOption[]
 }

@@ -32,7 +32,6 @@ describe("Book Quiz Tests", () => {
       // Next is disabled until an option is selected
       cy.dataCy("book-quiz-next-button").should("be.disabled")
 
-      // Genre: "Ride på en enhjørning"
       cy.dataCy("book-quiz-option").contains("Ride på en enhjørning").click()
       cy.dataCy("book-quiz-option")
         .contains("Ride på en enhjørning")
@@ -40,7 +39,6 @@ describe("Book Quiz Tests", () => {
         .should("have.attr", "aria-pressed", "true")
       cy.dataCy("book-quiz-next-button").click()
 
-      // Mood: "Et godt grin"
       cy.dataCy("book-quiz-option").contains("Et godt grin").click()
       cy.dataCy("book-quiz-next-button").click()
 
@@ -53,8 +51,7 @@ describe("Book Quiz Tests", () => {
     cy.location("search").should("contain", "genre=genre-fantasy").and("contain", "mood=mood-funny")
     cy.dataCy("book-quiz-modal").should("not.exist")
     cy.get("h1").should("contain.text", "Fantasy").and("contain.text", "Sjov")
-    // One section per combination of the two answers, with at most 4 books
-    // each
+    // One section per combination of the two answers
     cy.dataCy("book-quiz-section").should("have.length", 3)
     cy.dataCy("work-card").should("have.length.at.least", 3)
   })

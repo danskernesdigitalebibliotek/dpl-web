@@ -37,7 +37,7 @@
 
 .modal-loan__list-container {
   display: grid;
-  grid-row-gap: $s-5xl;
+  row-gap: $s-5xl;
 }
 
 .modal-loan__list {
@@ -53,7 +53,7 @@
 
 .modal-loan__list-materials {
   display: grid;
-  grid-row-gap: $s-sm;
+  row-gap: $s-sm;
 }
 
 .modal-loan__list-materials--bottom-buttons-visible {

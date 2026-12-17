@@ -31,6 +31,11 @@
     text-align: center;
     text-wrap: balance;
     max-width: 50ch;
+    margin-bottom: $s-xl;
+  }
+
+  .reservation-modal__confirm-button {
+    margin-top: $s-2xl;
   }
 }
 
@@ -116,13 +121,21 @@
   @include typography($typo__body-small);
   text-align: center;
   line-height: 24px;
+  text-wrap: balance;
+  max-width: 80ch;
+
+  & + & {
+    margin-top: $s-md;
+  }
 }
 
 // The modal reserves a lot of horizontal padding at medium+ to keep prose at a
 // comfortable reading width. That padding leaves too little room for the
 // recommendations grid, which overflows and gives the modal a horizontal
-// scrollbar.
-.modal--reservation:has(.reservation-success) {
+// scrollbar. A digital reservation shows the same success in the
+// call-to-action modal, so it gets the same room.
+.modal--reservation:has(.reservation-success),
+.modal-cta:has(.reservation-success) {
   padding-top: $s-2xl;
   padding-left: $s-xl;
   padding-right: $s-xl;
@@ -135,6 +148,22 @@
     // Makes the background semi-transparent so text elements behind
     // the button are still visible.
     background-color: #{$color__global-primary}50;
+  }
+}
+
+// The call-to-action modal centres its content vertically. With the
+// recommendations the success is taller than the modal, and centring would
+// push its top out of reach of the scrollbar. The modal lays its content out
+// in a column, so the success neither shrinks to the modal's width nor
+// stretches to its height the way it does in the reservation modal's row.
+// Both are done by hand, the height so the space between the message and the
+// recommendations is spread the same way.
+.modal-cta:has(.reservation-success) {
+  justify-content: flex-start;
+
+  .reservation-success {
+    flex-grow: 1;
+    max-width: 100%;
   }
 }
 

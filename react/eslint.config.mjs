@@ -6,7 +6,7 @@ import js from "@eslint/js";
 import react from "eslint-plugin-react";
 import { configs as reactHooksConfigs } from "eslint-plugin-react-hooks";
 import prettierRecommended from "eslint-plugin-prettier/recommended";
-import cypressPlugin from "eslint-plugin-cypress/flat";
+import cypressPlugin from "eslint-plugin-cypress";
 import { flatConfigs as importFlatConfigs } from "eslint-plugin-import";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 

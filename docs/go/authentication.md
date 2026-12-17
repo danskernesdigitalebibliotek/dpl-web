@@ -10,7 +10,7 @@ There are two ways of logging into the Go application:
 Both run through the CMS and Adgangsplatformen. A Unilogin login is an
 Adgangsplatformen login with Unilogin forced as identity provider. The type
 of the user token the CMS hands out decides which kind of Go session is
-created. See ADR-013.
+created. See [ADR-013](./architecture/adr-013-unilogin-via-adgangsplatformen.md).
 
 ## Go session
 
@@ -60,7 +60,7 @@ fields are set depends on the session type:
 - **`adgangsplatformenLibraryToken`** is copied from the library token cookie
   by `getSession()` on every request, whatever the session type.
 - **`validatedAt`** records when the middleware last asked the CMS whether the
-  session is still alive (ADR-012).
+  session is still alive ([ADR-012](./architecture/adr-012-session-follows-user-token.md)).
 - **The user token never reaches the browser.** `/auth/session` leaves out
   `userToken` and `adgangsplatformenLibraryToken`. Client code that only needs
   the type reads the `go-session:type` cookie (see below).
@@ -125,7 +125,7 @@ so the session type always follows the token type.
 
 ### Unilogin user info
 
-The local Pubhub adapter (ADR-005) needs the student's uni-id, which is the
+The local Pubhub adapter ([ADR-005](./architecture/adr-005-dual-login-and-publizon-adapter.md)) needs the student's uni-id, which is the
 card number, and institution ids, of which loans go through the first. Go
 reads them from the Adgangsplatformen userinfo endpoint
 (`auth.adgangsplatformen-userinfo-url`, overridable with
@@ -255,7 +255,7 @@ adds the token server-side. Only a patron's token is sent as a user token
 towards Publizon.
 
 The user token cannot be renewed, so the Go session lives exactly as long as
-the token, whatever its type (see ADR-012 and ADR-013). Drupal logs out users
+the token, whatever its type (see [ADR-012](./architecture/adr-012-session-follows-user-token.md) and [ADR-013](./architecture/adr-013-unilogin-via-adgangsplatformen.md)). Drupal logs out users
 whose token has expired, on the first request that reaches it — including the
 one Go makes to read the token. When it expires:
 

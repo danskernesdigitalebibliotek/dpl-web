@@ -124,8 +124,6 @@ interface MaterialEntryTextProps {
   onlineInternalResponseErrorTitleText: string;
   onlineInternalResponseLoanedSubtitleText: string;
   onlineInternalResponseLoanedTitleText: string;
-  onlineInternalResponseReservedSubtitleText: string;
-  onlineInternalResponseReservedTitleText: string;
   onlineInternalErrorsText: string;
   onlineInternalSuccessLoanedText: string;
   onlineInternalSuccessManualBorrowingNoticeText: string;
