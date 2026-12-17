@@ -8,24 +8,21 @@ import {
   HISTORY,
   HORROR,
   NONFICTION,
-  NOVELS,
-  OTHER,
   ROMANCE,
   SCIFI,
   SPORT,
-  type TBookQuizGroup,
   THRILLER,
 } from "./groups"
+import type { TBookQuizGroup } from "./groups"
 
-// The quiz questions in the order they are asked. A question's id is also its
-// key in the result page URL, and an option's id is its value there.
-//
-// An option maps to at most one thing: a group (genre, mood or subject,
-// depending on the question), an age range or a reading level. Options without
-// a mapping ("Det er forskelligt", "Ved ikke", "Jeg er en kæmpe læsehest") add
-// no filter.
+// In the order they are asked. The ids are the keys and values in the result
+// page URL. An option maps to a group, an age range or a reading level, or to
+// nothing as the "no answer" of its question.
 
 export type TBookQuizRange = [number, number]
+
+// FBI only marks easy-to-read books, so "advanced" is every book without it.
+export type TBookQuizReadingLevel = "easy" | "advanced"
 
 export type TBookQuizOption = {
   id: string
@@ -33,8 +30,9 @@ export type TBookQuizOption = {
   emoji?: string
   group?: TBookQuizGroup
   ageRange?: TBookQuizRange
-  // Only "easy" has a filter. FBI has no marker for hard books.
-  easyToRead?: boolean
+  readingLevel?: TBookQuizReadingLevel
+  // The "no answer". In a multi question it clears the other choices.
+  isNone?: boolean
 }
 
 export type TBookQuizQuestionId = "genre" | "mood" | "subjects" | "age" | "level"
@@ -42,6 +40,8 @@ export type TBookQuizQuestionId = "genre" | "mood" | "subjects" | "age" | "level
 export type TBookQuizQuestion = {
   id: TBookQuizQuestionId
   title: string
+  // Several options can be chosen. For genre, mood and subjects each extra
+  // answer doubles the number of searches.
   multi?: boolean
   options: TBookQuizOption[]
 }
@@ -72,7 +72,7 @@ export const QUESTIONS: TBookQuizQuestion[] = [
         emoji: "🕰️",
         group: HISTORY,
       },
-      { id: "genre-novels", label: "Jeg aner det ikke", emoji: "🙃", group: NOVELS },
+      { id: "genre-any", label: "Jeg aner det ikke", emoji: "🙃", isNone: true },
     ],
   },
   {
@@ -82,7 +82,7 @@ export const QUESTIONS: TBookQuizQuestion[] = [
       { id: "mood-funny", label: "Et godt grin", emoji: "😂", group: FUNNY },
       { id: "mood-horror", label: "Gys", emoji: "🧟", group: HORROR },
       { id: "mood-romance", label: "Romantik", emoji: "💘", group: ROMANCE },
-      { id: "mood-any", label: "Det er forskelligt", emoji: "🍬🍭" },
+      { id: "mood-any", label: "Det er forskelligt", emoji: "🍭", isNone: true },
     ],
   },
   {
@@ -94,7 +94,7 @@ export const QUESTIONS: TBookQuizQuestion[] = [
       { id: "subject-gaming", label: "Gaming", emoji: "🎮", group: GAMING },
       { id: "subject-sport", label: "Sport", emoji: "⚽", group: SPORT },
       { id: "subject-climate", label: "Klima", emoji: "🌿", group: CLIMATE },
-      { id: "subject-other", label: "Ingen af delene", emoji: "🤔", group: OTHER },
+      { id: "subject-other", label: "Ingen af delene", emoji: "🤔", isNone: true },
     ],
   },
   {
@@ -105,20 +105,26 @@ export const QUESTIONS: TBookQuizQuestion[] = [
       { id: "age-9-10", label: "9-10 år", ageRange: [9, 10] },
       { id: "age-11-12", label: "11-12 år", ageRange: [11, 12] },
       { id: "age-teen", label: "Teenagere", ageRange: [13, 18] },
+      { id: "age-any", label: "Alle aldre", isNone: true },
     ],
   },
   {
     id: "level",
     title: "Hvad passer bedst på dig?",
     options: [
-      { id: "level-advanced", label: "Jeg er en kæmpe læsehest", emoji: "🏇" },
+      {
+        id: "level-advanced",
+        label: "Jeg er en kæmpe læsehest",
+        emoji: "🏇",
+        readingLevel: "advanced",
+      },
       {
         id: "level-easy",
         label: "Jeg er mest til lette bøger",
         emoji: "📘",
-        easyToRead: true,
+        readingLevel: "easy",
       },
-      { id: "level-any", label: "Ved ikke", emoji: "❓" },
+      { id: "level-any", label: "Ved ikke", emoji: "❓", isNone: true },
     ],
   },
 ]
@@ -128,3 +134,6 @@ export const getQuestion = (id: TBookQuizQuestionId): TBookQuizQuestion => {
   if (!question) throw new Error(`Unknown book quiz question: ${id}`)
   return question
 }
+
+export const getOptionIds = (id: TBookQuizQuestionId): string[] =>
+  getQuestion(id).options.map(option => option.id)
