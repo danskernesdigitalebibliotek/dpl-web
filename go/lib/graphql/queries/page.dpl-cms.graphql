@@ -18,6 +18,7 @@ query getPageByPath($path: String!) {
             ...goLinkbox
             ...goTextBody
             ...goImages
+            ...goBookQuiz
           }
         }
       }
