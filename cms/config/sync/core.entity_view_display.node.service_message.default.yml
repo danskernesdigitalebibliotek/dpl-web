@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - field.field.node.service_message.field_svcmsg_body
-    - field.field.node.service_message.field_svcmsg_branches
     - field.field.node.service_message.field_svcmsg_frontpage
     - field.field.node.service_message.field_svcmsg_heading
     - field.field.node.service_message.field_svcmsg_link
@@ -50,7 +49,6 @@ content:
     weight: 2
     region: content
 hidden:
-  field_svcmsg_branches: true
   field_svcmsg_frontpage: true
   field_svcmsg_nodes: true
   field_svcmsg_placement: true

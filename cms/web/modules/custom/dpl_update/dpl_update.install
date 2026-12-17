@@ -1414,3 +1414,13 @@ function dpl_update_update_10088(): string {
 function dpl_update_update_10089(): string {
   return _dpl_update_install_modules(['error_page']);
 }
+
+/**
+ * Make sure field_svcmsg_branches isn't config-ignored.
+ */
+function dpl_update_update_10090(): string {
+  return _dpl_update_config_auto_unignore_entites([
+    'field.field.node.service_message.field_svcmsg_branches',
+    'field.storage.node.field_svcmsg_branches',
+  ]);
+}
