@@ -46,3 +46,8 @@ sequenceDiagram
 
 Both GitHub and the docs site render Mermaid, so there is nothing to build
 and no rendered images to commit.
+
+Diagrams too large to lay out well in Mermaid are drawn in draw.io instead.
+The `*.drawio` sources live in [./diagrams](diagrams/). After changing one,
+run `task render` in this folder and commit the rendered png and svg files.
+See [Architecture diagrams](architecture-diagrams.md).
