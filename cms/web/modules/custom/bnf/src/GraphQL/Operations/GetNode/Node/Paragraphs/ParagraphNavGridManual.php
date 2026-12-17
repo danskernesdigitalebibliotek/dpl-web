@@ -7,6 +7,7 @@ namespace Drupal\bnf\GraphQL\Operations\GetNode\Node\Paragraphs;
  * @property string $__typename
  * @property string|null $titleOptional
  * @property bool|null $showSubtitles
+ * @property bool|null $showImages
  * @property array<int, string|null>|null $contentReferenceUuids
  */
 class ParagraphNavGridManual extends \Spawnia\Sailor\ObjectLike
@@ -15,12 +16,14 @@ class ParagraphNavGridManual extends \Spawnia\Sailor\ObjectLike
      * @param string $id
      * @param string|null $titleOptional
      * @param bool|null $showSubtitles
+     * @param bool|null $showImages
      * @param array<int, string|null>|null $contentReferenceUuids
      */
     public static function make(
         $id,
         $titleOptional = 'Special default value that allows Sailor to differentiate between explicitly passing null and not passing a value at all.',
         $showSubtitles = 'Special default value that allows Sailor to differentiate between explicitly passing null and not passing a value at all.',
+        $showImages = 'Special default value that allows Sailor to differentiate between explicitly passing null and not passing a value at all.',
         $contentReferenceUuids = 'Special default value that allows Sailor to differentiate between explicitly passing null and not passing a value at all.',
     ): self {
         $instance = new self;
@@ -34,6 +37,9 @@ class ParagraphNavGridManual extends \Spawnia\Sailor\ObjectLike
         }
         if ($showSubtitles !== self::UNDEFINED) {
             $instance->__set('showSubtitles', $showSubtitles);
+        }
+        if ($showImages !== self::UNDEFINED) {
+            $instance->__set('showImages', $showImages);
         }
         if ($contentReferenceUuids !== self::UNDEFINED) {
             $instance->__set('contentReferenceUuids', $contentReferenceUuids);
@@ -52,6 +58,7 @@ class ParagraphNavGridManual extends \Spawnia\Sailor\ObjectLike
             '__typename' => new \Spawnia\Sailor\Convert\NonNullConverter(new \Spawnia\Sailor\Convert\StringConverter),
             'titleOptional' => new \Spawnia\Sailor\Convert\NullConverter(new \Spawnia\Sailor\Convert\StringConverter),
             'showSubtitles' => new \Spawnia\Sailor\Convert\NullConverter(new \Spawnia\Sailor\Convert\BooleanConverter),
+            'showImages' => new \Spawnia\Sailor\Convert\NullConverter(new \Spawnia\Sailor\Convert\BooleanConverter),
             'contentReferenceUuids' => new \Spawnia\Sailor\Convert\NullConverter(new \Spawnia\Sailor\Convert\ListConverter(new \Spawnia\Sailor\Convert\NullConverter(new \Spawnia\Sailor\Convert\StringConverter))),
         ];
     }
