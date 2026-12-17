@@ -53,7 +53,7 @@ header from sessionStorage tokens (`src/core/token.ts`).
 - [`../docs/react/`](../docs/react/) — code guidelines, error handling,
   text handling, skeletons, wiremock mocking how-to, …
 - [`../docs/react/architecture/`](../docs/react/architecture/) — ADRs.
-- `package.json`, `webpack.config.js`, `eslint.config.mjs`, `.stylelintrc`,
+- `package.json`, `webpack.config.js`, `eslint.config.mjs`,
   `dbc-gateway.codegen.yml`, `orval.config.ts` — sources of truth.
 - `Taskfile.yml` — dev/CI commands. Storybook is the dev server.
 
