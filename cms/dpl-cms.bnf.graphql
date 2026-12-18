@@ -635,7 +635,6 @@ type ParagraphContentSlider implements ParagraphInterface {
   id: ID!
   langcode: Language!
   status: Boolean!
-  title: String
   underlinedTitle: Text
 }
 
@@ -649,7 +648,6 @@ type ParagraphContentSliderAutomatic implements ParagraphInterface {
   id: ID!
   langcode: Language!
   status: Boolean!
-  title: String
   underlinedTitle: Text
 }
 

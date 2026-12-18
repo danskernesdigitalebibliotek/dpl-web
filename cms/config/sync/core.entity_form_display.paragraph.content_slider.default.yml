@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.content_slider.field_content_references
-    - field.field.paragraph.content_slider.field_title
     - field.field.paragraph.content_slider.field_underlined_title
     - paragraphs.paragraphs_type.content_slider
   module:
@@ -35,5 +34,4 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
-  field_title: true
   status: true

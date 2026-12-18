@@ -326,8 +326,6 @@ field_config:
     content_slider:
       field_content_references:
         enabled: true
-      field_title:
-        enabled: true
       field_underlined_title:
         enabled: true
     content_slider_automatic:
@@ -340,8 +338,6 @@ field_config:
       field_filter_content_types:
         enabled: true
       field_filter_tags:
-        enabled: true
-      field_title:
         enabled: true
       field_underlined_title:
         enabled: true
