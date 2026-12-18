@@ -38,6 +38,8 @@ const prefetchUserLoans = async (
     queryFn: async () => {
       // The proxy authenticates from the session cookie, which a server-side
       // fetch doesn't carry by itself — forward it explicitly.
+      // TEMPORARY: diagnostic for the PubHub shutdown - remove with the branch.
+      console.warn("[PUBLIZON-CALL] go profile prefetch (server)", `${base}/v1/user/loans`)
       const response = await fetch(`${base}/v1/user/loans`, {
         headers: { cookie: cookieStore.toString() },
       })

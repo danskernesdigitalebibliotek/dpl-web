@@ -11,6 +11,12 @@ const PublizonReader: React.FC<PublizonReaderType> = ({
   identifier,
   orderid
 }: PublizonReaderType) => {
+  // TEMPORARY: diagnostic for the PubHub shutdown - remove with the branch.
+  // eslint-disable-next-line no-console
+  console.warn(
+    "[PUBLIZON-CALL] react PublizonReader (reader.pubhub.dk assets)",
+    new Error("call site").stack
+  );
   useEffect(() => {
     readerAssets.forEach(appendAsset);
 
