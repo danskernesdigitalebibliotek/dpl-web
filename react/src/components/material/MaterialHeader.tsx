@@ -14,13 +14,15 @@ import MaterialButtons from "./material-buttons/MaterialButtons";
 import { resolveMaterialButtonsType } from "./material-buttons/resolveMaterialButtonsType";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
 import MaterialPeriodical from "./periodical/MaterialPeriodical";
-import { Manifestation, Work } from "../../core/utils/types/entities";
+import { Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "./periodical/helper";
 import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
 import {
+  getActionManifestations,
   getManifestationLanguageCode,
-  getWorkTitle
+  getWorkTitle,
+  MaterialTypeSelection
 } from "../../apps/material/helper";
 import { isPeriodical, shouldShowMaterialAvailabilityText } from "./helper";
 import { first } from "lodash";
@@ -31,8 +33,7 @@ import { useAddFavorite } from "../button-favourite/useAddFavorite";
 interface MaterialHeaderProps {
   wid: WorkId;
   work: Work;
-  selectedManifestations: Manifestation[];
-  selectedMaterialType: string;
+  selection: MaterialTypeSelection;
   onSelectMaterialType: (materialType: string) => void;
   selectedPeriodical: PeriodicalEdition | null;
   selectPeriodicalHandler: (selectedPeriodical: PeriodicalEdition) => void;
@@ -48,8 +49,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
     workId: wid
   },
   work,
-  selectedManifestations,
-  selectedMaterialType,
+  selection,
   onSelectMaterialType,
   selectedPeriodical,
   selectPeriodicalHandler,
@@ -57,6 +57,10 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   isGlobalMaterial = false,
   isAvailable
 }) => {
+  const {
+    materialType: selectedMaterialType,
+    manifestations: selectedManifestations
+  } = selection;
   const materialTitleId = useId();
   const addToListRequest = useAddFavorite({ app: "material" });
   const title = getWorkTitle(work);
@@ -90,7 +94,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedMaterialType]);
 
-  const buttonsType = resolveMaterialButtonsType(selectedManifestations);
+  const buttonManifestations = getActionManifestations(selection);
+  const buttonsType = resolveMaterialButtonsType(buttonManifestations);
   // The manifestation the buttons lend, so the availability text asks about it too.
   const loanableManifestation =
     buttonsType?.type === "online" && buttonsType.online.type === "internal"
@@ -159,7 +164,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
                 <div className="material-header__button">
                   <MaterialButtons
                     type={buttonsType}
-                    manifestations={selectedManifestations}
+                    manifestations={buttonManifestations}
                     workId={wid}
                     dataCy="material-header-buttons"
                     materialTitleId={materialTitleId}

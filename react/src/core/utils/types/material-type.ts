@@ -15,6 +15,8 @@ export const enum ManifestationMaterialType {
   // This is not fixable at this point. Both (physical) articles and digital articles map to the same string
   // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
   earticle = "artikel",
+  review = "anmeldelse",
+  onlineReview = "anmeldelse (online)",
   boardGame = "spil",
   cdRom = "cd",
   magazine = "tidsskrift",

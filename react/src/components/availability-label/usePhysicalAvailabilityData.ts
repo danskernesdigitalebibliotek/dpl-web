@@ -1,7 +1,7 @@
 import { useConfig } from "../../core/utils/config";
 import { FaustId } from "../../core/utils/types/ids";
 import useGetAvailability from "../../core/utils/useGetAvailability";
-import { isArticleByLabelText } from "./helper";
+import { isArticleMaterialType } from "../material/article";
 
 const usePhysicalAvailabilityData = ({
   enabled,
@@ -23,7 +23,7 @@ const usePhysicalAvailabilityData = ({
         // for physical items. This will be the majority of all materials so we
         // use this for everything except materials that are explicitly online.
         enabled:
-          enabled && faustIds !== null && !isArticleByLabelText(manifestText)
+          enabled && faustIds !== null && !isArticleMaterialType(manifestText)
       }
     }
   });
@@ -39,7 +39,7 @@ const usePhysicalAvailabilityData = ({
   }
 
   // Articles are always available.
-  if (isArticleByLabelText(manifestText)) {
+  if (isArticleMaterialType(manifestText)) {
     return {
       isLoading: false,
       isAvailable: true
