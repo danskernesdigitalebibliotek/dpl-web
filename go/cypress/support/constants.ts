@@ -22,6 +22,7 @@ export const cyKeys = {
   "login-sheet-adgangsplatformen-button": "login-sheet-adgangsplatformen-button",
   "favorite-login-modal": "favorite-login-modal",
   "favorite-login-modal-adgangsplatformen-button": "favorite-login-modal-adgangsplatformen-button",
+  "favorite-login-modal-unilogin-button": "favorite-login-modal-unilogin-button",
   "loan-login-modal": "loan-login-modal",
   "loan-login-modal-unilogin-button": "loan-login-modal-unilogin-button",
   "loan-login-modal-adgangsplatformen-button": "loan-login-modal-adgangsplatformen-button",

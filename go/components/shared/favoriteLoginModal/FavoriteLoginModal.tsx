@@ -28,10 +28,18 @@ const FavoriteLoginModal = ({ open, onClose, title }: TFavoriteLoginModalProps) 
         <div className="space-y-4">
           <p className="text-typo-heading-5">Du skal logge ind for at gemme {title}</p>
           <p className="text-typo-subtitle-md text-foreground-muted">
-            Brug dit bibliotekslogin for at komme videre. Når du er logget ind, kan du tilføje
-            værker til din huskeliste.
+            Brug dit bibliotekslogin eller dit Unilogin for at komme videre. Når du er logget ind,
+            kan du tilføje værker til din huskeliste.
           </p>
         </div>
+
+        <LoginPanel
+          heading="Log ind med Unilogin"
+          ariaLabel="Log ind med UNILogin"
+          onLogin={() => logIn("unilogin")}
+          disabled={!loginUrls?.unilogin}
+          dataCy={cyKeys["favorite-login-modal-unilogin-button"]}
+        />
 
         <LoginPanel
           icon="adgangsplatformen"
