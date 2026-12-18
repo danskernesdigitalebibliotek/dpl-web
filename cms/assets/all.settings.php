@@ -21,6 +21,11 @@ $config['system.site']['uuid'] = '13ef1a53-dfb4-4c82-9b64-44586a366729';
 // The email needs to match what is setup in Azure Communication Services.
 $config['system.site']['mail'] = 'mail@folkebibliotekernescms.dk';
 
+// PubHub is shut down: Biblio is the only digital lending API. Point every
+// site's Publizon url at a reserved name (RFC 2606) that never resolves, so a
+// call that slips through fails instead of reaching PubHub with a token.
+$config['dpl_publizon.settings']['base_url'] = 'https://pubhub.invalid';
+
 // Adressevælgeren currently accepts a shared token, which dk_address ships
 // with. Keep our Dataforsyningen token as the site's own credential, which the
 // module falls back to if the shared token is ever refused.
@@ -131,7 +136,6 @@ if (getenv('CI')) {
   // Set service base urls for the external APIs to mocked services.
   $config['dpl_fbi.settings'] = ['base_url' => 'http://fbi.dpl-cms.local/[profile]/graphql'];
   $config['dpl_fbs.settings'] = ['base_url' => 'http://fbs.dpl-cms.local'];
-  $config['dpl_publizon.settings'] = ['base_url' => 'https://pubhub-openplatform.dbc.dk'];
   // Adressevælgeren, the Danish address API used by dk_address. Mocked, as
   // the real API now and then answers a search with no hits, which fails the
   // tests that pick an address.
