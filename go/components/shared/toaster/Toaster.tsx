@@ -11,9 +11,11 @@ import {
 import { Button } from "@/components/shared/button/Button"
 import Icon from "@/components/shared/icon/Icon"
 
-// Variant colors follow the StatusLabel soft palette and are keyed off
-// sonner's data-type attribute — attribute variants outrank the neutral
-// base classes, so the winner doesn't depend on stylesheet order.
+// A toast has a background and a text color (--toast-bg, --toast-fg), which
+// its button uses the other way round. Variant colors follow the StatusLabel
+// soft palette and are keyed off sonner's data-type attribute — attribute
+// variants outrank the neutral base classes, so the winner doesn't depend on
+// stylesheet order.
 const Toaster = ({ toastOptions, style, ...props }: ToasterProps) => (
   <Sonner
     position="top-center"
@@ -35,11 +37,15 @@ const Toaster = ({ toastOptions, style, ...props }: ToasterProps) => (
       classNames: {
         // pointer-events-auto keeps toasts swipeable while a Radix modal
         // locks pointer events on <body>.
-        toast: `bg-background text-foreground text-typo-body-sm rounded-base pointer-events-auto flex
-          w-[var(--width)] items-center gap-4 px-6 py-5 shadow-lg
-          data-[type=error]:bg-error-red-100 data-[type=error]:text-error-red-400
-          data-[type=success]:bg-success-green-100 data-[type=success]:text-success-green-500
-          data-[type=warning]:bg-warning-orange-100 data-[type=warning]:text-warning-orange-400`,
+        toast: `bg-(--toast-bg) text-(color:--toast-fg) text-typo-body-sm rounded-base pointer-events-auto
+          flex w-[var(--width)] items-center gap-4 px-6 py-5 shadow-lg
+          [--toast-bg:var(--background)] [--toast-fg:var(--foreground)]
+          data-[type=error]:[--toast-bg:var(--error-red-100)]
+          data-[type=error]:[--toast-fg:var(--error-red-400)]
+          data-[type=success]:[--toast-bg:var(--success-green-100)]
+          data-[type=success]:[--toast-fg:var(--success-green-500)]
+          data-[type=warning]:[--toast-bg:var(--warning-orange-100)]
+          data-[type=warning]:[--toast-fg:var(--warning-orange-400)]`,
         // Unstyled toasts lose sonner's flex-1 on the content wrapper, so
         // without it the content is only as wide as its text.
         content: "min-w-0 flex-1",
@@ -83,7 +89,10 @@ const ToastWithButton = ({
 }) => (
   <div className="flex w-full items-center justify-between gap-4">
     <span>{message}</span>
-    <Button size="sm" onClick={button.onClick}>
+    <Button
+      size="sm"
+      className="border-(color:--toast-fg) bg-(color:--toast-fg) text-(color:--toast-bg)"
+      onClick={button.onClick}>
       {button.label}
     </Button>
   </div>
