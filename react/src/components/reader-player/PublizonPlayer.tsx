@@ -15,6 +15,12 @@ const PublizonPlayer: React.FC<PublizonPlayerType> = ({
   identifier,
   orderId
 }) => {
+  // TEMPORARY: diagnostic for the PubHub shutdown - remove with the branch.
+  // eslint-disable-next-line no-console
+  console.warn(
+    "[PUBLIZON-CALL] react PublizonPlayer (play.pubhub.dk assets)",
+    new Error("call site").stack
+  );
   useEffect(() => {
     playerAssets.forEach(appendAsset);
 

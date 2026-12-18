@@ -27,6 +27,11 @@ const Reader = ({ type, onBackCallback, identifier, orderId }: ReaderType) => {
   const onBackRef = useRef(onBackCallback)
   onBackRef.current = onBackCallback
 
+  // TEMPORARY: diagnostic for the PubHub shutdown - remove with the branch.
+  console.warn(
+    "[PUBLIZON-CALL] go PublizonReader (reader.pubhub.dk assets)",
+    new Error("call site").stack
+  )
   useEffect(() => {
     readerAssets.forEach(appendAsset)
 

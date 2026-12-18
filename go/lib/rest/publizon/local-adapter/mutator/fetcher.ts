@@ -6,6 +6,15 @@ import goConfig from "@/lib/config/goConfig"
 export const fetcher = async <ResponseType>(url: string, init?: RequestInit) => {
   const serviceUrl = `${getBaseURL()}/${goConfig("routes.pubhub")}${url}`
 
+  // TEMPORARY: diagnostic for the PubHub shutdown - remove with the branch.
+  console.warn(
+    "[PUBLIZON-CALL] go local-adapter fetcher",
+    typeof window === "undefined" ? "server" : "client",
+    init?.method ?? "GET",
+    serviceUrl,
+    new Error("call site").stack
+  )
+
   try {
     const response = await fetch(serviceUrl, init)
 

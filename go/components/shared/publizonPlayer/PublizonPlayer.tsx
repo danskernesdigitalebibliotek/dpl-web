@@ -20,6 +20,11 @@ type ReaderType =
     }
 
 const Player = ({ type, orderId, identifier }: ReaderType) => {
+  // TEMPORARY: diagnostic for the PubHub shutdown - remove with the branch.
+  console.warn(
+    "[PUBLIZON-CALL] go PublizonPlayer (play.pubhub.dk assets)",
+    new Error("call site").stack
+  )
   useEffect(() => {
     assets.forEach(appendAsset)
 

@@ -21,6 +21,15 @@ export const mutator = async <ResponseType>(
 
   const serviceUrl = `${baseUrl}${url}`;
 
+  // TEMPORARY: diagnostic for the PubHub shutdown - remove with the branch.
+  // eslint-disable-next-line no-console
+  console.warn(
+    "[PUBLIZON-CALL] react mutator",
+    options.method ?? "GET",
+    serviceUrl,
+    new Error("call site").stack
+  );
+
   try {
     const response = await fetch(serviceUrl, {
       ...options,

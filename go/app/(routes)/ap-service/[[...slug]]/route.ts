@@ -120,6 +120,19 @@ async function proxyRequest(
   const serviceUrl = `${url}${urlParams}`
   const auth = await getAuthHeader(request, serviceType)
 
+  // TEMPORARY: diagnostic for the PubHub shutdown - remove with the branch.
+  if (serviceType === "pubhub-adapter") {
+    console.warn(
+      "[PUBLIZON-CALL] go ap-service proxy (server)",
+      method,
+      serviceUrl,
+      "token:",
+      auth.source,
+      "referer:",
+      request.headers.get("referer")
+    )
+  }
+
   try {
     const result = await fetch(serviceUrl, {
       method,
