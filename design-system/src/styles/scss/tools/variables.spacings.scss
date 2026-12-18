@@ -45,5 +45,5 @@ $hero-padding-small: $s-xl $page-left-spacing-small $s-xl
 $hero-padding-large: $s-2xl $page-left-spacing-large $s-2xl
   $page-left-spacing-large;
 
-$hero-padding-large-content: $s-4xl $page-left-spacing-large $s-4xl
-  $page-left-spacing-large;
+$hero-padding-large-content: ($s-4xl - $s-sm) $page-left-spacing-large
+  ($s-xl + $s-md) $page-left-spacing-large;

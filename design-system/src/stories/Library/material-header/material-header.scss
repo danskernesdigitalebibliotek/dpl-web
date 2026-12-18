@@ -33,19 +33,24 @@
     }
   }
 
+  // A 44px touch target around the 24px heart.
   .button-favourite {
-    display: inline-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $s-2xl;
+    height: $s-2xl;
   }
 
   &__content {
     & > h1 {
-      margin-top: $s-sm;
+      margin-top: $s-sm + $s-xs;
     }
   }
 
   // spacing for availability-label
   &__availability-label {
-    margin-top: 38px;
+    margin-top: $s-xl + $s-md;
     margin-bottom: 56px;
     display: flex;
     align-content: center;
@@ -62,9 +67,13 @@
   &__button > * {
     width: 100%;
     @include media-query__medium {
-      width: 346px;
-      max-width: 346px;
+      width: 326px;
+      max-width: 326px;
     }
+  }
+
+  &__button .btn-primary {
+    height: 56px;
   }
 
   // The notice takes the place of the buttons when a material has no available
@@ -85,12 +94,12 @@
 // Closer to what follows, when the picker switch comes between the labels and
 // the buttons.
 .material-header__availability-label--compact {
-  margin-bottom: $s-lg;
+  margin-bottom: $s-md;
 }
 
 // Explains the access the button takes, e.g. for an article.
 .material-header__help-text {
-  @include typography($typo__body-copy-m);
+  @include typography($typo__body-small--multiline);
   margin-top: $s-sm;
   color: $color__text-secondary-gray;
 }
