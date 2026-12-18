@@ -71,12 +71,28 @@
   }
 }
 
+// Drawn like the radios in the search facets.
 .manifestation-picker-card__radio {
-  width: $s-lg;
-  height: $s-lg;
+  appearance: none;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
   margin: 0;
-  accent-color: $color__global-black;
+  border: 1px solid $color__global-tertiary-2;
+  border-radius: 50%;
+  background-color: $color__global-white;
   cursor: pointer;
+  transition: border 0.3s ease;
+
+  // The thick border leaves an 8px white dot in the middle.
+  &:checked {
+    border: 5px solid $color__global-grey;
+  }
+}
+
+.manifestation-picker-card__option:hover
+  .manifestation-picker-card__radio:not(:checked) {
+  border-color: $color__global-grey;
 }
 
 .manifestation-picker-card__option-label {
