@@ -1,17 +1,14 @@
 "use client"
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import React, { useContext } from "react"
+import React from "react"
 
 import { getManifestationLabel } from "@/components/pages/workPageLayout/helper"
 import LoginPanel from "@/components/shared/loginPanel/LoginPanel"
 import ResponsiveDialog from "@/components/shared/responsiveDialog/ResponsiveDialog"
 import { cyKeys } from "@/cypress/support/constants"
+import { type TLoginProvider, useLoginRedirect } from "@/hooks/useLoginRedirect"
 import { useGetMaterialQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { findManifestationByPid } from "@/lib/helpers/helper.manifestation"
-import { setLoginRedirectCookie } from "@/lib/helpers/login-redirect"
-import { createModalUrl } from "@/lib/helpers/modal-url"
-import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
 
 type LoanLoginModalProps = {
   open: boolean
@@ -21,38 +18,14 @@ type LoanLoginModalProps = {
 }
 
 const LoanLoginModal = ({ open, onClose, wid, pid }: LoanLoginModalProps) => {
-  const dplCmsConfig = useContext(DplCmsConfigContext)
-  const loginUrlAdgangsplatformen = dplCmsConfig?.loginUrls?.adgangsplatformen
-  const loginUrlUnilogin = dplCmsConfig?.loginUrls?.unilogin
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
-  const router = useRouter()
+  const { loginUrls, logIn } = useLoginRedirect()
 
   const { data } = useGetMaterialQuery({ wid }, { enabled: !!wid })
   const manifestation = findManifestationByPid(data?.work, pid)
   const label = manifestation ? getManifestationLabel(manifestation) : ""
 
-  const redirectAfterLogin = () => {
-    const redirectPath = createModalUrl(`${pathname}?${searchParams}`, {
-      modal: "LoanMaterialModal",
-      modalProps: { wid, pid },
-    })
-    setLoginRedirectCookie(redirectPath)
-  }
-
-  const handleUniLogin = () => {
-    redirectAfterLogin()
-    if (loginUrlUnilogin) {
-      router.push(loginUrlUnilogin)
-    }
-  }
-
-  const handleAdgangsplatformenLogin = () => {
-    redirectAfterLogin()
-    if (loginUrlAdgangsplatformen) {
-      router.push(loginUrlAdgangsplatformen)
-    }
-  }
+  const handleLogin = (provider: TLoginProvider) =>
+    logIn(provider, { modal: "LoanMaterialModal", modalProps: { wid, pid } })
 
   return (
     <ResponsiveDialog open={open} onClose={onClose} title="Log ind">
@@ -67,8 +40,8 @@ const LoanLoginModal = ({ open, onClose, wid, pid }: LoanLoginModalProps) => {
         <LoginPanel
           heading="Log ind med Unilogin"
           ariaLabel="Log ind med UNILogin"
-          onLogin={handleUniLogin}
-          disabled={!loginUrlUnilogin}
+          onLogin={() => handleLogin("unilogin")}
+          disabled={!loginUrls?.unilogin}
           dataCy={cyKeys["loan-login-modal-unilogin-button"]}
           description="Med UNILogin kan du låne e-bøger, lydbøger og podcasts."
         />
@@ -77,8 +50,8 @@ const LoanLoginModal = ({ open, onClose, wid, pid }: LoanLoginModalProps) => {
           icon="adgangsplatformen"
           heading="Log ind med dit bibliotekslogin"
           ariaLabel="Log ind med bibliotekslogin"
-          onLogin={handleAdgangsplatformenLogin}
-          disabled={!loginUrlAdgangsplatformen}
+          onLogin={() => handleLogin("adgangsplatformen")}
+          disabled={!loginUrls?.adgangsplatformen}
           dataCy={cyKeys["loan-login-modal-adgangsplatformen-button"]}
           description="Med bibliotekslogin kan du låne e-bøger, lydbøger og podcasts. Du kan også reservere og låne fysiske bøger på dit lokale bibliotek."
         />
