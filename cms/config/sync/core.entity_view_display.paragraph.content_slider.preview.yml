@@ -5,7 +5,6 @@ dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
     - field.field.paragraph.content_slider.field_content_references
-    - field.field.paragraph.content_slider.field_title
     - field.field.paragraph.content_slider.field_underlined_title
     - paragraphs.paragraphs_type.content_slider
   module:
@@ -32,5 +31,4 @@ content:
     weight: 0
     region: content
 hidden:
-  field_title: true
   search_api_excerpt: true

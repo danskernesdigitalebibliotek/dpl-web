@@ -1414,3 +1414,27 @@ function dpl_update_update_10088(): string {
 function dpl_update_update_10089(): string {
   return _dpl_update_install_modules(['error_page']);
 }
+
+/**
+ * Make sure field_svcmsg_branches isn't config-ignored.
+ */
+function dpl_update_update_10090(): string {
+  return _dpl_update_config_auto_unignore_entites([
+    'field.field.node.service_message.field_svcmsg_branches',
+    'field.storage.node.field_svcmsg_branches',
+  ]);
+}
+
+/**
+ * Make sure the configuration import deletes field_title on content sliders.
+ *
+ * Its values were copied to field_underlined_title by
+ * dpl_update_deploy_migrate_content_slider_titles(). A site whose copy of the
+ * field is automatically ignored would otherwise keep the field.
+ */
+function dpl_update_update_10091(): string {
+  return _dpl_update_config_auto_unignore_entites([
+    'field.field.paragraph.content_slider.field_title',
+    'field.field.paragraph.content_slider_automatic.field_title',
+  ]);
+}

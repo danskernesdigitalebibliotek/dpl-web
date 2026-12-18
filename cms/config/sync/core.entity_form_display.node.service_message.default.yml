@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - field.field.node.service_message.field_svcmsg_body
-    - field.field.node.service_message.field_svcmsg_branches
     - field.field.node.service_message.field_svcmsg_frontpage
     - field.field.node.service_message.field_svcmsg_heading
     - field.field.node.service_message.field_svcmsg_link
@@ -127,7 +126,6 @@ content:
     settings: {  }
     third_party_settings: {  }
 hidden:
-  field_svcmsg_branches: true
   path: true
   promote: true
   simple_sitemap: true

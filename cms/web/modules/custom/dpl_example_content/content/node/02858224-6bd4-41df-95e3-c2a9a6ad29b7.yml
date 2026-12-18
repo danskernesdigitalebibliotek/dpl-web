@@ -903,9 +903,6 @@ default:
           field_filter_content_types:
             -
               value: article
-          field_title:
-            -
-              value: 'Content Slider automatic '
           field_underlined_title:
             -
               value: '<p>Content <u>Slider</u> automatic</p>'
