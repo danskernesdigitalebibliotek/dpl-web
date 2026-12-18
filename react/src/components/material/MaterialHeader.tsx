@@ -1,4 +1,5 @@
-import React, { useEffect, useId } from "react";
+import React, { useId } from "react";
+import clsx from "clsx";
 import {
   convertPostIdToFaustId,
   getManifestationsPids,
@@ -11,24 +12,23 @@ import { Cover } from "../cover/cover";
 import MaterialAvailabilityText from "./MaterialAvailabilityText/MaterialAvailabilityText";
 import MaterialHeaderText from "./MaterialHeaderText";
 import MaterialButtons from "./material-buttons/MaterialButtons";
-import { resolveMaterialButtonsType } from "./material-buttons/resolveMaterialButtonsType";
 import MaterialUnavailableNotice from "./MaterialUnavailableNotice/MaterialUnavailableNotice";
 import MaterialPeriodical from "./periodical/MaterialPeriodical";
 import { Work } from "../../core/utils/types/entities";
 import { PeriodicalEdition } from "./periodical/helper";
-import { useCollectPageStatistics } from "../../core/statistics/useStatistics";
-import { statistics } from "../../core/statistics/statistics";
 import {
   getActionManifestations,
   getManifestationLanguageCode,
   getWorkTitle,
-  MaterialTypeSelection
+  MaterialTypeSelection,
+  resolveSelectionButtonsType
 } from "../../apps/material/helper";
 import { isPeriodical, shouldShowMaterialAvailabilityText } from "./helper";
-import { first } from "lodash";
 import { hasCorrectMaterialType } from "./material-buttons/helper";
 import { ManifestationMaterialType } from "../../core/utils/types/material-type";
 import { useAddFavorite } from "../button-favourite/useAddFavorite";
+import { getAccessHelpText } from "./article-helpers";
+import { useText } from "../../core/utils/text";
 
 interface MaterialHeaderProps {
   wid: WorkId;
@@ -40,6 +40,7 @@ interface MaterialHeaderProps {
   children: React.ReactNode;
   isGlobalMaterial: boolean;
   isAvailable: boolean | null;
+  manifestationPickerSwitch?: React.ReactNode;
 }
 
 const MaterialHeader: React.FC<MaterialHeaderProps> = ({
@@ -55,7 +56,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   selectPeriodicalHandler,
   children,
   isGlobalMaterial = false,
-  isAvailable
+  isAvailable,
+  manifestationPickerSwitch
 }) => {
   const {
     materialType: selectedMaterialType,
@@ -66,7 +68,6 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   const title = getWorkTitle(work);
   const pid = getWorkPid(work);
   const coverPids = getManifestationsPids(selectedManifestations);
-  const { collectPageStatistics } = useCollectPageStatistics();
 
   const languageCode = getManifestationLanguageCode(selectedManifestations);
 
@@ -80,22 +81,8 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
       manifestations
     );
 
-  useEffect(() => {
-    collectPageStatistics({
-      ...statistics.materialType,
-      trackedData: selectedMaterialType
-    });
-    collectPageStatistics({
-      ...statistics.materialSource,
-      trackedData: first(first(selectedManifestations)?.source) ?? "No source"
-    });
-    // We just want to track if the currently selected manifestation changes (which should be once - on initial render)
-    // and when the currently selected manifestation's material type changes - on availability button click.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedMaterialType]);
-
   const buttonManifestations = getActionManifestations(selection);
-  const buttonsType = resolveMaterialButtonsType(buttonManifestations);
+  const buttonsType = resolveSelectionButtonsType(selection);
   // The manifestation the buttons lend, so the availability text asks about it too.
   const loanableManifestation =
     buttonsType?.type === "online" && buttonsType.online.type === "internal"
@@ -136,7 +123,14 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
             languageCode={languageCode}
             materialTitleId={materialTitleId}
           />
-          <div className="material-header__availability-label">
+          <div
+            className={clsx("material-header__availability-label", {
+              // The picker switch sits between the labels and buttons.
+              "material-header__availability-label--compact": Boolean(
+                manifestationPickerSwitch
+              )
+            })}
+          >
             {!isGlobalMaterial && (
               <AvailabilityLabels
                 cursorPointer
@@ -152,6 +146,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
           {isGlobalMaterial && materialUnavailableNotice}
           {!isGlobalMaterial && (
             <>
+              {manifestationPickerSwitch}
               {isPeriodical(selectedManifestations) && (
                 <MaterialPeriodical
                   faustId={convertPostIdToFaustId(pid)}
@@ -173,6 +168,7 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
               ) : (
                 materialUnavailableNotice
               )}
+              <SelectedAccessHelpText selection={selection} />
               {/* MaterialAvailabilityText is only shown for:
                 - online manifestations the buttons lend
                 - physical manifestations
@@ -195,6 +191,30 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
         </div>
       </div>
     </header>
+  );
+};
+
+type SelectedAccessHelpTextProps = {
+  selection: MaterialTypeSelection;
+};
+
+/**
+ * Explains the access the selected article's button takes.
+ */
+const SelectedAccessHelpText = ({ selection }: SelectedAccessHelpTextProps) => {
+  const t = useText();
+
+  if (selection.kind !== "by-manifestation-id" || !selection.selectedAccess) {
+    return null;
+  }
+
+  return (
+    <p
+      className="material-header__help-text"
+      data-cy="material-header-help-text"
+    >
+      {getAccessHelpText(selection.selectedAccess, t)}
+    </p>
   );
 };
 

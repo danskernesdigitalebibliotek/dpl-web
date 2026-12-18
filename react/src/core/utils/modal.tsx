@@ -25,7 +25,9 @@ type ModalProps = {
   screenReaderModalDescriptionText: string;
   classNames?: string;
   dataCy?: string;
-  isSlider?: boolean;
+  // A full-size modal offsets its close button; sliders and dialogs keep it in
+  // the corner.
+  closeButtonPosition?: "offset" | "corner";
   eventCallbacks?: {
     close?: () => void;
   };
@@ -45,7 +47,7 @@ function Modal({
   children,
   screenReaderModalDescriptionText,
   classNames,
-  isSlider,
+  closeButtonPosition = "offset",
   dataCy = "modal",
   eventCallbacks
 }: ModalProps) {
@@ -128,7 +130,7 @@ function Modal({
           <button
             type="button"
             className={`btn-ui modal-btn-close ${
-              !isSlider ? "modal-btn-close--offset" : ""
+              closeButtonPosition === "offset" ? "modal-btn-close--offset" : ""
             }`}
             style={{
               // same as comment above

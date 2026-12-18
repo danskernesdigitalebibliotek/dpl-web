@@ -20,7 +20,7 @@ const MenuLoggedIn: FC<MenuLoggedInProps> = ({ pageSize }) => {
       screenReaderModalDescriptionText={t(
         "menuAuthenticatedModalDescriptionText"
       )}
-      isSlider
+      closeButtonPosition="corner"
     >
       <MenuLoggedInContent pageSize={pageSize} />
     </Modal>

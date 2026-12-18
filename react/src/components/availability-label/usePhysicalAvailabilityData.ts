@@ -1,7 +1,7 @@
 import { useConfig } from "../../core/utils/config";
 import { FaustId } from "../../core/utils/types/ids";
 import useGetAvailability from "../../core/utils/useGetAvailability";
-import { isArticleMaterialType } from "../material/article";
+import { isArticleMaterialType } from "../material/article-helpers";
 
 const usePhysicalAvailabilityData = ({
   enabled,

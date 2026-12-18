@@ -54,7 +54,7 @@ const MenuUniloginPatronLogin: FC = () => {
       closeModalAriaLabelText={t("uniloginPatronLoginCancelText")}
       screenReaderModalDescriptionText={t("uniloginPatronLoginHeadingText")}
       eventCallbacks={{ close: cancel }}
-      isSlider
+      closeButtonPosition="corner"
     >
       <div className="modal-login modal-login--anonymous modal-padding">
         <h2 className="text-header-h3">

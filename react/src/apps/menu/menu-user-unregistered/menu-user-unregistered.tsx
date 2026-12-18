@@ -16,7 +16,7 @@ const MenuUserUnregistered = () => {
       screenReaderModalDescriptionText={t(
         "menuAuthenticatedModalDescriptionText"
       )}
-      isSlider
+      closeButtonPosition="corner"
     >
       <MenuUserUnregisteredContent />
     </Modal>

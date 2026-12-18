@@ -1,14 +1,17 @@
-import { first, partition } from "lodash";
+import { first } from "lodash";
 import { AccessTypeCodeEnum } from "../../../../core/dbc-gateway/generated/graphql";
-import { isUrlValid } from "../../../../core/utils/helpers/url";
 import { Manifestation } from "../../../../core/utils/types/entities";
-import { findPreferredArticleAccess, isArticle } from "../../article";
+import {
+  ArticleAccess,
+  findPreferredArticleAccess,
+  isArticle
+} from "../../article-helpers";
 import {
   hasCorrectAccess,
   hasCorrectAccessType,
-  isActiveAccessUrl,
+  getWorkingAccessUrls,
   ManifestationAccessUrl
-} from "../helper";
+} from "../../manifestation-access-helpers";
 import {
   DigitalLoanableManifestation,
   getDigitalLoanableManifestation
@@ -37,51 +40,38 @@ export type OnlineButtonType =
  */
 const findActiveAccessUrl = (manifestations: Manifestation[]) => {
   const manifestation = first(manifestations);
-  const [validAccessUrls, invalidAccessUrls] = partition(
-    (manifestation?.access ?? []).filter(isActiveAccessUrl),
-    (accessUrl: ManifestationAccessUrl) => isUrlValid(accessUrl.url)
-  );
 
-  // Invalid URLs are skipped and logged.
-  invalidAccessUrls.forEach(({ origin, url }) => {
-    // eslint-disable-next-line no-console
-    console.error("AccessUrl is invalid", {
-      pid: manifestation?.pid,
-      origin,
-      url
-    });
-  });
-
-  return (
-    validAccessUrls.find(({ origin }) => origin === "DBC Webarkiv") ??
-    first(validAccessUrls)
-  );
+  return manifestation ? first(getWorkingAccessUrls(manifestation)) : undefined;
 };
 
 /**
  * Online buttons are only considered if the material has an online access
  * type. This way we avoid showing both physical and online action buttons at
- * once. Articles decide their own access in findPreferredArticleAccess.
+ * once. Articles decide their own access in getArticleAccesses.
  */
 const hasOnlineAccess = (manifestations: Manifestation[]) =>
   hasCorrectAccessType(AccessTypeCodeEnum.Online, manifestations);
 
-const resolveArticleButtonType = (
-  articles: Manifestation[]
-): OnlineButtonType | null => {
-  switch (findPreferredArticleAccess(articles)) {
+/**
+ * The button for one access to an article.
+ */
+export const getArticleButtonType = (
+  access: ArticleAccess
+): OnlineButtonType => {
+  switch (access.kind) {
     case "retriever":
       return { type: "retriever-article" };
-    case "external-link": {
-      const access = findActiveAccessUrl(articles);
-
-      return access ? { type: "external", access } : null;
-    }
+    case "external-link":
+      return { type: "external", access: access.accessUrl };
     case "digital-copy":
       return { type: "digital-article" };
-    default:
-      return null;
   }
+};
+
+const resolveArticleButtonType = (article: Manifestation | undefined) => {
+  const access = article ? findPreferredArticleAccess(article) : null;
+
+  return access ? getArticleButtonType(access) : null;
 };
 
 /**
@@ -91,7 +81,7 @@ export const resolveOnlineButtonType = (
   manifestations: Manifestation[]
 ): OnlineButtonType | null => {
   if (isArticle(manifestations)) {
-    return resolveArticleButtonType(manifestations);
+    return resolveArticleButtonType(first(manifestations));
   }
 
   if (!hasOnlineAccess(manifestations)) {

@@ -1,0 +1,33 @@
+// The selected edition under the material type labels, e.g. "Edition: 2024".
+.manifestation-picker-switch {
+  @include typography($typo__body-copy-m);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $s-sm;
+  margin-bottom: $s-md;
+}
+
+.manifestation-picker-switch__icon {
+  width: $s-md + $s-xs;
+  height: $s-md + $s-xs;
+}
+
+.manifestation-picker-switch__label {
+  color: $color__text-secondary-gray;
+}
+
+.manifestation-picker-switch__value {
+  @include typography($typo__body-copy-m--medium);
+  color: $color__text-primary-black;
+}
+
+.manifestation-picker-switch__button {
+  @include button-reset;
+  margin-left: $s-xs;
+  padding: 0;
+  color: $color__text-primary-black;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: $s-xs;
+}

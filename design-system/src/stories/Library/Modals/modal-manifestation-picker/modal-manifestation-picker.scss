@@ -1,0 +1,102 @@
+// The modal around the picker. It is set on the modal itself, with
+// .modal--no-padding, so the header and footer can stay in place while the
+// cards scroll.
+.modal-manifestation-picker {
+  flex-direction: column;
+  overflow: hidden;
+
+  @include media-query__small {
+    width: calc(100vw - 2 * #{$s-xl});
+    max-width: $block-max-width__medium;
+    height: auto;
+    max-height: calc(100dvh - 2 * #{$s-4xl});
+    margin: $s-4xl 0 0;
+    right: auto;
+    left: 50%;
+    // Centres the dialog. The transform also makes it the containing block of
+    // the modal's fixed close button, which then sits in the dialog's corner.
+    transform: translateX(-50%);
+  }
+
+  .modal-btn-close {
+    // Blends into the white header.
+    background-color: $color__global-white;
+  }
+}
+
+.modal-manifestation-picker__dialog {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.modal-manifestation-picker__header {
+  display: flex;
+  flex-direction: column;
+  gap: $s-sm;
+  padding: $s-2xl $s-md $s-lg;
+  border-bottom: 1px solid $color__global-tertiary-1;
+  background-color: $color__global-white;
+
+  @include media-query__small {
+    padding: $s-3xl $s-xl + $s-sm $s-lg;
+  }
+}
+
+.modal-manifestation-picker__title {
+  @include typography($typo__h3);
+  // Room for the modal's close button.
+  padding-right: $s-3xl;
+}
+
+.modal-manifestation-picker__subtitle {
+  @include typography($typo__body-copy-m);
+  color: $color__text-secondary-gray;
+}
+
+.modal-manifestation-picker__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: $s-md;
+  min-height: 0;
+  overflow-y: auto;
+  padding: $s-md + $s-xs $s-md $s-lg;
+
+  @include media-query__small {
+    padding: $s-lg $s-xl + $s-sm $s-xl;
+  }
+}
+
+.modal-manifestation-picker__intro {
+  @include typography($typo__body-copy-m);
+  color: $color__text-secondary-gray;
+}
+
+.modal-manifestation-picker__cards {
+  display: flex;
+  flex-direction: column;
+  gap: $s-md;
+}
+
+.modal-manifestation-picker__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: $s-md;
+  padding: $s-md;
+  border-top: 1px solid $color__global-black;
+  background-color: $color__global-white;
+
+  @include media-query__small {
+    padding: $s-lg $s-xl + $s-sm;
+  }
+
+  > * {
+    flex: 1;
+
+    @include media-query__small {
+      flex: 0 0 auto;
+    }
+  }
+}
