@@ -1,0 +1,190 @@
+<mxfile host="Electron">
+  <diagram name="CMS-data til apps" id="cms-apps">
+    <mxGraphModel dx="3334" dy="1370" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uqypg_JcQvqF6GnQwE9h-1" parent="1" style="swimlane;startSize=0;fontSize=14;swimlaneFillColor=#F5F5F5;labelBackgroundColor=default;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="Delingstjenesten" vertex="1">
+          <mxGeometry height="380" width="470" x="70" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="apps" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;" value="Apps (Mit Biblo, Biblo, BibloGO) via BFF" vertex="1">
+          <mxGeometry height="60" width="400" x="680" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-gql" parent="1" style="swimlane;startSize=25;fontSize=14;fillColor=#F5F5F5;swimlaneFillColor=#F5F5F5;swimlaneLine=0;" value="GraphQL · POST /graphql · login with the app client mobile_graphql" vertex="1">
+          <mxGeometry height="130" width="1125" x="80" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="op-res" parent="lane-gql" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="reservationSettings" vertex="1">
+          <mxGeometry height="50" width="140" x="460" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-rest" parent="1" style="swimlane;startSize=25;fontSize=14;fillColor=#F5F5F5;swimlaneFillColor=#F5F5F5;swimlaneLine=0;" value="REST · /api/v1 · no login" vertex="1">
+          <mxGeometry height="130" width="335" x="1215" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-cms" parent="1" style="swimlane;startSize=0;fontSize=14;swimlaneFillColor=#F5F5F5;labelBackgroundColor=default;" value="FB CMS (each library)" vertex="1">
+          <mxGeometry height="380" width="995" x="555" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-fbs" parent="1" style="swimlane;startSize=0;fontSize=14;swimlaneFillColor=#F5F5F5;labelBackgroundColor=default;" value="FBS" vertex="1">
+          <mxGeometry height="120" width="200" x="1040" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="op-page" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="getAppPage" vertex="1">
+          <mxGeometry height="50" width="140" x="100" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="op-cats" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="getAppCategories" vertex="1">
+          <mxGeometry height="50" width="140" x="260" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="op-fees" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="getAppFeesAndPaymentInfo" vertex="1">
+          <mxGeometry height="50" width="180" x="700" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="op-brand" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="getAppBrandSettings" vertex="1">
+          <mxGeometry height="50" width="140" x="900" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="op-branches" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="getBranches" vertex="1">
+          <mxGeometry height="50" width="140" x="1060" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="op-oh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="GET /opening_hours" vertex="1">
+          <mxGeometry height="50" width="140" x="1230" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="op-events" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="GET /events/happening" vertex="1">
+          <mxGeometry height="50" width="140" x="1390" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="apps-gql" edge="1" parent="1" source="apps" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.62;entryY=0;entryDx=0;entryDy=0;" target="lane-gql" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="apps-rest" edge="1" parent="1" source="apps" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="lane-rest" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="115" />
+              <mxPoint x="1315.5" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ent-editorial" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Editorial content" vertex="1">
+          <mxGeometry height="100" width="300" x="80" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-editorial-attr" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="Pages, articles and GO categories.&amp;nbsp;&lt;div&gt;Title, subtitle, image, publish date&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="300" x="80" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-content" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Content element" vertex="1">
+          <mxGeometry height="120" width="300" x="80" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-content-attr" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="Selected (hardcoded) elements are sent to the app.&lt;br&gt;Other elements are skipped." vertex="1">
+          <mxGeometry height="94" width="300" x="80" y="606" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-tag" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="App tag" vertex="1">
+          <mxGeometry height="70" width="120" x="400" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-tag-attr" parent="1" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="app-mitbiblo, app-biblo" vertex="1">
+          <mxGeometry height="44" width="120" x="400" y="606" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-res" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Reservation settings" vertex="1">
+          <mxGeometry height="110" width="140" x="580" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-res-attr" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="SMS notifications, interest periods, delete ready reservations, pause info link&lt;br&gt;&lt;i&gt;General settings&lt;/i&gt;" vertex="1">
+          <mxGeometry height="84" width="140" x="580" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-fees" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Fees and payment" vertex="1">
+          <mxGeometry height="110" width="140" x="740" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-fees-attr" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="Fees and replacement prices link, payment link, button text&lt;br&gt;&lt;i&gt;Fees page&lt;/i&gt;" vertex="1">
+          <mxGeometry height="84" width="140" x="740" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-brand" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Brand settings" vertex="1">
+          <mxGeometry height="110" width="140" x="900" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-brand-attr" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="Logo URL&lt;br&gt;&lt;i&gt;Appearance&lt;/i&gt;" vertex="1">
+          <mxGeometry height="84" width="140" x="900" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-excluded" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Branch contexts" vertex="1">
+          <mxGeometry height="110" width="140" x="580" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-excluded-attr" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="Per branch: excluded from search, availability and/or reservation&lt;br&gt;&lt;i&gt;General settings&lt;/i&gt;" vertex="1">
+          <mxGeometry height="84" width="140" x="580" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-branch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Branch" vertex="1">
+          <mxGeometry height="110" width="140" x="1060" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-branch-attr" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="Address, phone, email, Agency Branch ID&lt;br&gt;&lt;i&gt;Branch pages&lt;/i&gt;" vertex="1">
+          <mxGeometry height="84" width="140" x="1060" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-oh" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Opening hours" vertex="1">
+          <mxGeometry height="110" width="140" x="1230" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-oh-attr" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="Date, start and end time, category, repetition&lt;br&gt;&lt;i&gt;Opening hours tab on the branch&lt;/i&gt;" vertex="1">
+          <mxGeometry height="84" width="140" x="1230" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-events" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Events" vertex="1">
+          <mxGeometry height="110" width="140" x="1390" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-events-attr" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="Title, description, time, status, location, images, tickets, categories, target groups&lt;br&gt;&lt;i&gt;Events&lt;/i&gt;" vertex="1">
+          <mxGeometry height="84" width="140" x="1390" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-fbs-branch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Branch" vertex="1">
+          <mxGeometry height="70" width="140" x="1060" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-fbs-branch-attr" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacing=4;spacingLeft=0;spacingRight=0;" value="ISIL id, name" vertex="1">
+          <mxGeometry height="44" width="140" x="1060" y="826" as="geometry" />
+        </mxCell>
+        <mxCell id="q-page" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.23;entryY=0;entryDx=0;entryDy=0;" target="ent-editorial" value="By UUID">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="235" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q-cats" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.77;entryY=0;entryDx=0;entryDy=0;" target="ent-editorial" value="Tagged content">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="235" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q-res" edge="1" parent="1" source="op-res" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ent-res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q-fees" edge="1" parent="1" source="op-fees" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ent-fees" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q-brand" edge="1" parent="1" source="op-brand" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ent-brand" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q-branches" edge="1" parent="1" source="op-branches" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ent-branch" value="All FBS branches, enriched&lt;br&gt;with CMS data and flagged&lt;br&gt;per context">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q-oh" edge="1" parent="1" source="op-oh" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ent-oh" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q-events" edge="1" parent="1" source="op-events" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ent-events" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-content" edge="1" parent="1" source="ent-editorial" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ent-content" value="Has multiple">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-tag" edge="1" parent="1" source="ent-editorial" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="Tagged with">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="545" />
+              <mxPoint x="480" y="545" />
+            </Array>
+            <mxPoint x="480" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-oh" edge="1" parent="1" source="ent-branch" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ent-oh" value="Has">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-events" edge="1" parent="1" source="ent-events" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="ent-branch" value="Takes place at">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1460" y="525" />
+              <mxPoint x="1095" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-fbs" edge="1" parent="1" source="ent-branch" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="ent-fbs-branch" value="Agency Branch ID">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-excluded" edge="1" parent="1" source="ent-excluded" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ent-fbs-branch" value="Excluded in&lt;br&gt;context">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

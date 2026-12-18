@@ -1,4 +1,4 @@
-import React, { FC, useState, useEffect } from "react";
+import React, { FC } from "react";
 import { isEqual } from "lodash";
 import SelectableMaterial from "../../apps/loan-list/materials/selectable-material/selectable-material";
 import { useText } from "../../core/utils/text";
@@ -37,17 +37,12 @@ const GroupModalReservationsList: FC<GroupModalReservationsListProps> = ({
   // for removal. Delete this line and restore `disabled={false}` below once
   // the freeze is lifted - see usePublizonReservationsClosed.
   const canCancelReservation = useCanCancelReservation();
-  const [displayedMaterials, setDisplayedMaterials] = useState<
-    ReservationType[]
-  >([]);
   const { itemsShown, PagerComponent, firstInNewPage } = usePager({
     hitcount: materials.length,
     pageSize
   });
 
-  useEffect(() => {
-    setDisplayedMaterials([...materials].splice(0, itemsShown));
-  }, [itemsShown, materials]);
+  const displayedMaterials = materials.slice(0, itemsShown);
 
   const onMaterialChecked = (item: ListType) => {
     const selectedMaterialsCopy = [...selectedMaterials];

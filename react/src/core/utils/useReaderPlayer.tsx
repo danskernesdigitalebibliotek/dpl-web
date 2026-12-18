@@ -11,8 +11,8 @@ import { PublizonIdentifier } from "./types/ids";
  * - **Acquiring** follows the library's chosen provider, with no falling back:
  *   a material the adapter cannot lend is not offered, because borrowing it
  *   from Publizon would keep pulling new loans into the service being left.
- * - **Holding** follows whoever holds it: a Publizon loan from before the
- *   switch keeps its old reader and player.
+ * - **Holding** follows whoever holds it, but Publizon is no longer asked once
+ *   a library has switched: PubHub is shut down.
  *
  * When Publizon goes away, delete `usePublizonReaderPlayerState` and return
  * the service layer state directly.
@@ -27,8 +27,8 @@ const useReaderPlayer = (identifier: PublizonIdentifier) => {
 
   const publizon = usePublizonReaderPlayerState({
     identifier,
-    // Publizon is always asked what the user already holds, but it may only
-    // decide on a new loan while it is still the lending provider.
+    // Publizon may only decide on a new loan while it is still the lending
+    // provider.
     canAcquire: !viaBiblioAdapter
   });
 

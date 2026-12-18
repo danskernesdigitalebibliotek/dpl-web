@@ -25,6 +25,6 @@ class ServiceMessageContentConstraint extends SymfonyConstraint {
   /**
    * Shown when an in-page message names no page to appear on.
    */
-  public string $noTargetMessage = 'Select the front page, one or more branches, or both. Otherwise the message has nowhere to appear.';
+  public string $noTargetMessage = 'Select the front page, one or more pages, or both. Otherwise the message has nowhere to appear.';
 
 }

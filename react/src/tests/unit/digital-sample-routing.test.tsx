@@ -89,12 +89,13 @@ describe("Reader page sample routing", () => {
     expect(queryByTestId("publizon-reader")).not.toBeNull();
   });
 
-  it("Opens a Publizon loan in Publizon's reader, never as a sample", () => {
+  it("No longer opens a Publizon loan, nor as a sample", () => {
     const { queryByTestId } = render(
       <ReaderEntry {...texts} identifier="9788711623497" orderid="order-1" />
     );
 
-    expect(queryByTestId("publizon-reader")).not.toBeNull();
+    // Publizon is shut down.
+    expect(queryByTestId("publizon-reader")).toBeNull();
     expect(queryByTestId("biblio-sample")).toBeNull();
   });
 

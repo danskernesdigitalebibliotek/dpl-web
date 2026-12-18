@@ -56,7 +56,10 @@ const useReservations: UseReservations = () => {
     data: reservationsPublizon,
     isLoading: isLoadingPublizonData,
     isError: isErrorPublizonData
-  } = useGetV1UserReservations({ query: { enabled: userIsPatron } });
+  } = useGetV1UserReservations({
+    // Publizon is shut down: only asked while the library still lends through it.
+    query: { enabled: userIsPatron && !viaBiblioAdapter }
+  });
   const {
     data: reservationsServiceLayer,
     isLoading: isLoadingServiceLayer,
