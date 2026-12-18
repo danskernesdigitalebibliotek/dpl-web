@@ -17,7 +17,7 @@ const meta = {
   parameters: { layout: "centered" },
   decorators: [
     Story => (
-      <div className="w-72 p-10">
+      <div className="w-96 p-10">
         <Story />
       </div>
     ),
