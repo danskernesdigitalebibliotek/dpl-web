@@ -1,12 +1,18 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import React from "react"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import WorkTeaser, { TWorkTeaserProps } from "@/components/shared/workTeaser/WorkTeaser"
 import { eBookManifestationFactory } from "@/cypress/factories/fbi/factory-parts/manifestations"
 import { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 
+// The heart has its own tests and needs the service layer.
+vi.mock("@/components/shared/favoriteButton/FavoriteButtonContainer", () => ({
+  default: () => null,
+}))
+
 const props: TWorkTeaserProps = {
+  workId: "work-of:870970-basis:1",
   title: "Udgavens titel",
   creators: [
     { __typename: "Person", display: "Forfatter Forfattersen" },

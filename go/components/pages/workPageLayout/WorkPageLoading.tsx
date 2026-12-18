@@ -7,6 +7,9 @@
 import { ButtonSkeleton } from "@/components/shared/button/Button"
 import { CoverPictureSkeleton } from "@/components/shared/coverPicture/CoverPicture"
 import { MaterialTypeSelectSkeleton } from "@/components/shared/materialTypeSelect/MaterialTypeSelect"
+import { cn } from "@/lib/helpers/helper.cn"
+
+import { workPageFavoriteRowSpace } from "./WorkPageButton"
 
 // The header's skeleton on its own, with no content-container of its own: it
 // mirrors WorkPageHeader's root (lg:grid-go w-full), so it is what belongs
@@ -16,7 +19,7 @@ import { MaterialTypeSelectSkeleton } from "@/components/shared/materialTypeSele
 export const WorkPageHeaderSkeleton = () => {
   return (
     <div className="lg:grid-go mt-5 w-full">
-      <div className="col-span-4 h-auto pt-11.5 lg:order-2 lg:pt-0">
+      <div className={cn("col-span-4 h-auto lg:order-2", workPageFavoriteRowSpace)}>
         <div className="h-auto w-full flex-col items-center justify-center lg:aspect-4/5">
           <CoverPictureSkeleton />
         </div>

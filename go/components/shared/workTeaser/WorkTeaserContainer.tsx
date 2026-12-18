@@ -46,6 +46,7 @@ const WorkTeaserContainer = ({ work, queryParams, ...props }: TWorkTeaserContain
   return (
     <WorkTeaser
       ref={ref}
+      workId={work.workId}
       title={(!isWaiting && getManifestationTitle(manifestation)) || workTitle}
       creators={creators}
       url={url}

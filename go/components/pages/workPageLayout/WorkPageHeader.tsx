@@ -12,7 +12,7 @@ import WorkAuthors from "@/components/shared/authors/Authors"
 import { Badge } from "@/components/shared/badge/Badge"
 import { useIsBlueTitle } from "@/components/shared/badge/BlueTitleBadge"
 import { CoverPicture } from "@/components/shared/coverPicture/CoverPicture"
-import FavoriteButton from "@/components/shared/favoriteButton/FavoriteButton"
+import FavoriteButtonContainer from "@/components/shared/favoriteButton/FavoriteButtonContainer"
 import Icon from "@/components/shared/icon/Icon"
 import MaterialTypeSelect, {
   MaterialTypeSelectOption,
@@ -25,11 +25,13 @@ import {
   ManifestationWorkPageFragment,
   WorkFullWorkPageFragment,
 } from "@/lib/graphql/generated/fbi/graphql"
+import { cn } from "@/lib/helpers/helper.cn"
 import { hasCreators } from "@/lib/helpers/helper.creators"
 import { getManifestationTitle } from "@/lib/helpers/helper.manifestation"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 import { openModal } from "@/store/modal.store"
 
+import { workPageActionWidth, workPageFavoriteRowSpace } from "./WorkPageButton"
 import WorkPageButtonsLoggedIn from "./WorkPageButtonsLoggedIn"
 import WorkPageButtonsLoggedOut from "./WorkPageButtonsLoggedOut"
 
@@ -162,14 +164,16 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
     <>
       <motion.div
         key={work.workId}
-        className="lg:grid-go w-full"
+        className="lg:grid-go relative w-full"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
         exit={{ opacity: 0 }}>
         <div
-          className="[container-type:inline-size] relative col-span-4 h-auto pt-11.5 lg:order-2
-            lg:pt-0">
+          className={cn(
+            "[container-type:inline-size] relative col-span-4 h-auto lg:order-2",
+            workPageFavoriteRowSpace
+          )}>
           {/* Fixed hero height: the viewport minus the site header, material
               select, title and actions (~35rem stacked, ~22rem in the lg
               column layout), floored — and never taller than the column is
@@ -192,11 +196,6 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
               />
             )}
           </motion.div>
-          <FavoriteButton
-            title={title}
-            className="absolute top-0 right-0 z-10 lg:right-auto
-              lg:left-[calc(200%+var(--grid-gap-x)-clamp(18rem,100%,20rem))]"
-          />
           {materialTypeOptions && (
             <div className="flex w-full justify-center pt-6">
               <MaterialTypeSelect
@@ -206,6 +205,15 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
               />
             </div>
           )}
+        </div>
+        <div
+          className={cn(
+            workPageActionWidth,
+            `pointer-events-none absolute top-0 right-0 z-10 flex justify-end lg:static
+            lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:justify-start lg:self-start
+            lg:justify-self-end`
+          )}>
+          <FavoriteButtonContainer workId={work.workId} title={title} />
         </div>
         <div className="col-span-4 flex flex-col items-start justify-end pt-4 lg:pt-0">
           {isSelectedManifestationBlue ? (
@@ -247,7 +255,7 @@ const WorkPageHeader = ({ manifestations, work, selectedManifestation }: WorkPag
         </div>
         <div
           className="mt-grid-gap-2 col-span-4 flex flex-col items-end justify-end lg:order-3
-            lg:mt-0">
+            lg:col-start-9 lg:row-start-1 lg:mt-0">
           {/* The edition picker closes on confirm, so the choice it made is
               announced here instead. Keyed by the nonce, so a repeated
               sentence still replaces the node and counts as a change. */}

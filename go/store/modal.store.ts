@@ -3,6 +3,7 @@ import { createStore } from "@xstate/store"
 import type { CompensationModalProps } from "@/components/shared/compensationModal/CompensationModal"
 import type { DigitalLoansModalProps } from "@/components/shared/digitalLoansModal/DigitalLoansModal"
 import type { EditionsSelectModalProps } from "@/components/shared/editionsSelectModal/EditionsSelectModal"
+import type { FavoriteLoginModalProps } from "@/components/shared/favoriteLoginModal/FavoriteLoginModal"
 import type { FeesModalProps } from "@/components/shared/feesModal/FeesModal"
 import type { LoanDetailsModalProps } from "@/components/shared/loanDetailsModal/LoanDetailsModal"
 import type { PhysicalLoansModalProps } from "@/components/shared/physicalLoansModal/PhysicalLoansModal"
@@ -22,6 +23,7 @@ export type TModalRegistry = {
   CompensationModal: CompensationModalProps
   DigitalLoansModal: DigitalLoansModalProps
   EditionsSelectModal: EditionsSelectModalProps
+  FavoriteLoginModal: FavoriteLoginModalProps
   FeesModal: FeesModalProps
   LoanDetailsModal: LoanDetailsModalProps
   PhysicalLoansModal: PhysicalLoansModalProps

@@ -18,6 +18,12 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
+// The work is on the list: the heart is filled. This shows the look only;
+// FavoriteButtonContainer decides whether a work is on the list.
+export const IsFavorite: Story = {
+  args: { isFavorite: true },
+}
+
 // A size class replaces the default; the icon follows the button.
 export const Small: Story = {
   args: { className: "size-8" },

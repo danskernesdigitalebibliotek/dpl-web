@@ -20,6 +20,8 @@ export const cyKeys = {
   "global-drawer-overlay": "global-drawer-overlay",
   "login-sheet-unilogin-button": "login-sheet-unilogin-button",
   "login-sheet-adgangsplatformen-button": "login-sheet-adgangsplatformen-button",
+  "favorite-login-modal": "favorite-login-modal",
+  "favorite-login-modal-adgangsplatformen-button": "favorite-login-modal-adgangsplatformen-button",
   "loan-login-modal": "loan-login-modal",
   "loan-login-modal-unilogin-button": "loan-login-modal-unilogin-button",
   "loan-login-modal-adgangsplatformen-button": "loan-login-modal-adgangsplatformen-button",

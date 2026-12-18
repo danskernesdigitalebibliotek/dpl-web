@@ -8,6 +8,7 @@ import React, { useEffect, useRef, useState } from "react"
 import CompensationModal from "@/components/shared/compensationModal/CompensationModal"
 import DigitalLoansModal from "@/components/shared/digitalLoansModal/DigitalLoansModal"
 import EditionsSelectModal from "@/components/shared/editionsSelectModal/EditionsSelectModal"
+import FavoriteLoginModal from "@/components/shared/favoriteLoginModal/FavoriteLoginModal"
 import FeesModal from "@/components/shared/feesModal/FeesModal"
 import PhysicalLoansModal from "@/components/shared/physicalLoansModal/PhysicalLoansModal"
 import ReservationsModal from "@/components/shared/reservationsModal/ReservationsModal"
@@ -40,6 +41,7 @@ const ModalComponents: {
   CompensationModal,
   DigitalLoansModal,
   EditionsSelectModal,
+  FavoriteLoginModal,
   FeesModal,
   LoanDetailsModal,
   PhysicalLoansModal,

@@ -1,7 +1,7 @@
 import Link from "next/link"
 import React from "react"
 
-import FavoriteButton from "@/components/shared/favoriteButton/FavoriteButton"
+import FavoriteButtonContainer from "@/components/shared/favoriteButton/FavoriteButtonContainer"
 import WorkCard, { WorkCardEmpty, WorkCardSkeleton } from "@/components/shared/workCard/WorkCard"
 import { TWorkCardMaterialType } from "@/components/shared/workCard/helper"
 import { cyKeys } from "@/cypress/support/constants"
@@ -15,6 +15,8 @@ import { displayCreators } from "@/lib/helpers/helper.creators"
 export type TWorkTeaserVariant = "default" | "slider" | "stacked"
 
 export type TWorkTeaserProps = {
+  // The FBI work id, which the favorites list holds.
+  workId: string
   title: string
   creators: WorkTeaserSearchPageFragment["creators"]
   url: string
@@ -41,7 +43,7 @@ const defaultStyles: TVariantStyles = {
   card: "",
   caption: "",
   link: "",
-  favoriteButton: "absolute top-3 right-3 size-[24px] md:top-5 md:right-5 md:size-10",
+  favoriteButton: "absolute top-3 right-3 size-6 md:top-5 md:right-5 md:size-10",
   compact: false,
   withTilt: true,
 }
@@ -50,6 +52,7 @@ const variantStyles: Record<TWorkTeaserVariant, TVariantStyles> = {
   default: defaultStyles,
   slider: {
     ...defaultStyles,
+    link: "outline-accent-foreground focus:outline-offset-2",
     card: "dark:bg-background-overlay",
     compact: true,
   },
@@ -59,14 +62,15 @@ const variantStyles: Record<TWorkTeaserVariant, TVariantStyles> = {
     caption:
       "pointer-events-auto relative h-auto overflow-visible text-center opacity-100 lg:text-left",
     link: "block h-full w-full",
-    favoriteButton: "absolute top-3 right-3 size-[24px] md:top-3 md:right-3 md:size-8",
+    favoriteButton: "absolute top-3 right-3 size-6 md:size-8",
     withTilt: false,
   },
 }
 
-// A work card with a favorite button, title and creators below, linking to
-// `url`. A work with any cost-free material type is a "BLÅ" title.
+// A work card with a favorite button, title and creators below, linking to `url`.
+// A work with any cost-free material type is a "BLÅ" title.
 const WorkTeaser = ({
+  workId,
   title,
   creators,
   url,
@@ -87,10 +91,7 @@ const WorkTeaser = ({
         prefetch={false}
         aria-label={`Tilgå værket ${title} af ${displayCreators(creators, 1)}`}
         aria-busy={isWaiting}
-        className={cn(
-          "focus-visible outline-accent-foreground focus:outline-offset-2",
-          styles.link
-        )}
+        className={cn("focus-visible", styles.link)}
         href={url}>
         <div ref={ref} className={cn("block space-y-3 lg:space-y-5", styles.caption)}>
           {isWaiting ? (
@@ -122,7 +123,9 @@ const WorkTeaser = ({
           )}
         </div>
       </Link>
-      <FavoriteButton title={title} className={styles.favoriteButton} />
+      {!isWaiting && (
+        <FavoriteButtonContainer workId={workId} title={title} className={styles.favoriteButton} />
+      )}
     </div>
   )
 }
