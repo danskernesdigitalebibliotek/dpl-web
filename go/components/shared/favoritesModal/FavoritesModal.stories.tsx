@@ -53,5 +53,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const DarkMode: Story = {
-  decorators: [withServiceLayer(), darkModeDecorator],
+  decorators: [darkModeDecorator],
 }
