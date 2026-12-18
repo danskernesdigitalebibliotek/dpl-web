@@ -135,9 +135,9 @@ async function proxyRequest(
     // the former). Destroy the GO session so /auth/session reports logged
     // out instead of letting clients retry with the same dead token forever.
     // A Unilogin session also sends its token here, but only to the Biblio
-    // adapter: a digital-loan rejection must not end the whole session, whose
-    // lifecycle is the CMS's (ADR-013), so only Adgangsplatformen sessions are
-    // torn down.
+    // adapter and the favorites list: a rejection there must not end the whole
+    // session, whose lifecycle is the CMS's (ADR-013), so only
+    // Adgangsplatformen sessions are torn down.
     if (auth.source === "user-token" && (result.status === 401 || result.status === 403)) {
       const session = await getSession()
       if (!userIsAnonymous(session) && session.type === "adgangsplatformen") {

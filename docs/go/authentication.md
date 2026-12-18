@@ -50,10 +50,11 @@ fields are set depends on the session type:
 | `validatedAt` | – | Last CMS check | Last CMS check |
 
 - **`userToken`** is kept for both types, but only a patron's token is sent to
-  FBS, FBI and the other services. `getPatronUserToken()` returns it for an
-  `adgangsplatformen` session only, and `bearer-token.ts` and the
-  `/ap-service` proxy use that. A student's token is kept for later use, e.g.
-  towards Publizon.
+  FBS, FBI and the other patron services. `getPatronUserToken()` returns it for
+  an `adgangsplatformen` session only. A student's token goes to the Biblio
+  adapter and the favorites list (material-list) only:
+  `getServiceUserToken()` picks the token per service, and `bearer-token.ts`
+  and the `/ap-service` proxy use that.
 - **`uniLoginUserInfo`** is what the local Pubhub adapter needs: the uni-id is
   the card number, and loans go through the first institution. See
   "Unilogin user info" below.
@@ -250,9 +251,9 @@ Adgangsplatformen. The CMS labels it with a type: `user` and
 The user token is kept in the `go-session` iron-session cookie as `userToken`,
 whatever the session type. It never reaches the browser: `/auth/session` leaves
 it out, and requests to the services go through the `/ap-service` proxy, which
-adds the token server-side. Only a patron's token is sent as a user token
-(`getPatronUserToken()`); a Unilogin student's token is kept for later use, e.g.
-towards Publizon.
+adds the token server-side. Only a patron's token is sent as a user token to
+FBS, FBI and the other patron services (`getPatronUserToken()`). A Unilogin
+student's token goes to the Biblio adapter and the favorites list only.
 
 The user token cannot be renewed, so the Go session lives exactly as long as
 the token, whatever its type (see [ADR-012](./architecture/adr-012-session-follows-user-token.md) and [ADR-013](./architecture/adr-013-unilogin-via-adgangsplatformen.md)). Drupal logs out users

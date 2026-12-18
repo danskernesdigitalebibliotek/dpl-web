@@ -16,7 +16,7 @@ import goConfig from "@/lib/config/goConfig"
 import getQueryClient from "@/lib/getQueryClient"
 import { isBiblioAdapterActive } from "@/lib/helpers/helper.biblio"
 import { getGetV1UserLoansAdapterQueryKey } from "@/lib/rest/publizon/adapter/generated/publizon"
-import { getDigitalLoanUserToken, getSession } from "@/lib/session/session"
+import { getLoggedInUserToken, getSession } from "@/lib/session/session"
 
 import { getBiblioSupportId, getPublizonSupportId } from "./helper"
 
@@ -61,7 +61,7 @@ const ProfilePageLayout = async () => {
       : null
   const { biblio } = await getDplCmsPublicConfig()
   const viaBiblioAdapter = !!digitalLoanSessionType && isBiblioAdapterActive(biblio)
-  const biblioUserToken = viaBiblioAdapter ? getDigitalLoanUserToken(session) : undefined
+  const biblioUserToken = viaBiblioAdapter ? getLoggedInUserToken(session) : undefined
 
   const queryClient = getQueryClient()
   if (digitalLoanSessionType && !viaBiblioAdapter) {

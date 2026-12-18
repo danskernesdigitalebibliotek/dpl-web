@@ -63,6 +63,11 @@ const requestFbs = (authHeader?: string) => {
   })
 }
 
+const requestFavorites = () =>
+  GET(new NextRequest("http://localhost/ap-service/materialList/list/default"), {
+    params: Promise.resolve({ slug: ["materialList", "list", "default"] }),
+  })
+
 describe("ap-service proxy session teardown", () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -104,6 +109,21 @@ describe("ap-service proxy session teardown", () => {
       expect.any(String),
       expect.objectContaining({
         headers: expect.objectContaining({ authorization: "Bearer library-token" }),
+      })
+    )
+    expect(sessionFunctions.destroySession).not.toHaveBeenCalled()
+  })
+
+  it("sends a student's token to the favorites list and keeps the session when it is rejected", async () => {
+    vi.mocked(sessionFunctions.getSession).mockResolvedValue(liveUniloginSession())
+    const fetchMock = mockUpstream(403)
+
+    await requestFavorites()
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        headers: expect.objectContaining({ authorization: "Bearer student-token" }),
       })
     )
     expect(sessionFunctions.destroySession).not.toHaveBeenCalled()
