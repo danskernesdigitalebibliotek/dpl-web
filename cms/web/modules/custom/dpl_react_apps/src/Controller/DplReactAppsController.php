@@ -606,8 +606,8 @@ class DplReactAppsController extends ControllerBase {
       'manifestation-picker-subtitle-text' => [
         'type' => 'plural',
         'text' => [
-          $this->t('@title · 1 edition', [], ['context' => 'Work Page']),
-          $this->t('@title · @count editions', [], ['context' => 'Work Page']),
+          $this->t('@title, 1 edition', [], ['context' => 'Work Page']),
+          $this->t('@title, @count editions', [], ['context' => 'Work Page']),
         ],
       ],
       'manifestation-picker-switch-access-text' => $this->t('Change ordering option', [], ['context' => 'Work Page']),
