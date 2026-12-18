@@ -63,7 +63,7 @@ What the adapter is for — the catalogue, not the lending provider, names a
 digital material — is
 [ADR-004](../../docs/architecture/adr-004-catalogue-names-digital-materials.md).
 
-`material-list/` is one provider of a patron's favorites. Callers use
+`material-list/` is one provider of a user's favorites. Callers use
 `getFavorites`, `addFavorite`, `removeFavorite` and the hooks over them, and
 `ServiceLayerConfig.favoritesProvider` chooses the provider, so another one can
 replace it without a change to the callers — see

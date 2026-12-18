@@ -2,7 +2,7 @@
 
 ## Context
 
-A patron's favorites list is held by the material-list service. The data is
+A user's favorites list is held by the material-list service. The data is
 expected to move to DBC, so the service that holds it will change while the
 apps that show and edit the list should not.
 
@@ -46,7 +46,7 @@ reached both fail the whole call. A work FBI does not know is left out of the
 favorites, and is counted in `unavailable`.
 
 A host supplies a `materialList` base url and auth header like for any other
-upstream, and sets the flag. The hooks read the list only for a patron session.
+upstream, and sets the flag. The hooks read the list only for a session that `canUseFavorites` allows.
 
 ## Consequences
 
@@ -60,7 +60,9 @@ upstream, and sets the flag. The hooks read the list only for a patron session.
   the catalogue lookup.
 - `ServiceLayerConfig.canUseFavorites` says which sessions may use the
   favorites. It falls back to `isPatronAuthenticated`, so an app where a
-  session type other than a patron holds a valid token can allow it.
+  session type other than a patron holds a valid token can allow it. The
+  material-list service identifies a user by the Adgangsplatformen token alone
+  and accepts a Unilogin student's token as well as a patron's.
 - A work page's own work id may differ from the id the list holds, so comparing
   the two needs care.
 - `FavoritesProvider` has one value until a second provider exists.
