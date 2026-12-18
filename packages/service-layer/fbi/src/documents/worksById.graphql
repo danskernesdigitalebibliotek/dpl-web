@@ -1,0 +1,37 @@
+query worksById($ids: [String!]!) {
+  works(id: $ids) {
+    titles {
+      full
+    }
+    creators {
+      display
+    }
+    manifestations {
+      bestRepresentation {
+        cover {
+          thumbnail
+          xSmall {
+            url
+            width
+            height
+          }
+          small {
+            url
+            width
+            height
+          }
+          medium {
+            url
+            width
+            height
+          }
+          large {
+            url
+            width
+            height
+          }
+        }
+      }
+    }
+  }
+}

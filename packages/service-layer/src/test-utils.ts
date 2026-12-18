@@ -1,3 +1,5 @@
+import type { Cover } from "../fbi/src"
+
 // Helpers for the per-API client tests. Test-only: not exported from the
 // package entry point.
 
@@ -11,11 +13,28 @@ export const mockJsonResponse = (body: unknown, status = 200) =>
     json: async () => body,
   }) as Response
 
+const graphqlResponse = (data: unknown) => ({ data })
+
+/** A cover with no image in any size. */
+export const noCover: Cover = {
+  thumbnail: null,
+  xSmall: null,
+  small: null,
+  medium: null,
+  large: null,
+}
+
+/** A work as `worksById` returns it: the catalogue's details and its cover. */
+export const fbiWork = (title: string, authors: string[], cover: Cover = noCover) => ({
+  titles: { full: [title] },
+  creators: authors.map(display => ({ display })),
+  manifestations: { bestRepresentation: { cover } },
+})
+
 // A work as `catalogueDetailsByIsbn` returns it. The FBI adapter matches a
 // work through the ISBNs on its manifestations, so the ISBNs are a list.
 export const catalogueWork = (title: string, authors: string[], isbns: string[]) => ({
-  titles: { full: [title] },
-  creators: authors.map(display => ({ display })),
+  ...fbiWork(title, authors),
   manifestations: {
     all: isbns.map(isbn => ({ identifiers: [{ type: "ISBN", value: isbn }] })),
   },
@@ -27,6 +46,10 @@ export const catalogueSearchResult = (works: unknown[]) => ({
 })
 
 /** The same, in the GraphQL envelope the client unwraps it from. */
-export const catalogueSearchResponse = (works: unknown[]) => ({
-  data: catalogueSearchResult(works),
-})
+export const catalogueSearchResponse = (works: unknown[]) =>
+  graphqlResponse(catalogueSearchResult(works))
+
+export const worksByIdResult = (works: unknown[]) => ({ works })
+
+/** The same, in the GraphQL envelope the client unwraps it from. */
+export const worksByIdResponse = (works: unknown[]) => graphqlResponse(worksByIdResult(works))

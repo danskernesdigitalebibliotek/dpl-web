@@ -1,8 +1,12 @@
 import {
   CatalogueDetailsByIsbnDocument,
   type CatalogueDetailsByIsbnQueryVariables,
+  WorksByIdDocument,
+  type WorksByIdQueryVariables,
 } from "./generated/graphql"
-import { type CatalogueDetails, parseAndMapCatalogueDetails } from "./mappers/catalogue.mapper"
+import type { CatalogueDetails } from "./mappers/catalogue-details.mapper"
+import { parseAndMapCatalogueDetails } from "./mappers/catalogue.mapper"
+import { type WorkDetails, parseAndMapWorksById } from "./mappers/works.mapper"
 import type { FbiConfig } from "./types"
 
 // FBI caps a complexSearch page at 100 works. The page is counted in works,
@@ -10,6 +14,14 @@ import type { FbiConfig } from "./types"
 // for isbns.length of them can truncate the answer and drop a material that
 // was searched for.
 const MAX_WORKS = 100
+
+// The most ids sent in one worksById request.
+const MAX_WORKS_BY_ID = 100
+
+const chunk = <T>(items: T[], size: number): T[][] =>
+  Array.from({ length: Math.ceil(items.length / size) }, (_, index) =>
+    items.slice(index * size, (index + 1) * size)
+  )
 
 // Ids are interpolated into CQL, and the whole batch travels as one query, so
 // one id that is not an ISBN would cost every material in the list its
@@ -85,6 +97,22 @@ export function createFbiClient(config: FbiConfig) {
       const raw = await request(CatalogueDetailsByIsbnDocument.toString(), variables)
 
       return parseAndMapCatalogueDetails(raw, searchable)
+    },
+
+    /**
+     * How the catalogue describes the works with these ids, in as many requests
+     * as the ids need. The map omits what FBI does not know.
+     */
+    getWorksById: async (ids: string[]): Promise<Map<string, WorkDetails>> => {
+      const works = await Promise.all(
+        chunk(ids, MAX_WORKS_BY_ID).map(async idsInRequest => {
+          const variables: WorksByIdQueryVariables = { ids: idsInRequest }
+          const raw = await request(WorksByIdDocument.toString(), variables)
+          return parseAndMapWorksById(raw, idsInRequest)
+        })
+      )
+
+      return new Map(works.flatMap(inRequest => [...inRequest]))
     },
   }
 }

@@ -4,7 +4,7 @@ import type { UseMutationResult } from "@tanstack/react-query"
 
 import { createDigitalLoan } from "../digital-loans"
 import type { LoanRequestResult } from "../types"
-import { type DigitalMutationOptions, useDigitalMutation } from "./internal"
+import { type IdMutationOptions, useIdMutation } from "./internal"
 
 /**
  * Create a digital loan through the Biblio adapter.
@@ -17,6 +17,5 @@ import { type DigitalMutationOptions, useDigitalMutation } from "./internal"
  * library has switched to it.
  */
 export const useDigitalCreateLoan = (
-  options?: DigitalMutationOptions<LoanRequestResult>
-): UseMutationResult<LoanRequestResult, Error, string> =>
-  useDigitalMutation(createDigitalLoan, options)
+  options?: IdMutationOptions<LoanRequestResult>
+): UseMutationResult<LoanRequestResult, Error, string> => useIdMutation(createDigitalLoan, options)
