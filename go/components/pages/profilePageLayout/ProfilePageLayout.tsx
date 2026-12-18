@@ -9,12 +9,14 @@ import PhysicalLoans from "@/components/shared/physicalLoans/PhysicalLoans"
 import ProfileNotifications, {
   ProfileNotificationsSkeleton,
 } from "@/components/shared/profileNotifications/ProfileNotifications"
+import UserFavoritesContainer from "@/components/shared/userFavorites/UserFavoritesContainer"
 import UserLoans from "@/components/shared/userLoans/UserLoans"
 import { getDplCmsPublicConfig } from "@/lib/config/dpl-cms/dplCmsConfig"
 import { getBaseURL } from "@/lib/config/getBaseURL"
 import goConfig from "@/lib/config/goConfig"
 import getQueryClient from "@/lib/getQueryClient"
 import { isBiblioAdapterActive } from "@/lib/helpers/helper.biblio"
+import { userIsAnonymous } from "@/lib/helpers/user"
 import { getGetV1UserLoansAdapterQueryKey } from "@/lib/rest/publizon/adapter/generated/publizon"
 import { getLoggedInUserToken, getSession } from "@/lib/session/session"
 
@@ -101,6 +103,11 @@ const ProfilePageLayout = async () => {
         <Suspense fallback={<PhysicalLoanSliderSkeleton />}>
           <PhysicalLoans />
         </Suspense>
+        {/* The favorites list takes the user token of a patron or a Unilogin
+            user — skipped entirely for sessions that can never read it.
+            useFavorites does not run for a session canUseFavorites refuses,
+            which would leave a skeleton. */}
+        {!userIsAnonymous(session) && <UserFavoritesContainer />}
       </div>
     </HydrationBoundary>
   )

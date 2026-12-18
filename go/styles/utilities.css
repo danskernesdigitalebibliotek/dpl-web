@@ -65,3 +65,26 @@ hr {
 @utility animate-dialog-open {
   animation: dialog-open 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
+
+/* Something fades in and settles upwards from `--rise` below. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 6px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The reol of a screen size comes into view as the screen goes from one grid to the next. */
+@utility animate-reol-in {
+  animation: rise-in 0.35s ease-out both;
+}
+
+/* A cover rises into the crate. */
+@utility animate-crate-cover-in {
+  --rise: 16px;
+  animation: rise-in 0.45s ease-out both;
+}
