@@ -41,6 +41,12 @@ export const Default: Story = {
   ),
 }
 
+// The slider card: shorter (5:7) with less room above the cover.
+export const Compact: Story = {
+  ...Default,
+  args: { compact: true },
+}
+
 // The card scales with its container; the icon row and title keep up. The
 // widths match real render sites: sliders and search results on desktop.
 export const Sizes: Story = {

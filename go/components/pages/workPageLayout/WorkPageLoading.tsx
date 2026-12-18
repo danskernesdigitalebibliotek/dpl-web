@@ -16,7 +16,7 @@ import { MaterialTypeSelectSkeleton } from "@/components/shared/materialTypeSele
 export const WorkPageHeaderSkeleton = () => {
   return (
     <div className="lg:grid-go mt-5 w-full">
-      <div className="col-span-4 h-auto lg:order-2">
+      <div className="col-span-4 h-auto pt-11.5 lg:order-2 lg:pt-0">
         <div className="h-auto w-full flex-col items-center justify-center lg:aspect-4/5">
           <CoverPictureSkeleton />
         </div>
