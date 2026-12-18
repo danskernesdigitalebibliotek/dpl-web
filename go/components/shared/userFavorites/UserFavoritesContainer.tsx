@@ -4,8 +4,9 @@ import { useFavorites } from "@danskernesdigitalebibliotek/dpl-service-layer"
 import React, { useContext } from "react"
 
 import { adultSiteUrl } from "@/lib/helpers/helper.adult-site"
-import { resolveUrl } from "@/lib/helpers/helper.routes"
+import { getFavoriteUrl } from "@/lib/helpers/helper.favorites"
 import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
+import { openModal } from "@/store/modal.store"
 
 import UserFavorites, { UserFavoritesError, UserFavoritesSkeleton } from "./UserFavorites"
 import { BOOKS_NEEDED } from "./helper"
@@ -21,20 +22,18 @@ const UserFavoritesContainer = () => {
 
   const books = data.favorites.slice(0, BOOKS_NEEDED).map(({ workId, title, authors, cover }) => ({
     workId,
-    url: resolveUrl({ routeParams: { work: "work", wid: workId } }),
+    url: getFavoriteUrl(workId),
     label: authors[0] ? `Tilgå værket ${title} af ${authors[0]}` : `Tilgå værket ${title}`,
     cover,
   }))
 
-  // The whole list will open in a modal of its own, which is not built yet. Until then
-  // the crate and the button open nothing.
   return (
     <UserFavorites
       books={books}
       total={data.favorites.length}
       unavailable={data.unavailable}
       adultSiteFavoritesUrl={adultSiteUrl(dplCmsConfig?.libraryInfo?.baseURL, "/user/me/favorites")}
-      onShowAll={() => {}}
+      onShowAll={() => openModal("FavoritesModal", { favorites: data.favorites })}
     />
   )
 }

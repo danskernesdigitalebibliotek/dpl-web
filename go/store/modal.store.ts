@@ -4,6 +4,7 @@ import type { CompensationModalProps } from "@/components/shared/compensationMod
 import type { DigitalLoansModalProps } from "@/components/shared/digitalLoansModal/DigitalLoansModal"
 import type { EditionsSelectModalProps } from "@/components/shared/editionsSelectModal/EditionsSelectModal"
 import type { FavoriteLoginModalProps } from "@/components/shared/favoriteLoginModal/FavoriteLoginModal"
+import type { FavoritesModalProps } from "@/components/shared/favoritesModal/FavoritesModal"
 import type { FeesModalProps } from "@/components/shared/feesModal/FeesModal"
 import type { LoanDetailsModalProps } from "@/components/shared/loanDetailsModal/LoanDetailsModal"
 import type { PhysicalLoansModalProps } from "@/components/shared/physicalLoansModal/PhysicalLoansModal"
@@ -24,6 +25,7 @@ export type TModalRegistry = {
   DigitalLoansModal: DigitalLoansModalProps
   EditionsSelectModal: EditionsSelectModalProps
   FavoriteLoginModal: FavoriteLoginModalProps
+  FavoritesModal: FavoritesModalProps
   FeesModal: FeesModalProps
   LoanDetailsModal: LoanDetailsModalProps
   PhysicalLoansModal: PhysicalLoansModalProps

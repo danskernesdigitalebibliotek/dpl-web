@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import React from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
@@ -12,6 +12,9 @@ const favorites = vi.fn()
 vi.mock("@danskernesdigitalebibliotek/dpl-service-layer", () => ({
   useFavorites: () => favorites(),
 }))
+const openModal = vi.fn()
+
+vi.mock("@/store/modal.store", () => ({ openModal: (...args: unknown[]) => openModal(...args) }))
 vi.mock("@/components/shared/icon/Icon", () => ({ default: () => <svg /> }))
 vi.mock("@/components/shared/coverPicture/CoverPicture", () => ({
   CoverPicture: () => <span />,
@@ -111,6 +114,21 @@ describe("UserFavoritesContainer", () => {
     expect(screen.getByRole("link", { name: "voksensiden" }).getAttribute("href")).toBe(
       "https://bibliotek.example/user/me/favorites"
     )
+  })
+
+  it("opens the whole list in a modal from the button", () => {
+    favorites.mockReturnValue({
+      data: { favorites: listOf(20), unavailable: 0 },
+      isPending: false,
+      isError: false,
+    })
+    render(<UserFavoritesContainer />)
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Se alle 20 bøger på din liste" })[0])
+
+    expect(openModal).toHaveBeenCalledWith("FavoritesModal", {
+      favorites: expect.arrayContaining([expect.objectContaining({ title: "Bog 20" })]),
+    })
   })
 
   it("says nothing about the adult site when every book is on GO", () => {

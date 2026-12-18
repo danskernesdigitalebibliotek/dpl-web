@@ -11,6 +11,7 @@ import React from "react"
 
 import FavoriteButton from "@/components/shared/favoriteButton/FavoriteButton"
 import { toast } from "@/components/shared/toaster/Toaster"
+import { getFavoriteFailureMessage } from "@/lib/helpers/helper.favorites"
 import { openModal } from "@/store/modal.store"
 
 type TFavoriteButtonContainerProps = {
@@ -46,14 +47,13 @@ const FavoriteButtonContainer = ({ workId, title, className }: TFavoriteButtonCo
 
     if (isFavorite) {
       removeFavorite.mutate(workId, {
-        onError: () =>
-          toast.error(`${title} kunne ikke fjernes fra huskelisten. Prøv igen senere.`),
+        onError: () => toast.error(getFavoriteFailureMessage("remove", title)),
       })
       return
     }
 
     addFavorite.mutate(workId, {
-      onError: () => toast.error(`${title} kunne ikke tilføjes til huskelisten. Prøv igen senere.`),
+      onError: () => toast.error(getFavoriteFailureMessage("add", title)),
     })
   }
 

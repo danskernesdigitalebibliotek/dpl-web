@@ -68,6 +68,25 @@ export const WithIcons: Story = {
   render: () => <AllVariants withIcon />,
 }
 
+// A toast with a button has the text on the left and the button on the right.
+export const WithButton: Story = {
+  render: () => {
+    const WithButtonToast = () => {
+      useEffect(() => {
+        toast.warning("Fjernet fra din huskeliste", {
+          duration: Infinity,
+          button: { label: "Fortryd", onClick: () => toast.dismiss() },
+        })
+        return () => {
+          toast.dismiss()
+        }
+      }, [])
+      return <Toaster />
+    }
+    return <WithButtonToast />
+  },
+}
+
 export const Trigger: Story = {
   render: () => <Playground />,
 }

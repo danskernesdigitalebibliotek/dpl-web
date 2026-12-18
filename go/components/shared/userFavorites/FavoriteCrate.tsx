@@ -1,6 +1,6 @@
 import React from "react"
 
-import { CoverPicture } from "@/components/shared/coverPicture/CoverPicture"
+import CoverFrame from "@/components/shared/coverFrame/CoverFrame"
 import { CoverImagesFragment } from "@/lib/graphql/generated/fbi/graphql"
 import { getCoverAspectRatio, getCoverHeightOverWidth } from "@/lib/helpers/helper.cover"
 
@@ -72,15 +72,11 @@ const FavoriteCrate = ({ covers, className = "size-40" }: TFavoriteCrateProps) =
             key={rank}
             style={coverPosition(cover, slot.shift, tallest)}
             className={`absolute origin-bottom -translate-x-1/2 ${slot.className}`}>
-            <div
-              className="animate-crate-cover-in grid size-full grid-cols-1 grid-rows-1"
-              style={{ animationDelay: `${(coversInFront.length - 1 - rank) * 70}ms` }}>
-              <CoverPicture
-                covers={cover}
-                alt=""
-                className="col-start-1 row-start-1 h-auto w-auto"
-              />
-            </div>
+            <CoverFrame
+              cover={cover}
+              className="animate-crate-cover-in size-full"
+              style={{ animationDelay: `${(coversInFront.length - 1 - rank) * 70}ms` }}
+            />
           </div>
         ))}
       <div
