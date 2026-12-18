@@ -21,7 +21,7 @@ No separate flag: whether a student may borrow digitally is the same question
 as which adapter answers.
 
 **FBS and FBI stay patron-only.** `getPatronUserToken()` still returns a token
-only for an Adgangsplatformen session. A new `getDigitalLoanUserToken()`
+only for an Adgangsplatformen session. A new `getLoggedInUserToken()`
 returns it for a patron or a Unilogin user, and `getServiceUserToken()` hands
 the Biblio adapter the latter and every other service the former. The choice is
 keyed on the service, so a Unilogin token reaches the Biblio adapter and

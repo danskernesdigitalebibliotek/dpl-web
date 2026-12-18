@@ -51,8 +51,8 @@ export interface TSessionData {
   }
   // The user token from the CMS, whatever the session type. A patron's token
   // may go to the patron services (getPatronUserToken()); a Unilogin user's
-  // token only to the Biblio adapter for digital loans
-  // (getDigitalLoanUserToken()). See getServiceUserToken().
+  // token only to the Biblio adapter for digital loans and to the favorites
+  // list (getLoggedInUserToken()). See getServiceUserToken().
   userToken?: string
   adgangsplatformenLibraryToken?: string
   // When the CMS last confirmed that this session is still a live one.
@@ -158,37 +158,42 @@ export const migrateLegacySession = (
 export const getPatronUserToken = (session: TSessionData) =>
   session.type === "adgangsplatformen" ? session.userToken : undefined
 
+// The services that also receive the token of a Unilogin user. Every other
+// service gets a patron's token only.
+const uniloginServices: TServiceType[] = ["biblio", "materialList"]
+
 /**
- * Get the user token that authenticates a digital loan.
+ * Get the user token of a logged-in user, whether patron or Unilogin.
  *
- * Both a patron and a Unilogin user may borrow digital materials: since
- * Unilogin runs through Adgangsplatformen (ADR-013) a Unilogin user holds a
- * real Adgangsplatformen token too. Unlike getPatronUserToken() this covers
- * Unilogin, but the token must still never reach FBS or FBI — only the Biblio
- * adapter asks for it, through getServiceUserToken().
+ * Both a patron and a Unilogin user may borrow digital materials and keep
+ * favorites: since Unilogin runs through Adgangsplatformen (ADR-013) a Unilogin
+ * user holds a real Adgangsplatformen token too. Unlike getPatronUserToken()
+ * this covers Unilogin, but the token must still never reach FBS or FBI — only
+ * the services in uniloginServices ask for it, through getServiceUserToken().
  *
  * @param session - The session to read.
  * @returns The user token for a patron or Unilogin session, else undefined.
  */
-export const getDigitalLoanUserToken = (session: TSessionData) =>
-  session.type === "adgangsplatformen" || session.type === "unilogin"
-    ? session.userToken
-    : undefined
+export const getLoggedInUserToken = (session: TSessionData) =>
+  userIsAnonymous(session) ? undefined : session.userToken
 
 /**
  * Get the user token to send to a service for this session.
  *
  * FBS, FBI and the other patron services only ever accept a real patron's
- * token. The Biblio adapter authenticates digital loans, which a Unilogin user
- * may also make, so it accepts the digital-loan token too. Keeping the choice
- * here keeps the "never to FBS/FBI for Unilogin" rule in one place.
+ * token. The Biblio adapter authenticates digital loans and the material-list
+ * service holds the favorites; a Unilogin user may use both, so they accept the
+ * logged-in user's token too. Keeping the choice here keeps the "never to FBS/FBI
+ * for Unilogin" rule in one place.
  *
  * @param session - The session to read.
  * @param serviceType - The service the token is for.
  * @returns The user token the service may receive, or undefined.
  */
 export const getServiceUserToken = (session: TSessionData, serviceType: TServiceType) =>
-  serviceType === "biblio" ? getDigitalLoanUserToken(session) : getPatronUserToken(session)
+  uniloginServices.includes(serviceType)
+    ? getLoggedInUserToken(session)
+    : getPatronUserToken(session)
 
 /**
  * Set what every logged-in session has, whatever its type.
@@ -249,7 +254,8 @@ const saveAdgangsplatformenSession = async (
  * The student is not a patron, so the token must never be sent to FBS or FBI
  * as a user token; getPatronUserToken() does not return it. It reads the
  * Unilogin attributes the local Pubhub adapter needs, and is kept for digital
- * loans through the Biblio adapter (getDigitalLoanUserToken()).
+ * loans through the Biblio adapter and for the favorites list
+ * (getLoggedInUserToken()).
  *
  * TODO(publizon-sunset): the Unilogin attributes serve the local Pubhub
  * adapter only; when the Publizon API is phased out the Biblio adapter

@@ -9,6 +9,7 @@ import React, { createContext, useContext, useMemo } from "react"
 import useSession from "@/hooks/useSession"
 import { getServiceLayerAuthHeader } from "@/lib/actions/serviceLayerAuth"
 import { TServiceType, getAPServiceFetcherBaseUrl } from "@/lib/helpers/ap-service"
+import { userIsAnonymous } from "@/lib/helpers/user"
 
 // Whether the session behind the service layer config has loaded. Until it
 // has, patron-scoped queries are off because the session is unknown, not
@@ -23,20 +24,19 @@ function ServiceLayerProvider({ children }: React.PropsWithChildren) {
   // fire patron-scoped requests. False while the session loads, so patron
   // hooks wait instead of firing doomed 401 calls.
   const isPatronAuthenticated = session?.type === "adgangsplatformen"
-  // Digital loans go through the Biblio adapter, which a Unilogin user may use
-  // too: Unilogin runs through Adgangsplatformen (ADR-013), so the student
-  // holds a real Adgangsplatformen token. FBS stays patron-only above.
-  const canUseDigitalLoans = isPatronAuthenticated || session?.type === "unilogin"
+  // A patron and a Unilogin user both hold a real Adgangsplatformen token
+  // (ADR-013), which the Biblio adapter (digital loans) and the favorites list
+  // accept. FBS stays patron-only above.
+  const holdsUserToken = !userIsAnonymous(session)
   const config = useMemo<ServiceLayerConfig>(
     () => ({
       getBaseUrl: api => getAPServiceFetcherBaseUrl(api as TServiceType),
       getAuthHeader: api => getServiceLayerAuthHeader(api as TServiceType),
       isPatronAuthenticated,
-      canUseDigitalLoans,
-      // The favorites list takes an Adgangsplatformen user token.
-      canUseFavorites: isPatronAuthenticated,
+      canUseDigitalLoans: holdsUserToken,
+      canUseFavorites: holdsUserToken,
     }),
-    [isPatronAuthenticated, canUseDigitalLoans]
+    [isPatronAuthenticated, holdsUserToken]
   )
   return (
     <Provider config={config}>
