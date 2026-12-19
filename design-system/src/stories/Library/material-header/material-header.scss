@@ -20,8 +20,7 @@
 
     .cover {
       @include media-query__small {
-        // defined in cover.scss - 284px
-        height: $MATERIAL_XLARGE_MOBILE;
+        height: 320px;
       }
 
       @include media-query__medium {
