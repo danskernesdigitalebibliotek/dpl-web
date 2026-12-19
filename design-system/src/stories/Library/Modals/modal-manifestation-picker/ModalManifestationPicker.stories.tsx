@@ -20,7 +20,7 @@ export const ManifestationsAndAccesses = Template.bind({});
 ManifestationsAndAccesses.args = {
   showModal: true,
   title: "Udgaver og bestillingsmuligheder",
-  subtitle: "Når byen holder vejret · 2 udgaver",
+  subtitle: "Når byen holder vejret, 2 udgaver",
   cards: [
     {
       title: "Når byen holder vejret (2024)",
@@ -58,6 +58,6 @@ export const Accesses = Template.bind({});
 Accesses.args = {
   ...ManifestationsAndAccesses.args,
   title: "Bestillingsmuligheder",
-  subtitle: "Når byen holder vejret · 1 udgave",
+  subtitle: "Når byen holder vejret, 1 udgave",
   cards: ManifestationsAndAccesses.args.cards?.slice(1),
 };

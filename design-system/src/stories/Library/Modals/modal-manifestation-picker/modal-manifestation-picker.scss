@@ -7,7 +7,7 @@
 
   @include media-query__small {
     width: calc(100vw - 2 * #{$s-xl});
-    max-width: $block-max-width__medium;
+    max-width: 760px;
     height: auto;
     max-height: calc(100dvh - 2 * #{$s-4xl});
     margin: $s-4xl 0 0;
@@ -16,11 +16,21 @@
     // Centres the dialog. The transform also makes it the containing block of
     // the modal's fixed close button, which then sits in the dialog's corner.
     transform: translateX(-50%);
+    box-shadow: 0 $s-sm $s-lg rgb(0 0 0 / 15%);
   }
 
   .modal-btn-close {
-    // Blends into the white header.
-    background-color: $color__global-white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    margin: $s-md;
+
+    & > img {
+      width: 19.5px;
+    }
   }
 }
 
@@ -34,24 +44,27 @@
 .modal-manifestation-picker__header {
   display: flex;
   flex-direction: column;
-  gap: $s-sm;
-  padding: $s-2xl $s-md $s-lg;
-  border-bottom: 1px solid $color__global-tertiary-1;
-  background-color: $color__global-white;
+  gap: $s-xs;
+  // The right padding leaves room for the modal's close button.
+  padding: $s-lg $s-4xl $s-md $s-md;
+  border-bottom: 1px solid transparent;
 
   @include media-query__small {
-    padding: $s-3xl $s-xl + $s-sm $s-lg;
+    padding-left: $s-xl;
   }
 }
 
 .modal-manifestation-picker__title {
-  @include typography($typo__h3);
-  // Room for the modal's close button.
-  padding-right: $s-3xl;
+  @include typography($typo__h4);
+  line-height: 24px;
+
+  @include media-query__small {
+    line-height: 32px;
+  }
 }
 
 .modal-manifestation-picker__subtitle {
-  @include typography($typo__body-copy-m);
+  @include typography($typo__body-small);
   color: $color__text-secondary-gray;
 }
 
@@ -62,15 +75,15 @@
   gap: $s-md;
   min-height: 0;
   overflow-y: auto;
-  padding: $s-md + $s-xs $s-md $s-lg;
+  padding: $s-md;
 
   @include media-query__small {
-    padding: $s-lg $s-xl + $s-sm $s-xl;
+    padding: $s-md $s-xl;
   }
 }
 
 .modal-manifestation-picker__intro {
-  @include typography($typo__body-copy-m);
+  @include typography($typo__body-small);
   color: $color__text-secondary-gray;
 }
 
@@ -83,13 +96,12 @@
 .modal-manifestation-picker__footer {
   display: flex;
   justify-content: flex-end;
-  gap: $s-md;
-  padding: $s-md;
-  border-top: 1px solid $color__global-black;
-  background-color: $color__global-white;
+  gap: $s-sm;
+  padding: $s-md $s-md $s-lg;
+  border-top: 1px solid transparent;
 
   @include media-query__small {
-    padding: $s-lg $s-xl + $s-sm;
+    padding: $s-md $s-xl $s-lg;
   }
 
   > * {
@@ -98,5 +110,13 @@
     @include media-query__small {
       flex: 0 0 auto;
     }
+  }
+}
+
+// Set while the cards overflow and scroll.
+.modal-manifestation-picker__dialog--overflowing {
+  .modal-manifestation-picker__header,
+  .modal-manifestation-picker__footer {
+    border-color: $color__global-tertiary-1;
   }
 }

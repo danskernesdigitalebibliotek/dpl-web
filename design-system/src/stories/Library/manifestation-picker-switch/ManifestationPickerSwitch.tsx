@@ -15,10 +15,7 @@ const ManifestationPickerSwitch = ({
       className="manifestation-picker-switch__icon"
       aria-hidden="true"
     />
-    <span>
-      <span className="manifestation-picker-switch__label">Udgave:</span>{" "}
-      <strong className="manifestation-picker-switch__value">{year}</strong>
-    </span>
+    <span>Udgave: {year}</span>
     {switchText && (
       <button
         type="button"

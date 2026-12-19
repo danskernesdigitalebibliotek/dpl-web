@@ -1,6 +1,7 @@
-import React, { Fragment, ReactNode, useId, useState } from "react";
+import React, { Fragment, ReactNode, useId, useRef, useState } from "react";
 import clsx from "clsx";
 import { useText } from "../../../core/utils/text";
+import { useIsOverflowing } from "../../../core/utils/useIsOverflowing";
 import { Button } from "../../Buttons/Button";
 import { StaticCover } from "../../cover/static-cover";
 import {
@@ -30,10 +31,14 @@ export const UIManifestationPicker = ({
 }: UIManifestationPickerProps) => {
   const t = useText();
   const titleId = useId();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const isOverflowing = useIsOverflowing(contentRef);
 
   return (
     <section
-      className="modal-manifestation-picker__dialog"
+      className={clsx("modal-manifestation-picker__dialog", {
+        "modal-manifestation-picker__dialog--overflowing": isOverflowing
+      })}
       aria-labelledby={titleId}
     >
       <header className="modal-manifestation-picker__header">
@@ -43,7 +48,7 @@ export const UIManifestationPicker = ({
         <p className="modal-manifestation-picker__subtitle">{subtitle}</p>
       </header>
 
-      <div className="modal-manifestation-picker__content">
+      <div ref={contentRef} className="modal-manifestation-picker__content">
         {showsNewestFirst && (
           <p className="modal-manifestation-picker__intro">
             {t("manifestationPickerNewestFirstText")}
@@ -181,8 +186,6 @@ export const UIManifestationPickerOption = ({
 }: UIManifestationPickerOptionProps) => (
   <label
     className={clsx("manifestation-picker-card__option", {
-      "manifestation-picker-card__option--checked":
-        isInputVisible && option.isChecked,
       "manifestation-picker-card__option--hidden-input": !isInputVisible
     })}
   >

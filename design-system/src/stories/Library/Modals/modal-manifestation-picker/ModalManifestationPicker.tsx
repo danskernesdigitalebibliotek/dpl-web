@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Fragment, useId, useState } from "react";
+import { Fragment, RefObject, useEffect, useId, useRef, useState } from "react";
 import Modal from "../Modal";
 import { Button } from "../../Buttons/button/Button";
 import Cover from "../../cover/Cover";
@@ -31,6 +31,8 @@ export const ModalManifestationPicker = ({
   cards,
 }: ModalManifestationPickerProps) => {
   const titleId = useId();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const isOverflowing = useIsOverflowing(contentRef);
 
   return (
     <Modal
@@ -40,7 +42,9 @@ export const ModalManifestationPicker = ({
       orientation="right"
     >
       <section
-        className="modal-manifestation-picker__dialog"
+        className={clsx("modal-manifestation-picker__dialog", {
+          "modal-manifestation-picker__dialog--overflowing": isOverflowing,
+        })}
         aria-labelledby={titleId}
       >
         <header className="modal-manifestation-picker__header">
@@ -49,7 +53,7 @@ export const ModalManifestationPicker = ({
           </h2>
           <p className="modal-manifestation-picker__subtitle">{subtitle}</p>
         </header>
-        <div className="modal-manifestation-picker__content">
+        <div ref={contentRef} className="modal-manifestation-picker__content">
           {cards.length > 1 && (
             <p className="modal-manifestation-picker__intro">
               Nyeste udgave først.
@@ -86,6 +90,29 @@ export const ModalManifestationPicker = ({
       </section>
     </Modal>
   );
+};
+
+// The same as react's useIsOverflowing, which sets the class in the real
+// picker.
+const useIsOverflowing = (ref: RefObject<HTMLElement | null>) => {
+  const [isOverflowing, setIsOverflowing] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) {
+      return undefined;
+    }
+
+    const observer = new ResizeObserver(() =>
+      setIsOverflowing(element.scrollHeight > element.clientHeight),
+    );
+    observer.observe(element);
+    Array.from(element.children).forEach((child) => observer.observe(child));
+
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return isOverflowing;
 };
 
 const ManifestationPickerCard = ({
@@ -171,8 +198,6 @@ const ManifestationPickerOption = ({
 }) => (
   <label
     className={clsx("manifestation-picker-card__option", {
-      "manifestation-picker-card__option--checked":
-        isInputVisible && option.isChecked,
       "manifestation-picker-card__option--hidden-input": !isInputVisible,
     })}
   >

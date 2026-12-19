@@ -330,7 +330,7 @@ const meta: Meta<typeof MaterialEntry> = {
       control: { type: "text" }
     },
     manifestationPickerSubtitleText: {
-      description: "@title \u00b7 @count editions",
+      description: "@title, @count editions",
       control: { type: "text" }
     },
     manifestationPickerSwitchAccessText: {
@@ -988,7 +988,7 @@ const meta: Meta<typeof MaterialEntry> = {
     manifestationPickerSeeDetailsText: "See details",
     manifestationPickerSeeOnlineAtText: "See online at @host",
     manifestationPickerSubtitleText:
-      '{"type":"plural","text":["@title · 1 edition","@title · @count editions"]}',
+      '{"type":"plural","text":["@title, 1 edition","@title, @count editions"]}',
     manifestationPickerSwitchAccessText: "Change ordering option",
     manifestationPickerSwitchBothText: "Change edition or ordering option",
     manifestationPickerSwitchLabelText: "Edition",

@@ -30,12 +30,7 @@ export const UIManifestationPickerSwitch = (
         alt=""
       />
       <span>
-        <span className="manifestation-picker-switch__label">
-          {t("manifestationPickerSwitchLabelText")}:
-        </span>{" "}
-        <strong className="manifestation-picker-switch__value">
-          {props.year}
-        </strong>
+        {t("manifestationPickerSwitchLabelText")}: {props.year}
       </span>
       {props.kind === "switchable" && (
         <button

@@ -96,8 +96,15 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
   );
 
   return (
-    <header className="border-bottom">
+    <header>
       <div className="material-header">
+        <div className="material-header__favorite-button">
+          <ButtonFavourite
+            title={String(title)}
+            id={wid}
+            addToListRequest={addToListRequest}
+          />
+        </div>
         <div className="material-header__cover">
           <Cover
             ids={coverPids}
@@ -112,41 +119,45 @@ const MaterialHeader: React.FC<MaterialHeaderProps> = ({
           data-cy="material-header-content"
           className="material-header__content"
         >
-          <ButtonFavourite
-            title={String(title)}
-            id={wid}
-            addToListRequest={addToListRequest}
-          />
           <MaterialHeaderText
             title={String(title)}
             creators={creators}
             languageCode={languageCode}
             materialTitleId={materialTitleId}
           />
-          <div
-            className={clsx("material-header__availability-label", {
-              // The picker switch sits between the labels and buttons.
-              "material-header__availability-label--compact": Boolean(
-                manifestationPickerSwitch
-              )
-            })}
-          >
-            {!isGlobalMaterial && (
-              <AvailabilityLabels
-                cursorPointer
-                workId={wid}
-                manifestations={manifestations}
-                selectedMaterialType={selectedMaterialType}
-                onSelectMaterialType={onSelectMaterialType}
-              />
-            )}
-          </div>
+
+          {!isGlobalMaterial && (
+            <div
+              className={clsx("material-header__material-selection", {
+                "material-header__material-selection--with-switch": Boolean(
+                  manifestationPickerSwitch
+                )
+              })}
+            >
+              <div
+                className={clsx("material-header__availability-label", {
+                  // The picker switch sits between the labels and buttons.
+                  "material-header__availability-label--compact": Boolean(
+                    manifestationPickerSwitch
+                  )
+                })}
+              >
+                <AvailabilityLabels
+                  cursorPointer
+                  workId={wid}
+                  manifestations={manifestations}
+                  selectedMaterialType={selectedMaterialType}
+                  onSelectMaterialType={onSelectMaterialType}
+                />
+              </div>
+              {manifestationPickerSwitch}
+            </div>
+          )}
           {/* Global works are not in the library's own catalogue, so they can
               neither be reserved nor loaned here. They only get the notice. */}
           {isGlobalMaterial && materialUnavailableNotice}
           {!isGlobalMaterial && (
             <>
-              {manifestationPickerSwitch}
               {isPeriodical(selectedManifestations) && (
                 <MaterialPeriodical
                   faustId={convertPostIdToFaustId(pid)}
