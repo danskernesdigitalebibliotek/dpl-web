@@ -32,7 +32,7 @@
 
   @include media-query__small {
     grid-template-columns: 1fr 1fr;
-    column-gap: $page-left-spacing-large * 2;
+    column-gap: $s-2xl;
     grid-template-areas:
       "favorite-button favorite-button"
       "content cover";
@@ -47,6 +47,7 @@
   }
 
   @include media-query__medium {
+    column-gap: $s-2xl * 2;
     padding: $hero-padding-large-content;
   }
 
