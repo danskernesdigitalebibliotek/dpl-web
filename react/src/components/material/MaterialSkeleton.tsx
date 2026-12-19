@@ -5,13 +5,15 @@ const MaterialSkeleton: React.FC = () => {
     <section className="material-page ssc">
       <header>
         <div className="material-header">
+          <div className="material-header__favorite-button">
+            <div className="ssc-square" />
+          </div>
           <div className="material-header__cover">
             <div className="ssc-square cover cover--size-xlarge cover--aspect-xlarge" />
           </div>
           <div className="material-header__content">
             <div>
               <div className="scc-wrapper">
-                <div className="ssc-square mb-32" />
                 <div className="ssc-head-line mbs" />
                 <div className="ssc-head-line mbs" />
                 <div className="ssc-head-line mb-48" />
