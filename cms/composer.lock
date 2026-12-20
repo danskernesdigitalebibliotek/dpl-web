@@ -7461,29 +7461,36 @@
         },
         {
             "name": "drupal/potx",
-            "version": "3.0.0-alpha1",
+            "version": "3.0.0-alpha2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/potx.git",
-                "reference": "3.0.0-alpha1"
+                "reference": "3.0.0-alpha2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/potx-3.0.0-alpha1.zip",
-                "reference": "3.0.0-alpha1",
-                "shasum": "2a9f87db19af019411b59fa74139bc38b3ec0f5f"
+                "url": "https://ftp.drupal.org/files/projects/potx-3.0.0-alpha2.zip",
+                "reference": "3.0.0-alpha2",
+                "shasum": "b8dc47d185821675949095c9f543bb770d354c7b"
             },
             "require": {
                 "drupal/core": "^10 || ^11 || ^12"
             },
             "conflict": {
+                "drupal/l10n_pconfig": "<3",
                 "drush/drush": "<13"
+            },
+            "require-dev": {
+                "drupal/l10n_pconfig": "^3@dev"
+            },
+            "suggest": {
+                "drupal/l10n_pconfig": "The plural formulae of the languages, for the Plural-Forms header of the templates of a language."
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.0.0-alpha1",
-                    "datestamp": "1791961197",
+                    "version": "3.0.0-alpha2",
+                    "datestamp": "1797410611",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Alpha releases are not covered by Drupal security advisories."
