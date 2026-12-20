@@ -95,7 +95,6 @@ tasks:
     cmds:
       - task dev:nvm:use
       - pnpm run lint:js
-      - pnpm run lint:scss
       - pnpm run lint:markdown
 
   dev:format:
@@ -103,7 +102,6 @@ tasks:
     cmds:
       - task dev:nvm:use
       - pnpm run lint:js --fix
-      - pnpm run lint:scss --fix
       - pnpm run lint:markdown --fix
 
   codegen:dbc:gateway:

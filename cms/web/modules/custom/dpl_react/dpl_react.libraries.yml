@@ -360,9 +360,6 @@ base:
     /libraries/dpl-react/runtime.js: { preprocess: false, weight: -19 }
     /libraries/dpl-react/bundle.js: { preprocess: false, weight: -18 }
     /libraries/dpl-react/mount.js: { preprocess: false, weight: -16 }
-  css:
-    theme:
-      /libraries/dpl-react/components.css: {}
 
 admin_base:
   css:

@@ -114,10 +114,8 @@ export default [
             "vitest.config.ts",
             "webpack.config.js",
             "webpack.helpers.js",
-            "postcss.config.js",
             "orval.config.ts",
             "cypress/support/index.ts",
-            "scripts/postcss-node-sass.js",
             "scripts/post-process-generated-graphql.ts",
             "cypress/utils/graphql-test-utils.ts"
           ]
