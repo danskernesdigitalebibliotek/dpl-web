@@ -45,7 +45,7 @@
     ]
   },
   "devDependencies": {
-    "@argos-ci/cli": "^7.2.0",
+    "@argos-ci/cli": "^7.4.0",
     "@argos-ci/storybook": "^7.1.2",
     "@chanzuckerberg/axe-storybook-testing": "^10.0.0",
     "@eslint/js": "^10",
