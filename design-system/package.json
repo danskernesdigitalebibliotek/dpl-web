@@ -78,7 +78,7 @@
     "http-server": "^14.1.1",
     "keen-slider": "6.8.6",
     "knip": "^6.55.0",
-    "markdownlint-cli2": "^0.24.2",
+    "markdownlint-cli2": "^0.25.0",
     "playwright": "^1.66.0",
     "postcss": "^8.5.35",
     "prettier": "^3.10.2",
