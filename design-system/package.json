@@ -60,7 +60,7 @@
     "@svgr/webpack": "^8.1.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/react-helmet": "^6.1.11",
     "@whitespace/storybook-addon-html": "^9.0.0",
