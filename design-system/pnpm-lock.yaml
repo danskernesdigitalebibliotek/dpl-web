@@ -63,8 +63,8 @@ importers:
         specifier: ^6.1.11
         version: 6.1.11
       '@whitespace/storybook-addon-html':
-        specifier: ^9.0.0
-        version: 9.0.0(prettier@3.10.2)(storybook@10.6.10(@types/react@19.3.4)(prettier@3.10.2)(react@19.3.1))
+        specifier: ^9.1.0
+        version: 9.1.0(prettier@3.10.2)(storybook@10.6.10(@types/react@19.3.4)(prettier@3.10.2)(react@19.3.1))
       chokidar-cli:
         specifier: ^3.0.0
         version: 3.0.0
@@ -2956,11 +2956,11 @@ packages:
   '@webcontainer/env@1.1.1':
     resolution: {integrity: sha512-6aN99yL695Hi9SuIk1oC88l9o0gmxL1nGWWQ/kNy81HigJ0FoaoTXpytCj6ItzgyCEwA9kF1wixsTuv5cjsgng==}
 
-  '@whitespace/storybook-addon-html@9.0.0':
-    resolution: {integrity: sha512-GX2lk5EgE46Lqbs1sa/7mWDWo6g/tPiIH8SyYvzBgMlUmq/q1mulHLxowQeN/HYpdlFMeUskUlYhMmE64qi44w==}
+  '@whitespace/storybook-addon-html@9.1.0':
+    resolution: {integrity: sha512-IhmAUoaq8DQLOub0/b5Xngke5uIjGq0h9qX8GqXBqZ+hUBdIo0EoAyaNJVsmuhNu+IUuI4iO3xuq0W4UHkVMOg==}
     peerDependencies:
       prettier: ^3.7.1
-      storybook: ^10
+      storybook: ^10 || ^11
 
   '@xtuc/ieee754@1.2.0':
     resolution: {integrity: sha512-DX8nKgqcGwsc0eJSqYt5lwP4DH5FlHnmuWWBRy7X0NcaGR0ZtuyeESgMwTYVEtxmsNGY+qit4QYT/MIYTOTPeA==}
@@ -10287,7 +10287,7 @@ snapshots:
 
   '@webcontainer/env@1.1.1': {}
 
-  '@whitespace/storybook-addon-html@9.0.0(prettier@3.10.2)(storybook@10.6.10(@types/react@19.3.4)(prettier@3.10.2)(react@19.3.1))':
+  '@whitespace/storybook-addon-html@9.1.0(prettier@3.10.2)(storybook@10.6.10(@types/react@19.3.4)(prettier@3.10.2)(react@19.3.1))':
     dependencies:
       prettier: 3.10.2
       storybook: 10.6.10(@types/react@19.3.4)(prettier@3.10.2)(react@19.3.1)
