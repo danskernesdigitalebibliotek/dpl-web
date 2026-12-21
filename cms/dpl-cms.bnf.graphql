@@ -686,13 +686,10 @@ type ParagraphFilteredEventList implements ParagraphInterface {
 }
 
 type ParagraphGoBookQuiz implements ParagraphInterface {
-  buttonText: String!
   created: DateTime!
   id: ID!
   langcode: Language!
   status: Boolean!
-  subtitle: String!
-  title: String!
 }
 
 type ParagraphGoImages implements ParagraphInterface {

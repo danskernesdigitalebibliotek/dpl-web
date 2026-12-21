@@ -369,15 +369,6 @@ field_config:
         enabled: true
       field_title:
         enabled: true
-    go_book_quiz:
-      field_go_button_text:
-        enabled: true
-        name_sdl: buttonText
-      field_go_description:
-        enabled: true
-        name_sdl: subtitle
-      field_title:
-        enabled: true
     go_images:
       field_go_images:
         enabled: true

@@ -6,7 +6,7 @@ import BookQuizWatermark from "@/components/shared/bookQuizModal/BookQuizWaterma
 import { QUIZ_COLOR_CLASSES } from "@/components/shared/bookQuizModal/colors"
 import { Button } from "@/components/shared/button/Button"
 import { cyKeys } from "@/cypress/support/constants"
-import { GoBookQuizFragment as ParagraphGoBookQuiz } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { QUESTIONS } from "@/lib/book-quiz/questions"
 import { cn } from "@/lib/helpers/helper.cn"
 import { openModal } from "@/store/modal.store"
 
@@ -60,14 +60,8 @@ const EMOJIS = [
   },
 ]
 
-type TBookQuizTeaserProps = {
-  title: ParagraphGoBookQuiz["title"]
-  subtitle: ParagraphGoBookQuiz["subtitle"]
-  buttonText: ParagraphGoBookQuiz["buttonText"]
-}
-
 // The way into the book quiz, with its first question as a taste.
-const BookQuizTeaser = ({ title, subtitle, buttonText }: TBookQuizTeaserProps) => (
+const BookQuizTeaser = () => (
   <div className="content-container mt-6 lg:mt-0">
     <div className="grid-go">
       <div
@@ -85,15 +79,19 @@ const BookQuizTeaser = ({ title, subtitle, buttonText }: TBookQuizTeaserProps) =
           />
         </div>
         <div>
-          <h2 className="text-typo-heading-1 lg:text-typo-heading-2 text-balance">{title}</h2>
-          <p className="text-typo-body-lg mt-1 text-balance lg:mt-2">{subtitle}</p>
+          <h2 className="text-typo-heading-1 lg:text-typo-heading-2 text-balance">
+            Find din næste yndlingsbog
+          </h2>
+          <p className="text-typo-body-lg mt-1 text-balance lg:mt-2">
+            {QUESTIONS.length} spørgsmål. Masser af vildt gode bøger.
+          </p>
           <Button
             theme="primary"
             size="lg"
             className="mt-6 w-full sm:w-auto"
             data-cy={cyKeys["open-book-quiz-button"]}
             onClick={() => openModal("BookQuizModal", {})}>
-            {buttonText}
+            Tag quizzen
           </Button>
         </div>
         {/* First below md. The margins make room for the tilt. */}

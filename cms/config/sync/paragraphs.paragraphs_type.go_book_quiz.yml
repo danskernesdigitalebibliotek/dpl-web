@@ -12,5 +12,5 @@ id: go_book_quiz
 label: 'GO Book quiz'
 icon_uuid: null
 icon_default: null
-description: 'The way into the book quiz on GO content types such as GO Article, GO Page and GO Category: a heading, a subtitle, the button that opens the quiz and its first question.'
+description: 'The way into the book quiz on GO content types such as GO Article, GO Page and GO Category, with the first question of the quiz.'
 behavior_plugins: {  }
