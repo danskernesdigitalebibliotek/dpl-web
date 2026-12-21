@@ -86,7 +86,7 @@
   },
   "devDependencies": {
     "@argos-ci/cli": "^7.4.0",
-    "@argos-ci/storybook": "^7.1.2",
+    "@argos-ci/storybook": "^7.2.1",
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/named-operations-object": "^5.0.0",
     "@graphql-codegen/typescript-operations": "^7.0.4",
