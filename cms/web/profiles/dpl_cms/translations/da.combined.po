@@ -1316,9 +1316,24 @@ msgstr "@argument titel"
 msgid "@bundle_label is enabled for @activity"
 msgstr "@bundle_label er aktiveret for @activity"
 
+msgid "@count Custom tag"
+msgid_plural "@count Custom tags"
+msgstr[0] ""
+msgstr[1] ""
+
 msgctxt "Work Page"
 msgid "@count copies have been reserved"
 msgstr "Der er @count reserveringer til dette materiale."
+
+msgid "@count event instance"
+msgid_plural "@count event instances"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "@count event series"
+msgid_plural "@count event series"
+msgstr[0] ""
+msgstr[1] ""
 
 msgctxt "Favorites list"
 msgid "@count materials"
@@ -10526,6 +10541,15 @@ msgstr ""
 "Angiv dit Tag Integration kundeID, hvis JavaScript-filen skal loades fra "
 "Mapp serveren."
 
+msgid "Enter your first name."
+msgstr ""
+
+msgid "Enter your last name."
+msgstr ""
+
+msgid "Enter your phone number."
+msgstr ""
+
 msgid "Entire Series Registration"
 msgstr "Registrering for hele serien"
 
@@ -12060,6 +12084,9 @@ msgstr "Første"
 
 msgid "First Event Starts At"
 msgstr "Første instans begynder"
+
+msgid "First Name"
+msgstr "Fornavn"
 
 msgctxt "dpl_fbi"
 msgid "First accession date"
@@ -14667,6 +14694,9 @@ msgstr ""
 
 msgid "Last"
 msgstr "Sidste"
+
+msgid "Last Name"
+msgstr "Efternavn"
 
 msgctxt "field.field.user.user.field_last_password_reset:label"
 msgid "Last Password Reset"
@@ -20086,6 +20116,7 @@ msgid ""
 "removed and recreated. This action cannot be undone."
 msgstr ""
 
+msgctxt "Validation"
 msgid "Recurring Date"
 msgstr ""
 
