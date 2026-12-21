@@ -1,9 +1,10 @@
 .hero {
   @include layout-container($layout__max-width--large, $s-xl);
 
-  position: relative;
   display: flex;
   flex-direction: column-reverse;
+  // The hero is an <a> when it links somewhere.
+  text-decoration: none;
 
   @include media-query__medium {
     padding-left: $s-2xl;
@@ -68,7 +69,6 @@
   }
 }
 
-// Notice: This wrapper can either be a <div> or an <a>.
 .hero__content {
   @include typography($typo__body-medium);
 
@@ -76,7 +76,6 @@
   width: 100%;
   flex-direction: column;
   align-items: flex-start;
-  text-decoration: none;
 
   padding-top: $s-xl;
   padding-bottom: $s-lg;
@@ -93,14 +92,6 @@
       margin-bottom: $s-lg;
     }
   }
-}
-
-.hero__content--link::after {
-  // Stretch the link over the whole hero so the image is clickable too,
-  // without a second link to the same place for screen readers.
-  content: "";
-  position: absolute;
-  inset: 0;
 }
 
 .hero__cta {

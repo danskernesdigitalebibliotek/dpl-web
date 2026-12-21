@@ -1,23 +1,22 @@
-{% set classes = [
-  'hero',
-  not media ? 'hero--no-image',
-] %}
-
 {% if link %}
   {% set url = link.0['#url'].external ? link.0['#url'].uri : link.0['#url'].toString() %}
   {% set target = link.0['#url'].options.target|default('_self') %}
 {% endif %}
 
+{# The whole hero is one link, so the image is clickable just like the text. #}
 {% set arrow_link = (url and not cta) %}
-{% set content_tag = arrow_link ? 'a' : 'div' %}
-{% set content_classes = [
-  'hero__content',
-  arrow_link ? 'hero__content--link',
-  arrow_link ? 'arrow',
+{% set hero_tag = arrow_link ? 'a' : 'div' %}
+{% set classes = [
+  'hero',
+  not media ? 'hero--no-image',
   arrow_link ? 'arrow__hover--right-large',
 ] %}
 
-<div {{ attributes.addClass(classes) }}>
+{% if arrow_link %}
+  {% set attributes = attributes.setAttribute('href', url).setAttribute('target', target) %}
+{% endif %}
+
+<{{ hero_tag }} {{ attributes.addClass(classes) }}>
   <div class="hero__image">
     <div class="status-parent status-parent--fill status-parent--media-container">
       {{ include('@novel/components/event-status.html.twig', {
@@ -34,8 +33,7 @@
     </div>
   </div>
 
-  <{{ content_tag }} {% if arrow_link %}href="{{ url }}" target="{{ target|default('_self') }}"{% endif %}
-    class="{{ content_classes|join(' ') }}">
+  <div class="hero__content">
 
     {{ categories }}
 
@@ -84,5 +82,5 @@
       </div>
     {% endif %}
 
-  </{{ content_tag }}>
-</div>
+  </div>
+</{{ hero_tag }}>
