@@ -22,7 +22,7 @@ importers:
         version: 0.18.0(@types/node@26.6.12)(supports-color@8.1.1)(yauzl@3.4.0)
       '@testing-library/cypress':
         specifier: ^10.1.3
-        version: 10.1.3(cypress@16.5.1)
+        version: 10.1.3(cypress@16.6.0)
       '@types/node':
         specifier: ^26
         version: 26.6.12
@@ -36,17 +36,17 @@ importers:
         specifier: 1.2.3
         version: 1.2.3(supports-color@8.1.1)
       cypress:
-        specifier: 16.5.1
-        version: 16.5.1
+        specifier: 16.6.0
+        version: 16.6.0
       cypress-if:
         specifier: ^1.17.1
         version: 1.17.1(supports-color@8.1.1)
       cypress-plugin-api:
         specifier: ^2.12.3
-        version: 2.12.3(cypress@16.5.1)(typescript@6.0.3)
+        version: 2.12.3(cypress@16.6.0)(typescript@6.0.3)
       cypress-terminal-report:
         specifier: ^7.5.0
-        version: 7.5.0(cypress@16.5.1)
+        version: 7.5.0(cypress@16.6.0)
       dayjs:
         specifier: ^1.11.23
         version: 1.11.23
@@ -1201,8 +1201,8 @@ packages:
     peerDependencies:
       cypress: '>=10.0.0'
 
-  cypress@16.5.1:
-    resolution: {integrity: sha512-zKJQmgiF8ADn6i9kzgv2RaJqUr26JIEWNk/MwcPXE9Wnv1Ekq43oTvT/FGnrcEBCgez5Y+GGDzmvdUpZWiJ2xg==}
+  cypress@16.6.0:
+    resolution: {integrity: sha512-a/abeiS3Knz+V7WJU7pXGfgBoQTOP2T2Syq0y5pFStHZ7a92ojE0xw9v1L8fXCnUuPEsv+Hb300HRDPjizDKXw==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
 
@@ -4169,11 +4169,11 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@testing-library/cypress@10.1.3(cypress@16.5.1)':
+  '@testing-library/cypress@10.1.3(cypress@16.6.0)':
     dependencies:
       '@babel/runtime': 7.29.7
       '@testing-library/dom': 10.4.1
-      cypress: 16.5.1
+      cypress: 16.6.0
 
   '@testing-library/dom@10.4.1':
     dependencies:
@@ -4926,24 +4926,24 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  cypress-plugin-api@2.12.3(cypress@16.5.1)(typescript@6.0.3):
+  cypress-plugin-api@2.12.3(cypress@16.6.0)(typescript@6.0.3):
     dependencies:
-      cypress: 16.5.1
+      cypress: 16.6.0
       prismjs: 1.30.0
       set-cookie-parser: 3.1.2
       vue: 3.5.42(typescript@6.0.3)
     transitivePeerDependencies:
       - typescript
 
-  cypress-terminal-report@7.5.0(cypress@16.5.1):
+  cypress-terminal-report@7.5.0(cypress@16.6.0):
     dependencies:
       chalk: 4.1.2
       compare-versions: 6.1.1
-      cypress: 16.5.1
+      cypress: 16.6.0
       flatted: 3.4.4
       superstruct: 0.14.2
 
-  cypress@16.5.1:
+  cypress@16.6.0:
     dependencies:
       '@cypress/request': 4.0.1
       '@cypress/xvfb': 1.2.4(supports-color@8.1.1)
