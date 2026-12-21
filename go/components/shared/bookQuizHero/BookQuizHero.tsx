@@ -68,7 +68,6 @@ const BookQuizHero = ({ answers, colorClasses }: TBookQuizHeroProps) => {
           {texts.text}
           <span aria-hidden="true"> 👇</span>
         </p>
-        {/* Also at the end of the page, but here it is seen without scrolling. */}
         <Button
           theme="secondary"
           size="lg"
