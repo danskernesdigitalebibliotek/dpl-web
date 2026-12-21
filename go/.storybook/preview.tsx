@@ -19,11 +19,16 @@ MockDate.set("2026-06-15T12:00:00")
 if (isArgosCapture()) {
   MotionGlobalConfig.skipAnimations = true
 
-  // Argos hides scrollbars just before the screenshot, which widens the page
-  // after keen-slider measured its slides. Hide them from the start instead,
-  // with the same rule as Argos.
   const style = document.createElement("style")
-  style.textContent = "::-webkit-scrollbar { display: none !important; }"
+  style.textContent = `
+    /* Argos hides scrollbars just before the screenshot, which widens the page
+       after keen-slider measured its slides. Hide them from the start instead,
+       with the same rule as Argos. */
+    ::-webkit-scrollbar { display: none !important; }
+    /* Chromium paints an image with will-change in a layer of its own, and
+       its pixels then differ from run to run, as on covers in a dialog. */
+    img { will-change: auto !important; }
+  `
   document.head.appendChild(style)
 }
 
