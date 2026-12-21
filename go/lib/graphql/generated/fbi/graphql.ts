@@ -282,6 +282,33 @@ export type WorkFullWorkPageFragment = { workId: string, abstract: Array<string>
     | { __typename: 'Person', display: string }
   >, materialTypes: Array<{ materialTypeGeneral: { display: string, code: GeneralMaterialTypeCodeEnum }, materialTypeSpecific: { display: string, code: string } }>, workYear: { display: string } | null };
 
+export type ComplexSearchForBookQuizQueryVariables = Exact<{
+  cql: string;
+  limit: unknown;
+}>;
+
+
+export type ComplexSearchForBookQuizQuery = { complexSearch: { works: Array<{ workId: string, manifestations: { all: Array<{ pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, audience: { ages: Array<{ begin: number | null, end: number | null }> } | null, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
+            | { __typename: 'AccessUrl', origin: string, url: string, loginRequired: boolean }
+            | { __typename: 'DigitalArticleService', issn: string }
+            | { __typename: 'Ereol', origin: string, url: string, canAlwaysBeLoaned: boolean }
+            | { __typename: 'InfomediaService' }
+            | { __typename: 'InterLibraryLoan', loanIsPossible: boolean }
+            | { __typename: 'Publizon' }
+            | { __typename: 'RetrieverService', id: string }
+          >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<{ display: string, roles: Array<{ function: { singular: string } }> }>, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } }>, bestRepresentation: { pid: string, genreAndForm: Array<string>, publisher: Array<string>, contributorsFromDescription: Array<string>, accessTypes: Array<{ code: AccessTypeCodeEnum, display: string }>, access: Array<
+            | { __typename: 'AccessUrl', origin: string, url: string, loginRequired: boolean }
+            | { __typename: 'DigitalArticleService', issn: string }
+            | { __typename: 'Ereol', origin: string, url: string, canAlwaysBeLoaned: boolean }
+            | { __typename: 'InfomediaService' }
+            | { __typename: 'InterLibraryLoan', loanIsPossible: boolean }
+            | { __typename: 'Publizon' }
+            | { __typename: 'RetrieverService', id: string }
+          >, materialTypes: Array<{ materialTypeGeneral: { code: GeneralMaterialTypeCodeEnum, display: string }, materialTypeSpecific: { code: string, display: string } }>, identifiers: Array<{ type: IdentifierTypeEnum, value: string }>, cover: { thumbnail: string | null, xSmall: { url: string | null, width: number | null, height: number | null } | null, small: { url: string | null, width: number | null, height: number | null } | null, medium: { url: string | null, width: number | null, height: number | null } | null, large: { url: string | null, width: number | null, height: number | null } | null }, physicalDescription: { summaryFull: string | null, numberOfPages: number | null } | null, dateFirstEdition: { display: string } | null, edition: { edition: string | null, summary: string, publicationYear: { display: string, year: number | null } | null } | null, contributors: Array<{ display: string, roles: Array<{ function: { singular: string } }> }>, titles: { identifyingAddition: string | null, full: Array<string>, main: Array<string> } } }, titles: { full: Array<string>, original: Array<string> | null }, creators: Array<
+        | { __typename: 'Corporation', display: string }
+        | { __typename: 'Person', display: string }
+      >, materialTypes: Array<{ materialTypeGeneral: { display: string, code: GeneralMaterialTypeCodeEnum }, materialTypeSpecific: { display: string, code: string } }>, workYear: { display: string } | null }> } };
+
 export type SearchWithPaginationQueryVariables = Exact<{
   q: SearchQueryInput;
   offset: number;
@@ -1309,6 +1336,227 @@ fragment WorkPublicationYear on Work {
 fragment WorkDescription on Work {
   abstract
 }`, {"fragmentName":"WorkFullWorkPage"});
+export const ComplexSearchForBookQuizDocument = new TypedDocumentString(`
+    query complexSearchForBookQuiz($cql: String!, $limit: PaginationLimitScalar!) {
+  complexSearch(cql: $cql) {
+    works(offset: 0, limit: $limit) {
+      ...WorkTeaserSearchPage
+      manifestations {
+        all {
+          audience {
+            ages {
+              begin
+              end
+            }
+          }
+        }
+      }
+    }
+  }
+}
+    fragment ManifestationCover on Manifestation {
+  pid
+  cover {
+    ...CoverImages
+  }
+}
+fragment CoverImages on Cover {
+  thumbnail
+  xSmall {
+    url
+    width
+    height
+  }
+  small {
+    url
+    width
+    height
+  }
+  medium {
+    url
+    width
+    height
+  }
+  large {
+    url
+    width
+    height
+  }
+}
+fragment ManifestationIdentifiers on Manifestation {
+  pid
+  identifiers {
+    type
+    value
+  }
+}
+fragment ManifestationAccess on Manifestation {
+  accessTypes {
+    code
+    display
+  }
+  access {
+    __typename
+    ... on AccessUrl {
+      origin
+      url
+      loginRequired
+    }
+    ... on RetrieverService {
+      id
+    }
+    ... on InterLibraryLoan {
+      loanIsPossible
+    }
+    ... on Ereol {
+      origin
+      url
+      canAlwaysBeLoaned
+    }
+    ... on DigitalArticleService {
+      issn
+    }
+  }
+}
+fragment ManifestationTitles on Manifestation {
+  titles {
+    identifyingAddition
+    full
+    main
+  }
+}
+fragment ManifestationDetails on Manifestation {
+  physicalDescription {
+    summaryFull
+    numberOfPages
+  }
+  dateFirstEdition {
+    display
+  }
+  edition {
+    publicationYear {
+      display
+      year
+    }
+    edition
+    summary
+  }
+  genreAndForm
+  publisher
+  contributors {
+    display
+    roles {
+      function {
+        singular
+      }
+    }
+  }
+  contributorsFromDescription
+}
+fragment ManifestationMaterialTypes on Manifestation {
+  materialTypes {
+    materialTypeGeneral {
+      code
+      display
+    }
+    materialTypeSpecific {
+      code
+      display
+    }
+  }
+}
+fragment ManifestationSearchPageTeaser on Manifestation {
+  ...ManifestationAccess
+  ...ManifestationMaterialTypes
+  ...ManifestationIdentifiers
+  ...ManifestationCover
+  ...ManifestationDetails
+  ...ManifestationTitles
+}
+fragment WorkMaterialTypes on Work {
+  materialTypes {
+    materialTypeGeneral {
+      display
+      code
+    }
+    materialTypeSpecific {
+      display
+      code
+    }
+  }
+}
+fragment WorkTitles on Work {
+  titles {
+    full
+    original
+  }
+}
+fragment WorkCreators on Work {
+  creators {
+    display
+    __typename
+  }
+}
+fragment WorkPublicationYear on Work {
+  workYear {
+    display
+  }
+}
+fragment WorkTeaserSearchPage on Work {
+  workId
+  ...WorkTitles
+  ...WorkCreators
+  ...WorkMaterialTypes
+  ...WorkPublicationYear
+  manifestations {
+    all {
+      ...ManifestationSearchPageTeaser
+    }
+    bestRepresentation {
+      ...ManifestationSearchPageTeaser
+    }
+  }
+}`);
+
+export const useComplexSearchForBookQuizQuery = <
+      TData = ComplexSearchForBookQuizQuery,
+      TError = unknown
+    >(
+      variables: ComplexSearchForBookQuizQueryVariables,
+      options?: Omit<UseQueryOptions<ComplexSearchForBookQuizQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<ComplexSearchForBookQuizQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<ComplexSearchForBookQuizQuery, TError, TData>(
+      {
+    queryKey: ['complexSearchForBookQuiz', variables],
+    queryFn: fetchData<ComplexSearchForBookQuizQuery, ComplexSearchForBookQuizQueryVariables>(ComplexSearchForBookQuizDocument, variables),
+    ...options
+  }
+    )};
+
+useComplexSearchForBookQuizQuery.getKey = (variables: ComplexSearchForBookQuizQueryVariables) => ['complexSearchForBookQuiz', variables];
+
+export const useSuspenseComplexSearchForBookQuizQuery = <
+      TData = ComplexSearchForBookQuizQuery,
+      TError = unknown
+    >(
+      variables: ComplexSearchForBookQuizQueryVariables,
+      options?: Omit<UseSuspenseQueryOptions<ComplexSearchForBookQuizQuery, TError, TData>, 'queryKey'> & { queryKey?: UseSuspenseQueryOptions<ComplexSearchForBookQuizQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useSuspenseQuery<ComplexSearchForBookQuizQuery, TError, TData>(
+      {
+    queryKey: ['complexSearchForBookQuiz', variables],
+    queryFn: fetchData<ComplexSearchForBookQuizQuery, ComplexSearchForBookQuizQueryVariables>(ComplexSearchForBookQuizDocument, variables),
+    ...options
+  }
+    )};
+
+useSuspenseComplexSearchForBookQuizQuery.getKey = (variables: ComplexSearchForBookQuizQueryVariables) => ['complexSearchForBookQuiz', variables];
+
+
+useComplexSearchForBookQuizQuery.fetcher = (variables: ComplexSearchForBookQuizQueryVariables, options?: RequestInit['headers']) => fetchData<ComplexSearchForBookQuizQuery, ComplexSearchForBookQuizQueryVariables>(ComplexSearchForBookQuizDocument, variables, options);
+
 export const SearchWithPaginationDocument = new TypedDocumentString(`
     query searchWithPagination($q: SearchQueryInput!, $offset: Int!, $limit: PaginationLimitScalar!, $filters: SearchFiltersInput) {
   search(q: $q, filters: $filters) {
@@ -2247,6 +2495,7 @@ useGetMaterialQuery.fetcher = (variables: GetMaterialQueryVariables, options?: R
 
 export const operationNames = {
   Query: {
+    complexSearchForBookQuiz: 'complexSearchForBookQuiz',
     searchWithPagination: 'searchWithPagination',
     searchFacets: 'searchFacets',
     complexSearchForWorkTeaser: 'complexSearchForWorkTeaser',
