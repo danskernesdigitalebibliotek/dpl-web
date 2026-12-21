@@ -26,7 +26,7 @@ importers:
         version: 3.3.0(graphql@17.1.0)
       '@tanstack/react-query':
         specifier: ^5.108.7
-        version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
+        version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
       '@trivago/prettier-plugin-sort-imports':
         specifier: ^7.0.0
         version: 7.0.0(prettier@3.10.3)
@@ -35,7 +35,7 @@ importers:
         version: 26.6.12
       '@types/react':
         specifier: ^19
-        version: 19.3.3
+        version: 19.3.4
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -50,7 +50,7 @@ importers:
         version: 6.56.2
       orval:
         specifier: ^8.53.0
-        version: 8.53.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(prettier@3.10.3)(typedoc-plugin-markdown@4.12.0(typedoc@0.28.19(typescript@6.0.3)))(typedoc@0.28.19(typescript@6.0.3))(zod@4.6.7)
+        version: 8.53.0(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(prettier@3.10.3)(typedoc-plugin-markdown@4.12.0(typedoc@0.28.19(typescript@6.0.3)))(typedoc@0.28.19(typescript@6.0.3))(zod@4.6.7)
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -1551,8 +1551,8 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -3992,12 +3992,12 @@ snapshots:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/query@8.53.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))':
+  '@orval/query@8.53.0(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))':
     dependencies:
       '@orval/core': 8.53.0
       '@orval/fetch': 8.53.0
     optionalDependencies:
-      '@tanstack/react-query': 5.108.7(@types/react@19.3.3)(react@19.3.1)
+      '@tanstack/react-query': 5.108.7(@types/react@19.3.4)(react@19.3.1)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
@@ -4354,12 +4354,12 @@ snapshots:
 
   '@tanstack/query-core@5.108.7': {}
 
-  '@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1)':
+  '@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@tanstack/query-core': 5.108.7
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   '@trivago/prettier-plugin-sort-imports@7.0.0(prettier@3.10.3)':
     dependencies:
@@ -4400,7 +4400,7 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.3
 
@@ -5320,7 +5320,7 @@ snapshots:
       type-check: 0.4.0
       word-wrap: 1.2.5
 
-  orval@8.53.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(prettier@3.10.3)(typedoc-plugin-markdown@4.12.0(typedoc@0.28.19(typescript@6.0.3)))(typedoc@0.28.19(typescript@6.0.3))(zod@4.6.7):
+  orval@8.53.0(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(prettier@3.10.3)(typedoc-plugin-markdown@4.12.0(typedoc@0.28.19(typescript@6.0.3)))(typedoc@0.28.19(typescript@6.0.3))(zod@4.6.7):
     dependencies:
       '@commander-js/extra-typings': 15.0.0(commander@15.0.0)
       '@orval/angular': 8.53.0
@@ -5332,7 +5332,7 @@ snapshots:
       '@orval/mcp': 8.53.0(zod@4.6.7)
       '@orval/mock': 8.53.0
       '@orval/pinia-colada': 8.53.0
-      '@orval/query': 8.53.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))
+      '@orval/query': 8.53.0(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))
       '@orval/solid-start': 8.53.0
       '@orval/swr': 8.53.0
       '@orval/valibot': 8.53.0
