@@ -1398,6 +1398,9 @@ msgstr "@field_name: @target_label"
 msgid "@first, @second and @count more"
 msgstr "@first, @second og @count flere"
 
+msgid "@format (Linkit filter enabled)"
+msgstr ""
+
 msgctxt "advanced search 2"
 msgid "@from-@to year olds"
 msgstr "For @from-@to-årige"
@@ -1409,6 +1412,9 @@ msgstr "@hitcount resultater"
 msgctxt "advanced search 2"
 msgid "@hitcount results"
 msgstr "@hitcount resultater"
+
+msgid "@href → @new_href (redirect)"
+msgstr ""
 
 msgid "@id (@type)"
 msgstr "@id (@type)"
@@ -1471,6 +1477,12 @@ msgstr "@label (@argument)"
 msgctxt "DPL logging"
 msgid "@label (@key): @original_value changed to @value"
 msgstr "@label (@key): @original_value ændret til @value"
+
+msgid "@label (@name)"
+msgstr "@label (@name)"
+
+msgid "@label (@type @id)"
+msgstr ""
 
 msgid "@label of @entity_type (bundle: @bundle)"
 msgstr "@label af @entity_type (bundt: @bundle)"
@@ -1562,6 +1574,9 @@ msgstr "@site_title: forside"
 msgid "@start_date to @end_date"
 msgstr "@start_date til @end_date"
 
+msgid "@status (pending revision)"
+msgstr ""
+
 msgctxt "Opening Hours"
 msgid ""
 "@term_label is associated with @count opening hours. Deleting @term_label "
@@ -1620,10 +1635,16 @@ msgstr "@type indstillinger"
 msgid "@type type with delta @delta"
 msgstr "@type type med delta @delta"
 
+msgid "@type: bundles"
+msgstr ""
+
 msgid "@type: deleted %title."
 msgstr "@type: %title slettet."
 
 msgid "@type: deleted event instance of %title scheduled to begin on %date."
+msgstr ""
+
+msgid "@type: fields"
 msgstr ""
 
 msgid ""
@@ -2989,6 +3010,9 @@ msgstr "Tilføjede Scheduler-dato felter til følgende enhedstyper: %updated."
 msgid "Added crop type %name."
 msgstr ""
 
+msgid "Additional URLs of this site"
+msgstr ""
+
 msgid "Additional attribute @num"
 msgstr "Yderligere attribut @num"
 
@@ -3735,6 +3759,12 @@ msgstr ""
 msgctxt "Work Page"
 msgid "Already reserved"
 msgstr "Allerede reserveret"
+
+msgid ""
+"Also converts the latest draft (pending revision) and saves it as a new "
+"draft. Otherwise content with a draft is skipped, because saving its "
+"published revision would replace the draft as the latest revision."
+msgstr ""
 
 msgctxt "core.entity_view_mode.paragraph.alternative:label"
 msgid "Alternative"
@@ -5561,6 +5591,11 @@ msgstr "Forfatter / ophav (Å - A)"
 msgid "By default every image belonging to any entity is purged."
 msgstr "Som standard renses alle billeder, der tilhører enhver enhed."
 
+msgid ""
+"By default, converted content is saved as a new revision without updating "
+"its last changed date."
+msgstr ""
+
 msgctxt "field.field.node.article.field_show_override_author:description"
 msgid ""
 "By default, the author is set to the Drupal user that owns the content.<br /"
@@ -5571,6 +5606,13 @@ msgctxt "field.field.node.go_article.field_show_override_author:description"
 msgid ""
 "By default, the author is set to the Drupal user that owns the content.<br /"
 "><br />If you want to override this, with a manual text, you can check this."
+msgstr ""
+
+msgid ""
+"By default, the text formats with the \"Linkit URL converter\" filter "
+"enabled. The Linkit filter renders converted links with the current URL "
+"alias and, if enabled, the title of the linked content. In other text "
+"formats, converted links keep working, but are rendered as they are."
 msgstr ""
 
 msgctxt "field.field.node.page.field_display_titles:description"
@@ -5831,6 +5873,9 @@ msgstr ""
 msgctxt "dpl_event"
 msgid "Canceled"
 msgstr "Aflyst"
+
+msgid "Cancelled. Use --yes to convert without confirmation."
+msgstr ""
 
 msgctxt "Renew loan"
 msgid "Cannot be renewed"
@@ -6108,6 +6153,9 @@ msgid ""
 msgstr ""
 "Kontrollerede @entity_type revisioner for forældreløse: @current af @total i "
 "@interval (@deletions slettet)"
+
+msgid "Checking links"
+msgstr ""
 
 msgid ""
 "Checking this box will prevent data from being inherited for this field on "
@@ -6954,6 +7002,9 @@ msgstr "Indholdslås timeout"
 msgid "Content Lock access check"
 msgstr "Tjek af adgang til indholdslås"
 
+msgid "Content Moderation"
+msgstr "Indholdsgodkendelse"
+
 msgid "Content Overview"
 msgstr ""
 
@@ -7159,6 +7210,59 @@ msgid "Controls the text shown in the tooltip for the pinned site's shortcut."
 msgstr ""
 "Styrer teksten, der vises i værktøjstippet for genvejen til den fastgjorte "
 "side."
+
+msgid ""
+"Conversion finished. Links converted: @links. Entities saved: @entities."
+msgstr ""
+
+msgid "Convert existing links"
+msgstr ""
+
+msgid "Convert existing links to Linkit links"
+msgstr ""
+
+msgid "Convert links"
+msgstr ""
+
+msgid "Convert links when content is saved"
+msgstr ""
+
+msgid ""
+"Convert the links and save the changed entities? Run with --dry-run first to "
+"see what would change."
+msgstr ""
+
+msgid "Converted"
+msgstr "Konverteret"
+
+msgid "Converting links"
+msgstr ""
+
+msgid ""
+"Converts plain internal links in formatted text fields to Linkit links, in "
+"existing content (UI, Drush, dr) and when content is saved. Supports "
+"Redirect, Content Moderation and Pathologic."
+msgstr ""
+
+msgid ""
+"Converts plain internal links in formatted text fields, for example "
+"<code>&lt;a href=\"/node/123\"&gt;</code>, absolute links to this site or "
+"links to URL aliases, into Linkit links. Converted links keep their URL and "
+"get the <code>data-entity-*</code> attributes, so the Linkit filter renders "
+"them with the current URL alias and, if enabled, a title. Links with the "
+"<code>@attribute</code> attribute, links that already are Linkit links and "
+"links that cannot be resolved to an entity are not changed. Changed entities "
+"are saved as a new revision where supported. Run a preview first to see "
+"which links will be converted."
+msgstr ""
+
+msgid ""
+"Converts plain internal links, e.g. pasted absolute or relative links to "
+"this site, into Linkit links whenever content is saved. Only formatted text "
+"fields with a text format that has the \"Linkit URL converter\" filter "
+"enabled are converted. Content saved by a migration or another "
+"synchronization is not changed."
+msgstr ""
 
 msgid "Cooldown time"
 msgstr "Nedkølingstid"
@@ -9407,6 +9511,10 @@ msgstr ""
 msgid "DrupalTyped"
 msgstr "DrupelTyped"
 
+msgid ""
+"Dry run finished. Links to convert: @links. Entities affected: @entities."
+msgstr ""
+
 msgid "Dublin Core"
 msgstr "Dublin Core"
 
@@ -11472,6 +11580,9 @@ msgctxt "DPL Config Import"
 msgid "Failed to uninstall modules: @reason"
 msgstr "Kunne ikke installere modul: @reason"
 
+msgid "Failed: the entity could not be saved"
+msgstr ""
+
 msgid "Fallback"
 msgstr ""
 "\n"
@@ -11619,6 +11730,9 @@ msgstr "Fiktive personer"
 msgctxt "views.view.files:display:default:display_options:fields:fid:label"
 msgid "Fid"
 msgstr ""
+
+msgid "Field"
+msgstr "Felt"
 
 msgid ""
 "Field '%field' specified by typeFieldName in the Scheduler plugin %id is not "
@@ -12242,6 +12356,9 @@ msgid ""
 msgstr ""
 
 msgid "Focal point settings"
+msgstr ""
+
+msgid "Follow redirects"
 msgstr ""
 
 msgid "Footer"
@@ -13724,6 +13841,9 @@ msgid ""
 "state is ignored and the state provided from the ticket manager is used."
 msgstr ""
 
+msgid "Ignore links matching this CSS selector"
+msgstr ""
+
 msgid "Image"
 msgstr "Billede"
 
@@ -13932,6 +14052,9 @@ msgstr "nkluder blokeret bruger"
 
 msgid "Include blocked users: @include_blocked"
 msgstr "Inkluder blokerede brugere: @include_blocked"
+
+msgid "Include drafts"
+msgstr ""
 
 msgctxt "dpl_event"
 msgid ""
@@ -14151,6 +14274,9 @@ msgstr "Install or update module"
 
 msgid "Install the Maxlength module to enable this option."
 msgstr "Installer Maxlength-modulet for at aktivere denne mulighed."
+
+msgid "Installed"
+msgstr "Installeret"
 
 msgctxt "DPL Config Import"
 msgid "Installed modules: %modules_list"
@@ -14713,6 +14839,9 @@ msgctxt "views.view.user_admin_people:display:default:display_options:fields:acc
 msgid "Last access"
 msgstr ""
 
+msgid "Last conversion (@time)"
+msgstr ""
+
 msgid "Last execution"
 msgstr "Sidste eksekvering"
 
@@ -14802,6 +14931,12 @@ msgstr "Breddegrad"
 
 msgid "Leave blank for no date."
 msgstr "Lad være tom for ingen dato."
+
+msgid "Leave empty to convert all bundles."
+msgstr ""
+
+msgid "Leave empty to convert all fields."
+msgstr ""
 
 msgid "Leave empty to use %default."
 msgstr ""
@@ -15036,6 +15171,12 @@ msgstr "Linkit URL-konverter"
 msgid "Linkit format settings"
 msgstr ""
 
+msgid "Linkit link converter"
+msgstr ""
+
+msgid "Linkit link converter settings"
+msgstr ""
+
 msgid "Linkit profile"
 msgstr "Linkit-profil"
 
@@ -15086,8 +15227,38 @@ msgstr ""
 "Linker en artikel til en forfatters Facebook-profil, bør være enten URL'er "
 "til forfatterens profilsider eller deres Facebook-profil ID'er."
 
+msgid ""
+"Links converted: @links. Entities saved: @entities. Links skipped: @skipped."
+msgstr ""
+
+msgid ""
+"Links not converted: @count. Saving their entities failed, see the log "
+"messages for details."
+msgstr ""
+
 msgctxt "system.menu.devel:description"
 msgid "Links related to Devel module."
+msgstr ""
+
+msgid ""
+"Links skipped: @count. Their entities have a newer pending revision (e.g. a "
+"draft) and were not changed."
+msgstr ""
+
+msgid ""
+"Links skipped: @count. Their field values would exceed the maximum length of "
+"the field and were not changed."
+msgstr ""
+
+msgid "Links to URL aliases are converted."
+msgstr ""
+
+msgid ""
+"Links to convert: @links. Entities affected: @entities. Links skipped: "
+"@skipped."
+msgstr ""
+
+msgid "Links to public and private managed files are converted."
 msgstr ""
 
 msgid "Links to the Facebook profiles for actor(s) that appear in the video."
@@ -15101,6 +15272,16 @@ msgstr ""
 
 msgid "Links to the Facebook profiles for scriptwriter(s) for the video."
 msgstr "Linker til Facebook-profiler for manuskriptforfatter(e) til videoen."
+
+msgid ""
+"Links to the source path of a redirect are converted into links to the "
+"redirect target."
+msgstr ""
+
+msgid ""
+"Links to the source path of a redirect are converted into links to the "
+"redirect target. Also the default for the bulk conversion."
+msgstr ""
 
 msgctxt "paragraphs.paragraphs_type.links:description"
 msgid ""
@@ -16486,6 +16667,9 @@ msgid ""
 "core's JSON login endpoint (/user/login?_format=json)."
 msgstr ""
 
+msgid "Module"
+msgstr "Modul"
+
 msgid "Module containing unilogin configuration"
 msgstr "Module containing unilogin configuration"
 
@@ -16957,6 +17141,9 @@ msgstr "Ingen grænse"
 msgid "No link"
 msgstr "Intet link"
 
+msgid "No links found."
+msgstr ""
+
 msgctxt "Global"
 msgid "No loans could be renewed"
 msgstr "Ingen lån kunne fornyes"
@@ -17071,6 +17258,11 @@ msgctxt "views.view.webform_submissions:display:default:display_options:empty:ar
 msgid "No submissions available."
 msgstr ""
 
+msgid ""
+"No text format has the Linkit filter enabled. Use --text-format to select "
+"text formats, or --text-format=@any for all text formats."
+msgstr ""
+
 msgid "No tokens available"
 msgstr "Ingen tilgængelige tokens"
 
@@ -17145,6 +17337,13 @@ msgctxt "advanced search"
 msgid "Non-fiction"
 msgstr "Faglitteratur"
 
+msgid ""
+"Non-reusable (inline) content blocks, e.g. the ones of Layout Builder, are "
+"not converted here, because Layout Builder shows the block revision stored "
+"in the layout. If \"Convert links when content is saved\" is enabled in the "
+"settings, they are converted when they are edited in the layout."
+msgstr ""
+
 msgid "None"
 msgstr "Ingen"
 
@@ -17169,6 +17368,9 @@ msgstr "Ingen forbindelse"
 
 msgid "Not enabled while in maintenance mode"
 msgstr "Ikke aktiveret mens den er i vedligeholdelsestilstand"
+
+msgid "Not installed"
+msgstr "Ikke installeret"
 
 msgctxt "Global"
 msgid "Not interested after"
@@ -17735,6 +17937,11 @@ msgstr ""
 "Vis kun digitale titler, der ikke tæller med i din månedlige lånekvote og "
 "altid er tilgængelige."
 
+msgid ""
+"Only the first @limit links are listed. Use \"drush linkit:convert-links --"
+"dry-run\" for the full list."
+msgstr ""
+
 msgctxt "DPL Opening Hours Editor"
 msgid "Only this instance"
 msgstr "Kun denne instans"
@@ -18084,6 +18291,48 @@ msgstr ""
 
 msgid "Optional suffix to add"
 msgstr "Valgfrit suffiks, der tilføjes"
+
+msgid ""
+"Optional, one per line: host names (e.g. <code>www.example.com</code>), base "
+"URLs (e.g. <code>https://old.example.com/drupal/</code>) or base paths (e.g. "
+"<code>/drupal/</code>). Absolute links to these URLs are converted, too. The "
+"URL of the current request (@url) is always included. If the Pathologic "
+"filter is enabled in a text format, its local paths are included for that "
+"format, too."
+msgstr ""
+
+msgid ""
+"Optional, one per line: host names (e.g. <code>www.example.com</code>), base "
+"URLs (e.g. <code>https://old.example.com/drupal/</code>) or base paths (e.g. "
+"<code>/drupal/</code>). Absolute links to these URLs are treated as links to "
+"this site. The URL of the current request is always included. If the "
+"Pathologic filter is enabled in a text format, its local paths are included "
+"for that format, too. Also the default for the bulk conversion."
+msgstr ""
+
+msgid ""
+"Optional. Links matching this CSS selector (e.g. <code>.no-linkit, "
+"[target=\"_blank\"], .external a</code>) are not converted."
+msgstr ""
+
+msgid ""
+"Optional. Links matching this CSS selector (e.g. <code>.no-linkit, "
+"[target=\"_blank\"], .external a</code>) or with the <code>@attribute</code> "
+"attribute are not converted. Also the default for the bulk conversion."
+msgstr ""
+
+msgid ""
+"Optionally, links to the source path of a redirect are converted into links "
+"to the redirect target."
+msgstr ""
+
+msgid ""
+"Optionally, pending revisions (drafts) are converted, too. Otherwise content "
+"with a pending revision is skipped."
+msgstr ""
+
+msgid "Options"
+msgstr "Valg"
 
 msgctxt "BNF"
 msgid "Or:"
@@ -18651,6 +18900,9 @@ msgstr ""
 msgid "Path"
 msgstr "Sti"
 
+msgid "Path alias"
+msgstr "Sti-alias"
+
 msgid "Path prefix"
 msgstr "Stipræfiks"
 
@@ -18662,6 +18914,9 @@ msgstr "Path to redirect to on client login"
 
 msgid "Path to redirect to on client logout"
 msgstr "Path to redirect to on client logout"
+
+msgid "Pathologic"
+msgstr ""
 
 msgctxt "user.role.patron:label"
 msgid "Patron"
@@ -19238,8 +19493,15 @@ msgctxt "core.entity_view_mode.paragraph.preview:label"
 msgid "Preview"
 msgstr ""
 
+msgid "Preview (@time)"
+msgstr ""
+
 msgid "Preview content"
 msgstr "Forhåndsvisning"
+
+msgid ""
+"Preview finished. Links to convert: @links. Entities affected: @entities."
+msgstr ""
 
 msgid "Preview image style"
 msgstr "Vis eksempel på format"
@@ -19313,6 +19575,9 @@ msgid ""
 msgstr ""
 "Behandlet @processed af @total opdaterede metatag-poster med forlag- eller "
 "navne-metatags."
+
+msgid "Processed @type entities up to ID @id."
+msgstr ""
 
 msgctxt "Global"
 msgid "Processing..."
@@ -20190,6 +20455,9 @@ msgctxt "image.style.redia_feed_small:label"
 msgid "Redia feed small"
 msgstr ""
 
+msgid "Redirect"
+msgstr "Redirect"
+
 msgctxt "views.view.redirect:display:default:display_options:title"
 msgid "Redirect"
 msgstr ""
@@ -20707,6 +20975,9 @@ msgstr ""
 "Kræver at 'Web app capable' meta-tag er sat til 'ja'. Kan indstilles til "
 "'default', 'black' eller 'black-translucent'."
 
+msgid "Requires the Redirect module."
+msgstr ""
+
 msgid "Resend Email"
 msgstr "Gensend e-mail"
 
@@ -21120,6 +21391,11 @@ msgstr "Rute / Sti"
 msgid "Run Scheduler's lightweight cron now"
 msgstr "Kør Schedulers letvægtscron nu"
 
+msgid ""
+"Run the bulk conversion of plain internal links in formatted text fields to "
+"Linkit links and change the settings of the conversion when content is saved."
+msgstr ""
+
 msgid "Run time info of jobs will be written to watchdog."
 msgstr "Information om kørselstid af jobs vil blive skrevet til watchdog."
 
@@ -21223,6 +21499,9 @@ msgstr "Gemt %label feltarv."
 
 msgid "Saved the %label registrant type."
 msgstr "Gemt %label deltagertype."
+
+msgid "Saving the converted links of @type @id failed: @message"
+msgstr ""
 
 msgid ""
 "Saving this series will create @total event instances. Creating more than "
@@ -21765,6 +22044,12 @@ msgstr ""
 msgid "Select at least one entity type ID."
 msgstr "Vælg mindst én enhedstype ID."
 
+msgid "Select at least one entity type."
+msgstr ""
+
+msgid "Select at least one text format."
+msgstr ""
+
 msgid "Select field that stores image which needs to be cropped."
 msgstr "Vælg det felt, der indeholder det billede, der skal beskæres."
 
@@ -21824,6 +22109,12 @@ msgstr "Vælg feltet på kildenheden, hvorfra data skal arves"
 
 msgid "Select the entity types to check for orphans"
 msgstr "Vælg de enhedstyper, der skal kontrolleres for forældreløse"
+
+msgid ""
+"Select the entity types to convert. Optionally limit the conversion to some "
+"bundles and fields; if none are selected, all of them are converted. Only "
+"entity types and bundles with formatted text fields are listed."
+msgstr ""
 
 msgid "Select the field on the source entity from which to inherit data."
 msgstr "Vælg feltet på kildenoden, hvorfra data skal arves."
@@ -22844,6 +23135,12 @@ msgstr ""
 msgid "Skip to main content"
 msgstr "Gå til hovedindhold"
 
+msgid "Skipped: exceeds the maximum length of the field"
+msgstr ""
+
+msgid "Skipped: newer pending revision"
+msgstr ""
+
 msgid "Skipping @group because this type does not exist in current mode"
 msgstr ""
 "Springer @group over, fordi denne type ikke findes i den aktuelle tilstand"
@@ -23633,6 +23930,12 @@ msgstr "Oversigtskort med stort billede"
 msgid "Sunday"
 msgstr "Søndag"
 
+msgid "Support"
+msgstr ""
+
+msgid "Supported modules"
+msgstr ""
+
 msgid "Supports promoting materials available for instant loans to patrons."
 msgstr ""
 "Understøtter visning af materialer som kan lånes med det samme (strakslån)"
@@ -23815,6 +24118,9 @@ msgstr "Tag ejerskab"
 msgid "Take ownership of the newly created cloned entity."
 msgstr "Tag ejerskab over den nyoprettede klonede enhed."
 
+msgid "Target"
+msgstr "Mål"
+
 msgid "Target Entity Type"
 msgstr "Målenhedstype"
 
@@ -23993,6 +24299,9 @@ msgstr ""
 msgid "Text format for the text_input_required field"
 msgstr ""
 
+msgid "Text formats"
+msgstr "Tekstformater"
+
 msgid "Text shown if a filter option has not been selected"
 msgstr ""
 
@@ -24088,6 +24397,15 @@ msgstr "Instansen %title som fandt sted %date er blevet slettet."
 
 msgid "The %title event series and all the instances have been deleted."
 msgstr "Arrangementsserien %title og alle den instanser er blevet slettet."
+
+msgid "The --ignore-selector option is not a valid CSS selector: @error"
+msgstr ""
+
+msgid "The --include-drafts option requires the Content Moderation module."
+msgstr ""
+
+msgid "The --redirects option requires the Redirect module."
+msgstr ""
 
 msgid ""
 "The <a href=\":project\">Token</a> module provides a user interface for the "
@@ -24251,6 +24569,9 @@ msgstr "Bogens ISBN"
 
 msgid "The CQL search string."
 msgstr "CQL søgestrengen."
+
+msgid "The CSS selector is invalid: @error"
+msgstr ""
 
 msgid "The Canonical Pinterest object to pin."
 msgstr "The Canonical Pinterest object to pin."
@@ -25448,6 +25769,15 @@ msgctxt "Work Page"
 msgid "The library's server is not responding – try logging in again later."
 msgstr "Bibliotekets server svarer ikke – prøv at logge ind igen senere"
 
+msgid ""
+"The link conversion did not finish. Run it again to convert the remaining "
+"links."
+msgstr ""
+
+msgid ""
+"The link converter supports these optional modules when they are installed."
+msgstr ""
+
 msgctxt "DPL admin UX"
 msgid "The link will only be displayed if there is content."
 msgstr "Dette link vil kun blive vist, hvis der er indhold."
@@ -26183,6 +26513,18 @@ msgctxt "dpl_service_message"
 msgid "The severity of a service message, which follows its placement."
 msgstr ""
 
+msgid ""
+"The site URL is unknown, so absolute links to this site (e.g. https://"
+"example.com/node/1) are not converted. Run the command with --uri=https://"
+"example.com or --additional-url=example.com."
+msgstr ""
+
+msgid ""
+"The site URL is unknown, so absolute links to this site (e.g. https://"
+"example.com/node/1) are not converted. Run the command with --url=https://"
+"example.com or --additional-url=example.com."
+msgstr ""
+
 msgctxt "BNF"
 msgid "The site name of the source of this content"
 msgstr "Navnet på sitet, som dette indhold stammer fra"
@@ -26717,6 +27059,9 @@ msgstr ""
 "konfigurere beskæringen skal du tilføje mindst ét sådant felt og vende "
 "tilbage."
 
+msgid "There are no formatted text fields."
+msgstr ""
+
 msgid "There are no menu links yet."
 msgstr "Der er ingen menulinks endnu."
 
@@ -26784,6 +27129,9 @@ msgstr ""
 "Disse brugerdefinerede tags er designet til at bruge det brugerdefinerede "
 "formål på hjemmesiden."
 
+msgid "These entity types have no formatted text fields: @types"
+msgstr ""
+
 msgctxt "core.entity_form_display.node.go_category.default:third_party_settings:field_group:group_category_info:format_settings:description"
 msgid ""
 "These fields are will be used to display this category in the category menu."
@@ -26816,6 +27164,9 @@ msgid ""
 msgstr ""
 "Disse tags er ikke en del af Metadata Element Set men kan være brugbare i "
 "bestemte scenarier."
+
+msgid "These text formats do not exist or are disabled: @formats"
+msgstr ""
 
 msgid "Third"
 msgstr "Tredje"
@@ -28415,6 +28766,11 @@ msgstr "URL eller UUID"
 msgid "URL substitution"
 msgstr "URL-erstatning"
 
+msgid ""
+"URLs that the Pathologic filter of a text format considers local are treated "
+"as links to this site."
+msgstr ""
+
 msgid "URLs to related content."
 msgstr ""
 
@@ -28836,6 +29192,9 @@ msgstr "Opdater profil"
 
 msgid "Update single events"
 msgstr "Opdater enkeltstående arrangementer"
+
+msgid "Update the \"changed\" date"
+msgstr ""
 
 msgid "Updated"
 msgstr "Opdateret"
@@ -30076,6 +30435,9 @@ msgstr "Bredde"
 
 msgid "Width Breakpoint"
 msgstr "Width Breakpoint"
+
+msgid "Will be converted"
+msgstr ""
 
 msgctxt "DPL event"
 msgid ""
