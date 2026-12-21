@@ -30,7 +30,7 @@ describe("Book Quiz Tests", () => {
       cy.dataCy("book-quiz-start-button").click()
 
       // Next is disabled until an option is selected
-      cy.dataCy("book-quiz-next-button").should("be.disabled")
+      cy.dataCy("book-quiz-next-button").should("have.attr", "aria-disabled", "true")
 
       cy.dataCy("book-quiz-option").contains("Ride på en enhjørning").click()
       cy.dataCy("book-quiz-option")
