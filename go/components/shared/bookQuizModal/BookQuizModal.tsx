@@ -177,7 +177,7 @@ const BookQuizModal = ({
                   className="mt-[clamp(12px,5dvh,40px)] flex flex-col items-center
                     gap-[clamp(6px,2dvh,16px)]">
                   {/* The last step pulses once an answer is chosen. aria-disabled, so
-                      focus stays on it when the next question opens. */}
+                      it can still be reached and read before an answer is chosen. */}
                   <Button
                     theme="primary"
                     size="lg"

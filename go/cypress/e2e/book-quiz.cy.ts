@@ -39,6 +39,8 @@ describe("Book Quiz Tests", () => {
         .should("have.attr", "aria-pressed", "true")
       cy.dataCy("book-quiz-next-button").click()
 
+      // Focus moves to the new question
+      cy.focused().should("have.text", "Hvad går du efter?")
       cy.dataCy("book-quiz-option").contains("Et godt grin").click()
       cy.dataCy("book-quiz-next-button").click()
 
