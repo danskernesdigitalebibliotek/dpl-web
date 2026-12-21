@@ -218,6 +218,24 @@ default:
           field_video_amount_of_materials:
             -
               value: 5
+    -
+      entity:
+        _meta:
+          version: '1.0'
+          entity_type: paragraph
+          uuid: ef243a28-026f-4e74-b4da-4a8613b95e92
+          bundle: go_book_quiz
+          default_langcode: da
+        default:
+          status:
+            -
+              value: true
+          created:
+            -
+              value: 1797864579
+          behavior_settings:
+            -
+              value: {  }
   field_publication_date:
     -
       value: '2025-02-17'
