@@ -5159,17 +5159,17 @@
         },
         {
             "name": "drupal/graphql",
-            "version": "4.15.0",
+            "version": "4.16.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/graphql.git",
-                "reference": "8.x-4.15"
+                "reference": "8.x-4.16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/graphql-8.x-4.15.zip",
-                "reference": "8.x-4.15",
-                "shasum": "f9ffb89fc491dc8a9e80500b6644ee246a0a9472"
+                "url": "https://ftp.drupal.org/files/projects/graphql-8.x-4.16.zip",
+                "reference": "8.x-4.16",
+                "shasum": "e364aec1e52349618fe0121fb9a89d95d82f1063"
             },
             "require": {
                 "drupal/core": "^10.2 || ^11",
@@ -5187,8 +5187,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-4.15",
-                    "datestamp": "1796890882",
+                    "version": "8.x-4.16",
+                    "datestamp": "1797446478",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
