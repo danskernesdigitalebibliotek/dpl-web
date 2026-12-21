@@ -13971,16 +13971,16 @@
         },
         {
             "name": "spatie/color",
-            "version": "2.1.1",
+            "version": "2.1.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/color.git",
-                "reference": "3089e128141a75366d6790e358dff55b68126c53"
+                "reference": "f818348f6210e86fb5e51ef80e5d12945ddebcfb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/color/zipball/3089e128141a75366d6790e358dff55b68126c53",
-                "reference": "3089e128141a75366d6790e358dff55b68126c53",
+                "url": "https://api.github.com/repos/spatie/color/zipball/f818348f6210e86fb5e51ef80e5d12945ddebcfb",
+                "reference": "f818348f6210e86fb5e51ef80e5d12945ddebcfb",
                 "shasum": ""
             },
             "require": {
@@ -14018,7 +14018,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/color/issues",
-                "source": "https://github.com/spatie/color/tree/2.1.1"
+                "source": "https://github.com/spatie/color/tree/2.1.8"
             },
             "funding": [
                 {
@@ -14026,7 +14026,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T11:58:46+00:00"
+            "time": "2026-12-18T10:42:51+00:00"
         },
         {
             "name": "spawnia/sailor",
