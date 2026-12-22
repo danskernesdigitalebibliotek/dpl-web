@@ -1,0 +1,16 @@
+uuid: 0ecbea4f-ccff-414a-a24c-6a7a3ea251a5
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs_ee
+third_party_settings:
+  paragraphs_ee:
+    paragraphs_categories:
+      go_paragraphs: go_paragraphs
+id: go_book_quiz
+label: 'GO Book quiz'
+icon_uuid: null
+icon_default: null
+description: 'The way into the book quiz on GO content types such as GO Article, GO Page and GO Category, with the first question of the quiz.'
+behavior_plugins: {  }

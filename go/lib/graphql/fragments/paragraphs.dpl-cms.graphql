@@ -80,6 +80,11 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
   }
 }
 
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+}
+
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
   title

@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_paragraphs
     - node.type.go_article
+    - paragraphs.paragraphs_type.go_book_quiz
     - paragraphs.paragraphs_type.go_images
     - paragraphs.paragraphs_type.go_linkbox
     - paragraphs.paragraphs_type.go_material_slider_automatic
@@ -41,6 +42,7 @@ settings:
       go_text_body: go_text_body
       go_video_bundle_vertical_manual: go_video_bundle_vertical_manual
       go_video_bundle_vertical_auto: go_video_bundle_vertical_auto
+      go_book_quiz: go_book_quiz
     negate: 0
     target_bundles_drag_drop:
       accordion:
@@ -76,6 +78,9 @@ settings:
       filtered_event_list:
         weight: 41
         enabled: false
+      go_book_quiz:
+        weight: 64
+        enabled: true
       go_images:
         weight: 50
         enabled: true

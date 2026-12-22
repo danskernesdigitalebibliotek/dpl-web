@@ -1,0 +1,13 @@
+uuid: 9cd83dd6-3af7-42d0-9dcb-b8fb75d31a34
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.go_book_quiz
+id: paragraph.go_book_quiz.default
+targetEntityType: paragraph
+bundle: go_book_quiz
+mode: default
+content: {  }
+hidden:
+  search_api_excerpt: true

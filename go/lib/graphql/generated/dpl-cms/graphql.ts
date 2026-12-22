@@ -12,6 +12,7 @@ export type MediaVideotoolFragmentFragment = { id: string, name: string, mediaVi
 export type MediaVideotoolVerticalFragmentFragment = { id: string, name: string, mediaVideotoolVertical: string, thumbnail: string };
 
 export type NodeGoPageFragment = { __typename: 'NodeGoPage', paragraphs: Array<
+    | { __typename: 'ParagraphGoBookQuiz', id: string }
     | { __typename: 'ParagraphGoImages', goImages: Array<
         | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
         | Record<PropertyKey, never>
@@ -53,6 +54,7 @@ export type NodeGoArticleFragment = { __typename: 'NodeGoArticle', id: string, t
     | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
     | Record<PropertyKey, never>
    | null, publicationDate: { timestamp: unknown }, paragraphs: Array<
+    | { __typename: 'ParagraphGoBookQuiz', id: string }
     | { __typename: 'ParagraphGoImages', goImages: Array<
         | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
         | Record<PropertyKey, never>
@@ -91,6 +93,7 @@ export type NodeGoArticleFragment = { __typename: 'NodeGoArticle', id: string, t
   > | null };
 
 export type NodeGoCategoryFragment = { __typename: 'NodeGoCategory', id: string, path: string | null, title: string, paragraphs: Array<
+    | { __typename: 'ParagraphGoBookQuiz', id: string }
     | { __typename: 'ParagraphGoImages', goImages: Array<
         | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
         | Record<PropertyKey, never>
@@ -157,6 +160,8 @@ export type GoMaterialSliderAutomaticFragment = { __typename: 'ParagraphGoMateri
 
 export type GoMaterialSliderManualFragment = { __typename: 'ParagraphGoMaterialSliderManual', titleOptional: string, materialSliderWorkIds: Array<{ material_type: string | null, work_id: string | null }> };
 
+export type GoBookQuizFragment = { __typename: 'ParagraphGoBookQuiz', id: string };
+
 export type GoLinkboxFragment = { __typename: 'ParagraphGoLinkbox', title: string, goColor: string | null, goDescription: string, goImage:
     | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
     | Record<PropertyKey, never>
@@ -188,6 +193,7 @@ export type GetArticleByPathQuery = { go: { cacheTags: string[] } } & { route:
             | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
             | Record<PropertyKey, never>
            | null, publicationDate: { timestamp: unknown }, paragraphs: Array<
+            | { __typename: 'ParagraphGoBookQuiz', id: string }
             | { __typename: 'ParagraphGoImages', goImages: Array<
                 | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
                 | Record<PropertyKey, never>
@@ -268,6 +274,7 @@ export type GetCategoryPageByPathQuery = { go: { cacheTags: string[] } } & { rou
     | { __typename: 'RouteExternal' }
     | { __typename: 'RouteInternal', url: string, entity:
         | { __typename: 'NodeGoCategory', id: string, path: string | null, title: string, paragraphs: Array<
+            | { __typename: 'ParagraphGoBookQuiz', id: string }
             | { __typename: 'ParagraphGoImages', goImages: Array<
                 | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
                 | Record<PropertyKey, never>
@@ -328,6 +335,7 @@ export type GetPageByPathQuery = { go: { cacheTags: string[] } } & { route:
     | { __typename: 'RouteExternal' }
     | { __typename: 'RouteInternal', url: string, entity:
         | { __typename: 'NodeGoPage', paragraphs: Array<
+            | { __typename: 'ParagraphGoBookQuiz', id: string }
             | { __typename: 'ParagraphGoImages', goImages: Array<
                 | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
                 | Record<PropertyKey, never>
@@ -381,6 +389,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
         | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
         | Record<PropertyKey, never>
        | null, publicationDate: { timestamp: unknown }, paragraphs: Array<
+        | { __typename: 'ParagraphGoBookQuiz', id: string }
         | { __typename: 'ParagraphGoImages', goImages: Array<
             | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
             | Record<PropertyKey, never>
@@ -418,6 +427,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
         | Record<PropertyKey, never>
       > | null }
     | { __typename: 'NodeGoCategory', id: string, path: string | null, title: string, paragraphs: Array<
+        | { __typename: 'ParagraphGoBookQuiz', id: string }
         | { __typename: 'ParagraphGoImages', goImages: Array<
             | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
             | Record<PropertyKey, never>
@@ -455,6 +465,7 @@ export type GetPreviewPageByIddQuery = { go: { cacheTags: string[] } } & { __typ
         | Record<PropertyKey, never>
       > | null }
     | { __typename: 'NodeGoPage', paragraphs: Array<
+        | { __typename: 'ParagraphGoBookQuiz', id: string }
         | { __typename: 'ParagraphGoImages', goImages: Array<
             | { name: string, byline: string | null, mediaImage: { url: string, alt: string | null, height: number, width: number, mime: string | null, size: number, title: string | null } }
             | Record<PropertyKey, never>
@@ -750,6 +761,12 @@ export const GoImagesFragmentDoc = new TypedDocumentString(`
   }
   byline
 }`, {"fragmentName":"goImages"});
+export const GoBookQuizFragmentDoc = new TypedDocumentString(`
+    fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
+}
+    `, {"fragmentName":"goBookQuiz"});
 export const NodeGoPageFragmentDoc = new TypedDocumentString(`
     fragment nodeGoPage on NodeGoPage {
   __typename
@@ -764,6 +781,7 @@ export const NodeGoPageFragmentDoc = new TypedDocumentString(`
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
     fragment imageFragment on MediaImage {
@@ -865,6 +883,10 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -921,6 +943,7 @@ export const NodeGoArticleFragmentDoc = new TypedDocumentString(`
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
     fragment imageFragment on MediaImage {
@@ -1022,6 +1045,10 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -1072,6 +1099,7 @@ export const NodeGoCategoryFragmentDoc = new TypedDocumentString(`
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
     fragment imageFragment on MediaImage {
@@ -1173,6 +1201,10 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -1267,6 +1299,7 @@ export const GetArticleByPathDocument = new TypedDocumentString(`
             ...goLinkbox
             ...goTextBody
             ...goImages
+            ...goBookQuiz
           }
         }
       }
@@ -1372,6 +1405,10 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -1670,6 +1707,7 @@ fragment nodeGoCategory on NodeGoCategory {
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
 fragment goVideo on ParagraphGoVideo {
@@ -1746,6 +1784,10 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -1970,6 +2012,7 @@ export const GetPageByPathDocument = new TypedDocumentString(`
             ...goLinkbox
             ...goTextBody
             ...goImages
+            ...goBookQuiz
           }
         }
       }
@@ -2075,6 +2118,10 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -2200,6 +2247,7 @@ fragment nodeGoPage on NodeGoPage {
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
 fragment nodeGoArticle on NodeGoArticle {
@@ -2224,6 +2272,7 @@ fragment nodeGoArticle on NodeGoArticle {
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
 fragment nodeGoCategory on NodeGoCategory {
@@ -2242,6 +2291,7 @@ fragment nodeGoCategory on NodeGoCategory {
     ...goLinkbox
     ...goTextBody
     ...goImages
+    ...goBookQuiz
   }
 }
 fragment goVideo on ParagraphGoVideo {
@@ -2318,6 +2368,10 @@ fragment goMaterialSliderManual on ParagraphGoMaterialSliderManual {
     material_type
     work_id
   }
+}
+fragment goBookQuiz on ParagraphGoBookQuiz {
+  __typename
+  id
 }
 fragment goLinkbox on ParagraphGoLinkbox {
   __typename
@@ -2632,6 +2686,7 @@ export const operationNames = {
     goVideoBundleVerticalAutomatic: 'goVideoBundleVerticalAutomatic',
     goMaterialSliderAutomatic: 'goMaterialSliderAutomatic',
     goMaterialSliderManual: 'goMaterialSliderManual',
+    goBookQuiz: 'goBookQuiz',
     goLinkbox: 'goLinkbox',
     goLink: 'goLink',
     goTextBody: 'goTextBody',

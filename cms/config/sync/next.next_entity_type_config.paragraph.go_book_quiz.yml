@@ -1,0 +1,14 @@
+uuid: d6e3c5a7-7e66-4430-be05-ef4dd3515d5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.go_book_quiz
+id: paragraph.go_book_quiz
+site_resolver: site_selector
+configuration:
+  sites:
+    go: go
+draft_enabled: true
+revalidator: cache_tag
+revalidator_configuration: {  }
