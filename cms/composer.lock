@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9cbb0e15f2b01d2aad1308c99935432d",
+    "content-hash": "eb9979377d213a669978b0413029c45d",
     "packages": [
         {
             "name": "amazeeio/drupal_integrations",
@@ -3548,16 +3548,16 @@
         },
         {
             "name": "drupal/core-vendor-hardening",
-            "version": "11.4.14",
+            "version": "12.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/drupal/core-vendor-hardening.git",
-                "reference": "1df275fca6b89c94cc32a432023c6a4456cc4f47"
+                "reference": "bde7e2d974d8ce298d943a8b1727b372a60bf60e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/drupal/core-vendor-hardening/zipball/1df275fca6b89c94cc32a432023c6a4456cc4f47",
-                "reference": "1df275fca6b89c94cc32a432023c6a4456cc4f47",
+                "url": "https://api.github.com/repos/drupal/core-vendor-hardening/zipball/bde7e2d974d8ce298d943a8b1727b372a60bf60e",
+                "reference": "bde7e2d974d8ce298d943a8b1727b372a60bf60e",
                 "shasum": ""
             },
             "require": {
@@ -3568,7 +3568,7 @@
             "extra": {
                 "class": "Drupal\\Composer\\Plugin\\VendorHardening\\VendorHardeningPlugin",
                 "branch-alias": {
-                    "dev-main": "11.x-dev"
+                    "dev-main": "12.x-dev"
                 }
             },
             "autoload": {
@@ -3586,9 +3586,9 @@
                 "drupal"
             ],
             "support": {
-                "source": "https://github.com/drupal/core-vendor-hardening/tree/11.4.14"
+                "source": "https://github.com/drupal/core-vendor-hardening/tree/12.0.1"
             },
-            "time": "2026-01-07T19:00:53+00:00"
+            "time": "2026-11-04T13:07:14+00:00"
         },
         {
             "name": "drupal/crop",
