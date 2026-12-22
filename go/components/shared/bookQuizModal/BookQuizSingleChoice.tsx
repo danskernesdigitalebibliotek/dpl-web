@@ -25,12 +25,11 @@ const BookQuizSingleChoice = ({ options, selectedIds, onSelect }: TBookQuizSingl
   }, [hop, selectedIds])
 
   return (
-    // Two columns on small screens, so all options fit. A little further from
-    // the heading on large screens.
+    // Two columns on small screens, so all options fit.
     <ul
       ref={scope}
       className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center
-        sm:gap-x-3 sm:gap-y-[clamp(6px,1.5dvh,12px)] lg:mt-4">
+        sm:gap-x-3 sm:gap-y-[clamp(6px,1.5dvh,12px)]">
       {options.map(option => (
         <li key={option.id} data-hop-id={option.id} className="last:odd:col-span-2">
           <BookQuizAnswer
