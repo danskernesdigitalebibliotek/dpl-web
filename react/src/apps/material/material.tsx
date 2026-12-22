@@ -24,6 +24,7 @@ import { WorkId } from "../../core/utils/types/ids";
 import { useGetWork } from "../../core/utils/useGetWork";
 import { useEditionSwitch } from "../../core/utils/useEditionSwitch";
 import {
+  getActionManifestations,
   getDetailsListData,
   getManifestationChildrenOrAdults,
   getManifestationsOrderByTypeAndYear,
@@ -128,10 +129,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
     return <MaterialSkeleton />;
   }
 
-  const {
-    materialType: selectedMaterialType,
-    manifestations: selectedManifestations
-  } = materialTypeSelection;
+  const { manifestations: selectedManifestations } = materialTypeSelection;
 
   const {
     work,
@@ -143,7 +141,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
 
   const pid = getWorkPid(work);
   const detailsListData = getDetailsListData({
-    manifestation: selectedManifestations[0],
+    manifestation: getActionManifestations(materialTypeSelection)[0],
     work,
     t
   });
@@ -154,8 +152,7 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
         <MaterialHeader
           wid={wid}
           work={work}
-          selectedManifestations={selectedManifestations}
-          selectedMaterialType={selectedMaterialType}
+          selection={materialTypeSelection}
           onSelectMaterialType={selectMaterialType}
           selectedPeriodical={selectedPeriodical}
           selectPeriodicalHandler={setSelectedPeriodical}
