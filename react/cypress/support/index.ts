@@ -39,6 +39,13 @@ beforeEach(() => {
   cy.intercept("GET", "https://*.dbc.dk/images/**", {
     fixture: "cover/cover-placeholder.jpg"
   });
+  // Publizon requests a spec does not stub get a plain refusal instead of
+  // reaching PubHub, which is being shut down: a missing host would crash the
+  // app into the error boundary, while a JSON error leaves the query empty.
+  cy.intercept(
+    { hostname: "pubhub-openplatform.dbc.dk" },
+    { statusCode: 404, body: { code: 404, message: "Not stubbed" } }
+  );
 });
 
 const TOKEN_LIBRARY_KEY = "library";
