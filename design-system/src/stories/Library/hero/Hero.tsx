@@ -35,19 +35,16 @@ const Hero: React.FunctionComponent<HeroProps> = ({
   placeholderText,
   status,
 }) => {
+  // The whole hero is one link, so the image is clickable just like the text.
+  const ArrowLink = url && !cta;
+  const HeroTag = ArrowLink ? "a" : "div";
   const classes = clsx("hero", {
     "hero--no-image": !image,
-  });
-
-  const ArrowLink = url && !cta;
-  const ContentWrapper = ArrowLink ? "a" : "div";
-  const ContentClasses = clsx("hero__content", {
-    arrow: ArrowLink,
     "arrow__hover--right-large": ArrowLink,
   });
 
   return (
-    <div className={classes}>
+    <HeroTag className={classes} {...(ArrowLink ? { href: url } : {})}>
       <div className="hero__image">
         <div className="status-parent status-parent--fill status-parent--media-container">
           {status && <ContentListItemStatus status={status} size="large" />}
@@ -55,10 +52,7 @@ const Hero: React.FunctionComponent<HeroProps> = ({
         </div>
       </div>
 
-      <ContentWrapper
-        className={ContentClasses}
-        {...(ArrowLink ? { href: url } : {})}
-      >
+      <div className="hero__content">
         {tag && (
           <Tag hasBackground size="large">
             {tag}
@@ -107,8 +101,8 @@ const Hero: React.FunctionComponent<HeroProps> = ({
             )}
           </div>
         )}
-      </ContentWrapper>
-    </div>
+      </div>
+    </HeroTag>
   );
 };
 
