@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import DigitalReaderPlayer from "../../components/reader-player/DigitalReaderPlayer";
 import useDigitalCheckout from "../../components/reader-player/useDigitalCheckout";
@@ -112,7 +112,8 @@ describe("A loan the SDK refuses to open", () => {
 
     expect(removeDevice).toHaveBeenCalledWith("device-1");
     expect(await findByTestId("reader")).not.toBeNull();
-    expect(readerMounts).toHaveBeenCalledTimes(2);
+    // The reader is in the document before its effect has counted the mount.
+    await waitFor(() => expect(readerMounts).toHaveBeenCalledTimes(2));
   });
 
   it("says so when the refusal is one this page cannot act on", async () => {
@@ -145,6 +146,7 @@ describe("A loan the SDK refuses to open", () => {
     fireEvent.mouseUp(await findByText("Open again"));
 
     expect(await findByTestId("reader")).not.toBeNull();
-    expect(readerMounts).toHaveBeenCalledTimes(2);
+    // The reader is in the document before its effect has counted the mount.
+    await waitFor(() => expect(readerMounts).toHaveBeenCalledTimes(2));
   });
 });
