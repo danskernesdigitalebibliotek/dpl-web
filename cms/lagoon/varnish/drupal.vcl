@@ -338,8 +338,10 @@ sub vcl_backend_response {
     unset beresp.http.set-cookie;
     unset beresp.http.Cache-Control;
 
-    # If an asset would come back with statuscode 500 we only cache it for 10 seconds instead of the usual static file cache
-    if (beresp.status == 500) {
+    # Error responses for assets are only cached for 10 seconds. With the usual
+    # static file cache a transient error, such as a 429 from a rate limited
+    # backend, would be served to all visitors for a month.
+    if (beresp.status >= 400) {
       set beresp.ttl = 10s;
       return (deliver);
     }
