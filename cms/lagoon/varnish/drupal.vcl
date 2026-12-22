@@ -313,6 +313,14 @@ sub vcl_backend_response {
     return (deliver);
   }
 
+  # A 429 rejects one client, typically a rate limited crawler. Never store
+  # it, or the rejection is served to every other visitor of the same URL.
+  if (beresp.status == 429) {
+    set beresp.ttl = 10s;
+    set beresp.uncacheable = true;
+    return (deliver);
+  }
+
   # Cache 404 and 403 for 10 seconds
   if (beresp.status == 404 || beresp.status == 403) {
     set beresp.ttl = 10s;
