@@ -38,9 +38,7 @@ function dpl_filter_paragraphs_deploy_port_automatic_defaults(): string {
     $entity->save();
   }
 
-  return t("Updated @count automatic paragraphs, setting 'article' as CT default.", [
-    "@count" => count($entities),
-  ])->render();
+  return sprintf("Updated %d automatic paragraphs, setting 'article' as CT default.", count($entities));
 
 }
 
@@ -75,10 +73,6 @@ function dpl_filter_paragraphs_deploy_port_amount_item(): string {
     $entity->save();
   }
 
-  return t("Updated @count entities, @source_field => @target_field", [
-    "@count" => count($entities),
-    "@source_field" => $source_field,
-    "@target_field" => $target_field,
-  ])->render();
+  return sprintf("Updated %d entities, %s => %s", count($entities), $source_field, $target_field);
 
 }

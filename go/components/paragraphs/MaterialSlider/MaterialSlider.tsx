@@ -9,18 +9,19 @@ import { WheelControls, defaultSliderOptions } from "@/components/paragraphs/Mat
 import { Button } from "@/components/shared/button/Button"
 import Icon from "@/components/shared/icon/Icon"
 import { WorkCardSkeleton } from "@/components/shared/workCard/WorkCard"
-import WorkTeaser from "@/components/shared/workTeaser/WorkTeaser"
-import { getWorkTeaserProps } from "@/components/shared/workTeaser/helper"
+import WorkTeaserContainer from "@/components/shared/workTeaser/WorkTeaserContainer"
 import { cyKeys } from "@/cypress/support/constants"
 import {
-  ParagraphGoMaterialSliderAutomatic,
-  ParagraphGoMaterialSliderManual,
+  GoMaterialSliderAutomaticFragment as ParagraphGoMaterialSliderAutomatic,
+  GoMaterialSliderManualFragment as ParagraphGoMaterialSliderManual,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 
 type TMaterialSliderProps = {
   works?: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"]
-  title: ParagraphGoMaterialSliderAutomatic["title"] | ParagraphGoMaterialSliderManual["title"]
+  title:
+    | ParagraphGoMaterialSliderAutomatic["titleOptional"]
+    | ParagraphGoMaterialSliderManual["titleOptional"]
 }
 
 const MaterialSlider = ({ works, title }: TMaterialSliderProps) => {
@@ -86,24 +87,15 @@ const MaterialSlider = ({ works, title }: TMaterialSliderProps) => {
           <div className="my-paragraph-spacing">
             <div ref={sliderRef} className={"keen-slider !overflow-visible"}>
               {works &&
-                works.map(work => {
-                  const { title, creators, url, cover, manifestations } = getWorkTeaserProps(work, {
-                    u_navigatedby_go_mat: 1,
-                  })
-                  return (
-                    <WorkTeaser
-                      key={work.workId}
-                      title={title}
-                      creators={creators}
-                      url={url}
-                      cover={cover}
-                      manifestations={manifestations}
-                      className="keen-slider__slide outline-accent-foreground
-                        focus:outline-offset-2"
-                      cardClassName="dark:bg-background-overlay"
-                    />
-                  )
-                })}
+                works.map(work => (
+                  <WorkTeaserContainer
+                    key={work.workId}
+                    work={work}
+                    queryParams={{ u_navigatedby_go_mat: 1 }}
+                    className="keen-slider__slide outline-accent-foreground focus:outline-offset-2"
+                    cardClassName="dark:bg-background-overlay"
+                  />
+                ))}
             </div>
           </div>
         </div>

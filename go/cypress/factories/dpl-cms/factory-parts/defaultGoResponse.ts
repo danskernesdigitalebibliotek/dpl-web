@@ -1,8 +1,8 @@
 import { Factory } from "fishery"
 
-import { Query } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { GetPageByPathQuery } from "@/lib/graphql/generated/dpl-cms/graphql"
 
 // Default response which must be a part of every dpl-cms graphql query response
-export default Factory.define<Query["go"]>(() => ({
+export default Factory.define<GetPageByPathQuery["go"]>(() => ({
   cacheTags: [],
 }))

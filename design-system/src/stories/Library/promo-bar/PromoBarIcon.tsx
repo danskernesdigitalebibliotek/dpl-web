@@ -1,4 +1,4 @@
-import { ReactComponent as InfoIcon } from "../../../public/icons/basic/icon-info.svg";
+import { ReactComponent as InfoIcon } from "../../../../public/icons/basic/icon-info.svg";
 
 export type PromoBarIconType = "none" | "info";
 

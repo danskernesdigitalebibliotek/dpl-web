@@ -42,6 +42,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
     manifestations: {
       all: [
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og De Vises Sten"],
+            main: ["Harry Potter og De Vises Sten"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -76,6 +81,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "356 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -101,6 +107,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og De Vises Sten"],
+            main: ["Harry Potter og De Vises Sten"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -135,6 +146,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "355 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -156,6 +168,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og De Vises Sten"],
+            main: ["Harry Potter og De Vises Sten"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -190,6 +207,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "246 sider, ill. i farver, 28cm",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2015",
@@ -217,6 +235,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og De Vises Sten"],
+            main: ["Harry Potter og De Vises Sten"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -251,6 +274,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "355 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -272,6 +296,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og De Vises Sten"],
+            main: ["Harry Potter og De Vises Sten"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -306,6 +335,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "1 cd i 1 mappe (mp3, 9 t., 40 min.)",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -332,6 +362,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
       ],
       bestRepresentation: {
+        titles: {
+          identifyingAddition: null,
+          full: ["Harry Potter og De Vises Sten"],
+          main: ["Harry Potter og De Vises Sten"],
+        },
         accessTypes: [
           {
             code: "PHYSICAL",
@@ -366,6 +401,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "356 sider, ill. i farver",
+          numberOfPages: null,
         },
         dateFirstEdition: null,
         edition: {
@@ -442,6 +478,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
     manifestations: {
       all: [
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Hemmelighedernes Kammer"],
+            main: ["Harry Potter og Hemmelighedernes Kammer"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -476,6 +517,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "384 sider, ill. i farver",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -501,6 +543,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Hemmelighedernes Kammer"],
+            main: ["Harry Potter og Hemmelighedernes Kammer"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -535,6 +582,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "396 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -556,6 +604,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Hemmelighedernes Kammer"],
+            main: ["Harry Potter og Hemmelighedernes Kammer"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -590,6 +643,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "1 cd i 1 mappe (mp3, 11 t., 3 min.)",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -615,6 +669,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: ["oversat fra engelsk af Hanna Lützen"],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Hemmelighedernes Kammer"],
+            main: ["Harry Potter og Hemmelighedernes Kammer"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -653,6 +712,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "338 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "1999",
@@ -676,6 +736,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: ["på dansk ved Hanna Lützen"],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Hemmelighedernes Kammer"],
+            main: ["Harry Potter og Hemmelighedernes Kammer"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -710,6 +775,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "338 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -731,6 +797,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Hemmelighedernes Kammer"],
+            main: ["Harry Potter og Hemmelighedernes Kammer"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -765,6 +836,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "259 sider, ill. i farver, 28cm",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2016",
@@ -792,6 +864,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Hemmelighedernes Kammer"],
+            main: ["Harry Potter og Hemmelighedernes Kammer"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -826,6 +903,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "9 cd'er (11 t., 3 min.)",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -851,6 +929,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: ["oversat fra engelsk af Hanna Lützen"],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Hemmelighedernes Kammer"],
+            main: ["Harry Potter og Hemmelighedernes Kammer"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -885,6 +968,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "396 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -907,6 +991,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
       ],
       bestRepresentation: {
+        titles: {
+          identifyingAddition: null,
+          full: ["Harry Potter og Hemmelighedernes Kammer"],
+          main: ["Harry Potter og Hemmelighedernes Kammer"],
+        },
         accessTypes: [
           {
             code: "PHYSICAL",
@@ -941,6 +1030,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "384 sider, ill. i farver",
+          numberOfPages: null,
         },
         dateFirstEdition: null,
         edition: {
@@ -997,6 +1087,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
     manifestations: {
       all: [
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Flammernes Pokal"],
+            main: ["Harry Potter og Flammernes Pokal"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1031,6 +1126,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "450 sider, ill. i farver, 28 cm",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2019",
@@ -1058,6 +1154,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Flammernes Pokal"],
+            main: ["Harry Potter og Flammernes Pokal"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1096,6 +1197,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "684 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2000",
@@ -1119,6 +1221,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: ["på dansk ved Hanna Lützen"],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Flammernes Pokal"],
+            main: ["Harry Potter og Flammernes Pokal"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1153,6 +1260,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "615 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -1174,6 +1282,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Flammernes Pokal"],
+            main: ["Harry Potter og Flammernes Pokal"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1208,6 +1321,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "615 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -1229,6 +1343,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Flammernes Pokal"],
+            main: ["Harry Potter og Flammernes Pokal"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1263,6 +1382,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "684 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -1285,6 +1405,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
       ],
       bestRepresentation: {
+        titles: {
+          identifyingAddition: null,
+          full: ["Harry Potter og Flammernes Pokal"],
+          main: ["Harry Potter og Flammernes Pokal"],
+        },
         accessTypes: [
           {
             code: "PHYSICAL",
@@ -1319,6 +1444,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "450 sider, ill. i farver, 28 cm",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2019",
@@ -1389,6 +1515,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
     manifestations: {
       all: [
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Atlas : historien om Pa Salt"],
+            main: ["Atlas : historien om Pa Salt"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1423,6 +1554,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "656 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2023",
@@ -1446,6 +1578,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Atlas : historien om Pa Salt"],
+            main: ["Atlas : historien om Pa Salt"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1480,6 +1617,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "2 cd'er i 1 mappe (mp3, 19 t., 45 min.)",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2023",
@@ -1508,6 +1646,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
       ],
       bestRepresentation: {
+        titles: {
+          identifyingAddition: null,
+          full: ["Atlas : historien om Pa Salt"],
+          main: ["Atlas : historien om Pa Salt"],
+        },
         accessTypes: [
           {
             code: "PHYSICAL",
@@ -1542,6 +1685,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "656 sider",
+          numberOfPages: null,
         },
         dateFirstEdition: {
           display: "2023",
@@ -1606,6 +1750,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
     manifestations: {
       all: [
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Dødsregalierne"],
+            main: ["Harry Potter og Dødsregalierne"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1640,6 +1789,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "20 cd'er (23 t., 45 min.)",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -1665,6 +1815,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: ["oversat fra engelsk af Hanna Lützen"],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Dødsregalierne"],
+            main: ["Harry Potter og Dødsregalierne"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1699,6 +1854,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "655 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -1720,6 +1876,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Dødsregalierne"],
+            main: ["Harry Potter og Dødsregalierne"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1754,6 +1915,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "648 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -1775,6 +1937,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Dødsregalierne"],
+            main: ["Harry Potter og Dødsregalierne"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1809,6 +1976,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "648 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: null,
           edition: {
@@ -1830,6 +1998,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           contributorsFromDescription: [],
         },
         {
+          titles: {
+            identifyingAddition: null,
+            full: ["Harry Potter og Dødsregalierne"],
+            main: ["Harry Potter og Dødsregalierne"],
+          },
           accessTypes: [
             {
               code: "PHYSICAL",
@@ -1864,6 +2037,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
           cover: coverFactory.build(),
           physicalDescription: {
             summaryFull: "655 sider",
+            numberOfPages: null,
           },
           dateFirstEdition: {
             display: "2007",
@@ -1888,6 +2062,11 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         },
       ],
       bestRepresentation: {
+        titles: {
+          identifyingAddition: null,
+          full: ["Harry Potter og Dødsregalierne"],
+          main: ["Harry Potter og Dødsregalierne"],
+        },
         accessTypes: [
           {
             code: "PHYSICAL",
@@ -1922,6 +2101,7 @@ export const worksMock: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"
         cover: coverFactory.build(),
         physicalDescription: {
           summaryFull: "648 sider",
+          numberOfPages: null,
         },
         dateFirstEdition: null,
         edition: {

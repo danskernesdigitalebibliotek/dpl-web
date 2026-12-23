@@ -1,5 +1,4 @@
 import { QueryFunctionContext } from "@tanstack/react-query";
-import { beforeAll, vi } from "vitest";
 import { getServiceBaseUrl } from "../utils/reduxMiddleware/extractServiceBaseUrls";
 import queryMap from "./queryMap";
 
@@ -49,7 +48,7 @@ export const getQueryUrlFromContext = (
 
 /* ********************************* Vitest Section  ********************************* */
 if (import.meta.vitest) {
-  const { describe, expect, it } = import.meta.vitest;
+  const { beforeAll, describe, expect, it, vi } = import.meta.vitest;
 
   describe("DBC Gateway Requests", () => {
     beforeAll(() => {

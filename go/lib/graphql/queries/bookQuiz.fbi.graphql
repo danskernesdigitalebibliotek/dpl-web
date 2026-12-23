@@ -1,0 +1,19 @@
+# The search page teaser plus the ages to rank by. From all manifestations, as
+# ages are often only on the physical one.
+query complexSearchForBookQuiz($cql: String!, $limit: PaginationLimitScalar!) {
+  complexSearch(cql: $cql) {
+    works(offset: 0, limit: $limit) {
+      ...WorkTeaserSearchPage
+      manifestations {
+        all {
+          audience {
+            ages {
+              begin
+              end
+            }
+          }
+        }
+      }
+    }
+  }
+}

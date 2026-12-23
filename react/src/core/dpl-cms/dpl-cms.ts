@@ -373,7 +373,15 @@ export const dplOpeningHoursListGET = async (
 export const getDplOpeningHoursListGETQueryKey = (
   params?: DplOpeningHoursListGETParams
 ) => {
-  return [`/api/v1/opening_hours`, ...(params ? [params] : [])] as const;
+  const queryKey = [
+    `/api/v1/opening_hours`,
+    ...(params ? [params] : [])
+  ] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursListGET>>,
+    ErrorType<void>
+  >;
 };
 
 export const getDplOpeningHoursListGETQueryOptions = <
@@ -406,7 +414,13 @@ export const getDplOpeningHoursListGETQueryOptions = <
     Awaited<ReturnType<typeof dplOpeningHoursListGET>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof dplOpeningHoursListGET>>,
+      TError
+    >;
+  };
 };
 
 export type DplOpeningHoursListGETQueryResult = NonNullable<
@@ -440,7 +454,11 @@ export function useDplOpeningHoursListGET<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursListGET>>,
+    TError
+  >;
 };
 /** @summary List all opening hours */
 export function useDplOpeningHoursListGET<
@@ -468,7 +486,11 @@ export function useDplOpeningHoursListGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursListGET>>,
+    TError
+  >;
 };
 /** @summary List all opening hours */
 export function useDplOpeningHoursListGET<
@@ -488,7 +510,11 @@ export function useDplOpeningHoursListGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursListGET>>,
+    TError
+  >;
 };
 /** @summary List all opening hours */
 export function useDplOpeningHoursListGET<
@@ -508,14 +534,24 @@ export function useDplOpeningHoursListGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursListGET>>,
+    TError
+  >;
 } {
   const queryOptions = getDplOpeningHoursListGETQueryOptions(params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof dplOpeningHoursListGET>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -790,7 +826,15 @@ export const dplOpeningHoursLegacyListGET = async (
 export const getDplOpeningHoursLegacyListGETQueryKey = (
   params?: DplOpeningHoursLegacyListGETParams
 ) => {
-  return [`/opening_hours/instances`, ...(params ? [params] : [])] as const;
+  const queryKey = [
+    `/opening_hours/instances`,
+    ...(params ? [params] : [])
+  ] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursLegacyListGET>>,
+    ErrorType<void>
+  >;
 };
 
 export const getDplOpeningHoursLegacyListGETQueryOptions = <
@@ -823,7 +867,13 @@ export const getDplOpeningHoursLegacyListGETQueryOptions = <
     Awaited<ReturnType<typeof dplOpeningHoursLegacyListGET>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof dplOpeningHoursLegacyListGET>>,
+      TError
+    >;
+  };
 };
 
 export type DplOpeningHoursLegacyListGETQueryResult = NonNullable<
@@ -857,7 +907,11 @@ export function useDplOpeningHoursLegacyListGET<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursLegacyListGET>>,
+    TError
+  >;
 };
 /** @summary List all opening hours for legacy API */
 export function useDplOpeningHoursLegacyListGET<
@@ -885,7 +939,11 @@ export function useDplOpeningHoursLegacyListGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursLegacyListGET>>,
+    TError
+  >;
 };
 /** @summary List all opening hours for legacy API */
 export function useDplOpeningHoursLegacyListGET<
@@ -905,7 +963,11 @@ export function useDplOpeningHoursLegacyListGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursLegacyListGET>>,
+    TError
+  >;
 };
 /** @summary List all opening hours for legacy API */
 export function useDplOpeningHoursLegacyListGET<
@@ -925,7 +987,11 @@ export function useDplOpeningHoursLegacyListGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof dplOpeningHoursLegacyListGET>>,
+    TError
+  >;
 } {
   const queryOptions = getDplOpeningHoursLegacyListGETQueryOptions(
     params,
@@ -935,7 +1001,13 @@ export function useDplOpeningHoursLegacyListGET<
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof dplOpeningHoursLegacyListGET>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1078,7 +1150,12 @@ export const eventsGET = async (
 };
 
 export const getEventsGETQueryKey = (params?: EventsGETParams) => {
-  return [`/api/v1/events`, ...(params ? [params] : [])] as const;
+  const queryKey = [`/api/v1/events`, ...(params ? [params] : [])] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof eventsGET>>,
+    ErrorType<void>
+  >;
 };
 
 export const getEventsGETQueryOptions = <
@@ -1105,7 +1182,9 @@ export const getEventsGETQueryOptions = <
     Awaited<ReturnType<typeof eventsGET>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof eventsGET>>, TError>;
+  };
 };
 
 export type EventsGETQueryResult = NonNullable<
@@ -1135,7 +1214,7 @@ export function useEventsGET<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof eventsGET>>, TError>;
 };
 /** @summary Retrieve all events */
 export function useEventsGET<
@@ -1159,7 +1238,7 @@ export function useEventsGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof eventsGET>>, TError>;
 };
 /** @summary Retrieve all events */
 export function useEventsGET<
@@ -1175,7 +1254,7 @@ export function useEventsGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof eventsGET>>, TError>;
 };
 /** @summary Retrieve all events */
 export function useEventsGET<
@@ -1191,14 +1270,16 @@ export function useEventsGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof eventsGET>>, TError>;
 } {
   const queryOptions = getEventsGETQueryOptions(params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof eventsGET>>, TError>;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1238,7 +1319,15 @@ export const happeningEventsGET = async (
 export const getHappeningEventsGETQueryKey = (
   params?: HappeningEventsGETParams
 ) => {
-  return [`/api/v1/events/happening`, ...(params ? [params] : [])] as const;
+  const queryKey = [
+    `/api/v1/events/happening`,
+    ...(params ? [params] : [])
+  ] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof happeningEventsGET>>,
+    ErrorType<void>
+  >;
 };
 
 export const getHappeningEventsGETQueryOptions = <
@@ -1270,7 +1359,13 @@ export const getHappeningEventsGETQueryOptions = <
     Awaited<ReturnType<typeof happeningEventsGET>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof happeningEventsGET>>,
+      TError
+    >;
+  };
 };
 
 export type HappeningEventsGETQueryResult = NonNullable<
@@ -1304,7 +1399,11 @@ export function useHappeningEventsGET<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof happeningEventsGET>>,
+    TError
+  >;
 };
 /** @summary Retrieve happening events */
 export function useHappeningEventsGET<
@@ -1332,7 +1431,11 @@ export function useHappeningEventsGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof happeningEventsGET>>,
+    TError
+  >;
 };
 /** @summary Retrieve happening events */
 export function useHappeningEventsGET<
@@ -1352,7 +1455,11 @@ export function useHappeningEventsGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof happeningEventsGET>>,
+    TError
+  >;
 };
 /** @summary Retrieve happening events */
 export function useHappeningEventsGET<
@@ -1372,14 +1479,24 @@ export function useHappeningEventsGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof happeningEventsGET>>,
+    TError
+  >;
 } {
   const queryOptions = getHappeningEventsGETQueryOptions(params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof happeningEventsGET>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1414,7 +1531,12 @@ export const proxyUrlGET = async (
 };
 
 export const getProxyUrlGETQueryKey = (params?: ProxyUrlGETParams) => {
-  return [`/dpl-url-proxy`, ...(params ? [params] : [])] as const;
+  const queryKey = [`/dpl-url-proxy`, ...(params ? [params] : [])] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof proxyUrlGET>>,
+    ErrorType<void>
+  >;
 };
 
 export const getProxyUrlGETQueryOptions = <
@@ -1441,7 +1563,13 @@ export const getProxyUrlGETQueryOptions = <
     Awaited<ReturnType<typeof proxyUrlGET>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof proxyUrlGET>>,
+      TError
+    >;
+  };
 };
 
 export type ProxyUrlGETQueryResult = NonNullable<
@@ -1471,7 +1599,7 @@ export function useProxyUrlGET<
   },
   queryClient?: QueryClient
 ): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof proxyUrlGET>>, TError>;
 };
 /** @summary Generate proxy url */
 export function useProxyUrlGET<
@@ -1495,7 +1623,7 @@ export function useProxyUrlGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof proxyUrlGET>>, TError>;
 };
 /** @summary Generate proxy url */
 export function useProxyUrlGET<
@@ -1511,7 +1639,7 @@ export function useProxyUrlGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof proxyUrlGET>>, TError>;
 };
 /** @summary Generate proxy url */
 export function useProxyUrlGET<
@@ -1527,14 +1655,20 @@ export function useProxyUrlGET<
   },
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof proxyUrlGET>>, TError>;
 } {
   const queryOptions = getProxyUrlGETQueryOptions(params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof proxyUrlGET>>,
+      TError
+    >;
+  };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

@@ -71,4 +71,16 @@ ARG DPL_VERSION=unknown
 RUN echo "${DPL_VERSION}" > /app/VERSION
 
 WORKDIR /app/go
-RUN corepack pnpm run build:stage1
+# Release builds ship without browser source maps (see ADR 016); only CI turns
+# them on, for builds that are not release tags. They are deleted in the same
+# RUN as the build, so no layer of this published image keeps them, and so are
+# the chunks' references to them, which would otherwise make devtools request
+# each missing map and get a rendered page back. Grafana
+# Faro will need them: export them from the build to the workflow and upload
+# there, rather than from inside this build.
+ARG BROWSER_SOURCE_MAPS=false
+RUN corepack pnpm run build:stage1 \
+    && if [ "$BROWSER_SOURCE_MAPS" != "true" ]; then \
+        find .next/static -name '*.map' -delete \
+        && find .next/static -name '*.js' -exec sed -i '/^\/\/# sourceMappingURL=/d' {} + ; \
+    fi

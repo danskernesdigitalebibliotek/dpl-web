@@ -8,10 +8,12 @@ dependencies:
     - field.field.node.service_message.field_svcmsg_frontpage
     - field.field.node.service_message.field_svcmsg_heading
     - field.field.node.service_message.field_svcmsg_link
+    - field.field.node.service_message.field_svcmsg_nodes
     - field.field.node.service_message.field_svcmsg_placement
     - node.type.service_message
   module:
     - link
+    - user
 id: node.service_message.default
 targetEntityType: node
 bundle: service_message
@@ -22,6 +24,7 @@ content:
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
     weight: 1
     region: content
@@ -30,6 +33,7 @@ content:
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
     weight: 0
     region: content
@@ -48,6 +52,7 @@ content:
 hidden:
   field_svcmsg_branches: true
   field_svcmsg_frontpage: true
+  field_svcmsg_nodes: true
   field_svcmsg_placement: true
   langcode: true
   links: true

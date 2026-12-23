@@ -7,7 +7,10 @@ import { usePathname, useRouter } from "next/navigation"
 import React, { startTransition, useEffect, useOptimistic, useState } from "react"
 
 import { WheelControls } from "@/components/paragraphs/MaterialSlider/helper"
-import { MediaImage, NodeGoCategory } from "@/lib/graphql/generated/dpl-cms/graphql"
+import {
+  ImageFragmentFragment as MediaImage,
+  CategoryMenuItemFragment as NodeGoCategory,
+} from "@/lib/graphql/generated/dpl-cms/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
 
 import ImageBase from "../image/ImageBase"

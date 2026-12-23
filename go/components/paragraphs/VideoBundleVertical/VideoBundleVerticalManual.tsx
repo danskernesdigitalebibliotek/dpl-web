@@ -4,8 +4,8 @@ import VideoBundleVertical, {
   VideoBundleVerticalSkeleton,
 } from "@/components/paragraphs/VideoBundleVertical/VideoBundleVertical"
 import {
-  MediaVideotoolVertical,
-  ParagraphGoVideoBundleVerticalManual,
+  MediaVideotoolVerticalFragmentFragment as MediaVideotoolVertical,
+  GoVideoBundleVerticalManualFragment as ParagraphGoVideoBundleVerticalManual,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { useComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { useParagraphDataLazyLoading } from "@/lib/helpers/paragraphs"

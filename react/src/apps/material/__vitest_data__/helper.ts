@@ -7,6 +7,7 @@ export default {
         pid: "870970-basis:44504928",
         genreAndForm: ["noveller"],
         source: ["Bibliotekskatalog"],
+        contents: [],
         subjects: {
           all: []
         },
@@ -303,6 +304,7 @@ export default {
         pid: "870970-basis:23798255",
         genreAndForm: ["noveller"],
         source: ["Bibliotekskatalog"],
+        contents: [],
         subjects: {
           all: []
         },

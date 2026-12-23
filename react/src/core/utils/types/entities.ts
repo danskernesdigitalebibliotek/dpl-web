@@ -1,7 +1,7 @@
 import {
   ManifestationReviewFieldsFragment,
   ManifestationsSimpleFieldsFragment,
-  Relations,
+  WorkRelationsFragment as Relations,
   WorkMediumFragment,
   WorkSmallFragment
 } from "../../dbc-gateway/generated/graphql";

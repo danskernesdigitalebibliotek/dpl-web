@@ -4,8 +4,8 @@ import CarouselSlider from "@/components/shared/carouselSlider/CarouselSlider"
 import VideoEmbed from "@/components/shared/videoEmbed/VideoEmbed"
 import { cyKeys } from "@/cypress/support/constants"
 import type {
-  ParagraphGoVideoBundleAutomatic as VideoBundleAutomaticType,
-  ParagraphGoVideoBundleManual as VideoBundleManualType,
+  GoVideoBundleAutomaticFragment as VideoBundleAutomaticType,
+  GoVideoBundleManualFragment as VideoBundleManualType,
 } from "@/lib/graphql/generated/dpl-cms/graphql"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 

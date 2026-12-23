@@ -16,7 +16,7 @@ settings:
       label: 'The whole site'
     -
       value: in_page
-      label: 'Front page and branch pages'
+      label: 'Front page and/or pages'
   allowed_values_function: ''
 module: options
 locked: false

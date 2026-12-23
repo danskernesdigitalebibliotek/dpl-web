@@ -9,7 +9,10 @@ import ArticlePageLayout, {
 } from "@/components/pages/articlePageLayout/ArticlePageLayout"
 import BasicPageLayout from "@/components/pages/basicPageLayout/BasicPageLayout"
 import CategoryPageLayout from "@/components/pages/categoryPageLayout/CategoryPageLayout"
-import { NodeGoCategory, NodeGoPage } from "@/lib/graphql/generated/dpl-cms/graphql"
+import {
+  NodeGoCategoryFragment as NodeGoCategory,
+  NodeGoPageFragment as NodeGoPage,
+} from "@/lib/graphql/generated/dpl-cms/graphql"
 import { setPageMetadata } from "@/lib/helpers/helper.metadata"
 
 import loadPreviewPage from "./loadPreviewPage"

@@ -15,7 +15,9 @@ export const AudioBookFactory = Factory.define<TWork>(({ sequence }) => ({
   workId: sequence.toString(),
   titles: {
     full: ["Dette er titlen på en lydbog"],
+    original: null,
   },
+  workYear: null,
   creators: [
     {
       display: "Forfatternavn 1",
@@ -24,7 +26,12 @@ export const AudioBookFactory = Factory.define<TWork>(({ sequence }) => ({
   ],
   materialTypes: [materialTypeEbookFactory.build(), materialTypeAudioBookFactory.build()],
   manifestations: {
-    all: [eBookManifestationFactory.build(), audioBookManifestationFactory.build()],
+    // Both manifestations carry the work's title, so the card shows it
+    // whichever one it picks.
+    all: [
+      eBookManifestationFactory.build({ titles: audioBookManifestationFactory.build().titles }),
+      audioBookManifestationFactory.build(),
+    ],
     bestRepresentation: audioBookManifestationFactory.build(),
   },
 }))
@@ -33,7 +40,9 @@ export const EBookFactory = Factory.define<TWork>(({ sequence }) => ({
   workId: sequence.toString(),
   titles: {
     full: ["Dette er titlen på en e-bog"],
+    original: null,
   },
+  workYear: null,
   creators: [
     {
       display: "Forfatternavn 2",

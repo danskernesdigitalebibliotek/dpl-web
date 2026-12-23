@@ -41,7 +41,7 @@
         "ext-dom": "*",
         "amazeeio/drupal_integrations": "^0.5",
         "bower-asset/jsnlog": "^2.30",
-        "composer/installers": "2.3.0",
+        "composer/installers": "2.4.0",
         "cweagans/composer-patches": "1.7.3",
         "danskernesdigitalebibliotek/cms-api": "*",
         "danskernesdigitalebibliotek/fbs-client": "*",
@@ -94,7 +94,7 @@
         "drupal/graphql_compose_preview": "^1.1",
         "drupal/gsearch": "^1",
         "drupal/handy_cache_tags": "^1.4",
-        "drupal/health_check": "^3.1",
+        "drupal/health_check": "^4.0",
         "drupal/honeypot": "^2.2",
         "drupal/http_cache_control": "^2.5",
         "drupal/job_scheduler": "^4.0",
@@ -131,7 +131,7 @@
         "drupal/restui": "^1.21",
         "drupal/scheduler": "^2.2",
         "drupal/search_api": "^1.31",
-        "drupal/selective_better_exposed_filters": "^3.0",
+        "drupal/selective_better_exposed_filters": "^4.0",
         "drupal/simple_menu_permissions": "^3.0",
         "drupal/simple_oauth": "^6",
         "drupal/simple_sitemap": "^4.2",
@@ -328,6 +328,9 @@
             },
             "drupal/field_inheritance": {
                 "3616050: FieldStorageDefinitionSubscriber fatals for entity types that have no base fields (MR !32)": "patches/3616050-field_inheritance-skip-non-fieldable.patch"
+            },
+            "drupal/graphql_compose": {
+                "3541422: Schema can get cached without GraphQL compose contributions (MR !165)": "patches/vendor/graphql_compose-0c7407c3df917e69f8a2d472baa390075612832b.patch"
             },
             "drupal/job_scheduler": {
                 "3426366: Callables as worker callbacks": "patches/vendor/job_scheduler-da200da280c4c95e6e91f2416581ad3797ab1428.patch"

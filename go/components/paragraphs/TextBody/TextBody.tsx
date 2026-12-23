@@ -1,4 +1,4 @@
-import { ParagraphGoTextBody } from "@/lib/graphql/generated/dpl-cms/graphql"
+import { GoTextBodyFragment as ParagraphGoTextBody } from "@/lib/graphql/generated/dpl-cms/graphql"
 
 type TParagraphGoTextBodyProps = {
   body: ParagraphGoTextBody["body"]

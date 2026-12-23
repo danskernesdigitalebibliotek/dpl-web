@@ -1,7 +1,7 @@
 import { Factory } from "fishery"
 
 import { placeholderImageUrl } from "@/cypress/factories/placeholder-image"
-import { Cover } from "@/lib/graphql/generated/fbi/graphql"
+import type { CoverImagesFragment as Cover } from "@/lib/graphql/generated/fbi/graphql"
 
 export const coverFactory = Factory.define<Cover>(() => ({
   thumbnail: placeholderImageUrl(120, 173),

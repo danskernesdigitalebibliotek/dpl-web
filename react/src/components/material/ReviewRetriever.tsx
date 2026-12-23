@@ -1,7 +1,7 @@
 import React from "react";
 import {
-  AccessUrl,
-  RetrieverService,
+  ReviewAccessUrlFragment as AccessUrl,
+  ReviewRetrieverServiceFragment as RetrieverService,
   useGetRetrieverQuery
 } from "../../core/dbc-gateway/generated/graphql";
 import {

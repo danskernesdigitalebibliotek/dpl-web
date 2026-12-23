@@ -1,5 +1,6 @@
 import { createStore } from "@xstate/store"
 
+import type { TBookQuizModalProps } from "@/components/shared/bookQuizModal/BookQuizModal"
 import type { TCompensationModalProps } from "@/components/shared/compensationModal/CompensationModal"
 import type { TDigitalLoansModalProps } from "@/components/shared/digitalLoansModal/DigitalLoansModal"
 import type { TEditionsSelectModalProps } from "@/components/shared/editionsSelectModal/EditionsSelectModal"
@@ -17,6 +18,7 @@ import type { TModalUrlParams } from "@/lib/helpers/modal-url"
 // in-page modals, `{wid, pid}` for the login-flow modals that must also be
 // openable from the URL inbox after a redirect (they fetch internally).
 export type TModalRegistry = {
+  BookQuizModal: TBookQuizModalProps
   PlayerModal: TPlayerModalProps
   PlayerPreviewModal: TPlayerPreviewModalProps
   CompensationModal: TCompensationModalProps
