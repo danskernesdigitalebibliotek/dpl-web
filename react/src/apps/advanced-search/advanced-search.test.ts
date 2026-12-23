@@ -161,6 +161,28 @@ describe("Search Result", () => {
     cy.getBySel("cql-search-header-input").should("have.value", "Harry");
   });
 
+  it("Should keep line breaks on Shift+Enter and search on Enter in CQL", () => {
+    cy.getBySel("advanced-search-edit-cql", true).click();
+    cy.getBySel("cql-search-header-input").type(
+      "term.title=harry{shift+enter}AND term.creator=rowling"
+    );
+    cy.getBySel("cql-search-header-input").should(
+      "have.value",
+      "term.title=harry\nAND term.creator=rowling"
+    );
+    cy.getBySel("search-result-list").should("not.exist");
+
+    cy.getBySel("cql-search-header-input").type("{enter}");
+    cy.wait("@complexSearchWithPagination GraphQL operation")
+      .its("request.body.variables.cql")
+      .should("contain", "term.title=harry\nAND term.creator=rowling");
+    cy.getBySel("search-result-list").should("exist");
+    cy.getBySel("cql-search-header-input").should(
+      "have.value",
+      "term.title=harry\nAND term.creator=rowling"
+    );
+  });
+
   it("Should show search results upon submitting the form", () => {
     cy.getBySel("advanced-search-header-row").first().click();
     cy.getBySel("advanced-search-header-row").first().type("Harry");
