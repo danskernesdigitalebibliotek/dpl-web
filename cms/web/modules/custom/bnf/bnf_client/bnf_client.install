@@ -7,13 +7,17 @@
 
 use Drupal\bnf_client\Entity\Subscription;
 use Drupal\bnf_client\Hook\EntityHooks;
+use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Database\Connection;
+use Drupal\Core\Site\Settings;
 use Drupal\drupal_typed\DrupalTyped;
 
 /**
  * Implements hook_install().
  */
 function bnf_client_install(): void {
+  _bnf_client_log_entity_type_cache_state();
+
   // Install the base fields this module bolts onto the node entity. Drupal does
   // not create storage for base fields added to other modules' entity types via
   // hook_entity_base_field_info() when the providing module is enabled, so we
@@ -31,6 +35,87 @@ function bnf_client_install(): void {
 
   // Rebuild scheduler info so it notices our periodic job.
   job_scheduler_rebuild_all();
+}
+
+/**
+ * Log the state of the entity type cache while installing.
+ *
+ * Temporary diagnostics. Enabling this module sometimes (rarely, timing
+ * dependent, seen in CI) leaves the bnf_subscription entity type uninstalled,
+ * because the module installer gets an entity type list from before this
+ * module was enabled. See _dpl_update_assert_entity_type_installed(). This
+ * runs in the same doInstall() as the installer's entity type loop, so it
+ * shows which cache layer handed out the stale list.
+ */
+function _bnf_client_log_entity_type_cache_state(): void {
+  try {
+    $lines = [];
+    $lines[] = sprintf('now: %.4f', microtime(TRUE));
+    $lines[] = 'hasDefinition(bnf_subscription): ' . (\Drupal::entityTypeManager()->hasDefinition('bnf_subscription') ? 'yes' : 'no');
+    $lines[] = 'in transaction: ' . (\Drupal::database()->inTransaction() ? 'yes' : 'no');
+    $lines[] = 'apcu enabled: ' . (function_exists('apcu_enabled') ? (apcu_enabled() ? 'yes' : 'no') : 'no extension');
+
+    $describe = function (string $label, CacheBackendInterface $backend): string {
+      $item = $backend->get('entity_type', TRUE);
+      if (!$item) {
+        return "$label: no item (backend " . get_class($backend) . ')';
+      }
+      return sprintf(
+        '%s: created %s, valid %s, checksum %s, tags [%s], has bnf_subscription %s (backend %s)',
+        $label,
+        is_scalar($item->created ?? NULL) ? (string) $item->created : '?',
+        !empty($item->valid) ? 'yes' : 'no',
+        is_scalar($item->checksum ?? NULL) ? (string) $item->checksum : '?',
+        implode(' ', is_array($item->tags ?? NULL) ? $item->tags : []),
+        is_array($item->data) && isset($item->data['bnf_subscription']) ? 'yes' : 'no',
+        get_class($backend),
+      );
+    };
+
+    $lines[] = $describe('cache.discovery', \Drupal::cache('discovery'));
+
+    // The layers behind cache.discovery (ChainedFastBackend by default):
+    // the site's default backend and APCu.
+    $cache_settings = Settings::get('cache', []);
+    $consistent_service = is_array($cache_settings) && is_string($cache_settings['default'] ?? NULL) ? $cache_settings['default'] : 'cache.backend.database';
+    $consistent = \Drupal::service($consistent_service)->get('discovery');
+    $lines[] = $describe("consistent ($consistent_service)", $consistent);
+    $last_write = $consistent->get('last_write_timestamp_discovery');
+    $lines[] = 'chained fast last write timestamp: ' . ($last_write && is_scalar($last_write->data) ? (string) $last_write->data : 'none');
+
+    if (function_exists('apcu_enabled') && apcu_enabled()) {
+      $lines[] = $describe('fast (apcu)', \Drupal::service('cache.backend.apcu')->get('discovery'));
+    }
+
+    // Tag checksum state: the stored invalidation count for entity_types and
+    // what the checksum service has cached in memory in this process.
+    $checksum = \Drupal::service('cache_tags.invalidator.checksum');
+    $reflection = new \ReflectionObject($checksum);
+    $read = function (string $name) use ($reflection, $checksum): string {
+      if (!$reflection->hasProperty($name)) {
+        return 'n/a';
+      }
+      $value = $reflection->getProperty($name)->getValue($checksum);
+      return is_array($value) ? (string) json_encode($value) : 'n/a';
+    };
+    $counts = 'n/a';
+    if ($reflection->hasMethod('getTagInvalidationCounts')) {
+      $counts = (string) json_encode($reflection->getMethod('getTagInvalidationCounts')->invoke($checksum, ['entity_types']));
+    }
+    $lines[] = sprintf(
+      'checksum service %s: stored entity_types count %s, tagCache %s, invalidatedTags %s, delayedTags %s',
+      get_class($checksum),
+      $counts,
+      $read('tagCache'),
+      $read('invalidatedTags'),
+      $read('delayedTags'),
+    );
+
+    \Drupal::logger('bnf_client')->notice('BNF INSTALL RACE diagnostics: @state', ['@state' => implode('; ', $lines)]);
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('bnf_client')->error('BNF INSTALL RACE diagnostics failed: @message', ['@message' => $e->getMessage()]);
+  }
 }
 
 /**

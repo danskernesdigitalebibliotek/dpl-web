@@ -346,7 +346,44 @@ function dpl_update_deploy_bnf(): string {
     ->set('base_url', 'https://delingstjenesten.dk/')
     ->save();
 
+  _dpl_update_assert_entity_type_installed('bnf_subscription');
+
   return $result;
+}
+
+/**
+ * Abort if a module install didn't install the given entity type.
+ *
+ * Enabling bnf_client in dpl_update_deploy_bnf() sometimes (rarely, timing
+ * dependent, seen in CI) completes without creating the bnf_subscription
+ * tables. Until we know why, fail right here with diagnostics, rather than
+ * later in some other deploy hook, so we see how often it happens and with
+ * which symptoms.
+ */
+function _dpl_update_assert_entity_type_installed(string $entity_type_id): void {
+  $entity_type_manager = \Drupal::entityTypeManager();
+
+  $had_live_definition = $entity_type_manager->hasDefinition($entity_type_id);
+  $entity_type_manager->clearCachedDefinitions();
+  $has_live_definition = $entity_type_manager->hasDefinition($entity_type_id);
+  $installed_definition = \Drupal::entityDefinitionUpdateManager()->getEntityType($entity_type_id);
+  $table_exists = \Drupal::database()->schema()->tableExists($entity_type_id);
+
+  if ($installed_definition && $table_exists) {
+    return;
+  }
+
+  $message = sprintf(
+    'BNF INSTALL RACE: entity type %s was not properly installed by the module installer (live definition before cache clear: %s, after cache clear: %s, last installed definition: %s, table: %s).',
+    $entity_type_id,
+    $had_live_definition ? 'yes' : 'no',
+    $has_live_definition ? 'yes' : 'no',
+    $installed_definition ? 'yes' : 'no',
+    $table_exists ? 'yes' : 'no',
+  );
+
+  \Drupal::logger('dpl_update')->error($message);
+  throw new \RuntimeException($message);
 }
 
 /**
