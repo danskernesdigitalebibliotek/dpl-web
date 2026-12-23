@@ -15,7 +15,7 @@ const SdkReader = dynamic(
   { ssr: false }
 )
 
-type DigitalReaderProps = {
+type TDigitalReaderProps = {
   /** The signed-in SDK session the loan lives in. */
   sdk: WedoBooksSdk
   /** The entitlement to open - fetched once by DigitalReaderPlayer. */
@@ -36,7 +36,7 @@ type DigitalReaderProps = {
  * footing the reader has in the CMS. The SDK's viewport sizing (100dvh tall,
  * capped at 1600px and centered) does the rest; no wrapper, no positioning.
  */
-function DigitalReader({ sdk, checkout, onClose, onStop }: DigitalReaderProps) {
+function DigitalReader({ sdk, checkout, onClose, onStop }: TDigitalReaderProps) {
   return (
     <SdkReader
       sdk={sdk}

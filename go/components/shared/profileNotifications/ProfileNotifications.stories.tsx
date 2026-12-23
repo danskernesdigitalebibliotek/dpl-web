@@ -3,9 +3,9 @@ import React from "react"
 
 import { darkModeDecorator } from "@/.storybook/decorators"
 import {
-  type Notification,
   ProfileNotificationsSkeleton,
   ProfileNotificationsView,
+  type TNotification,
 } from "@/components/shared/profileNotifications/ProfileNotifications"
 
 const meta = {
@@ -24,13 +24,13 @@ const meta = {
 } satisfies Meta<typeof ProfileNotificationsView>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // Every notification the bar can produce, mirroring the copy the data
 // wiring builds: unpaid overdue fees, compensation for lost/damaged
 // materials, reservations ready for pickup, overdue physical loans and
 // loans due soon.
-const allNotifications: Notification[] = [
+const allNotifications: TNotification[] = [
   {
     key: "fees",
     status: "error",
@@ -70,35 +70,35 @@ const allNotifications: Notification[] = [
   },
 ]
 
-export const Default: Story = {
+export const Default: TStory = {
   args: { notifications: allNotifications },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
   args: { notifications: allNotifications },
 }
 
-export const SingleNotification: Story = {
+export const SingleNotification: TStory = {
   args: { notifications: allNotifications.slice(1, 2) },
 }
 
 // No fees, nothing ready, nothing due: the encouraging empty state.
-export const Empty: Story = {
+export const Empty: TStory = {
   args: { notifications: [] },
 }
 
-export const EmptyDarkMode: Story = {
+export const EmptyDarkMode: TStory = {
   decorators: [darkModeDecorator],
   args: { notifications: [] },
 }
 
 // A failed fetch never claims "all clear" — it says so honestly.
-export const Error: Story = {
+export const Error: TStory = {
   args: { notifications: [], hasError: true },
 }
 
-export const Skeleton: Story = {
+export const Skeleton: TStory = {
   args: { notifications: [] },
   render: () => <ProfileNotificationsSkeleton />,
 }

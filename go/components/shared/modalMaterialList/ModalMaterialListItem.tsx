@@ -7,7 +7,7 @@ import BlueTitleBadge, { useIsBlueTitle } from "@/components/shared/badge/BlueTi
 import ManifestationCover from "@/components/shared/manifestationCover/ManifestationCover"
 import { ManifestationSearchPageTeaserFragment } from "@/lib/graphql/generated/fbi/graphql"
 
-type ModalMaterialListItemProps = {
+type TModalMaterialListItemProps = {
   manifestation: ManifestationSearchPageTeaserFragment
   title: string
   creators?: string
@@ -28,7 +28,7 @@ const ModalMaterialListItem = ({
   blueTitle = false,
   status,
   onSelect,
-}: ModalMaterialListItemProps) => {
+}: TModalMaterialListItemProps) => {
   const isBlue = useIsBlueTitle(manifestation, blueTitle)
 
   return (

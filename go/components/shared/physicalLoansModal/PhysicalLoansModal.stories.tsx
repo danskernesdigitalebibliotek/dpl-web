@@ -14,7 +14,7 @@ const meta = {
 } satisfies Meta<typeof PhysicalLoansModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const baseArgs = {
   open: true,
@@ -26,19 +26,19 @@ const baseArgs = {
 
 // The list view: one row per physical loan with cover, title and due status,
 // sorted soonest-due first.
-export const List: Story = {
+export const List: TStory = {
   decorators: [withServiceLayer()],
   args: baseArgs,
 }
 
-export const ListDarkMode: Story = {
+export const ListDarkMode: TStory = {
   decorators: [withServiceLayer(), darkModeDecorator],
   args: baseArgs,
 }
 
 // Clicking a row slides forward to the "Dit lån" details with the renew
 // action in the footer.
-export const LoanDetails: Story = {
+export const LoanDetails: TStory = {
   decorators: [withServiceLayer()],
   args: baseArgs,
   play: async () => {

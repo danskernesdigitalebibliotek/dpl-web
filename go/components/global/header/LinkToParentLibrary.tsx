@@ -6,11 +6,11 @@ import SmartLink from "@/components/shared/smartLink/SmartLink"
 import { cn } from "@/lib/helpers/helper.cn"
 import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
 
-export type LinkToParentLibraryProps = {
+export type TLinkToParentLibraryProps = {
   className?: string
 }
 
-const LinkToParentLibrary = ({ className }: LinkToParentLibraryProps) => {
+const LinkToParentLibrary = ({ className }: TLinkToParentLibraryProps) => {
   const dplCmsConfig = useContext(DplCmsConfigContext)
   const parentLibraryUrl = dplCmsConfig?.libraryInfo.baseURL
   const libraryName = dplCmsConfig?.libraryInfo.name || "dit lokale bibliotek"

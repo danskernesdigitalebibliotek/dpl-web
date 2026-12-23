@@ -3,7 +3,7 @@ import React, { useEffect } from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import DigitalReaderPlayer from "@/components/shared/digitalReaderPlayer/DigitalReaderPlayer"
-import type { DigitalSessionModalProps } from "@/components/shared/digitalSessionModal/DigitalSessionModal"
+import type { TDigitalSessionModalProps } from "@/components/shared/digitalSessionModal/DigitalSessionModal"
 import { useReaderCheckout } from "@/hooks/useReaderCheckout"
 
 /**
@@ -13,7 +13,7 @@ import { useReaderCheckout } from "@/hooks/useReaderCheckout"
  * opens the loan again.
  */
 
-type ReaderProps = {
+type TReaderProps = {
   onStop: (reason: unknown) => void
 }
 
@@ -22,7 +22,7 @@ type ReaderProps = {
 const stopWith = vi.fn<() => unknown>()
 const readerMounts = vi.fn()
 
-const ReaderStub = ({ onStop }: ReaderProps) => {
+const ReaderStub = ({ onStop }: TReaderProps) => {
   useEffect(() => {
     readerMounts()
     const reason = stopWith()
@@ -32,7 +32,7 @@ const ReaderStub = ({ onStop }: ReaderProps) => {
 }
 
 vi.mock("@/components/shared/digitalReaderPlayer/DigitalReader", () => ({
-  default: (props: ReaderProps) => <ReaderStub {...props} />,
+  default: (props: TReaderProps) => <ReaderStub {...props} />,
 }))
 // The dialog itself is radix inside a portal; what matters here is what it is
 // told and what its two ways out do.
@@ -41,7 +41,7 @@ vi.mock("@/components/shared/digitalSessionModal/DigitalSessionModal", () => ({
     reason,
     onRetry,
     onClose,
-  }: DigitalSessionModalProps & { open: boolean; onClose: () => void }) => (
+  }: TDigitalSessionModalProps & { open: boolean; onClose: () => void }) => (
     <div data-testid="session-dialog" data-reason={reason.reason}>
       <button onClick={onRetry}>retry</button>
       <button onClick={onClose}>close</button>

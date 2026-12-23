@@ -18,13 +18,13 @@ const meta = {
 } satisfies Meta<typeof TextBody>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => <TextBody {...args} />,
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => <TextBody {...args} />,
 }

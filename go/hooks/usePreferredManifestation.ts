@@ -14,7 +14,7 @@ import {
 } from "@/lib/helpers/helper.costFree"
 import { useIsServiceLayerSessionResolved } from "@/lib/providers/ServiceLayerProvider"
 
-type UsePreferredManifestationOptions = {
+type TUsePreferredManifestationOptions = {
   // Holds the loan decisions back, e.g. until a teaser is in view.
   isEnabled?: boolean
   // What the pick is for, e.g. the material type. A new key is a new pick.
@@ -36,7 +36,7 @@ type UsePreferredManifestationOptions = {
 // follows its inputs.
 export const usePreferredManifestation = <TManifestation extends TCostFreeManifestation>(
   manifestations: TManifestation[],
-  { isEnabled = true, key = null, alsoAskAbout = [] }: UsePreferredManifestationOptions = {}
+  { isEnabled = true, key = null, alsoAskAbout = [] }: TUsePreferredManifestationOptions = {}
 ): {
   manifestation: TManifestation | undefined
   decisions: Record<string, LoanDecision>

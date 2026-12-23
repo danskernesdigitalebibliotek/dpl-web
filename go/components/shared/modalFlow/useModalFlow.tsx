@@ -6,7 +6,7 @@ import { ModalFlowBody } from "@/components/shared/modalFlow/ModalFlowBody"
 import { ModalViewTransition } from "@/components/shared/modalViewTransition/ModalViewTransition"
 import { useModalViewScroll } from "@/hooks/useModalViewScroll"
 
-type UseModalFlowOptions<V extends string> = {
+type TUseModalFlowOptions<V extends string> = {
   initial: V
 }
 
@@ -14,7 +14,7 @@ type UseModalFlowOptions<V extends string> = {
 // title/body transitions and scroll memory. goTo() moves forward, back()
 // retraces the path taken. The modal owns its data and footers; this hook
 // owns the mechanics. See ADR-011.
-export const useModalFlow = <V extends string>({ initial }: UseModalFlowOptions<V>) => {
+export const useModalFlow = <V extends string>({ initial }: TUseModalFlowOptions<V>) => {
   const [history, setHistory] = useState<V[]>([initial])
   const [direction, setDirection] = useState(1)
   const view = history[history.length - 1]

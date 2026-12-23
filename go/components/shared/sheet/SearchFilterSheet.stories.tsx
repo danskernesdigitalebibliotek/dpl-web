@@ -30,15 +30,15 @@ const meta = {
 } satisfies Meta<typeof SearchFilterSheet>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => {
     return <SearchFilterSheet {...args} />
   },
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => <SearchFilterSheet {...args} />,
 }

@@ -17,6 +17,8 @@
 import { TStatisticsEntry } from "./statistics"
 
 declare global {
+  // Augments the global Window type, so it must keep its name.
+  // eslint-disable-next-line @typescript-eslint/naming-convention
   interface Window {
     _tiConfig?: {
       tiDomain: string

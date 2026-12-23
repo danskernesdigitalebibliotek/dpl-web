@@ -17,9 +17,9 @@ const meta = {
 } satisfies Meta<typeof VideoEmbed>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Landscape: Story = {
+export const Landscape: TStory = {
   render: args => (
     <div className="w-[640px] max-w-full">
       <VideoEmbed {...args} />
@@ -28,7 +28,7 @@ export const Landscape: Story = {
 }
 
 // The 9:16 variant used by the vertical video bundle.
-export const Portrait: Story = {
+export const Portrait: TStory = {
   args: {
     videoUrl: "https://media.videotool.dk/?vn=557_2025091614030817677597047514",
     aspect: "9/16",
@@ -40,7 +40,7 @@ export const Portrait: Story = {
   ),
 }
 
-export const LandscapeDarkMode: Story = {
+export const LandscapeDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => (
     <div className="w-[640px] max-w-full">

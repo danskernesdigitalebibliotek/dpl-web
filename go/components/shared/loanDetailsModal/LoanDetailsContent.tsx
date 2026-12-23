@@ -14,7 +14,7 @@ import { ManifestationSearchPageTeaserFragment } from "@/lib/graphql/generated/f
 
 // Structurally compatible with the service-layer Loan; digital loans pass a
 // subset (no renewal, no material number) mapped from Publizon data.
-export type LoanDetails = {
+export type TLoanDetails = {
   loanId?: number
   dueDate: string
   loanDate?: string
@@ -23,8 +23,8 @@ export type LoanDetails = {
   nonRenewableReason?: RenewalFailureReason
 }
 
-type LoanDetailsContentProps = {
-  loan: LoanDetails
+type TLoanDetailsContentProps = {
+  loan: TLoanDetails
   manifestation: ManifestationSearchPageTeaserFragment
   title: string
   creators?: string
@@ -50,7 +50,7 @@ const LoanDetailsContent = ({
   status,
   href,
   blueTitle = false,
-}: LoanDetailsContentProps) => {
+}: TLoanDetailsContentProps) => {
   const isBlue = useIsBlueTitle(manifestation, blueTitle)
 
   return (

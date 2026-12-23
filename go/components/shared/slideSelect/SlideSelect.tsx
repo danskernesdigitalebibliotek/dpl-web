@@ -8,18 +8,18 @@ import { cn } from "@/lib/helpers/helper.cn"
 import BadgeButton from "../badge/BadgeButton"
 import Icon from "../icon/Icon"
 
-export type SlideSelectOption = {
+export type TSlideSelectOption = {
   code: string
   display: string
 }
 
-export type SlideSelectProps = {
-  options: SlideSelectOption[]
+export type TSlideSelectProps = {
+  options: TSlideSelectOption[]
   selected: string
-  onOptionSelect: (option: SlideSelectOption) => void
+  onOptionSelect: (option: TSlideSelectOption) => void
 }
 
-const SlideSelect = ({ options, selected, onOptionSelect }: SlideSelectProps) => {
+const SlideSelect = ({ options, selected, onOptionSelect }: TSlideSelectProps) => {
   // useOptimistic to immediately reflect the selected option in the UI
   const [optimisticSelected, setOptimisticSelected] = useOptimistic(selected)
   const [, startTransition] = useTransition()

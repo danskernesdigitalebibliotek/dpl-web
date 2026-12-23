@@ -82,16 +82,16 @@ const meta = {
 } satisfies Meta<typeof Button>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // One grid with every variant × theme × size, plus disabled and loading.
-export const AllVariants: Story = {
+export const AllVariants: TStory = {
   parameters: { layout: "fullscreen" },
   args: { ariaLabel: "Knap" },
   render: () => <AllVariantsShowcase />,
 }
 
-export const AllVariantsDarkMode: Story = {
+export const AllVariantsDarkMode: TStory = {
   parameters: { layout: "fullscreen" },
   decorators: [darkModeDecorator],
   args: { ariaLabel: "Knap" },
@@ -99,7 +99,7 @@ export const AllVariantsDarkMode: Story = {
 }
 
 // More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
-export const Default: Story = {
+export const Default: TStory = {
   argTypes: {
     size: {
       options: ["sm", "md", "lg"],
@@ -120,7 +120,7 @@ export const Default: Story = {
   },
 }
 
-export const Small: Story = {
+export const Small: TStory = {
   argTypes: {
     size: {
       options: ["sm", "md", "lg"],
@@ -139,7 +139,7 @@ export const Small: Story = {
   ),
 }
 
-export const SmallDark: Story = {
+export const SmallDark: TStory = {
   argTypes: {
     size: {
       options: ["sm", "md", "lg"],
@@ -159,7 +159,7 @@ export const SmallDark: Story = {
   ),
 }
 
-export const Medium: Story = {
+export const Medium: TStory = {
   argTypes: {
     size: {
       options: ["sm", "md", "lg"],
@@ -178,7 +178,7 @@ export const Medium: Story = {
   ),
 }
 
-export const MediumDark: Story = {
+export const MediumDark: TStory = {
   argTypes: {
     size: {
       options: ["sm", "md", "lg"],
@@ -198,7 +198,7 @@ export const MediumDark: Story = {
   ),
 }
 
-export const Large: Story = {
+export const Large: TStory = {
   argTypes: {
     size: {
       options: ["sm", "md", "lg"],
@@ -217,7 +217,7 @@ export const Large: Story = {
   ),
 }
 
-export const LargeDark: Story = {
+export const LargeDark: TStory = {
   argTypes: {
     size: {
       options: ["sm", "md", "lg"],
@@ -237,7 +237,7 @@ export const LargeDark: Story = {
   ),
 }
 
-export const IconStory: Story = {
+export const IconStory: TStory = {
   name: "Icon",
   args: {
     ariaLabel: "Tilgå hjælpesiden",
@@ -250,7 +250,7 @@ export const IconStory: Story = {
   ),
 }
 
-export const IconText: Story = {
+export const IconText: TStory = {
   name: "Icon text",
   argTypes: {
     size: {
@@ -271,7 +271,7 @@ export const IconText: Story = {
   ),
 }
 
-export const IconTextDark: Story = {
+export const IconTextDark: TStory = {
   name: "Icon text dark",
   args: {
     ariaLabel: "Lyt til lydbog",
@@ -287,7 +287,7 @@ export const IconTextDark: Story = {
   ),
 }
 
-export const IconStoryDark: Story = {
+export const IconStoryDark: TStory = {
   name: "Icon dark",
   args: {
     ariaLabel: "Tilgå hjælpesiden",

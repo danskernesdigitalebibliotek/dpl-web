@@ -21,10 +21,10 @@ const badgeVariants = cva(
   }
 )
 
-export interface BadgeProps
+export interface TBadgeProps
   extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
 
-function Badge({ className, variant, ...props }: BadgeProps) {
+function Badge({ className, variant, ...props }: TBadgeProps) {
   return <div className={cn(badgeVariants({ variant }), className)} {...props} />
 }
 

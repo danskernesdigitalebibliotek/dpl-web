@@ -32,7 +32,7 @@ import { playLoan, playSample } from "@/store/player.store"
 import WorkPageButton from "./WorkPageButton"
 import WorkPageButtons from "./WorkPageButtons"
 
-export type WorkPageButtonsLoggedInProps = {
+export type TWorkPageButtonsLoggedInProps = {
   workId: string
   selectedManifestation: ManifestationWorkPageFragment
 }
@@ -40,7 +40,7 @@ export type WorkPageButtonsLoggedInProps = {
 const WorkPageButtonsLoggedIn = ({
   workId,
   selectedManifestation,
-}: WorkPageButtonsLoggedInProps) => {
+}: TWorkPageButtonsLoggedInProps) => {
   const { session } = useSession()
   const viaBiblioAdapter = useBiblioAdapter()
   const isUnilogin = session?.type === "unilogin"

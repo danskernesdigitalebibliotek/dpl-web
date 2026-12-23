@@ -1,14 +1,14 @@
 /* eslint-disable @typescript-eslint/no-namespace */
 import { TSessionType } from "@/lib/types/session"
 
-import { CyKey, ViewportType, viewports } from "./constants"
-import { Operations, hasOperationName } from "./utils"
+import { TCyKey, TViewportType, viewports } from "./constants"
+import { TOperations, hasOperationName } from "./utils"
 
-type InterceptGraphqlParams = {
+type TInterceptGraphqlParams = {
   /**
    * The name of the graphql operation to be mocked
    */
-  operationName: Operations
+  operationName: TOperations
   /**
    * The fishery data to use for response
    */
@@ -20,24 +20,24 @@ type InterceptGraphqlParams = {
   statusCode?: number
 }
 
-export type MockGraphQLQueryParams = {
-  operationName: Operations
+export type TMockGraphQLQueryParams = {
+  operationName: TOperations
   data: object
 }
 
-export type MockGraphQLMutationParams = {
-  operationName: Operations
+export type TMockGraphQLMutationParams = {
+  operationName: TOperations
   data: object
 }
 
-export type MockRestResponseParams = {
+export type TMockRestResponseParams = {
   method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH"
   path: string
   data: object
   statusCode?: number
 }
 
-export type MockSoapResponseParams = {
+export type TMockSoapResponseParams = {
   path: string
   data: string
   statusCode?: number
@@ -45,13 +45,15 @@ export type MockSoapResponseParams = {
 
 declare global {
   namespace Cypress {
+    // Augments Cypress' Chainable type, so it must keep its name.
+    // eslint-disable-next-line @typescript-eslint/naming-convention
     interface Chainable {
       /**
        * Custom command to select DOM element by data-cy attribute.
        * @param value - The data-cy attribute value to select
        * @example cy.dataCy('work-card')
        */
-      dataCy(value: CyKey): Chainable<JQuery<HTMLElement>>
+      dataCy(value: TCyKey): Chainable<JQuery<HTMLElement>>
 
       /**
        * Expects and ignores specific uncaught exceptions during test execution
@@ -65,35 +67,35 @@ declare global {
        * @param params - The parameters for intercepting the GraphQL request
        * @example cy.interceptGraphql({ operationName: "searchWithPagination", data: SearchWithPaginationFactory.build() })
        */
-      interceptGraphql(params: InterceptGraphqlParams): void
+      interceptGraphql(params: TInterceptGraphqlParams): void
 
       /**
        * Mocks a server-side GraphQL query using MSW
        * @param params - The parameters for mocking the GraphQL query
        * @example cy.mockServerGraphQLQuery({ operationName: "GetUser", data: { user: { id: 1, name: "Test User" } } })
        */
-      mockServerGraphQLQuery(params: MockGraphQLQueryParams): void
+      mockServerGraphQLQuery(params: TMockGraphQLQueryParams): void
 
       /**
        * Mocks a server-side GraphQL mutation using MSW
        * @param params - The parameters for mocking the GraphQL mutation
        * @example cy.mockServerGraphQLMutation({ operationName: "UpdateUser", data: { success: true } })
        */
-      mockServerGraphQLMutation(params: MockGraphQLMutationParams): void
+      mockServerGraphQLMutation(params: TMockGraphQLMutationParams): void
 
       /**
        * Mocks a server-side REST API endpoint using MSW
        * @param params - The parameters for mocking the REST API endpoint
        * @example cy.mockServerRest({ method: "get", url: "/api/users", data: { users: [] } })
        */
-      mockServerRest(params: MockRestResponseParams): void
+      mockServerRest(params: TMockRestResponseParams): void
 
       /**
        * Mocks a server-side SOAP API endpoint
        * @param params - The parameters for mocking the SOAP API endpoint
        * @example cy.mockServerSoap({ path: "/institution", data: institution.build() })
        */
-      mockServerSoap(params: MockSoapResponseParams): void
+      mockServerSoap(params: TMockSoapResponseParams): void
 
       /**
        * Resets all server-side MSW mocks
@@ -118,13 +120,13 @@ declare global {
        * Checks if the current viewport is mobile
        * @example cy.isViewport("mobile")
        */
-      isViewport(viewport: ViewportType): Chainable<boolean>
+      isViewport(viewport: TViewportType): Chainable<boolean>
 
       /**
        * Sets the viewport to a specific size
        * @example cy.setViewport("mobile")
        */
-      setViewport(viewport: ViewportType): void
+      setViewport(viewport: TViewportType): void
     }
   }
 }
@@ -144,7 +146,7 @@ Cypress.Commands.add("expectError", (errorMessage: string) => {
 
 Cypress.Commands.add(
   "interceptGraphql",
-  ({ operationName, data, statusCode = 200 }: InterceptGraphqlParams) => {
+  ({ operationName, data, statusCode = 200 }: TInterceptGraphqlParams) => {
     cy.intercept("POST", /(ap-service|graphql)/, req => {
       if (hasOperationName(req, operationName)) {
         if (data) {
@@ -193,13 +195,13 @@ Cypress.Commands.add("resetServerMocks", () => {
   cy.task("resetApiMocks")
 })
 
-Cypress.Commands.add("isViewport", (viewport: ViewportType) => {
+Cypress.Commands.add("isViewport", (viewport: TViewportType) => {
   return cy.window().then(win => {
     return win.innerWidth === viewports[viewport].width
   })
 })
 
-Cypress.Commands.add("setViewport", (viewport: ViewportType) => {
+Cypress.Commands.add("setViewport", (viewport: TViewportType) => {
   cy.viewport(viewports[viewport].width, viewports[viewport].height)
 })
 

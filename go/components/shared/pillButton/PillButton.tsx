@@ -8,7 +8,7 @@ export const pillHover = { scale: 1.06 }
 export const pillTap = { scale: 0.92 }
 
 // The handlers framer-motion redefines; React's versions would clash with it.
-type ConflictingMotionProps =
+type TConflictingMotionProps =
   | "onDrag"
   | "onDragStart"
   | "onDragEnd"
@@ -16,9 +16,9 @@ type ConflictingMotionProps =
   | "onAnimationEnd"
   | "onAnimationIteration"
 
-export type PillButtonProps = Omit<
+export type TPillButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
-  ConflictingMotionProps
+  TConflictingMotionProps
 > & {
   children: React.ReactNode
   classNames?: string
@@ -26,7 +26,7 @@ export type PillButtonProps = Omit<
 
 // The pill shape and its movement. Callers pass selected colours through
 // classNames.
-const PillButton = forwardRef<HTMLButtonElement, PillButtonProps>(
+const PillButton = forwardRef<HTMLButtonElement, TPillButtonProps>(
   ({ children, classNames, type = "button", ...restProps }, ref) => {
     return (
       <motion.button

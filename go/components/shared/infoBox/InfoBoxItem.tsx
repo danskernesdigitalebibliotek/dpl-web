@@ -2,13 +2,13 @@ import React, { ReactNode } from "react"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
-type InfoBoxItemProps = {
+type TInfoBoxItemProps = {
   term: string
   children?: ReactNode
   classname?: string
 }
 
-const InfoBoxItem = ({ term, children, classname }: InfoBoxItemProps) => {
+const InfoBoxItem = ({ term, children, classname }: TInfoBoxItemProps) => {
   return (
     <>
       <hr className="not-first:mt-7" aria-hidden="true" />

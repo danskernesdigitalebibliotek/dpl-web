@@ -18,9 +18,9 @@ const meta = {
 } satisfies Meta<typeof InfoCard>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => (
     <div className="w-96">
       <InfoCard {...args} />
@@ -29,7 +29,7 @@ export const Default: Story = {
 }
 
 // Stacked as in the "Din reservering" view.
-export const Stacked: Story = {
+export const Stacked: TStory = {
   render: args => (
     <div className="w-96 space-y-4">
       <InfoCard {...args} />
@@ -43,7 +43,7 @@ export const Stacked: Story = {
   ),
 }
 
-export const StackedDarkMode: Story = {
+export const StackedDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => (
     <div className="w-96 space-y-4">

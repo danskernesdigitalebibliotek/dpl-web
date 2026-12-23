@@ -11,12 +11,12 @@ import useSearchMachineActor from "@/lib/machines/search/useSearchMachineActor"
 
 import Icon from "../icon/Icon"
 
-type SearchInputProps = {
+type TSearchInputProps = {
   className?: string
   placeholder: string
 }
 
-const SearchInput = ({ className, placeholder }: SearchInputProps) => {
+const SearchInput = ({ className, placeholder }: TSearchInputProps) => {
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
   const actor = useSearchMachineActor()

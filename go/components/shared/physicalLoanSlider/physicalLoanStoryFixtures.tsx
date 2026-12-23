@@ -10,7 +10,7 @@ import { coverFactory } from "@/cypress/factories/fbi/factory-parts/cover"
 import { eBookManifestationFactory } from "@/cypress/factories/fbi/factory-parts/manifestations"
 import { EBookFactory } from "@/cypress/factories/fbi/factory-parts/works"
 import { placeholderImageUrl } from "@/cypress/factories/placeholder-image"
-import { PhysicalLoanItem } from "@/lib/helpers/helper.patron"
+import { TPhysicalLoanItem } from "@/lib/helpers/helper.patron"
 
 // Due dates anchored to local noon so calendar-day counts stay stable
 // whenever the story renders (e.g. in visual regression tests).
@@ -24,15 +24,15 @@ const daysFromNow = (days: number) => {
 // Real covers come in varying proportions; the fixtures rotate through a
 // tall, a standard and a near-square ratio so cover-edge-anchored details
 // (material type icon) are exercised against all of them.
-type CoverRatio = "tall" | "standard" | "square"
+type TCoverRatio = "tall" | "standard" | "square"
 
-const coverSizes: Record<CoverRatio, { width: number; height: number }> = {
+const coverSizes: Record<TCoverRatio, { width: number; height: number }> = {
   tall: { width: 420, height: 720 },
   standard: { width: 500, height: 720 },
   square: { width: 660, height: 720 },
 }
 
-const buildCover = (ratio: CoverRatio) => {
+const buildCover = (ratio: TCoverRatio) => {
   const { width, height } = coverSizes[ratio]
   const url = (scale: number) => placeholderImageUrl(width * scale, height * scale)
   return coverFactory.build({
@@ -55,8 +55,8 @@ export const buildItem = ({
   title: string
   dueInDays: number
   isRenewable: boolean
-  coverRatio?: CoverRatio
-}): PhysicalLoanItem => {
+  coverRatio?: TCoverRatio
+}): TPhysicalLoanItem => {
   const manifestation = eBookManifestationFactory.build({
     pid: `870970-basis:${faust}`,
     cover: buildCover(coverRatio),
@@ -88,7 +88,7 @@ export const buildItem = ({
 // due soon, and neutral — each with and without renewal. Overdue loans can
 // still be renewed (the fee stands regardless); whether renewal is blocked
 // is FBS' per-loan call, e.g. a reservation by another patron.
-export const fixtureItems: PhysicalLoanItem[] = [
+export const fixtureItems: TPhysicalLoanItem[] = [
   buildItem({
     faust: "12345670",
     title: "Vildheks",

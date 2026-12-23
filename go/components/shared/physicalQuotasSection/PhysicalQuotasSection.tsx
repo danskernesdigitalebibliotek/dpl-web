@@ -4,15 +4,15 @@ import React from "react"
 
 import { cyKeys } from "@/cypress/support/constants"
 import { dueStatus } from "@/lib/helpers/helper.due-status"
-import { type PhysicalLoanItem, type ReservationItem } from "@/lib/helpers/helper.patron"
+import { type TPhysicalLoanItem, type TReservationItem } from "@/lib/helpers/helper.patron"
 import { openModal } from "@/store/modal.store"
 
-export type PhysicalQuotasSectionProps = {
+export type TPhysicalQuotasSectionProps = {
   // Counts and modals both use the paired items: pairing resolves records
   // through FBI and filters out adult-only materials, which the raw FBS
   // data cannot distinguish.
-  loanItems: PhysicalLoanItem[]
-  reservationItems: ReservationItem[]
+  loanItems: TPhysicalLoanItem[]
+  reservationItems: TReservationItem[]
 }
 
 // Opens the same modal as the card's "Vis alle".
@@ -64,7 +64,7 @@ const OverviewCard = ({
   </div>
 )
 
-const PhysicalQuotasSection = ({ loanItems, reservationItems }: PhysicalQuotasSectionProps) => {
+const PhysicalQuotasSection = ({ loanItems, reservationItems }: TPhysicalQuotasSectionProps) => {
   const dueSoonCount = loanItems.filter(
     ({ loan }) => dueStatus(loan.dueDate).state !== "neutral"
   ).length

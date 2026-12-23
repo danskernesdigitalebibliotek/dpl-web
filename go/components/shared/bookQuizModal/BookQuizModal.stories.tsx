@@ -50,31 +50,31 @@ const meta = {
 } satisfies Meta<typeof BookQuizModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Intro: Story = {}
+export const Intro: TStory = {}
 
-export const IntroDarkMode: Story = {
+export const IntroDarkMode: TStory = {
   decorators: [darkModeDecorator],
 }
 
-export const Question: Story = {
+export const Question: TStory = {
   play: answerQuiz({}),
 }
 
 // Two choices in one question, which also widen its circle in the progress bar.
-export const SeveralChoices: Story = {
+export const SeveralChoices: TStory = {
   play: answerQuiz({ genre: answers.genre, mood: answers.mood, subjects: answers.subjects }),
 }
 
-export const SeveralChoicesDarkMode: Story = {
+export const SeveralChoicesDarkMode: TStory = {
   ...SeveralChoices,
   decorators: [darkModeDecorator],
 }
 
 // Back at the first question from the progress bar. The questions up to the
 // first open one can still be jumped to.
-export const WentBack: Story = {
+export const WentBack: TStory = {
   play: async () => {
     await answerQuiz({ genre: answers.genre, mood: answers.mood, subjects: answers.subjects })()
     await userEvent.click(await screen.findByRole("button", { name: "Gå til spørgsmål 1" }))
@@ -82,12 +82,12 @@ export const WentBack: Story = {
 }
 
 // Once the last question is answered, its button pulses.
-export const LastQuestion: Story = {
+export const LastQuestion: TStory = {
   play: answerQuiz(answers),
 }
 
 // Every search for the answers is cached as empty, so no request reaches FBI.
-export const Loading: Story = {
+export const Loading: TStory = {
   decorators: [
     withQueryClient(client =>
       getBookQuizSearches(answers).forEach(({ cql }) =>

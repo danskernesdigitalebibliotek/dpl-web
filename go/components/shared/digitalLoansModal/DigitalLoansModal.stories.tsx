@@ -21,7 +21,7 @@ const meta = {
 } satisfies Meta<typeof DigitalLoansModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const baseArgs = {
   open: true,
@@ -34,7 +34,7 @@ const baseArgs = {
 // status, sorted soonest-expiring first (the fixtures are unordered, so the
 // "BLÅ" title expiring in 2 days lands second). Opened via "Vis alle" in
 // the loans overview.
-export const List: Story = {
+export const List: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: baseArgs,
 }
@@ -42,7 +42,7 @@ export const List: Story = {
 // Clicking a row slides forward to the "Dit lån" details. The header gains a
 // back button (returning to the list) and the actions footer slides in with
 // the primary action — "Læs e-bog" for this e-book loan.
-export const LoanDetails: Story = {
+export const LoanDetails: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: baseArgs,
   play: async () => {
@@ -55,7 +55,7 @@ export const LoanDetails: Story = {
 
 // Opened directly on a loan (clicking a slider card): the list was never
 // shown, so the details view has no back button — closing is the only exit.
-export const OpenedFromCard: Story = {
+export const OpenedFromCard: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: {
     ...baseArgs,
@@ -66,7 +66,7 @@ export const OpenedFromCard: Story = {
 // An audiobook loan carries a "Lyt til lydbog" action instead of the read
 // link. Clicking it slides forward to the in-modal player view; the back
 // button returns to the details.
-export const Player: Story = {
+export const Player: TStory = {
   // Its screenshot shows Publizon's player or not, as fast as Publizon answers.
   tags: ["skip-ui-tests"],
   decorators: [withQueryClient(seedClient())],
@@ -89,7 +89,7 @@ export const Player: Story = {
 // TODO(publizon-sunset): remove when the Publizon API is phased out — there
 // is no coexistence left to show; the Publizon fixtures and stories go with
 // it, and the biblio fixtures become the default.
-export const MergedWithBiblioLoans: Story = {
+export const MergedWithBiblioLoans: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: {
     ...baseArgs,
@@ -101,7 +101,7 @@ export const MergedWithBiblioLoans: Story = {
 // The details view of a Biblio loan: same layout as a Publizon loan, but the
 // primary action opens the WeDoBooks reader (?loanId=) instead of pubhub's
 // (?orderId=) — the loan decides the reader.
-export const BiblioLoanDetails: Story = {
+export const BiblioLoanDetails: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: {
     ...baseArgs,

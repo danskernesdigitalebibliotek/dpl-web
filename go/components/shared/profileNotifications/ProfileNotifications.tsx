@@ -13,7 +13,7 @@ import { openModal } from "@/store/modal.store"
 
 const bookCount = (count: number) => (count === 1 ? "1 bog" : `${count} bøger`)
 
-export type Notification = {
+export type TNotification = {
   key: string
   status: "error" | "warning" | "success"
   label: string
@@ -22,7 +22,7 @@ export type Notification = {
   action?: { label: string; onClick: () => void }
 }
 
-const NotificationCard = ({ notification }: { notification: Notification }) => (
+const NotificationCard = ({ notification }: { notification: TNotification }) => (
   <div
     data-cy={cyKeys["profile-notification"]}
     className="bg-background duration-dark-mode rounded-base flex flex-col items-start gap-4 p-6
@@ -106,7 +106,7 @@ const ProfileNotifications = () => {
   const openCompensation = () =>
     openModal("CompensationModal", { compensationMaterialCount, compensationTotal })
 
-  const notifications: Notification[] = [
+  const notifications: TNotification[] = [
     ...(unpaidTotal > 0
       ? [
           {
@@ -181,7 +181,7 @@ export const ProfileNotificationsView = ({
   notifications,
   hasError = false,
 }: {
-  notifications: Notification[]
+  notifications: TNotification[]
   hasError?: boolean
 }) => {
   return (

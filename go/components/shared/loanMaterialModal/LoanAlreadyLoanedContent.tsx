@@ -10,11 +10,11 @@ import ManifestationCover from "@/components/shared/manifestationCover/Manifesta
 import { cyKeys } from "@/cypress/support/constants"
 import type { GetMaterialQuery } from "@/lib/graphql/generated/fbi/graphql"
 
-type Manifestation = NonNullable<
+type TManifestation = NonNullable<
   NonNullable<GetMaterialQuery["work"]>["manifestations"]["all"]
 >[number]
 
-const LoanAlreadyLoanedContent = ({ manifestation }: { manifestation: Manifestation }) => {
+const LoanAlreadyLoanedContent = ({ manifestation }: { manifestation: TManifestation }) => {
   const label = getManifestationLabel(manifestation)
 
   return (

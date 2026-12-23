@@ -1,10 +1,10 @@
 import { type Mockttp, getLocal } from "mockttp"
 
 import {
-  MockGraphQLMutationParams,
-  MockGraphQLQueryParams,
-  MockRestResponseParams,
-  MockSoapResponseParams,
+  TMockGraphQLMutationParams,
+  TMockGraphQLQueryParams,
+  TMockRestResponseParams,
+  TMockSoapResponseParams,
 } from "../commands"
 
 class MockApiServer {
@@ -38,15 +38,15 @@ class MockApiServer {
     })
   }
 
-  mockGraphQLQuery({ operationName, data }: MockGraphQLQueryParams) {
+  mockGraphQLQuery({ operationName, data }: TMockGraphQLQueryParams) {
     this.server.forAnyRequest().withBodyIncluding(operationName).thenJson(200, { data })
   }
 
-  mockGraphQLMutation({ operationName, data }: MockGraphQLMutationParams) {
+  mockGraphQLMutation({ operationName, data }: TMockGraphQLMutationParams) {
     this.server.forAnyRequest().withBodyIncluding(operationName).thenJson(200, { data })
   }
 
-  mockRestResponse({ method, path: url, data, statusCode = 200 }: MockRestResponseParams) {
+  mockRestResponse({ method, path: url, data, statusCode = 200 }: TMockRestResponseParams) {
     switch (method) {
       case "GET":
         this.server.forGet(url).thenJson(statusCode, data)
@@ -63,7 +63,7 @@ class MockApiServer {
     }
   }
 
-  mockSoapResponse({ path: url, data, statusCode = 200 }: MockSoapResponseParams) {
+  mockSoapResponse({ path: url, data, statusCode = 200 }: TMockSoapResponseParams) {
     this.server.forPost(url).thenCallback(() => ({
       status: statusCode,
       headers: {

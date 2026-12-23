@@ -16,12 +16,12 @@ import ResponsiveDialog from "@/components/shared/responsiveDialog/ResponsiveDia
 import { toast } from "@/components/shared/toaster/Toaster"
 import { cyKeys } from "@/cypress/support/constants"
 import { displayCreators } from "@/lib/helpers/helper.creators"
-import { type PhysicalLoanItem } from "@/lib/helpers/helper.patron"
+import { type TPhysicalLoanItem } from "@/lib/helpers/helper.patron"
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 
 // Data props — `open`/`onClose` come from the DynamicModal host.
-export type PhysicalLoansModalProps = {
-  items: PhysicalLoanItem[]
+export type TPhysicalLoansModalProps = {
+  items: TPhysicalLoanItem[]
 }
 
 // One dialog with three views: loan list, "Dit lån" details with renewal,
@@ -30,8 +30,8 @@ const PhysicalLoansModal = ({
   open,
   onClose,
   items,
-}: PhysicalLoansModalProps & { open: boolean; onClose: () => void }) => {
-  const [selected, setSelected] = useState<PhysicalLoanItem | null>(null)
+}: TPhysicalLoansModalProps & { open: boolean; onClose: () => void }) => {
+  const [selected, setSelected] = useState<TPhysicalLoanItem | null>(null)
   const [renewedLoan, setRenewedLoan] = useState<RenewedLoan | null>(null)
   const flow = useModalFlow<"list" | "details" | "receipt">({ initial: "list" })
 

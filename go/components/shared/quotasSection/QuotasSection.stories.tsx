@@ -40,11 +40,11 @@ const meta = {
 } satisfies Meta<typeof QuotasSection>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // Digital loan quotas: e-book and audiobook usage against the library's
 // limits, plus the cost-free ("BLÅ") titles overview.
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withQueryClient],
   args: {
     audioLoans: ["9788711917141", "9788711917142"],
@@ -54,7 +54,7 @@ export const Default: Story = {
   },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withQueryClient, darkModeDecorator],
   args: {
     audioLoans: ["9788711917141", "9788711917142"],

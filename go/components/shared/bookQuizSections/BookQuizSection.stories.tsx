@@ -38,29 +38,29 @@ const meta = {
 } satisfies Meta<typeof BookQuizSection>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: TStory = {}
 
 // The next row, after "Vis flere bøger".
-export const ShowMore: Story = {
+export const ShowMore: TStory = {
   play: async () => {
     await userEvent.click(await screen.findByRole("button", { name: "Vis flere bøger" }))
     await screen.findByText("Harry Potter og Dødsregalierne")
   },
 }
 
-export const Loading: Story = {
+export const Loading: TStory = {
   args: { works: [], isLoading: true },
 }
 
 // A wide search for when no answer can be searched on.
-export const Fallback: Story = {
+export const Fallback: TStory = {
   args: { options: getBookQuizSearches({})[0].options, isFallback: true },
 }
 
 // Every answer in one search, so the title wraps on small screens.
-export const ManyAnswers: Story = {
+export const ManyAnswers: TStory = {
   args: {
     options: getGroupAnswers({
       genre: ["genre-fantasy"],
@@ -70,6 +70,6 @@ export const ManyAnswers: Story = {
   },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
 }

@@ -28,12 +28,12 @@ const meta = {
 } satisfies Meta<typeof PhysicalLoansUniloginTeaser>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withServiceLayer()],
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withServiceLayer(), darkModeDecorator],
 }

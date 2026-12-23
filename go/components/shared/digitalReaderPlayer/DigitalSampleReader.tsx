@@ -18,7 +18,7 @@ const SdkSampleReader = dynamic(
   { ssr: false }
 )
 
-type DigitalSampleReaderProps = {
+type TDigitalSampleReaderProps = {
   /** The material to sample, by the identifier the catalogue knows it under. */
   identifier: string
   onClose: () => void
@@ -34,7 +34,7 @@ type DigitalSampleReaderProps = {
  *
  * Rendered in normal page flow — see DigitalReader.
  */
-function DigitalSampleReader({ identifier, onClose }: DigitalSampleReaderProps) {
+function DigitalSampleReader({ identifier, onClose }: TDigitalSampleReaderProps) {
   const { data: sdk } = useReaderSdk()
   // The excerpt is the page here, so a failure has to be seen: without
   // throwOnError it renders as nothing at all, indistinguishable from still

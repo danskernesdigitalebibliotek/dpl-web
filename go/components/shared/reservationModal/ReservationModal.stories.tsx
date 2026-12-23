@@ -135,9 +135,9 @@ const meta = {
 } satisfies Meta<typeof ReservationModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [
     withQueryClient(
       seedClient({ patron: fixturePatron, availability: fixtureAvailability, reservations: [] })
@@ -151,7 +151,7 @@ export const Default: Story = {
   },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [
     withQueryClient(
       seedClient({ patron: fixturePatron, availability: fixtureAvailability, reservations: [] })
@@ -166,7 +166,7 @@ export const DefaultDarkMode: Story = {
   },
 }
 
-export const PatronWithoutContactInfo: Story = {
+export const PatronWithoutContactInfo: TStory = {
   decorators: [
     withQueryClient(
       seedClient({
@@ -184,7 +184,7 @@ export const PatronWithoutContactInfo: Story = {
   },
 }
 
-export const PatronWithoutEmail: Story = {
+export const PatronWithoutEmail: TStory = {
   decorators: [
     withQueryClient(
       seedClient({
@@ -202,7 +202,7 @@ export const PatronWithoutEmail: Story = {
   },
 }
 
-export const PatronWithoutPhone: Story = {
+export const PatronWithoutPhone: TStory = {
   decorators: [
     withQueryClient(
       seedClient({
@@ -223,7 +223,7 @@ export const PatronWithoutPhone: Story = {
 // Failure: stories below stub the POST to return a failed result, then
 // auto-click "Godkend reservering" so an error toast appears over the form.
 // Each story exercises a different copy bucket (incl. the unknown fallback).
-const errorStory = (reason: string): Story => ({
+const errorStory = (reason: string): TStory => ({
   decorators: [
     withQueryClient(
       seedClient({ patron: fixturePatron, availability: fixtureAvailability, reservations: [] })
@@ -272,7 +272,7 @@ export const ErrorUnknownReason = errorStory("some_undocumented_code")
 // Receipt step is derived from server state: when a reservation for the
 // manifestation already exists in cache, the modal renders the receipt
 // instead of the form.
-export const ReceiptStep: Story = {
+export const ReceiptStep: TStory = {
   decorators: [
     withQueryClient(
       seedClient({

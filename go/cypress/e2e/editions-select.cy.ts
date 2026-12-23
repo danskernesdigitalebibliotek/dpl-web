@@ -2,7 +2,7 @@ import { GetMaterialQuery } from "@/lib/graphql/generated/fbi/graphql"
 
 import getMaterial from "../factories/fbi/getMaterial"
 
-type Manifestation = NonNullable<
+type TManifestation = NonNullable<
   NonNullable<NonNullable<GetMaterialQuery["work"]>["manifestations"]>["all"]
 >[number]
 
@@ -22,9 +22,9 @@ const SECOND_EBOOK_IDENTIFIER = "9788711668017"
 const withTwoEbookEditions = () => {
   const material = getMaterial.build()
   const editions = material.work?.manifestations?.all ?? []
-  const ebook = editions.find(manifestation => manifestation.pid === EBOOK_PID) as Manifestation
+  const ebook = editions.find(manifestation => manifestation.pid === EBOOK_PID) as TManifestation
 
-  const secondEbook: Manifestation = {
+  const secondEbook: TManifestation = {
     ...ebook,
     pid: SECOND_EBOOK_PID,
     // Its own material id: the digital availability hooks key their decisions

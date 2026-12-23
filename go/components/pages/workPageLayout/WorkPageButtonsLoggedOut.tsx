@@ -16,7 +16,7 @@ import { playSample } from "@/store/player.store"
 import WorkPageButton from "./WorkPageButton"
 import WorkPageButtons from "./WorkPageButtons"
 
-export type WorkPageButtonsLoggedOutProps = {
+export type TWorkPageButtonsLoggedOutProps = {
   workId: string
   selectedManifestation: ManifestationWorkPageFragment
 }
@@ -24,7 +24,7 @@ export type WorkPageButtonsLoggedOutProps = {
 const WorkPageButtonsLoggedOut = ({
   workId,
   selectedManifestation,
-}: WorkPageButtonsLoggedOutProps) => {
+}: TWorkPageButtonsLoggedOutProps) => {
   const identifier = getPublizonIdentifierFromManifestation(selectedManifestation)
   const label = getManifestationLabel(selectedManifestation)
   const category = getMaterialCategory(

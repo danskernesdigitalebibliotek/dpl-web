@@ -26,7 +26,7 @@ const meta = {
 } satisfies Meta<typeof FeesModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const defaultArgs = {
   open: true,
@@ -35,15 +35,15 @@ const defaultArgs = {
   lateFeeTotal: 58,
 }
 
-export const Default: Story = {
+export const Default: TStory = {
   args: defaultArgs,
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
   args: defaultArgs,
 }
 
-export const SingleBook: Story = {
+export const SingleBook: TStory = {
   args: { ...defaultArgs, lateMaterialCount: 1, lateFeeTotal: 20 },
 }

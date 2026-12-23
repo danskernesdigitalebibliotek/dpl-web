@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react"
 
 import { Button } from "@/components/shared/button/Button"
 import LoanDetailsContent, {
-  type LoanDetails,
+  type TLoanDetails,
 } from "@/components/shared/loanDetailsModal/LoanDetailsContent"
 import LoanRenewalReceiptContent from "@/components/shared/loanDetailsModal/LoanRenewalReceiptContent"
 import PhysicalDueStatusLabel from "@/components/shared/loanDetailsModal/PhysicalDueStatusLabel"
@@ -18,8 +18,8 @@ import { ManifestationSearchPageTeaserFragment } from "@/lib/graphql/generated/f
 import { resolveUrl } from "@/lib/helpers/helper.routes"
 
 // Data props — `open`/`onClose` come from the DynamicModal host.
-export type LoanDetailsModalProps = {
-  loan: LoanDetails
+export type TLoanDetailsModalProps = {
+  loan: TLoanDetails
   manifestation: ManifestationSearchPageTeaserFragment
   title: string
   // Links the modal title to the material's work page when provided.
@@ -38,7 +38,7 @@ const LoanDetailsModal = ({
   workId,
   creators,
   dueDateLabel = "Afleveres",
-}: LoanDetailsModalProps & { open: boolean; onClose: () => void }) => {
+}: TLoanDetailsModalProps & { open: boolean; onClose: () => void }) => {
   const { mutate: renewLoans, isPending: isRenewing } = useRenewLoans()
   const [renewedLoan, setRenewedLoan] = useState<RenewedLoan | null>(null)
 

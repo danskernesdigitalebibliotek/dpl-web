@@ -28,7 +28,7 @@ const getPinnedEditionManifestation = (
   )
 }
 
-type UseSelectedEditionArgs = {
+type TUseSelectedEditionArgs = {
   workId: string
   work: WorkFullWorkPageFragment | null | undefined
   // Filtered down to the types the page renders.
@@ -44,7 +44,7 @@ export const useSelectedEdition = ({
   work,
   manifestations,
   allManifestations,
-}: UseSelectedEditionArgs) => {
+}: TUseSelectedEditionArgs) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [selectedManifestation, setSelectedManifestation] =

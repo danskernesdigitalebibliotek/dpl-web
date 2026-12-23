@@ -11,9 +11,9 @@ const meta = {
 } satisfies Meta<typeof AlertBox>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Error: Story = {
+export const Error: TStory = {
   args: {
     message: "Du har allerede lånt denne e-bog. Find den på Min side",
     variant: "error",
@@ -21,7 +21,7 @@ export const Error: Story = {
   },
 }
 
-export const Warning: Story = {
+export const Warning: TStory = {
   args: {
     message: "Dette er en fysisk bog. Den kan lånes på dit lokale bibliotek",
     variant: "warning",
@@ -29,7 +29,7 @@ export const Warning: Story = {
   },
 }
 
-export const Success: Story = {
+export const Success: TStory = {
   args: {
     message: "Du har lånt denne e-bog",
     variant: "success",

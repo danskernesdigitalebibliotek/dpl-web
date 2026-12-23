@@ -37,6 +37,9 @@ export const fetcher = async <ResponseType>(url: string, init?: RequestInit) => 
   return null as ResponseType
 }
 
+// orval imports these two types by name into the generated client.
+// eslint-disable-next-line @typescript-eslint/naming-convention
 export type ErrorType<ErrorData> = ErrorData
 
+// eslint-disable-next-line @typescript-eslint/naming-convention
 export type BodyType<BodyData> = BodyData

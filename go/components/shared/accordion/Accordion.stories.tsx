@@ -70,17 +70,17 @@ const meta = {
 } satisfies Meta<typeof Demo>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Single: Story = {
+export const Single: TStory = {
   args: { type: "single" },
 }
 
-export const Multiple: Story = {
+export const Multiple: TStory = {
   args: { type: "multiple" },
 }
 
-export const DarkMode: Story = {
+export const DarkMode: TStory = {
   args: { type: "single" },
   decorators: [darkModeDecorator],
 }
