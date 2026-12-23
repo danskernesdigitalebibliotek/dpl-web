@@ -30,7 +30,7 @@ describe("Book Quiz Tests", () => {
       cy.dataCy("book-quiz-start-button").click()
 
       // Next is disabled until an option is selected
-      cy.dataCy("book-quiz-next-button").should("be.disabled")
+      cy.dataCy("book-quiz-next-button").should("have.attr", "aria-disabled", "true")
 
       cy.dataCy("book-quiz-option").contains("Ride på en enhjørning").click()
       cy.dataCy("book-quiz-option")
@@ -39,6 +39,8 @@ describe("Book Quiz Tests", () => {
         .should("have.attr", "aria-pressed", "true")
       cy.dataCy("book-quiz-next-button").click()
 
+      // Focus moves to the new question
+      cy.focused().should("have.text", "Hvad går du efter?")
       cy.dataCy("book-quiz-option").contains("Et godt grin").click()
       cy.dataCy("book-quiz-next-button").click()
 
