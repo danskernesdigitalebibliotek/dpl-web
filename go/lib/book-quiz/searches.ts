@@ -81,13 +81,14 @@ export const DIGITAL_CQL = clauseCql([
   },
 ])
 
-// How many years an edition's age span may reach outside the chosen ages.
+// How many years an edition's age span may reach above the chosen ages.
 const AGE_TOLERANCE = 2
 
 // `within` alone only asks for overlap, so most books for 9-10 would be for
-// 10-14. The NOTs keep an edition within AGE_TOLERANCE of the chosen ages.
+// 10-14. The NOTs keep an edition from the youngest chosen age up to
+// AGE_TOLERANCE above the oldest.
 const ageCql = ([low, high]: TBookQuizRange) =>
-  `(ages within "${low} ${high}" NOT ages>=${high + AGE_TOLERANCE + 1} NOT ages<=${low - AGE_TOLERANCE - 1})`
+  `(ages within "${low} ${high}" NOT ages>=${high + AGE_TOLERANCE + 1} NOT ages<=${low - 1})`
 
 const agesCql = (ranges: TBookQuizRange[]) =>
   ranges.length > 1 ? `(${ranges.map(ageCql).join(" OR ")})` : ageCql(ranges[0])
