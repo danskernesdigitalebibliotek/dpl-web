@@ -4,11 +4,11 @@ import { ComplexSearchForBookQuizQuery } from "@/lib/graphql/generated/fbi/graph
 
 import { CombinedWorkFactory } from "./factory-parts/works"
 
-type Params = {
+type TParams = {
   count: number
 }
 
-export default Factory.define<ComplexSearchForBookQuizQuery, Params>(({ transientParams }) => {
+export default Factory.define<ComplexSearchForBookQuizQuery, TParams>(({ transientParams }) => {
   const { count = 10 } = transientParams
 
   return {

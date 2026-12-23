@@ -41,14 +41,14 @@ const work = {
   manifestations: { all: [newest, older], bestRepresentation: newest },
 } as unknown as WorkTeaserSearchPageFragment
 
-type SeedOptions = {
+type TSeedOptions = {
   // The material id Biblio answers with the cost-free ("BLÅ") loan provider.
   blueIdentifier?: string
   // Leave every decision in flight, which is what the skeleton stands for.
   pending?: boolean
 }
 
-const seedClient = ({ blueIdentifier, pending }: SeedOptions = {}) => {
+const seedClient = ({ blueIdentifier, pending }: TSeedOptions = {}) => {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
   })
@@ -96,26 +96,26 @@ const meta = {
 } satisfies Meta<typeof WorkTeaserContainer>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // An older manifestation is BLÅ, so its title and cover are shown and the
 // e-book icon and badge are blue.
-export const OlderBlueManifestation: Story = {
+export const OlderBlueManifestation: TStory = {
   decorators: [withQueryClient(seedClient({ blueIdentifier: OLDER_ISBN }))],
 }
 
-export const OlderBlueManifestationDarkMode: Story = {
+export const OlderBlueManifestationDarkMode: TStory = {
   decorators: [withQueryClient(seedClient({ blueIdentifier: OLDER_ISBN })), darkModeDecorator],
 }
 
 // No manifestation is BLÅ, so the newest is shown.
-export const NoBlueManifestation: Story = {
+export const NoBlueManifestation: TStory = {
   decorators: [withQueryClient(seedClient())],
 }
 
 // Without a borrowing session nothing is asked, so the newest is shown at
 // once.
-export const Anonymous: Story = {
+export const Anonymous: TStory = {
   decorators: [
     withQueryClient(seedClient({ pending: true }), {
       ...storyServiceLayerConfig,
@@ -125,6 +125,6 @@ export const Anonymous: Story = {
 }
 
 // The decisions are still in flight, so the teaser holds its skeleton.
-export const Waiting: Story = {
+export const Waiting: TStory = {
   decorators: [withQueryClient(seedClient({ pending: true }))],
 }
