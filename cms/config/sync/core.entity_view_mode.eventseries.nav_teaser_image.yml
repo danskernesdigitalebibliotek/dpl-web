@@ -1,0 +1,11 @@
+uuid: 94dc96d5-6a89-44f2-a868-109197e61d17
+langcode: en
+status: true
+dependencies:
+  module:
+    - recurring_events
+id: eventseries.nav_teaser_image
+label: 'Navigation teaser with image'
+description: ''
+targetEntityType: eventseries
+cache: true

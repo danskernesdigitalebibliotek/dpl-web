@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.nav_grid_manual.field_content_references
+    - field.field.paragraph.nav_grid_manual.field_show_images
     - field.field.paragraph.nav_grid_manual.field_show_subtitles
     - field.field.paragraph.nav_grid_manual.field_title
     - paragraphs.paragraphs_type.nav_grid_manual
@@ -16,13 +17,20 @@ mode: default
 content:
   field_content_references:
     type: dynamic_entity_reference_default
-    weight: 2
+    weight: 3
     region: content
     settings:
       match_operator: CONTAINS
       match_limit: 10
       size: 40
       placeholder: ''
+    third_party_settings: {  }
+  field_show_images:
+    type: boolean_checkbox
+    weight: 2
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_show_subtitles:
     type: boolean_checkbox

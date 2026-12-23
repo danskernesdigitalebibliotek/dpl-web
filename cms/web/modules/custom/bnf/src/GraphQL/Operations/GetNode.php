@@ -102,6 +102,7 @@ class GetNode extends \Spawnia\Sailor\Operation
                   id
                   titleOptional: title
                   showSubtitles
+                  showImages
                   contentReferenceUuids
                 }
                 ... on ParagraphNavSpotsManual {
@@ -388,6 +389,7 @@ class GetNode extends \Spawnia\Sailor\Operation
                   id
                   titleOptional: title
                   showSubtitles
+                  showImages
                   contentReferenceUuids
                 }
                 ... on ParagraphNavSpotsManual {

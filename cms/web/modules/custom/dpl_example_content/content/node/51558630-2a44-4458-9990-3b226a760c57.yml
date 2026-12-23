@@ -1,0 +1,54 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 51558630-2a44-4458-9990-3b226a760c57
+  bundle: page
+  default_langcode: da
+  depends:
+    530a56a6-63fe-42c1-9240-21c2429a1fca: taxonomy_term
+    e8283d3c-968a-4e74-ae02-9f02b76bb839: media
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: Børnebiblioteket
+  created:
+    -
+      value: 1796303131
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  bnf_state:
+    -
+      value: 0
+  entity_clone_template_active:
+    -
+      value: false
+  path:
+    -
+      alias: /bornebiblioteket
+      langcode: und
+      pathauto: 1
+  field_breadcrumb_parent:
+    -
+      entity: 530a56a6-63fe-42c1-9240-21c2429a1fca
+  field_publication_date:
+    -
+      value: '2026-12-03'
+  field_subtitle:
+    -
+      value: 'Bøger, spil og aktiviteter for de mindste.'
+  field_teaser_image:
+    -
+      entity: e8283d3c-968a-4e74-ae02-9f02b76bb839
