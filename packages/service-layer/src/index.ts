@@ -17,6 +17,11 @@ export type {
   RenewedLoanSuccess,
   RenewedLoanFailed,
   RenewalFailureReason,
+  Cover,
+  CoverImage,
+  Favorite,
+  FavoritesList,
+  FavoritesProvider,
 } from "./types"
 
 export { RESERVATION_FAILURE_REASONS, RENEWAL_FAILURE_REASONS } from "./types"
@@ -33,6 +38,10 @@ export { useDeleteReservation } from "./hooks/useDeleteReservation"
 export { useLoans } from "./hooks/useLoans"
 export { useFees } from "./hooks/useFees"
 export { useRenewLoans } from "./hooks/useRenewLoans"
+export { useFavorites } from "./hooks/useFavorites"
+export { useFavoriteIds } from "./hooks/useFavoriteIds"
+export { useAddFavorite } from "./hooks/useAddFavorite"
+export { useRemoveFavorite } from "./hooks/useRemoveFavorite"
 
 // queryOptions factories — for prefetchQuery / setQueryData in non-hook contexts.
 export { patronQuery } from "./queries/patron"
@@ -55,6 +64,7 @@ export { createReservation } from "./reservation"
 export { getReservations, deleteReservation } from "./reservations"
 export { getLoans, renewLoans } from "./loans"
 export { getFees } from "./fees"
+export { canUseFavorites } from "./favorites"
 
 // Biblio adapter — the digital-materials provider behind the CMS feature flag.
 // Only what the apps consume is exported: hooks, the predicates reading their

@@ -4,14 +4,24 @@ import type {
   CanLoanResponseType,
   SampleFormat,
 } from "../biblio/src/generated/model"
+import type { Cover } from "../fbi/src"
+
+export type { Cover, CoverImage } from "../fbi/src"
 
 // Backends this package knows how to talk to. Apps never name these in
 // hook calls — only in the resolvers they implement on ServiceLayerConfig.
-export type ApiId = "fbs" | "biblio" | "fbi"
+export type ApiId = "fbs" | "biblio" | "fbi" | "materialList"
+
+// The service that holds the favorites. Each one is an adapter behind the same
+// three operations - see resolveFavoritesClient.
+export type FavoritesProvider = "materialList"
 
 export type ServiceLayerConfig = {
   getBaseUrl: (api: ApiId) => string
   getAuthHeader: (api: ApiId) => Promise<string> | string
+  // Which service the favorites are read from and written to. Defaults to
+  // "materialList" when omitted.
+  favoritesProvider?: FavoritesProvider
   // Whether the session may call patron-scoped endpoints (patron, loans,
   // reservations, fees). The patron hooks disable themselves when false, so
   // call sites can't forget to guard — sessions without patron access (in GO:
@@ -25,6 +35,10 @@ export type ServiceLayerConfig = {
   // falls back to isPatronAuthenticated when omitted (the React apps, where a
   // Unilogin user is anonymous). Defaults to true when both are omitted.
   canUseDigitalLoans?: boolean
+  // Whether the session may read and change the favorites. The favorites hooks
+  // gate on this; falls back to isPatronAuthenticated when omitted. Defaults to
+  // true when both are omitted.
+  canUseFavorites?: boolean
 }
 
 export type Patron = {
@@ -171,6 +185,24 @@ export type RenewedLoanFailed = {
 }
 
 export type RenewedLoan = RenewedLoanSuccess | RenewedLoanFailed
+
+// A work on a patron's favorites list. `workId` is the id the list holds,
+// which removeFavorite takes; FBI can know the work by another id.
+export type Favorite = {
+  workId: string
+  title: string
+  authors: string[]
+  // The cover of the work's best representation; every size is null when the
+  // catalogue has no image of it.
+  cover: Cover
+}
+
+// The works on the list that the catalogue knows, newest first, and how many
+// ids on the list it does not know.
+export type FavoritesList = {
+  favorites: Favorite[]
+  unavailable: number
+}
 
 // The types below describe what an app reasons about — a digital loan, a
 // reservation, a lending decision — not which service answered. Biblio
