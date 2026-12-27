@@ -4465,21 +4465,21 @@
         },
         {
             "name": "drupal/evac",
-            "version": "1.0.7",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/evac.git",
-                "reference": "1.0.7"
+                "reference": "1.1.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/evac-1.0.7.zip",
-                "reference": "1.0.7",
-                "shasum": "11493e05f040c32e296a129b64f220879d1a7d20"
+                "url": "https://ftp.drupal.org/files/projects/evac-1.1.0.zip",
+                "reference": "1.1.0",
+                "shasum": "7231ad9abc2be608992e124d810185e734d0ccaf"
             },
             "require": {
-                "drupal/core": "^10.2 || ^11",
-                "egulias/email-validator": "^3|^4"
+                "drupal/core": "^11.4 || ^12",
+                "egulias/email-validator": "^4"
             },
             "suggest": {
                 "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
@@ -4487,8 +4487,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.7",
-                    "datestamp": "1770061316",
+                    "version": "1.1.0",
+                    "datestamp": "1798146249",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4504,6 +4504,22 @@
                     "name": "Andreas De Rijcke (andreasderijcke)",
                     "homepage": "https://www.drupal.org/u/andreasderijcke",
                     "role": "Maintainer"
+                },
+                {
+                    "name": "stefdewa",
+                    "homepage": "https://www.drupal.org/user/2480344"
+                },
+                {
+                    "name": "svdhout",
+                    "homepage": "https://www.drupal.org/user/717826"
+                },
+                {
+                    "name": "tim-diels",
+                    "homepage": "https://www.drupal.org/user/2915097"
+                },
+                {
+                    "name": "tomhollevoet",
+                    "homepage": "https://www.drupal.org/user/3289561"
                 }
             ],
             "description": "Adds additional email validator services and allows to replace the one from Core.",
