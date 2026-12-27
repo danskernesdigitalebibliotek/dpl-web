@@ -41,7 +41,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "graphql": "^17.1.0",
     "knip": "^6.56.2",
     "orval": "^8.54.0",
