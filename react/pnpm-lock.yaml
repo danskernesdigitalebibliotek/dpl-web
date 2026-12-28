@@ -262,8 +262,8 @@ importers:
         specifier: 15.0.14
         version: 15.0.14
       globals:
-        specifier: ^17.15.0
-        version: 17.15.0
+        specifier: ^17.15.1
+        version: 17.15.1
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
@@ -4774,8 +4774,8 @@ packages:
     resolution: {integrity: sha512-oahGvuMGQlPw/ivIYBjVSrWAfWLBeku5tpPE2fOPLi+WHffIWbuh2tCjhyQhTBPMf5E9jDEH4FOmTYgYwbKwtQ==}
     engines: {node: '>=18'}
 
-  globals@17.15.0:
-    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
+  globals@17.15.1:
+    resolution: {integrity: sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ==}
     engines: {node: '>=18'}
 
   globalthis@1.0.4:
@@ -9765,7 +9765,7 @@ snapshots:
       '@orval/core': 8.54.0
       acorn: 8.18.0
       eslint-scope: 9.1.2
-      globals: 17.15.0
+      globals: 17.15.1
       jsesc: 3.1.0
     optionalDependencies:
       zod: 4.6.7
@@ -11997,7 +11997,7 @@ snapshots:
   eslint-plugin-cypress@6.4.4(@typescript-eslint/parser@8.76.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1)):
     dependencies:
       eslint: 9.39.5(jiti@2.7.0)(supports-color@8.1.1)
-      globals: 17.15.0
+      globals: 17.15.1
     optionalDependencies:
       '@typescript-eslint/parser': 8.76.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
 
@@ -12557,7 +12557,7 @@ snapshots:
 
   globals@14.0.0: {}
 
-  globals@17.15.0: {}
+  globals@17.15.1: {}
 
   globalthis@1.0.4:
     dependencies:
