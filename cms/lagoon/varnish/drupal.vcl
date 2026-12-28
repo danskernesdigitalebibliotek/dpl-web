@@ -313,6 +313,14 @@ sub vcl_backend_response {
     return (deliver);
   }
 
+  # A 429 rejects one client, typically a rate limited crawler. Never store
+  # it, or the rejection is served to every other visitor of the same URL.
+  if (beresp.status == 429) {
+    set beresp.ttl = 10s;
+    set beresp.uncacheable = true;
+    return (deliver);
+  }
+
   # Cache 404 and 403 for 10 seconds
   if (beresp.status == 404 || beresp.status == 403) {
     set beresp.ttl = 10s;
@@ -338,8 +346,10 @@ sub vcl_backend_response {
     unset beresp.http.set-cookie;
     unset beresp.http.Cache-Control;
 
-    # If an asset would come back with statuscode 500 we only cache it for 10 seconds instead of the usual static file cache
-    if (beresp.status == 500) {
+    # Error responses for assets are only cached for 10 seconds. With the usual
+    # static file cache a transient error, such as a 429 from a rate limited
+    # backend, would be served to all visitors for a month.
+    if (beresp.status >= 400) {
       set beresp.ttl = 10s;
       return (deliver);
     }
