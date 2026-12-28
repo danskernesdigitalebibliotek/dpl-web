@@ -77,7 +77,7 @@
     "caniuse-lite": "^1.0.30001835",
     "chokidar-cli": "^3.0.0",
     "concurrently": "^10.1.0",
-    "core-js": "^3.51.0",
+    "core-js": "^3.52.0",
     "css-loader": "^7.1.5",
     "cssnano": "^10.2.0",
     "cypress": "16.7.0",
