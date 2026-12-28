@@ -145,8 +145,8 @@ importers:
         specifier: ^1.0.2
         version: 1.0.2(nyc@18.0.0(supports-color@8.1.1))
       '@namics/stylelint-bem':
-        specifier: ^11.2.0
-        version: 11.2.0(stylelint@18.3.0)
+        specifier: ^11.2.1
+        version: 11.2.1(stylelint@18.3.0)
       '@storybook/addon-queryparams':
         specifier: ^11.0.1
         version: 11.0.1(storybook@11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
@@ -2011,8 +2011,8 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  '@namics/stylelint-bem@11.2.0':
-    resolution: {integrity: sha512-lvA/sA6yb9icFOHfA9fnLExI05A7D9Bufqq/y3delCYOdOrpYE8yVg1AL3QnxwBT3DmzJu18haDfudeo7ZZwxg==}
+  '@namics/stylelint-bem@11.2.1':
+    resolution: {integrity: sha512-JEWgBtE2/xnycVYw+uIps1zpk0PdG/eoErxFNN4VzYpyXYD8p81pcGRhzkzdmtzNEqh1SKYR0xjOpXE5ZcT/Cg==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       stylelint: '>=14.0.0 <19.0.0'
@@ -3956,8 +3956,9 @@ packages:
   css-select@6.0.0:
     resolution: {integrity: sha512-rZZVSLle8v0+EY8QAkDWrKhpgt6SA5OtHsgBnsj6ZaLb5dmDVOWUDtQitd9ydxxvEjhewNudS6eTVU7uOyzvXw==}
 
-  css-selector-parser@3.3.0:
-    resolution: {integrity: sha512-Y2asgMGFqJKF4fq4xHDSlFYIkeVfRsm69lQC1q9kbEsH5XtnINTMrweLkjYMeaUgiXBy/uvKeO/a1JHTNnmB2g==}
+  css-selector-parser@4.0.0:
+    resolution: {integrity: sha512-c3ChoVdPutR+4qHYFUjWFhkuskMG/1QKmk1DaQIg9JQqAAaCrcbQGliNtLsxmiKKtb7zxOqx5nKYxkPjuTZQWw==}
+    engines: {node: '>=18'}
 
   css-tree@1.1.3:
     resolution: {integrity: sha512-tRpdppF7TRazZrjJ6v3stzv93qxRcSsFmW6cX0Zm2NVKpxE1WV1HblnghVv9TreireHkqI/VDEsfolRF1p6y7Q==}
@@ -9622,9 +9623,9 @@ snapshots:
       '@jsonjoy.com/codegen': 17.67.0(tslib@2.9.1)
       tslib: 2.9.1
 
-  '@namics/stylelint-bem@11.2.0(stylelint@18.3.0)':
+  '@namics/stylelint-bem@11.2.1(stylelint@18.3.0)':
     dependencies:
-      css-selector-parser: 3.3.0
+      css-selector-parser: 4.0.0
       postcss-resolve-nested-selector: 0.1.7
       stylelint: 18.3.0
 
@@ -11489,7 +11490,7 @@ snapshots:
       nth-check: 2.1.1
     optional: true
 
-  css-selector-parser@3.3.0: {}
+  css-selector-parser@4.0.0: {}
 
   css-tree@1.1.3:
     dependencies:
