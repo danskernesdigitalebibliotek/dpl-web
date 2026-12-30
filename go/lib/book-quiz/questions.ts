@@ -87,7 +87,7 @@ export const QUESTIONS: TBookQuizQuestion[] = [
   },
   {
     id: "subjects",
-    title: "Hvad synes du er mest spændende?",
+    title: "Hvad synes du er spændende?",
     multi: true,
     options: [
       { id: "subject-animals", label: "Dyr", emoji: "🐰", group: ANIMALS },

@@ -13,9 +13,10 @@ type TBookQuizQuestionsProps = {
   onSelect: (question: TBookQuizQuestion, optionId: string) => void
 }
 
-// All questions share one cell, so the titles stay in place when it changes.
+// All questions share one cell and are centred in it, so a taller question
+// reaches further up and down.
 const BookQuizQuestions = ({ current, answers, onSelect }: TBookQuizQuestionsProps) => (
-  <div className="grid">
+  <div className="grid flex-1 items-center">
     {QUESTIONS.map((question, index) => {
       const isCurrent = index === current
       return (
