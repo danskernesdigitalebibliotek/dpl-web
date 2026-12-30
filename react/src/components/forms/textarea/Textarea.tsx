@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import React, { ChangeEvent, FC } from "react";
+import React, { ChangeEvent, FC, KeyboardEvent } from "react";
 import Label from "../label/Label";
 
 export interface TextareaProps {
@@ -11,6 +11,7 @@ export interface TextareaProps {
   labelClassName?: string;
   placeholder?: string;
   onChange?: (event: ChangeEvent<HTMLTextAreaElement>) => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
   defaultValue?: string;
   dataCy?: string;
 }
@@ -24,6 +25,7 @@ const Textarea: FC<TextareaProps> = ({
   labelClassName,
   placeholder,
   onChange,
+  onKeyDown,
   defaultValue,
   dataCy
 }) => {
@@ -41,6 +43,7 @@ const Textarea: FC<TextareaProps> = ({
           cols={cols}
           placeholder={placeholder}
           onChange={onChange}
+          onKeyDown={onKeyDown}
           defaultValue={defaultValue}
         />
       </div>

@@ -122,6 +122,21 @@ const CqlSearchHeader: React.FC<CqlSearchHeaderProps> = ({
             placeholder="e.g. term.title=snemand*”"
             dataCy={`${dataCy}-input`}
             onChange={(e) => setCql(e.target.value)}
+            onKeyDown={(e) => {
+              // Enter searches like the search button. Shift+Enter still adds
+              // a line break, and Enter while composing text (IME) is left alone.
+              if (
+                e.key !== "Enter" ||
+                e.shiftKey ||
+                e.nativeEvent.isComposing
+              ) {
+                return;
+              }
+              e.preventDefault();
+              if (e.currentTarget.value.trim() !== "") {
+                e.currentTarget.form?.requestSubmit();
+              }
+            }}
             defaultValue={initialCql}
           />
           <Link
