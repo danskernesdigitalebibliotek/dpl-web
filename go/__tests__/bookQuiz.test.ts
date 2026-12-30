@@ -224,7 +224,7 @@ describe("getBookQuizSearches", () => {
     expect(searches.every(search => search.isFallback)).toBe(true)
     // The age still applies.
     expect(searches[0].cql).toBe(
-      `(phrase.genreandform="romaner") AND (ages within "6 8" NOT ages>=11 NOT ages<=3) AND ${DIGITAL_CQL}`
+      `(phrase.genreandform="romaner") AND (ages within "6 8" NOT ages>=11 NOT ages<=5) AND ${DIGITAL_CQL}`
     )
     // And not when there is an answer to search on.
     expect(getBookQuizSearches({ mood: ["mood-horror"] }).some(search => search.isFallback)).toBe(
@@ -238,11 +238,11 @@ describe("getBookQuizSearches", () => {
       mood: ["mood-funny"],
       age: ["age-9-10"],
     })
-    // The ages may reach two years outside the chosen 9-10.
+    // The ages may reach two years above the chosen 9-10, never below.
     expect(searches.find(search => search.id === "genre-fantasy+mood-funny")?.cql).toBe(
       '(phrase.genreandform="fantasy") AND ' +
         '(phrase.genreandform="sjove bøger" OR phrase.subject="sjov") AND ' +
-        '(ages within "9 10" NOT ages>=13 NOT ages<=6) AND ' +
+        '(ages within "9 10" NOT ages>=13 NOT ages<=8) AND ' +
         DIGITAL_CQL
     )
     expect(searches.find(search => search.id === "mood-funny")?.cql).toContain('ages within "9 10"')
@@ -255,8 +255,8 @@ describe("getBookQuizSearches", () => {
     })
     expect(search.cql).toBe(
       '(phrase.genreandform="fantasy") AND ' +
-        '((ages within "6 8" NOT ages>=11 NOT ages<=3) OR ' +
-        '(ages within "11 12" NOT ages>=15 NOT ages<=8)) AND ' +
+        '((ages within "6 8" NOT ages>=11 NOT ages<=5) OR ' +
+        '(ages within "11 12" NOT ages>=15 NOT ages<=10)) AND ' +
         DIGITAL_CQL
     )
   })
@@ -280,7 +280,7 @@ describe("getBookQuizSearches", () => {
     })
     expect(searches.map(search => search.cql)).toEqual([
       '(phrase.genreandform="fantasy") AND ' +
-        '(ages within "9 10" NOT ages>=13 NOT ages<=6) AND ' +
+        '(ages within "9 10" NOT ages>=13 NOT ages<=8) AND ' +
         `${DIGITAL_CQL} NOT phrase.generalaudience="let at læse"`,
     ])
     // Also in the fallbacks.
