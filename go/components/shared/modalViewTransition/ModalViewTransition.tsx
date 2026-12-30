@@ -24,7 +24,7 @@ export const modalViewVariants: Variants = {
   }),
 }
 
-type ModalViewTransitionProps = {
+type TModalViewTransitionProps = {
   // Identifies the current view; changing it triggers the transition.
   viewKey: string
   direction?: number
@@ -40,7 +40,7 @@ export const ModalViewTransition = ({
   as = "div",
   children,
   className,
-}: ModalViewTransitionProps) => {
+}: TModalViewTransitionProps) => {
   const MotionTag = as === "span" ? motion.span : motion.div
   return (
     <AnimatePresence mode="wait" initial={false} custom={direction}>

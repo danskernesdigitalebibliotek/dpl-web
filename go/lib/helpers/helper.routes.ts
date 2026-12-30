@@ -1,12 +1,12 @@
-type RouteParams = Record<string, number | string>
-type QueryParams = Record<string, number | string>
+type TRouteParams = Record<string, number | string>
+type TQueryParams = Record<string, number | string>
 
 export function buildRoute({
   params,
   query,
 }: {
-  params?: RouteParams
-  query?: QueryParams
+  params?: TRouteParams
+  query?: TQueryParams
 }): string {
   const pathComponents: string[] = []
 
@@ -31,25 +31,25 @@ export function buildRoute({
   return path
 }
 
-type ResolveUrlOptions =
+type TResolveUrlOptions =
   | {
       routeParams?: { work: "work"; wid: number | string }
-      queryParams?: QueryParams
+      queryParams?: TQueryParams
     }
   | {
       routeParams?: { work: "work"; ":wid": number | string; read: "read" }
-      queryParams?: QueryParams
+      queryParams?: TQueryParams
     }
   | {
       routeParams?: { work: "work"; ":wid": number | string; preview: "preview" }
-      queryParams?: QueryParams
+      queryParams?: TQueryParams
     }
   | {
       routeParams?: { search: "search" }
-      queryParams?: QueryParams
+      queryParams?: TQueryParams
     }
 
-export const resolveUrl = ({ routeParams, queryParams }: ResolveUrlOptions) => {
+export const resolveUrl = ({ routeParams, queryParams }: TResolveUrlOptions) => {
   if (!routeParams) {
     throw new Error("routeParams is required")
   }

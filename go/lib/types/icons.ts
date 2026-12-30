@@ -1,6 +1,6 @@
 // These definitions are to be used when using icons. They match the icon file names.
 
-export type MaterialTypeIconNamesType =
+export type TMaterialTypeIconNamesType =
   | "ebook"
   | "book"
   | "headphones"

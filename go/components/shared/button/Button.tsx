@@ -87,7 +87,7 @@ const buttonVariants = cva(
   }
 )
 
-interface ButtonBaseProps
+interface TButtonBaseProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   ariaLabel?: string
   dataCy?: string
@@ -105,7 +105,7 @@ interface ButtonBaseProps
 // props onto the child instead of replacing them: the child keeps its own
 // onClick, and an <a> keeps its href, so the control would still work while
 // announcing itself as unavailable.
-export type ButtonProps = ButtonBaseProps &
+export type TButtonProps = TButtonBaseProps &
   (
     | {
         asChild: true
@@ -126,7 +126,7 @@ const suppressActivationKeys = (event: React.KeyboardEvent<HTMLButtonElement>) =
   if (event.key === "Enter" || event.key === " ") event.preventDefault()
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+const Button = React.forwardRef<HTMLButtonElement, TButtonProps>(
   (
     {
       className,
@@ -185,12 +185,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
 Button.displayName = "Button"
 
-type ButtonSkeletonProps = {
+type TButtonSkeletonProps = {
   size?: "sm" | "md" | "lg"
   className?: string
 }
 
-const ButtonSkeleton = ({ size, className }: ButtonSkeletonProps) => {
+const ButtonSkeleton = ({ size, className }: TButtonSkeletonProps) => {
   return (
     <div
       className={cn(

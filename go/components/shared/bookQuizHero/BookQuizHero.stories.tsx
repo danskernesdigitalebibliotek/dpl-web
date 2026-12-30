@@ -23,15 +23,15 @@ const meta = {
 } satisfies Meta<typeof BookQuizHero>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: TStory = {}
 
 // Every question skipped or answered with "no answer".
-export const WithoutAnswers: Story = {
+export const WithoutAnswers: TStory = {
   args: { answers: [], colorClasses: QUIZ_EMPTY_COLOR_CLASSES },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
 }

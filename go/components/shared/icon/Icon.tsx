@@ -1,10 +1,10 @@
-type IconProps = {
+type TIconProps = {
   name: string
   className?: string
   ariaLabel?: string
 }
 
-export default function Icon({ name, className, ariaLabel }: IconProps) {
+export default function Icon({ name, className, ariaLabel }: TIconProps) {
   if (!name) return null
   let SVG
   try {

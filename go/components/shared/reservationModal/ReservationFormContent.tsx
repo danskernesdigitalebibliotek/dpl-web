@@ -19,16 +19,16 @@ import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider
 
 const USER_PROFILE_PATH = "/user/me"
 
-type Work = NonNullable<GetMaterialQuery["work"]>
-type Manifestation = NonNullable<Work["manifestations"]["all"]>[number]
+type TWork = NonNullable<GetMaterialQuery["work"]>
+type TManifestation = NonNullable<TWork["manifestations"]["all"]>[number]
 
-type ReservationFormContentProps = {
-  work: Work
-  manifestation: Manifestation
+type TReservationFormContentProps = {
+  work: TWork
+  manifestation: TManifestation
   patron: Patron | undefined
 }
 
-const ReservationFormContent = ({ work, manifestation, patron }: ReservationFormContentProps) => {
+const ReservationFormContent = ({ work, manifestation, patron }: TReservationFormContentProps) => {
   const dplCmsConfig = useContext(DplCmsConfigContext)
   const profileUrl = adultSiteUrl(dplCmsConfig?.libraryInfo?.baseURL, USER_PROFILE_PATH) ?? "#"
   const showSmsNotice = useShowSmsNotice()

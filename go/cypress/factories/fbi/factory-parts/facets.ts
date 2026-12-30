@@ -2,19 +2,19 @@ import { Factory } from "fishery"
 
 import { SearchFacetFragment } from "@/lib/graphql/generated/fbi/graphql"
 
-type Facets = SearchFacetFragment
+type TFacets = SearchFacetFragment
 
-type Params = {
+type TParams = {
   name: string
   numValues: number
 }
 
-export const facetsFactory = Factory.define<Facets, Params>(({ transientParams }) => ({
+export const facetsFactory = Factory.define<TFacets, TParams>(({ transientParams }) => ({
   name: transientParams.name || "Facet name",
   values: facetValuesFactory.buildList(transientParams.numValues || 1),
 }))
 
-const facetValuesFactory = Factory.define<Facets["values"][0]>(({ sequence }) => ({
+const facetValuesFactory = Factory.define<TFacets["values"][0]>(({ sequence }) => ({
   key: `facet-key-${sequence}`,
   term: `Facet ${sequence}`,
   score: sequence * 10,

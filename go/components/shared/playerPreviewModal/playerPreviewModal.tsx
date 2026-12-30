@@ -6,7 +6,7 @@ import { getPublizonIdentifierFromManifestation } from "@/lib/helpers/ids"
 import Player from "../publizonPlayer/PublizonPlayer"
 
 // Data props — the caller holds the manifestation to preview.
-export type PlayerPreviewModalProps = {
+export type TPlayerPreviewModalProps = {
   manifestation: ManifestationWorkPageFragment
 }
 
@@ -14,7 +14,7 @@ function PlayerPreviewModal({
   open,
   onClose,
   manifestation,
-}: PlayerPreviewModalProps & { open: boolean; onClose: () => void }) {
+}: TPlayerPreviewModalProps & { open: boolean; onClose: () => void }) {
   const identifier = getPublizonIdentifierFromManifestation(manifestation)
 
   return (

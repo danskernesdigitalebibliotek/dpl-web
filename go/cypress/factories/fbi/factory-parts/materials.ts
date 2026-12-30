@@ -1,10 +1,10 @@
 import { Factory } from "fishery"
 
-import { Work } from "./works"
+import { TWork } from "./works"
 
-type MaterialType = Work["materialTypes"][0]
+type TMaterialType = TWork["materialTypes"][0]
 
-export const materialTypeEbookFactory = Factory.define<MaterialType>(() => ({
+export const materialTypeEbookFactory = Factory.define<TMaterialType>(() => ({
   materialTypeGeneral: {
     display: "e-bøger",
     code: "EBOOKS",
@@ -15,7 +15,7 @@ export const materialTypeEbookFactory = Factory.define<MaterialType>(() => ({
   },
 }))
 
-export const materialTypeAudioBookFactory = Factory.define<MaterialType>(() => ({
+export const materialTypeAudioBookFactory = Factory.define<TMaterialType>(() => ({
   materialTypeGeneral: {
     display: "lydbøger",
     code: "AUDIO_BOOKS",

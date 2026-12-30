@@ -85,7 +85,7 @@ export const cyKeys = {
   "book-quiz-more-button": "book-quiz-more-button",
 } as const
 
-export type CyKey = keyof typeof cyKeys
+export type TCyKey = keyof typeof cyKeys
 
 // Define viewport configurations
 export const viewports = {
@@ -99,4 +99,4 @@ export const viewports = {
   },
 } as const
 
-export type ViewportType = keyof typeof viewports
+export type TViewportType = keyof typeof viewports

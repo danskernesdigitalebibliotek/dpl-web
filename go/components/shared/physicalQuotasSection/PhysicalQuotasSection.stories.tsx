@@ -7,7 +7,7 @@ import {
   withServiceLayer,
 } from "@/components/shared/physicalLoanSlider/physicalLoanStoryFixtures"
 import PhysicalQuotasSection from "@/components/shared/physicalQuotasSection/PhysicalQuotasSection"
-import { ReservationItem } from "@/lib/helpers/helper.patron"
+import { TReservationItem } from "@/lib/helpers/helper.patron"
 
 const daysFromNow = (days: number) => {
   const date = new Date()
@@ -16,7 +16,10 @@ const daysFromNow = (days: number) => {
   return date.toISOString()
 }
 
-const buildReservation = (index: number, overrides: Partial<Reservation> = {}): ReservationItem => {
+const buildReservation = (
+  index: number,
+  overrides: Partial<Reservation> = {}
+): TReservationItem => {
   const { work, manifestation } = fixtureItems[index]
   return {
     reservation: {
@@ -53,11 +56,11 @@ const meta = {
 } satisfies Meta<typeof PhysicalQuotasSection>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // Loan and reservation counts; "Vis alle" opens the matching modal through
 // the modal store (hosted by the decorator).
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withServiceLayer()],
   args: {
     loanItems: fixtureItems,
@@ -65,7 +68,7 @@ export const Default: Story = {
   },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withServiceLayer(), darkModeDecorator],
   args: {
     loanItems: fixtureItems,
@@ -73,7 +76,7 @@ export const DefaultDarkMode: Story = {
   },
 }
 
-export const Empty: Story = {
+export const Empty: TStory = {
   decorators: [withServiceLayer()],
   args: {
     loanItems: [],

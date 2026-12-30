@@ -19,19 +19,19 @@ const meta = {
 } satisfies Meta<typeof StepDots>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: TStory = {}
 
-export const Start: Story = {
+export const Start: TStory = {
   args: { emojis: [[], [], [], [], []], current: 0, lastReached: 0 },
 }
 
 // Back at the first question, the others stay reached.
-export const WentBack: Story = {
+export const WentBack: TStory = {
   args: { current: 0 },
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
 }

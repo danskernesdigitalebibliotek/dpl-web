@@ -74,22 +74,22 @@ const meta = {
 } satisfies Meta<typeof LoanLoginModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const baseArgs = { open: true, onClose: () => {}, wid, pid }
 
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withProviders(seedClient())],
   args: baseArgs,
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withProviders(seedClient()), darkModeDecorator],
   args: baseArgs,
 }
 
 // Adgangsplatformen login URL missing -> the second LoginPanel disables its button.
-export const AdgangsplatformenUnavailable: Story = {
+export const AdgangsplatformenUnavailable: TStory = {
   decorators: [
     withProviders(seedClient(), {
       ...stubConfig,

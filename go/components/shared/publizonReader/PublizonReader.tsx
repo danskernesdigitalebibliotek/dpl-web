@@ -7,7 +7,7 @@ import { appendAsset, removeAsset } from "@/lib/helpers/helper.scripts"
 import { readerAssets } from "./helper"
 
 // Define mutually exclusive types for identifier and orderId
-type ReaderType =
+type TReaderType =
   | {
       type: "preview"
       identifier: string
@@ -21,7 +21,7 @@ type ReaderType =
       onBackCallback: () => void
     }
 
-const Reader = ({ type, onBackCallback, identifier, orderId }: ReaderType) => {
+const Reader = ({ type, onBackCallback, identifier, orderId }: TReaderType) => {
   // Latest callback via ref so the asset effect runs once — a changing
   // onBackCallback would re-append the scripts and break the load.
   const onBackRef = useRef(onBackCallback)

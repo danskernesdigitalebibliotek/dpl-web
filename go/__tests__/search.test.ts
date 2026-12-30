@@ -14,14 +14,14 @@ vi.mock(import("@/lib/config/goConfig"), async importOriginal => {
   }
 })
 
-type Facets = {
+type TFacets = {
   [key in FacetFieldEnum]?: {
     filter: string
     translation: string
   }
 }
 
-export const facets: Facets = {
+export const facets: TFacets = {
   MATERIALTYPESSPECIFIC: {
     filter: "materialTypesSpecific",
     translation: "Type",

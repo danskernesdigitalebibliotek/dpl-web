@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react"
 
 import { cn } from "@/lib/shadcn/utils"
 
-interface TimerProps {
+interface TTimerProps {
   durationInSeconds: number
   totalItems: number
   currentItemNumber: number
@@ -20,7 +20,7 @@ const Timer = ({
   setResetTimer,
   className,
   isStopped = false,
-}: TimerProps) => {
+}: TTimerProps) => {
   const [progress, setProgress] = useState(0)
   const [isResetting, setIsResetting] = useState(false)
   const totalProgressPercentage = 100

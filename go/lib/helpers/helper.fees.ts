@@ -8,7 +8,7 @@ export const formatAmount = (amount: number) =>
 // and modal, everything else belongs to the "Mangler betaling" card, whose
 // modal only explains overdue-type fees ("fee"). Unrecognized types count
 // toward the card total but are not attributed to either modal.
-export type FeeSummary = {
+export type TFeeSummary = {
   // Everything unpaid except compensation.
   unpaidTotal: number
   // Overdue-type fees only.
@@ -26,7 +26,7 @@ const sumAmount = (fees: Fee[]) => fees.reduce((sum, fee) => sum + fee.amount, 0
 const countMaterials = (fees: Fee[]) =>
   fees.reduce((sum, fee) => sum + fee.materialCount, 0) || fees.length
 
-export const summarizeFees = (fees: Fee[]): FeeSummary => {
+export const summarizeFees = (fees: Fee[]): TFeeSummary => {
   const compensationFees = fees.filter(fee => fee.type === "compensation")
   const lateFees = fees.filter(fee => fee.type === "fee")
 

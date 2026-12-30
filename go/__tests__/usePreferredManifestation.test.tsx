@@ -38,14 +38,14 @@ const audiobook = manifestation("audio", "AUDIO_BOOK_ONLINE", "3")
 const book = manifestation("book", "BOOK", "4")
 const blue: LoanDecision = { status: "loanable", loanProvider: "selection" }
 
-type Props = { isEnabled?: boolean; key?: string | null }
+type TProps = { isEnabled?: boolean; key?: string | null }
 
 const setup = (
   manifestations = [newest, olderBlue],
-  initialProps: Props = { isEnabled: true, key: "EBOOK" }
+  initialProps: TProps = { isEnabled: true, key: "EBOOK" }
 ) =>
   renderHook(
-    ({ isEnabled, key }: Props) =>
+    ({ isEnabled, key }: TProps) =>
       usePreferredManifestation(manifestations, { isEnabled, key, alsoAskAbout: [audiobook] }),
     { initialProps }
   )

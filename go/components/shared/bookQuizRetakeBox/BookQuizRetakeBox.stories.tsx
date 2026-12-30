@@ -13,10 +13,10 @@ const meta = {
 } satisfies Meta<typeof BookQuizRetakeBox>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: TStory = {}
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
 }

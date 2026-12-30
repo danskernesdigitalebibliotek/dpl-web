@@ -39,42 +39,42 @@ const meta = {
 } satisfies Meta<typeof Images>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const SingleImage: Story = {
+export const SingleImage: TStory = {
   args: imagesArgs([buildImage(1200, 800, "Foto: Ukendt fotograf")]),
 }
 
 // The staggered two-image layout across aspect ratio combinations.
-export const TwoImagesMixed: Story = {
+export const TwoImagesMixed: TStory = {
   args: imagesArgs([
     buildImage(800, 1000, "Foto: Ukendt fotograf"),
     buildImage(800, 600, "Foto: Også ukendt"),
   ]),
 }
 
-export const TwoImagesPortrait: Story = {
+export const TwoImagesPortrait: TStory = {
   args: imagesArgs([
     buildImage(800, 1200, "Foto: Ukendt fotograf"),
     buildImage(800, 1000, "Foto: Også ukendt"),
   ]),
 }
 
-export const TwoImagesLandscape: Story = {
+export const TwoImagesLandscape: TStory = {
   args: imagesArgs([
     buildImage(1200, 800, "Foto: Ukendt fotograf"),
     buildImage(1200, 675, "Foto: Også ukendt"),
   ]),
 }
 
-export const TwoImagesSquare: Story = {
+export const TwoImagesSquare: TStory = {
   args: imagesArgs([
     buildImage(800, 800, "Foto: Ukendt fotograf"),
     buildImage(800, 800, "Foto: Også ukendt"),
   ]),
 }
 
-export const TwoImagesMixedDarkMode: Story = {
+export const TwoImagesMixedDarkMode: TStory = {
   decorators: [darkModeDecorator],
   args: imagesArgs([
     buildImage(800, 1000, "Foto: Ukendt fotograf"),

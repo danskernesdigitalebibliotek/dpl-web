@@ -18,9 +18,9 @@ const meta = {
 } satisfies Meta<typeof BadgeButton>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: TStory = {}
 
 const AllStates = (args: React.ComponentProps<typeof BadgeButton>) => (
   <div className="flex items-end gap-10 p-10">
@@ -45,11 +45,11 @@ const AllStates = (args: React.ComponentProps<typeof BadgeButton>) => (
   </div>
 )
 
-export const States: Story = {
+export const States: TStory = {
   render: args => <AllStates {...args} />,
 }
 
-export const StatesDarkMode: Story = {
+export const StatesDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => <AllStates {...args} />,
 }

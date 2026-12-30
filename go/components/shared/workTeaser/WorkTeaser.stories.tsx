@@ -35,12 +35,12 @@ const meta = {
 } satisfies Meta<typeof WorkTeaser>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: TStory = {}
 
 // A cost-free material type makes the icon and the badge blue.
-export const BlueTitle: Story = {
+export const BlueTitle: TStory = {
   args: {
     materialTypes: [
       { iconName: "ebook", isCostFree: true },
@@ -49,17 +49,17 @@ export const BlueTitle: Story = {
   },
 }
 
-export const BlueTitleDarkMode: Story = {
+export const BlueTitleDarkMode: TStory = {
   ...BlueTitle,
   decorators: [darkModeDecorator],
 }
 
 // Without a cover the card is left empty.
-export const NoCover: Story = {
+export const NoCover: TStory = {
   args: { cover: undefined },
 }
 
 // The skeleton stands in for the card, title and creators.
-export const Waiting: Story = {
+export const Waiting: TStory = {
   args: { isWaiting: true },
 }

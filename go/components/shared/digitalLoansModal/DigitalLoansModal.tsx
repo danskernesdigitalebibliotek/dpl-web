@@ -18,7 +18,7 @@ import { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphq
 import { displayCreators } from "@/lib/helpers/helper.creators"
 import { getBiblioDueDate } from "@/lib/helpers/helper.due-status"
 import {
-  type SelectedLoan,
+  type TSelectedLoan,
   biblioLoanForWork,
   buildSelectedLoan,
   digitalLoanForWork,
@@ -32,7 +32,7 @@ import { playLoan } from "@/store/player.store"
 // TODO(publizon-sunset): remove when the Publizon API is phased out —
 // loanData goes, biblioLoans becomes the only loan source, and the in-modal
 // player view (selectedLoan.orderId) dies with pubhub's player.
-export type DigitalLoansModalProps = {
+export type TDigitalLoansModalProps = {
   works: WorkTeaserSearchPageFragment[]
   loanData: LoanListResult
   // Loans made through the Biblio adapter, shown alongside the Publizon ones
@@ -40,7 +40,7 @@ export type DigitalLoansModalProps = {
   biblioLoans?: DigitalLoan[]
   // Opens directly on this loan's details (e.g. from a slider card);
   // there is then no back navigation to the list.
-  initialLoan?: SelectedLoan | null
+  initialLoan?: TSelectedLoan | null
 }
 
 // One dialog with three views: loan list, "Dit lån" details and (for
@@ -52,8 +52,8 @@ const DigitalLoansModal = ({
   loanData,
   biblioLoans,
   initialLoan,
-}: DigitalLoansModalProps & { open: boolean; onClose: () => void }) => {
-  const [selectedLoan, setSelectedLoan] = useState<SelectedLoan | null>(null)
+}: TDigitalLoansModalProps & { open: boolean; onClose: () => void }) => {
+  const [selectedLoan, setSelectedLoan] = useState<TSelectedLoan | null>(null)
   const flow = useModalFlow<"list" | "detail" | "player">({ initial: "list" })
 
   // Start from the list — or the requested loan — whenever the modal opens.

@@ -10,11 +10,11 @@ import { cn } from "@/lib/helpers/helper.cn"
 import { digitalLoanIsbns, isbnSearchCql, pairDigitalLoanWorks } from "@/lib/helpers/helper.patron"
 import useGetV1UserLoans from "@/lib/rest/publizon/useGetV1UserLoans"
 
-export type UserLoansProps = {
+export type TUserLoansProps = {
   className?: string
 }
 
-const UserLoans = ({ className }: UserLoansProps) => {
+const UserLoans = ({ className }: TUserLoansProps) => {
   const viaBiblioAdapter = useBiblioAdapter()
   const { data: dataLoans, isLoading: isLoadingLoans } = useGetV1UserLoans()
   // With the adapter on, both providers' loans show side by side: new loans

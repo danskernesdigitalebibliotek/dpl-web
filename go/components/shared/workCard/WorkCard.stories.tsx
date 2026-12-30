@@ -31,9 +31,9 @@ const meta = {
 } satisfies Meta<typeof WorkCard>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => (
     <div className="w-96 p-10">
       <WorkCard {...args} />
@@ -43,7 +43,7 @@ export const Default: Story = {
 
 // The card scales with its container; the icon row and title keep up. The
 // widths match real render sites: sliders and search results on desktop.
-export const Sizes: Story = {
+export const Sizes: TStory = {
   render: args => (
     <div className="flex items-end gap-10 p-10">
       {(
@@ -63,7 +63,7 @@ export const Sizes: Story = {
 }
 
 // One, two and three material types in the icon row along the bottom.
-export const MaterialTypes: Story = {
+export const MaterialTypes: TStory = {
   render: () => (
     <div className="flex items-end gap-10 p-10">
       <ShowcaseItem title="one type" description="Physical book only">
@@ -86,7 +86,7 @@ export const MaterialTypes: Story = {
 }
 
 // Cost-free ("BLÅ") titles get the badge in the top left corner.
-export const BlueTitle: Story = {
+export const BlueTitle: TStory = {
   render: () => (
     <div className="w-96 p-10">
       <WorkCard {...cardArgs(blueTitle, true)} />
@@ -95,7 +95,7 @@ export const BlueTitle: Story = {
 }
 
 // The tilt animation used when cards scroll into view in sliders.
-export const WithTilt: Story = {
+export const WithTilt: TStory = {
   args: { isWithTilt: true },
   render: args => (
     <div className="w-96 p-10">
@@ -104,7 +104,7 @@ export const WithTilt: Story = {
   ),
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => (
     <div className="w-96 p-10">

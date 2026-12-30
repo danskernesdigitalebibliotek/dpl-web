@@ -17,14 +17,14 @@ import ResponsiveDialog from "@/components/shared/responsiveDialog/ResponsiveDia
 import { toast } from "@/components/shared/toaster/Toaster"
 import { cyKeys } from "@/cypress/support/constants"
 import { displayCreators } from "@/lib/helpers/helper.creators"
-import { type ReservationItem } from "@/lib/helpers/helper.patron"
+import { type TReservationItem } from "@/lib/helpers/helper.patron"
 
 // Data props — `open`/`onClose` come from the DynamicModal host.
-export type ReservationsModalProps = {
-  items: ReservationItem[]
+export type TReservationsModalProps = {
+  items: TReservationItem[]
 }
 
-const ReservationRow = ({ item, onSelect }: { item: ReservationItem; onSelect: () => void }) => {
+const ReservationRow = ({ item, onSelect }: { item: TReservationItem; onSelect: () => void }) => {
   const { work, manifestation } = item
   const title = work.titles.full[0]
 
@@ -45,8 +45,8 @@ const ReservationsModal = ({
   open,
   onClose,
   items,
-}: ReservationsModalProps & { open: boolean; onClose: () => void }) => {
-  const [selected, setSelected] = useState<ReservationItem | null>(null)
+}: TReservationsModalProps & { open: boolean; onClose: () => void }) => {
+  const [selected, setSelected] = useState<TReservationItem | null>(null)
   const flow = useModalFlow<"list" | "details" | "confirm" | "receipt">({ initial: "list" })
 
   const { mutate: deleteReservation, isPending: isDeleting } = useDeleteReservation()
@@ -59,7 +59,7 @@ const ReservationsModal = ({
     if (flow.back() === "list") setSelected(null)
   }
 
-  const selectItem = (item: ReservationItem) => {
+  const selectItem = (item: TReservationItem) => {
     setSelected(item)
     flow.goTo("details")
   }

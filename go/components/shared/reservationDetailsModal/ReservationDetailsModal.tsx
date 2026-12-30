@@ -15,7 +15,7 @@ import usePatronShelf from "@/hooks/usePatronShelf"
 
 // Data props — `open`/`onClose` come from the DynamicModal host. The work
 // page opens this with the FBS record id (FAUST) of the reserved material.
-export type ReservationDetailsModalProps = {
+export type TReservationDetailsModalProps = {
   recordId: string
 }
 
@@ -33,7 +33,7 @@ const ReservationDetailsModal = ({
   open,
   onClose,
   recordId,
-}: ReservationDetailsModalProps & { open: boolean; onClose: () => void }) => {
+}: TReservationDetailsModalProps & { open: boolean; onClose: () => void }) => {
   const flow = useModalFlow<"details" | "confirm" | "receipt">({ initial: "details" })
   const { reservationItems } = usePatronShelf()
   const { mutate: deleteReservation, isPending: isDeleting } = useDeleteReservation()

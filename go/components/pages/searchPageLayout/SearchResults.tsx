@@ -6,11 +6,11 @@ import { WorkCardSkeleton } from "@/components/shared/workCard/WorkCard"
 import WorkTeaserContainer from "@/components/shared/workTeaser/WorkTeaserContainer"
 import { WorkTeaserSearchPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 
-type SearchResultProps = {
+type TSearchResultProps = {
   works: WorkTeaserSearchPageFragment[]
 }
 
-const SearchResults = ({ works }: SearchResultProps) => {
+const SearchResults = ({ works }: TSearchResultProps) => {
   return (
     <div className="grid-go gap-x-grid-gap-x gap-y-[calc(var(--grid-gap-x)*2)]">
       {works.map(work => (

@@ -105,21 +105,21 @@ const meta = {
 } satisfies Meta<typeof LoanMaterialModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const baseArgs = { open: true, onClose: () => {}, wid, pid }
 
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: baseArgs,
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withQueryClient(seedClient()), darkModeDecorator],
   args: baseArgs,
 }
 
-export const AlreadyLoaned: Story = {
+export const AlreadyLoaned: TStory = {
   decorators: [withQueryClient(seedClient({ alreadyLoaned: true }))],
   args: baseArgs,
 }
@@ -127,7 +127,7 @@ export const AlreadyLoaned: Story = {
 // Error stories: stub the publizon POST to throw a code-bearing Error so the
 // modal's onError handler fires an error toast with the code-specific copy.
 // The mutation's fetcher throws `new Error(JSON.stringify({ code, message }))`.
-const errorStory = (code: number): Story => ({
+const errorStory = (code: number): TStory => ({
   decorators: [withQueryClient(seedClient())],
   beforeEach: () => {
     const original = window.fetch

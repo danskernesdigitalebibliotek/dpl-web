@@ -17,9 +17,9 @@ const meta = {
 } satisfies Meta<typeof ReceiptStat>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default: TStory = {
   render: args => (
     <dl className="w-96">
       <ReceiptStat {...args} />
@@ -28,7 +28,7 @@ export const Default: Story = {
 }
 
 // Side by side as on the reservation receipt.
-export const TwoColumns: Story = {
+export const TwoColumns: TStory = {
   render: args => (
     <dl className="grid w-96 grid-cols-2 gap-4">
       <ReceiptStat {...args} term="Afhentes senest" value="30. juli 2026" />
@@ -37,7 +37,7 @@ export const TwoColumns: Story = {
   ),
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: args => (
     <dl className="w-96">

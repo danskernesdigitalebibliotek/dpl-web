@@ -88,7 +88,7 @@ const meta = {
 } satisfies Meta<typeof PhysicalLoanCard>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // One card per physical material type, showing each material icon.
 const materialTypeItems = [
@@ -114,7 +114,7 @@ const materialTypeItems = [
   }),
 ]
 
-export const MaterialTypes: Story = {
+export const MaterialTypes: TStory = {
   decorators: [withServiceLayer()],
   args: materialTypeItems[0],
   render: () => <CardGrid items={materialTypeItems} />,
@@ -161,13 +161,13 @@ const stateItems = [
   }),
 ]
 
-export const States: Story = {
+export const States: TStory = {
   decorators: [withServiceLayer()],
   args: stateItems[0],
   render: () => <CardGrid items={stateItems} />,
 }
 
-export const StatesDarkMode: Story = {
+export const StatesDarkMode: TStory = {
   decorators: [withServiceLayer(), darkModeDecorator],
   args: stateItems[0],
   render: () => <CardGrid items={stateItems} />,

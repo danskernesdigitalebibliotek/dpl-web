@@ -2,10 +2,10 @@ import React from "react"
 
 import Icon from "@/components/shared/icon/Icon"
 import { cn } from "@/lib/helpers/helper.cn"
-import { MaterialTypeIconNamesType } from "@/lib/types/icons"
+import { TMaterialTypeIconNamesType } from "@/lib/types/icons"
 
-export type MaterialTypeIconWrapperProps = {
-  iconName: MaterialTypeIconNamesType
+export type TMaterialTypeIconWrapperProps = {
+  iconName: TMaterialTypeIconNamesType
   costFree?: boolean
   className?: string
 }
@@ -14,7 +14,7 @@ const MaterialTypeIconWrapper = ({
   iconName,
   costFree,
   className,
-}: MaterialTypeIconWrapperProps) => {
+}: TMaterialTypeIconWrapperProps) => {
   return (
     <div
       className={cn(

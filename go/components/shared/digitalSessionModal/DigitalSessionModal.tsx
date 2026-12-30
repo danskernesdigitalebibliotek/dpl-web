@@ -19,7 +19,7 @@ const SdkDeviceSession = dynamic(
   { ssr: false }
 )
 
-export type DigitalSessionModalProps = {
+export type TDigitalSessionModalProps = {
   reason: WedoBooksStopReason
   /**
    * Open the loan again, where the reason allows it. The caller also takes
@@ -120,7 +120,7 @@ function DigitalSessionModal({
   onClose,
   reason,
   onRetry,
-}: DigitalSessionModalProps & { open: boolean; onClose: () => void }) {
+}: TDigitalSessionModalProps & { open: boolean; onClose: () => void }) {
   const { data: sdk } = useReaderSdkSession()
 
   return (

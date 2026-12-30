@@ -24,7 +24,7 @@ const daysFromNow = (days: number) => {
 
 let isbnCounter = 9788711917200
 
-type Fixture = {
+type TFixture = {
   props: React.ComponentProps<typeof LoanCard>
   isbn: string
   expiresInDays: number
@@ -41,7 +41,7 @@ const buildFixture = ({
   materialType: { code: string; display: string; general: GeneralMaterialTypeCodeEnum }
   expiresInDays: number
   costFree?: boolean
-}): Fixture => {
+}): TFixture => {
   const isbn = String(isbnCounter++)
   const manifestation = eBookManifestationFactory.build({
     pid: `870970-basis:${isbn}`,
@@ -67,7 +67,7 @@ const buildFixture = ({
   }
 }
 
-const seedClient = (fixtures: Fixture[]) => {
+const seedClient = (fixtures: TFixture[]) => {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
   })
@@ -108,7 +108,7 @@ const withQueryClient =
     </QueryClientProvider>
   )
 
-const CardGrid = ({ fixtures }: { fixtures: Fixture[] }) => (
+const CardGrid = ({ fixtures }: { fixtures: TFixture[] }) => (
   <div className="flex flex-wrap gap-8 p-10">
     {fixtures.map(f => (
       <div key={f.isbn} className="w-72">
@@ -127,7 +127,7 @@ const meta = {
 } satisfies Meta<typeof LoanCard>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // One card per digital material type, showing each material icon.
 // The podcast is cost-free by definition and renders the BLÅ badge.
@@ -159,7 +159,7 @@ const materialTypeFixtures = [
   }),
 ]
 
-export const MaterialTypes: Story = {
+export const MaterialTypes: TStory = {
   decorators: [withQueryClient(seedClient(materialTypeFixtures))],
   args: materialTypeFixtures[0].props,
   render: () => <CardGrid fixtures={materialTypeFixtures} />,
@@ -205,13 +205,13 @@ const stateFixtures = [
   }),
 ]
 
-export const States: Story = {
+export const States: TStory = {
   decorators: [withQueryClient(seedClient(stateFixtures))],
   args: stateFixtures[0].props,
   render: () => <CardGrid fixtures={stateFixtures} />,
 }
 
-export const StatesDarkMode: Story = {
+export const StatesDarkMode: TStory = {
   decorators: [withQueryClient(seedClient(stateFixtures)), darkModeDecorator],
   args: stateFixtures[0].props,
   render: () => <CardGrid fixtures={stateFixtures} />,

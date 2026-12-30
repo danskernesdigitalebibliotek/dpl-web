@@ -40,14 +40,14 @@ const statusLabelVariants = cva(
   }
 )
 
-type Props = VariantProps<typeof statusLabelVariants> & {
+type TProps = VariantProps<typeof statusLabelVariants> & {
   children: ReactNode
   // Expanded form: a bold second line (e.g. an absolute deadline) under the status.
   subline?: ReactNode
   className?: string
 }
 
-export default function StatusLabel({ children, subline, variant, inverted, className }: Props) {
+export default function StatusLabel({ children, subline, variant, inverted, className }: TProps) {
   return (
     <div
       className={cn(

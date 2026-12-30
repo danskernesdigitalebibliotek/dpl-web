@@ -7,15 +7,15 @@ import WorkTeaserStacked from "@/components/shared/workTeaser/WorkTeaserStacked"
 import { cyKeys } from "@/cypress/support/constants"
 import { ComplexSearchForWorkTeaserQuery } from "@/lib/graphql/generated/fbi/graphql"
 import { cn } from "@/lib/helpers/helper.cn"
-import { WorkId } from "@/lib/types/ids"
+import { TWorkId } from "@/lib/types/ids"
 
-type CarouselSliderProps = {
+type TCarouselSliderProps = {
   works?: ComplexSearchForWorkTeaserQuery["complexSearch"]["works"]
   className?: string
 }
 
-const CarouselSlider = ({ works, className }: CarouselSliderProps) => {
-  const [materialOrder, setMaterialOrder] = useState<WorkId[]>([])
+const CarouselSlider = ({ works, className }: TCarouselSliderProps) => {
+  const [materialOrder, setMaterialOrder] = useState<TWorkId[]>([])
   const [currentItemNumber, setCurrentItemNumber] = useState<number>(1)
   const resetTimerRef = useRef<
     ((nextItemNumber?: number | ((prev: number) => number)) => void) | null
@@ -37,7 +37,7 @@ const CarouselSlider = ({ works, className }: CarouselSliderProps) => {
 
   useEffect(() => {
     if (!!works) {
-      setMaterialOrder(works.map(work => work.workId as WorkId))
+      setMaterialOrder(works.map(work => work.workId as TWorkId))
     }
   }, [works])
 

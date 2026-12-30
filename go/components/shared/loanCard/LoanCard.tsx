@@ -23,7 +23,7 @@ import { getBiblioDueDate } from "@/lib/helpers/helper.due-status"
 import { biblioLoanForManifestation } from "@/lib/helpers/helper.patron"
 import useGetV1UserLoans from "@/lib/rest/publizon/useGetV1UserLoans"
 
-export type LoanCardProps = {
+export type TLoanCardProps = {
   manifestation: ManifestationSearchPageTeaserFragment
   title: string
   className?: string
@@ -45,7 +45,7 @@ const LoanCard = ({
   setAudioLoans,
   setEbookLoans,
   setBlueLoans,
-}: LoanCardProps) => {
+}: TLoanCardProps) => {
   const { data: dataLoans, isLoading: isLoadingLoans } = useGetV1UserLoans()
 
   const manifestationIsbn = manifestation.identifiers.find(

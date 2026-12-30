@@ -1,11 +1,11 @@
 import React from "react"
 
-import { Button, ButtonProps } from "@/components/shared/button/Button"
+import { Button, TButtonProps } from "@/components/shared/button/Button"
 import { cn } from "@/lib/helpers/helper.cn"
 
 // Props spread as one object to keep ButtonProps' asChild/ariaDisabled union
 // intact. `size` is set after the spread and cannot be overridden.
-function WorkPageButton({ className, dataCy, ...props }: ButtonProps) {
+function WorkPageButton({ className, dataCy, ...props }: TButtonProps) {
   return (
     <Button
       {...props}

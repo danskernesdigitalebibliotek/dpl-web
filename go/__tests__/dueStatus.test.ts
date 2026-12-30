@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { type DueThresholds, dueStatus, getBiblioDueDate } from "@/lib/helpers/helper.due-status"
+import { type TDueThresholds, dueStatus, getBiblioDueDate } from "@/lib/helpers/helper.due-status"
 
 // Anchored to local noon so calendar-day counts are stable at any time of day.
 const daysFromNow = (days: number) => {
@@ -10,7 +10,7 @@ const daysFromNow = (days: number) => {
   return date.toISOString()
 }
 
-const thresholds: DueThresholds = { warning: 7, danger: 0, renewalWindow: 7 }
+const thresholds: TDueThresholds = { warning: 7, danger: 0, renewalWindow: 7 }
 
 describe("dueStatus", () => {
   it("grades a loan past its due date as overdue", () => {

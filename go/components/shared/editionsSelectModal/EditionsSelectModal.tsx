@@ -11,7 +11,7 @@ import { useShownEditions } from "@/hooks/useShownEditions"
 import { ManifestationWorkPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 
 // Data props — `open`/`onClose` come from the DynamicModal host.
-export type EditionsSelectModalProps = {
+export type TEditionsSelectModalProps = {
   wid: string
   // The type to list editions for, captured when the modal opens. Not read
   // from the url, which lags behind a material-type tap.
@@ -39,7 +39,7 @@ const EditionsSelectModal = ({
   choicePid,
   onChoiceConfirm,
   onClosed,
-}: EditionsSelectModalProps & { open: boolean; onClose: () => void }) => {
+}: TEditionsSelectModalProps & { open: boolean; onClose: () => void }) => {
   const {
     editions,
     shownEditions,

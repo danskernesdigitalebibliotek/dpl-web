@@ -16,17 +16,17 @@ import { cyKeys } from "@/cypress/support/constants"
 import { useBranchTitle } from "@/hooks/useBranchTitle"
 import type { GetMaterialQuery } from "@/lib/graphql/generated/fbi/graphql"
 
-type Manifestation = NonNullable<
+type TManifestation = NonNullable<
   NonNullable<GetMaterialQuery["work"]>["manifestations"]["all"]
 >[number]
 
-type ReservationReceiptProps = {
-  manifestation: Manifestation
+type TReservationReceiptProps = {
+  manifestation: TManifestation
   result: CreateReservationSuccess
   patron: Patron | undefined
 }
 
-const ReservationReceiptContent = ({ manifestation, result, patron }: ReservationReceiptProps) => {
+const ReservationReceiptContent = ({ manifestation, result, patron }: TReservationReceiptProps) => {
   const title = manifestation.titles?.full?.[0] ?? getManifestationLabel(manifestation)
   const { data: branchTitle, isSuccess: branchLoaded } = useBranchTitle(result.pickupBranchId)
   const pickupBranchName = branchTitle ?? (branchLoaded ? "Afhentningssted blev ikke fundet" : "")

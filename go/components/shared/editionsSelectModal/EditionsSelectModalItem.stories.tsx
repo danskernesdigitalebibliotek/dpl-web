@@ -37,14 +37,14 @@ const meta = {
 } satisfies Meta<typeof EditionsSelectModalItem>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // A card on its own, at the width the modal's narrowest column gives it.
 const Frame = ({ children }: { children: React.ReactNode }) => (
   <div className="bg-background w-72 p-8">{children}</div>
 )
 
-export const Default: Story = {
+export const Default: TStory = {
   render: () => {
     const [checked, setChecked] = useState("pid-1")
     return (
@@ -61,7 +61,7 @@ export const Default: Story = {
 }
 
 // A long publisher name wraps, which is what decides the card's height.
-export const LongPublisher: Story = {
+export const LongPublisher: TStory = {
   render: () => (
     <Frame>
       <EditionsSelectModalItem
@@ -79,7 +79,7 @@ export const LongPublisher: Story = {
 }
 
 // An edition that cannot be borrowed right now still renders its status.
-export const Unavailable: Story = {
+export const Unavailable: TStory = {
   render: () => (
     <Frame>
       <EditionsSelectModalItem
@@ -99,7 +99,7 @@ export const Unavailable: Story = {
 }
 
 // Audio swaps the page count for a running time, and a square cover.
-export const Audiobook: Story = {
+export const Audiobook: TStory = {
   render: () => (
     <Frame>
       <EditionsSelectModalItem
@@ -123,7 +123,7 @@ export const Audiobook: Story = {
 }
 
 // Every detail row keeps its place when the record has no value for it.
-export const MissingDetails: Story = {
+export const MissingDetails: TStory = {
   render: () => (
     <Frame>
       <EditionsSelectModalItem
@@ -141,7 +141,7 @@ export const MissingDetails: Story = {
   ),
 }
 
-export const Skeleton: Story = {
+export const Skeleton: TStory = {
   render: () => (
     <Frame>
       <EditionsSelectModalItem.Skeleton />
@@ -149,7 +149,7 @@ export const Skeleton: Story = {
   ),
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: () => (
     <Frame>

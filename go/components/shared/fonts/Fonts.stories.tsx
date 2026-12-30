@@ -14,16 +14,16 @@ const meta = {
 } satisfies Meta<typeof Fonts>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
-export const Default: Story = {}
+export const Default: TStory = {}
 
-export const FontsDarkMode: Story = {
+export const FontsDarkMode: TStory = {
   decorators: [darkModeDecorator],
 }
 
-export const FontsOnOverlay: Story = {
+export const FontsOnOverlay: TStory = {
   render: () => (
     <div className="bg-background-overlay">
       <Fonts />
@@ -31,7 +31,7 @@ export const FontsOnOverlay: Story = {
   ),
 }
 
-export const FontsOnOverlayDarkMode: Story = {
+export const FontsOnOverlayDarkMode: TStory = {
   decorators: [darkModeDecorator],
   render: () => (
     <div className="bg-background-overlay">

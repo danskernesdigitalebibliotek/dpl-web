@@ -4,7 +4,7 @@ import React from "react"
 
 import { Button } from "@/components/shared/button/Button"
 import HelpText from "@/components/shared/helpText/HelpText"
-import { type LoanDetails } from "@/components/shared/loanDetailsModal/LoanDetailsContent"
+import { type TLoanDetails } from "@/components/shared/loanDetailsModal/LoanDetailsContent"
 import {
   getRenewalFailureMessage,
   hasSpecificRenewalFailureMessage,
@@ -12,8 +12,8 @@ import {
 import { cyKeys } from "@/cypress/support/constants"
 import { dueStatus } from "@/lib/helpers/helper.due-status"
 
-type RenewLoanActionProps = {
-  loan: LoanDetails
+type TRenewLoanActionProps = {
+  loan: TLoanDetails
   title: string
   isRenewing: boolean
   onRenew: () => void
@@ -39,7 +39,7 @@ const DisabledRenewAction = ({ title, message }: { title: string; message: strin
 // specific reason shows that reason; the generic denial code usually just
 // means "outside the renewal window", so it shows a countdown (estimated
 // from the configured window) until the window opens, and its copy after.
-const RenewLoanAction = ({ loan, title, isRenewing, onRenew }: RenewLoanActionProps) => {
+const RenewLoanAction = ({ loan, title, isRenewing, onRenew }: TRenewLoanActionProps) => {
   const { daysUntilRenewable } = dueStatus(loan.dueDate)
 
   const hasExplainedDenial =

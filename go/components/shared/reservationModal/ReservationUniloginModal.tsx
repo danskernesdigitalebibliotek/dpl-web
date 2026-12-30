@@ -10,14 +10,14 @@ import { setLoginRedirectCookie } from "@/lib/helpers/login-redirect"
 import { createModalUrl } from "@/lib/helpers/modal-url"
 import { DplCmsConfigContext } from "@/lib/providers/DplCmsConfigContextProvider"
 
-type ReservationUniloginModalProps = {
+type TReservationUniloginModalProps = {
   open: boolean
   onClose: () => void
   wid: string
   pid: string
 }
 
-const ReservationUniloginModal = ({ open, onClose, wid, pid }: ReservationUniloginModalProps) => {
+const ReservationUniloginModal = ({ open, onClose, wid, pid }: TReservationUniloginModalProps) => {
   const dplCmsConfig = useContext(DplCmsConfigContext)
   const loginUrlAdgangsplatformen = dplCmsConfig?.loginUrls?.adgangsplatformen
   const pathname = usePathname()

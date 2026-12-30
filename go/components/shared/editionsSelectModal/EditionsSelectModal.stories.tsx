@@ -21,7 +21,7 @@ const MATERIAL_TYPE_CODE = "EBOOK"
 
 const editions = buildEditions()
 
-type SeedOptions = {
+type TSeedOptions = {
   // The material id of an edition the reader cannot borrow right now.
   unavailableIdentifier?: string
   // Leave every decision in flight, which is what the skeletons stand for.
@@ -30,7 +30,7 @@ type SeedOptions = {
 
 // The modal reads the work's editions out of the query cache, the same place
 // the work page fills from.
-const seedClient = ({ unavailableIdentifier, pending }: SeedOptions = {}) => {
+const seedClient = ({ unavailableIdentifier, pending }: TSeedOptions = {}) => {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
   })
@@ -86,7 +86,7 @@ const meta = {
 } satisfies Meta<typeof EditionsSelectModal>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const baseArgs = {
   open: true,
@@ -99,26 +99,26 @@ const baseArgs = {
 
 // The real dialog, so the grid's own breakpoint classes are what gets looked
 // at. Resize the preview to see the column count change.
-export const Default: Story = {
+export const Default: TStory = {
   decorators: [withQueryClient(seedClient())],
   args: baseArgs,
 }
 
-export const DefaultDarkMode: Story = {
+export const DefaultDarkMode: TStory = {
   decorators: [withQueryClient(seedClient()), darkModeDecorator],
   args: baseArgs,
 }
 
 // A digital edition the reader cannot borrow right now, which stays
 // selectable. The modal words this as "Udlånt til dig".
-export const EditionUnavailable: Story = {
+export const EditionUnavailable: TStory = {
   decorators: [withQueryClient(seedClient({ unavailableIdentifier: "9788762722882" }))],
   args: baseArgs,
 }
 
 // The editions are known but no availability answer is, so the grid holds its
 // skeletons.
-export const Loading: Story = {
+export const Loading: TStory = {
   decorators: [withQueryClient(seedClient({ pending: true }))],
   args: baseArgs,
 }

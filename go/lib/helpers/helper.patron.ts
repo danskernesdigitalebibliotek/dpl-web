@@ -27,19 +27,19 @@ import { LoanListResult } from "@/lib/rest/publizon/adapter/generated/model"
 // part of the react-query cache keys, so two copies that drift produce
 // silent cache misses.
 
-export type PhysicalLoanItem = {
+export type TPhysicalLoanItem = {
   loan: Loan
   work: WorkTeaserSearchPageFragment
   manifestation: ManifestationSearchPageTeaserFragment
 }
 
-export type ReservationItem = {
+export type TReservationItem = {
   reservation: Reservation
   work: WorkTeaserSearchPageFragment
   manifestation: ManifestationSearchPageTeaserFragment
 }
 
-type ManifestationsByFaust = GetManifestationsByFaustQuery["manifestations"] | undefined
+type TManifestationsByFaust = GetManifestationsByFaustQuery["manifestations"] | undefined
 
 // Most urgent first.
 export const sortLoansByDueDate = (loans: Loan[]): Loan[] =>
@@ -72,7 +72,7 @@ export const shelfRecordIds = (loans: Loan[], reservations: Reservation[]): stri
 // also holds loans/reservations made on the adult site.
 export const pairRecordWithMaterial = (
   recordId: string,
-  manifestations: ManifestationsByFaust
+  manifestations: TManifestationsByFaust
 ): {
   work: WorkTeaserSearchPageFragment
   manifestation: ManifestationSearchPageTeaserFragment
@@ -92,9 +92,9 @@ export const pairRecordWithMaterial = (
 // Loans paired with materials, most urgent first.
 export const buildPhysicalLoanItems = (
   loans: Loan[],
-  manifestations: ManifestationsByFaust
-): PhysicalLoanItem[] =>
-  sortLoansByDueDate(loans).reduce<PhysicalLoanItem[]>((acc, loan) => {
+  manifestations: TManifestationsByFaust
+): TPhysicalLoanItem[] =>
+  sortLoansByDueDate(loans).reduce<TPhysicalLoanItem[]>((acc, loan) => {
     const match = pairRecordWithMaterial(loan.recordId, manifestations)
     return match ? [...acc, { loan, ...match }] : acc
   }, [])
@@ -102,9 +102,9 @@ export const buildPhysicalLoanItems = (
 // Reservations paired with materials, ready-for-pickup and short queues first.
 export const buildReservationItems = (
   reservations: Reservation[],
-  manifestations: ManifestationsByFaust
-): ReservationItem[] =>
-  sortReservationsByQueue(reservations).reduce<ReservationItem[]>((acc, reservation) => {
+  manifestations: TManifestationsByFaust
+): TReservationItem[] =>
+  sortReservationsByQueue(reservations).reduce<TReservationItem[]>((acc, reservation) => {
     const match = pairRecordWithMaterial(reservation.recordId, manifestations)
     return match ? [...acc, { reservation, ...match }] : acc
   }, [])
@@ -249,7 +249,7 @@ export const sortWorksBySoonestExpiry = (
 // Everything the "Dit lån" details view needs about one digital loan.
 // Exactly one of `orderId`/`loanId` is set: orderId opens the Publizon
 // reader/player, loanId the WeDoBooks one.
-export type SelectedLoan = {
+export type TSelectedLoan = {
   manifestation: ManifestationSearchPageTeaserFragment
   title: string
   creators: string
@@ -267,7 +267,7 @@ export const buildSelectedLoan = (
   work: WorkTeaserSearchPageFragment,
   loanData: LoanListResult,
   biblioLoans?: DigitalLoan[]
-): SelectedLoan | null => {
+): TSelectedLoan | null => {
   const manifestation = work.manifestations.all[0]
   const shared = {
     manifestation,

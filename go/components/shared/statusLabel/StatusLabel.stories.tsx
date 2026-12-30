@@ -16,34 +16,34 @@ const meta = {
 } satisfies Meta<typeof StatusLabel>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Error: Story = {
+export const Error: TStory = {
   args: { variant: "error", children: "Mangler betaling" },
 }
 
-export const Warning: Story = {
+export const Warning: TStory = {
   args: { variant: "warning", children: "Lån udløber" },
 }
 
-export const Success: Story = {
+export const Success: TStory = {
   args: { variant: "success", children: "Klar til dig" },
 }
 
 // Plain text without a pill background.
-export const Neutral: Story = {
+export const Neutral: TStory = {
   args: { variant: "neutral", children: "Skal afleveres om 8 dage" },
 }
 
-export const ErrorInverted: Story = {
+export const ErrorInverted: TStory = {
   args: { variant: "error", inverted: true, children: "Frist overskredet" },
 }
 
-export const WarningInverted: Story = {
+export const WarningInverted: TStory = {
   args: { variant: "warning", inverted: true, children: "Lån udløber" },
 }
 
-export const SuccessInverted: Story = {
+export const SuccessInverted: TStory = {
   args: { variant: "success", inverted: true, children: "Bogen er reserveret til dig" },
 }
 
@@ -126,13 +126,13 @@ const ModalContextsShowcase = () => (
   </div>
 )
 
-export const ModalContexts: Story = {
+export const ModalContexts: TStory = {
   parameters: { layout: "fullscreen" },
   args: { children: "" },
   render: () => <ModalContextsShowcase />,
 }
 
-export const ModalContextsDarkMode: Story = {
+export const ModalContextsDarkMode: TStory = {
   parameters: { layout: "fullscreen" },
   decorators: [darkModeDecorator],
   args: { children: "" },

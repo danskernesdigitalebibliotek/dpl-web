@@ -2,13 +2,13 @@ import React from "react"
 
 import Icon from "@/components/shared/icon/Icon"
 
-type InfoCardProps = {
+type TInfoCardProps = {
   icon: string
   title: string
   value: string
 }
 
-const InfoCard = ({ icon, title, value }: InfoCardProps) => (
+const InfoCard = ({ icon, title, value }: TInfoCardProps) => (
   <div className="bg-background-skeleton/40 rounded-base flex items-center gap-4 px-6 py-4">
     <Icon name={icon} className="text-foreground h-7 w-7 shrink-0" />
     <div className="flex min-w-0 flex-col gap-1">

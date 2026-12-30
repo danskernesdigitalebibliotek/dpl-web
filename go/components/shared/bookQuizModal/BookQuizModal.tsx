@@ -62,13 +62,13 @@ const prefetchBookQuizResults = async (queryClient: QueryClient, answers: TBookQ
 }
 
 // The quiz takes no props. `open`/`onClose` come from the DynamicModal host.
-export type BookQuizModalProps = object
+export type TBookQuizModalProps = object
 
 // Intro, one view per question, then a loader while the books are fetched.
 const BookQuizModal = ({
   open,
   onClose,
-}: BookQuizModalProps & { open: boolean; onClose: () => void }) => {
+}: TBookQuizModalProps & { open: boolean; onClose: () => void }) => {
   const router = useRouter()
   const queryClient = useQueryClient()
   const flow = useModalFlow<"intro" | TBookQuizQuestionId | "loading">({ initial: "intro" })

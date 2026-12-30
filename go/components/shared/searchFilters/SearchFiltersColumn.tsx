@@ -18,32 +18,32 @@ import { cn } from "@/lib/helpers/helper.cn"
 import { TFilters } from "@/lib/machines/search/types"
 import useSearchMachineActor from "@/lib/machines/search/useSearchMachineActor"
 
-type SearchFiltersColumnProps = {
+type TSearchFiltersColumnProps = {
   facet: SearchFacetFragment
   isLast: boolean
 }
 
-type FacetValue = SearchFacetFragment["values"][number]
+type TFacetValue = SearchFacetFragment["values"][number]
 
 const COLLAPSED_COUNT = 3
 const COLLAPSED_COUNT_WRAPPED = 8
 
 const sortByPriority =
   (priority: string[]) =>
-  (a: FacetValue, b: FacetValue): number =>
+  (a: TFacetValue, b: TFacetValue): number =>
     priority.indexOf(a.term) - priority.indexOf(b.term)
 
-const sortAlphabetically = (a: FacetValue, b: FacetValue): number =>
+const sortAlphabetically = (a: TFacetValue, b: TFacetValue): number =>
   a.term.localeCompare(b.term, "da", { numeric: true })
 
 const facetTermTranslations = getFacetTermTranslations()
 
-const facetSortStrategies: Partial<Record<string, (a: FacetValue, b: FacetValue) => number>> = {
+const facetSortStrategies: Partial<Record<string, (a: TFacetValue, b: TFacetValue) => number>> = {
   materialTypesSpecific: sortByPriority(getFacetTermSortPriority()),
   age: sortAlphabetically,
 }
 
-const SearchFiltersColumn = ({ facet, isLast }: SearchFiltersColumnProps) => {
+const SearchFiltersColumn = ({ facet, isLast }: TSearchFiltersColumnProps) => {
   const actor = useSearchMachineActor()
   const [isExpanded, setIsExpanded] = useState<boolean>(false)
   const facetFilter = facet.name as keyof TFilters

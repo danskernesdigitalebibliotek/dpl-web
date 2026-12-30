@@ -14,29 +14,29 @@ const meta = {
 } satisfies Meta<typeof PhysicalDueStatusLabel>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 // Plain text with the deadline subline; no pill background.
-export const Neutral: Story = {
+export const Neutral: TStory = {
   args: { dueDate: daysFromNow(8) },
 }
 
 // Inside the warning threshold: soft orange pill.
-export const DueSoon: Story = {
+export const DueSoon: TStory = {
   args: { dueDate: daysFromNow(5) },
 }
 
 // "Afleveres i dag" with the abbreviated absolute deadline.
-export const DueToday: Story = {
+export const DueToday: TStory = {
   args: { dueDate: daysFromNow(0) },
 }
 
 // "Afleveringsfristen er overskredet med X dage" / "Skulle afleveres …".
-export const Overdue: Story = {
+export const Overdue: TStory = {
   args: { dueDate: daysFromNow(-2) },
 }
 
-export const OverdueDarkMode: Story = {
+export const OverdueDarkMode: TStory = {
   decorators: [darkModeDecorator],
   args: { dueDate: daysFromNow(-2) },
 }

@@ -3,10 +3,10 @@ import { sealData } from "iron-session"
 import { TSessionType } from "@/lib/types/session"
 
 import {
-  MockGraphQLMutationParams,
-  MockGraphQLQueryParams,
-  MockRestResponseParams,
-  MockSoapResponseParams,
+  TMockGraphQLMutationParams,
+  TMockGraphQLQueryParams,
+  TMockRestResponseParams,
+  TMockSoapResponseParams,
 } from "../commands"
 import MockApiServer from "./mockApiServer"
 
@@ -32,28 +32,28 @@ export const e2eNodeEvents: Cypress.Config["e2e"]["setupNodeEvents"] = (on, conf
   }
 
   on("task", {
-    mockGraphQLQuery({ operationName, data }: MockGraphQLQueryParams) {
+    mockGraphQLQuery({ operationName, data }: TMockGraphQLQueryParams) {
       log("Mocking GraphQL query", operationName)
 
       mockApiServer.mockGraphQLQuery({ operationName, data })
       return null // Return null to indicate that the task has been completed
     },
 
-    mockGraphQLMutation({ operationName, data }: MockGraphQLMutationParams) {
+    mockGraphQLMutation({ operationName, data }: TMockGraphQLMutationParams) {
       log("Mocking GraphQL mutation", operationName)
 
       mockApiServer.mockGraphQLMutation({ operationName, data })
       return null // Return null to indicate that the task has been completed
     },
 
-    mockRestResponse({ method, path, data }: MockRestResponseParams) {
+    mockRestResponse({ method, path, data }: TMockRestResponseParams) {
       log("Mocking REST response", `${method} ${path}`)
 
       mockApiServer.mockRestResponse({ method, path, data })
       return null // Return null to indicate that the task has been completed
     },
 
-    mockSoapResponse({ path, data }: MockSoapResponseParams) {
+    mockSoapResponse({ path, data }: TMockSoapResponseParams) {
       log("Mocking SOAP response", path)
       mockApiServer.mockSoapResponse({ path, data })
       return null // Return null to indicate that the task has been completed

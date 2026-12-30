@@ -5,7 +5,7 @@ import { pillHover, pillTap } from "@/components/shared/pillButton/PillButton"
 import { cn } from "@/lib/helpers/helper.cn"
 
 // The handlers framer-motion redefines; React's versions would clash with it.
-type ConflictingMotionProps =
+type TConflictingMotionProps =
   | "onDrag"
   | "onDragStart"
   | "onDragEnd"
@@ -13,7 +13,7 @@ type ConflictingMotionProps =
   | "onAnimationEnd"
   | "onAnimationIteration"
 
-type BadgeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, ConflictingMotionProps> & {
+type TBadgeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, TConflictingMotionProps> & {
   isActive?: boolean
   classNames?: string
   children: React.ReactNode
@@ -22,7 +22,7 @@ type BadgeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, Conflictin
   withAnimation?: boolean
 }
 
-const BadgeButton = forwardRef<HTMLButtonElement, BadgeButtonProps>(
+const BadgeButton = forwardRef<HTMLButtonElement, TBadgeButtonProps>(
   (
     {
       onClick,

@@ -2,7 +2,7 @@ import { cn } from "@/lib/helpers/helper.cn"
 
 import Icon from "../icon/Icon"
 
-export type AlertBoxVariant = "error" | "warning" | "success"
+export type TAlertBoxVariant = "error" | "warning" | "success"
 
 export default function AlertBox({
   message,
@@ -10,7 +10,7 @@ export default function AlertBox({
   icon = "alert",
 }: {
   message?: string
-  variant?: AlertBoxVariant
+  variant?: TAlertBoxVariant
   icon?: string
 }) {
   return (

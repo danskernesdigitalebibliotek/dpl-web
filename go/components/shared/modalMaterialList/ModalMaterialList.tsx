@@ -2,7 +2,7 @@ import React from "react"
 
 import { cn } from "@/lib/helpers/helper.cn"
 
-type ModalMaterialListProps = {
+type TModalMaterialListProps = {
   // Optional section heading, e.g. "Klar til afhentning (2)".
   heading?: string
   dataCy?: string
@@ -12,7 +12,7 @@ type ModalMaterialListProps = {
 
 // A modal's material list (loans, reservations): an optional section heading
 // and a divided list of ModalMaterialListItem rows.
-const ModalMaterialList = ({ heading, dataCy, className, children }: ModalMaterialListProps) => (
+const ModalMaterialList = ({ heading, dataCy, className, children }: TModalMaterialListProps) => (
   <section className={cn("w-full space-y-6", className)}>
     {heading && <h3 className="text-typo-subtitle-md">{heading}</h3>}
     {/* eslint-disable-next-line no-restricted-syntax -- dataCy comes from cyKeys at call site */}

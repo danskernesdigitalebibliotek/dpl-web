@@ -6,14 +6,14 @@ import InfoBoxItem from "@/components/shared/infoBox/InfoBoxItem"
 import { ManifestationWorkPageFragment } from "@/lib/graphql/generated/fbi/graphql"
 import { getIsbnsFromManifestation } from "@/lib/helpers/ids"
 
-type InfoBoxDetailsProps = {
+type TInfoBoxDetailsProps = {
   // Undefined while the page is still deciding which edition is the default
   // — every field below falls back to "-" rather than naming a manifestation
   // that might not end up selected.
   selectedManifestation: ManifestationWorkPageFragment | undefined
 }
 
-const InfoBoxDetails = ({ selectedManifestation }: InfoBoxDetailsProps) => {
+const InfoBoxDetails = ({ selectedManifestation }: TInfoBoxDetailsProps) => {
   // get selectedManifestation materialTypes and translate them for render
   const materialTypeDisplays = (selectedManifestation?.materialTypes ?? []).map(materialType => {
     return translateMaterialTypesStringForRender(materialType.materialTypeSpecific.code)

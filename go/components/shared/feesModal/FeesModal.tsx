@@ -12,7 +12,7 @@ import { formatAmount } from "@/lib/helpers/helper.fees"
 // Data props — `open`/`onClose` come from the DynamicModal host. Both values
 // cover overdue-type fees only — compensations for lost/damaged materials are
 // explained by CompensationModal instead.
-export type FeesModalProps = {
+export type TFeesModalProps = {
   // Materials returned late, driving the intro copy.
   lateMaterialCount: number
   lateFeeTotal: number
@@ -25,7 +25,7 @@ const FeesModal = ({
   onClose,
   lateMaterialCount,
   lateFeeTotal,
-}: FeesModalProps & { open: boolean; onClose: () => void }) => (
+}: TFeesModalProps & { open: boolean; onClose: () => void }) => (
   <ResponsiveDialog open={open} onClose={onClose} title="Gebyrer">
     <div data-cy={cyKeys["fees-modal"]} className="w-full justify-center space-y-8">
       <div className="mx-auto max-w-prose space-y-4 text-center">
