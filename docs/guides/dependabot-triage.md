@@ -17,7 +17,8 @@ through a weekly triage on Mondays.
 4. Major updates: merge the green, low-risk ones and leave the rest open with
    a comment. See [Major updates](#major-updates) and
    [Failing checks](#failing-checks).
-5. Code generator updates: regenerate the code and push it. See
+5. Code generator updates: regenerate the code in a pull request against the
+   Dependabot branch. See
    [Code generation](#code-generation-orval-graphql-codegen).
 6. Go through the open
    [Dependabot alerts](https://github.com/danskernesdigitalebibliotek/dpl-web/security/dependabot):
@@ -57,9 +58,9 @@ See also
 Do not assume that a failing check is flaky. Read the log of the failing job
 and find the cause.
 
-- When the fix is small, fix our code and push it to the Dependabot branch.
-  Dependabot stops rebasing the pull request after that, so get it merged
-  soon.
+- When the fix is small, fix our code in a pull request against the
+  Dependabot branch. See
+  [Changes to a Dependabot pull request](#changes-to-a-dependabot-pull-request).
 - Otherwise leave the pull request open with a comment.
 
 ### Minor and patch updates
@@ -77,8 +78,26 @@ Or comment `@dependabot rebase` to start over.
 ### Code generation (Orval, GraphQL Codegen)
 
 A new version of a code generator can change the generated code, so the
-"up to date" check fails. Check out the branch locally, run the code
-generation with the new version and push the result.
+"up to date" check fails. Run the code generation with the new version and
+open a pull request with the result against the Dependabot branch. See
+[Changes to a Dependabot pull request](#changes-to-a-dependabot-pull-request).
+
+### Changes to a Dependabot pull request
+
+Never push to a Dependabot branch. When an update needs a change from us
+(regenerated code, a small fix in our code, a config key), make the change a
+pull request of its own:
+
+1. Create a branch from the Dependabot branch.
+2. Commit the change and open a pull request with the Dependabot branch as
+   base.
+3. Get it reviewed and green like any other pull request, then merge it into
+   the Dependabot branch.
+4. Merge the Dependabot pull request by hand when its checks are green.
+
+After step 3 Dependabot stops rebasing its pull request, and
+`Auto-merge Dependabot` is skipped, because it only runs when Dependabot is
+the sender. So do step 4 soon.
 
 ## Security alerts
 
