@@ -23,7 +23,7 @@ describe("Book Quiz Tests", () => {
 
   it("Should take the quiz and show the books", () => {
     cy.visit("/bog-quiz")
-    // Without answers the button is both in the hero and after the books
+    // The button is both in the hero and after the books
     cy.dataCy("open-book-quiz-button").first().click()
 
     cy.dataCy("book-quiz-modal").within(() => {

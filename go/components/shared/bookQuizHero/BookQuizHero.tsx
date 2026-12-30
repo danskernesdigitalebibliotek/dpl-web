@@ -68,16 +68,14 @@ const BookQuizHero = ({ answers, colorClasses }: TBookQuizHeroProps) => {
           {texts.text}
           <span aria-hidden="true"> 👇</span>
         </p>
-        {!hasAnswers && (
-          <Button
-            theme="secondary"
-            size="lg"
-            className="bg-background mt-6 lg:mt-10"
-            data-cy={cyKeys["open-book-quiz-button"]}
-            onClick={() => openModal("BookQuizModal", {})}>
-            Tag quizzen igen
-          </Button>
-        )}
+        <Button
+          theme="secondary"
+          size="lg"
+          className="bg-background mt-6 lg:mt-10"
+          data-cy={cyKeys["open-book-quiz-button"]}
+          onClick={() => openModal("BookQuizModal", {})}>
+          Tag quizzen igen
+        </Button>
       </div>
       {/* Room above for the burst. */}
       <div className="flex justify-center self-end pt-16 pb-6 lg:pt-[84px]">
