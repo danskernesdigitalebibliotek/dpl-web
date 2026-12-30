@@ -1,12 +1,10 @@
 import type { Page } from "playwright"
 
-// Requests outside the Storybook that stories may make, as Playwright URL
-// globs.
-const allowedRequests = [
-  // The videotool player and the CDNs it loads from, which render the same from
-  // run to run.
-  "https://*.videotool.dk/**",
-]
+// The videotool player, as a Playwright URL glob. It is answered here with an
+// empty page: the real one shows its poster or not as fast as videotool
+// answers, and a story whose frame has not loaded in a minute fails.
+const videoPlayerRequest = "https://*.videotool.dk/**"
+const videoPlayerPage = "<!doctype html><title>Video player</title>"
 
 // Stories point APIs at the reserved .example domain (RFC 2606) to have
 // unseeded requests fail. They are failed here, in the browser: sent to the
@@ -31,9 +29,9 @@ export const blockExternalRequests = async (page: Page) => {
       }
     )
     // Registered later, so they handle their requests first.
-    for (const allowedRequest of allowedRequests) {
-      await page.route(allowedRequest, route => route.continue())
-    }
+    await page.route(videoPlayerRequest, route =>
+      route.fulfill({ contentType: "text/html", body: videoPlayerPage })
+    )
     for (const failedRequest of failedRequests) {
       await page.route(failedRequest, route => route.abort())
     }
