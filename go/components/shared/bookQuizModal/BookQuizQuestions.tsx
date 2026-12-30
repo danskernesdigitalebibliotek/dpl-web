@@ -33,6 +33,7 @@ const BookQuizQuestions = ({ current, answers, onSelect }: TBookQuizQuestionsPro
           }>
           <BookQuizQuestion
             question={question}
+            isCurrent={isCurrent}
             selectedIds={getSelectedIds(answers, question.id)}
             onSelect={optionId => onSelect(question, optionId)}
           />

@@ -48,7 +48,7 @@ const WorkTeaser = ({
       prefetch={false}
       aria-label={`Tilgå værket ${title} af ${displayCreators(creators, 1)}`}
       aria-busy={isWaiting}
-      className={cn("focus-visible", className)}
+      className={cn("focus-visible rounded-base block", className)}
       href={url}>
       <div ref={ref} className={cn("block space-y-3 lg:space-y-5", captionClassName)}>
         {isWaiting ? (

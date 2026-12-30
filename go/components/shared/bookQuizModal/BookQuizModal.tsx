@@ -176,7 +176,8 @@ const BookQuizModal = ({
                 <div
                   className="mt-[clamp(12px,5dvh,40px)] flex flex-col items-center
                     gap-[clamp(6px,2dvh,16px)]">
-                  {/* The last step pulses once an answer is chosen. */}
+                  {/* The last step pulses once an answer is chosen. aria-disabled, so
+                      it can still be reached and read before an answer is chosen. */}
                   <Button
                     theme="primary"
                     size="lg"
@@ -187,7 +188,7 @@ const BookQuizModal = ({
                     )}
                     data-cy={cyKeys["book-quiz-next-button"]}
                     onClick={() => goNext(answers)}
-                    disabled={selectedIds.length === 0}>
+                    ariaDisabled={selectedIds.length === 0}>
                     {nextQuestion ? (
                       "Næste"
                     ) : (
