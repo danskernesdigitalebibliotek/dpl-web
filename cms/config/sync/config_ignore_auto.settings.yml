@@ -1,6 +1,7 @@
 _core:
   default_config_hash: s2rKO-wXqIkVbzZgmSGZGBSZTnvTUEwKZ3158TVXcaw
 status: true
+skip_config_ignored: false
 whitelist_config_entities:
   - bnf_client.settings.yml
 direction_operations:
