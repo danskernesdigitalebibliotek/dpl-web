@@ -1,0 +1,21 @@
+uuid: a7684e63-b1c8-45fe-b8b1-ea8d152c27b4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_show_children_images
+    - taxonomy.vocabulary.breadcrumb_structure
+id: taxonomy_term.breadcrumb_structure.field_show_children_images
+field_name: field_show_children_images
+entity_type: taxonomy_term
+bundle: breadcrumb_structure
+label: 'Show children images'
+description: 'Show the teaser image of each child as a thumbnail next to the title.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -54,6 +54,7 @@ class ParagraphNavGridManualMapper extends BnfMapperImportReferencePluginBase {
       'type' => 'nav_grid_manual',
       'field_title' => $object->titleOptional,
       'field_show_subtitles' => $object->showSubtitles,
+      'field_show_images' => $object->showImages,
       'field_content_references' => $references,
     ]);
   }

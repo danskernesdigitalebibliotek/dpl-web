@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
     - field.field.paragraph.nav_grid_manual.field_content_references
+    - field.field.paragraph.nav_grid_manual.field_show_images
     - field.field.paragraph.nav_grid_manual.field_show_subtitles
     - field.field.paragraph.nav_grid_manual.field_title
     - paragraphs.paragraphs_type.nav_grid_manual
@@ -20,6 +21,16 @@ content:
     label: above
     settings:
       link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_show_images:
+    type: boolean
+    label: above
+    settings:
+      format: unicode-yes-no
+      format_custom_false: ''
+      format_custom_true: ''
     third_party_settings: {  }
     weight: 2
     region: content

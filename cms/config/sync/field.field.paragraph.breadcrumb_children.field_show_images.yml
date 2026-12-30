@@ -1,0 +1,21 @@
+uuid: d6901013-6003-4862-9543-3a8f71536949
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_images
+    - paragraphs.paragraphs_type.breadcrumb_children
+id: paragraph.breadcrumb_children.field_show_images
+field_name: field_show_images
+entity_type: paragraph
+bundle: breadcrumb_children
+label: 'Show images'
+description: 'Show the teaser image of each item as a thumbnail next to the title.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

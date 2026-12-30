@@ -2,11 +2,44 @@ import { StoryFn, Meta } from "@storybook/react-webpack5";
 
 import NavGrid from "./NavGrid";
 import NavTeaser from "../nav-teaser/NavTeaser";
+import ImageCredited from "../image-credited/ImageCredited";
 
 const teaser = (
   <NavTeaser
     title="Læseklub for børn"
     subtitle="Savner du nogen at dele dine læseoplevelser med? Trænger du til ny inspiration fra andre på din egen alder?"
+  />
+);
+
+const teaserWithPlaceholder = (
+  <NavTeaser
+    title="Læseklub for voksne"
+    subtitle="Savner du nogen at dele dine læseoplevelser med? Trænger du til ny inspiration fra andre på din egen alder?"
+    showMedia
+  />
+);
+
+const teaserWithImage = (
+  <NavTeaser
+    title="Læseklub for børn"
+    subtitle="Savner du nogen at dele dine læseoplevelser med?"
+    media={<ImageCredited src="images/bookcase_sofa.jpg" />}
+  />
+);
+
+const teaserWithLongTitle = (
+  <NavTeaser
+    title="Bibliotekarerne anbefaler læsning til de lange og mørke vinteraftener"
+    subtitle="Kort beskrivelse."
+    media={<ImageCredited src="images/bookcase_sofa.jpg" />}
+  />
+);
+
+const teaserWithLongSubtitle = (
+  <NavTeaser
+    title="Læseklub"
+    subtitle="Savner du nogen at dele dine læseoplevelser med? Trænger du til ny inspiration fra andre på din egen alder? Så kom og vær med, når vi mødes hver anden torsdag."
+    media={<ImageCredited src="images/bookcase_sofa.jpg" />}
   />
 );
 
@@ -16,6 +49,7 @@ export default {
   argTypes: {
     title: { control: "text" },
     showSubtitles: { control: "boolean" },
+    showImages: { control: "boolean" },
     items: { control: false },
   },
   args: {
@@ -67,4 +101,63 @@ NoSubtitles.args = {
   items: [teaser, teaser, teaser],
 };
 
-export { One, Tree, Many, NoSubtitles };
+const WithImages = Template.bind({});
+WithImages.args = {
+  showImages: true,
+  items: [
+    teaserWithImage,
+    teaserWithImage,
+    teaserWithImage,
+    teaserWithImage,
+    teaserWithPlaceholder,
+    teaserWithImage,
+  ],
+};
+
+const WithImagesFew = Template.bind({});
+WithImagesFew.args = {
+  showImages: true,
+  items: [teaserWithImage, teaserWithImage, teaserWithPlaceholder],
+};
+
+const WithImagesMany = Template.bind({});
+WithImagesMany.args = {
+  showImages: true,
+  items: Array(10).fill(teaserWithImage),
+};
+
+const TwoColumns = Template.bind({});
+TwoColumns.args = {
+  items: Array(6).fill(teaser),
+};
+
+const WithImagesNoSubtitles = Template.bind({});
+WithImagesNoSubtitles.args = {
+  showImages: true,
+  showSubtitles: false,
+  items: Array(6).fill(teaserWithImage),
+};
+
+const LongTitles = Template.bind({});
+LongTitles.args = {
+  showImages: true,
+  items: [
+    teaserWithLongTitle,
+    teaserWithLongSubtitle,
+    teaserWithLongSubtitle,
+    teaserWithLongTitle,
+  ],
+};
+
+export {
+  One,
+  Tree,
+  Many,
+  NoSubtitles,
+  WithImages,
+  WithImagesFew,
+  WithImagesMany,
+  TwoColumns,
+  WithImagesNoSubtitles,
+  LongTitles,
+};

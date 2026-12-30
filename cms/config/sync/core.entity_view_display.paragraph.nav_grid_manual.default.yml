@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.nav_grid_manual.field_content_references
+    - field.field.paragraph.nav_grid_manual.field_show_images
     - field.field.paragraph.nav_grid_manual.field_show_subtitles
     - field.field.paragraph.nav_grid_manual.field_title
     - paragraphs.paragraphs_type.nav_grid_manual
@@ -59,6 +60,7 @@ content:
     weight: 0
     region: content
 hidden:
+  field_show_images: true
   field_show_subtitles: true
   field_title: true
   search_api_excerpt: true

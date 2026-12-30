@@ -1,0 +1,54 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 84e61001-8530-492a-b1da-9f6505d38a61
+  bundle: page
+  default_langcode: da
+  depends:
+    530a56a6-63fe-42c1-9240-21c2429a1fca: taxonomy_term
+    35166ac7-4b0e-4644-8a60-3f29f3c8ecbe: media
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: 'Musik og film'
+  created:
+    -
+      value: 1796303131
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  bnf_state:
+    -
+      value: 0
+  entity_clone_template_active:
+    -
+      value: false
+  path:
+    -
+      alias: /musik-og-film
+      langcode: und
+      pathauto: 1
+  field_breadcrumb_parent:
+    -
+      entity: 530a56a6-63fe-42c1-9240-21c2429a1fca
+  field_publication_date:
+    -
+      value: '2026-12-03'
+  field_subtitle:
+    -
+      value: 'Lån musik og film, eller lyt og se her.'
+  field_teaser_image:
+    -
+      entity: 35166ac7-4b0e-4644-8a60-3f29f3c8ecbe

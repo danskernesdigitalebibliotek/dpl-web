@@ -44,14 +44,6 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-  title:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 0
-    region: content
 hidden:
   body: true
   consecutive_recurring_date: true
@@ -85,5 +77,6 @@ hidden:
   monthly_recurring_date: true
   recur_type: true
   search_api_excerpt: true
+  title: true
   weekly_recurring_date: true
   yearly_recurring_date: true

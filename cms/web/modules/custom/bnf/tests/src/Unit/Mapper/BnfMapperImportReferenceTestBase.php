@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\bnf\Unit\Mapper;
 
 use Drupal\bnf\ImportContext;
-use Drupal\bnf\Plugin\bnf_mapper\FieldGoLinkRequiredMapper;
-use Drupal\bnf\Plugin\bnf_mapper\ParagraphContentSliderMapper;
-use Drupal\bnf\Plugin\bnf_mapper\ParagraphNavSpotsManualMapper;
+use Drupal\bnf\Plugin\bnf_mapper\BnfMapperPluginBase;
 use Drupal\bnf\Services\BnfImporter;
 use Drupal\bnf\Services\ImportContextStack;
 use Drupal\Core\Entity\EntityStorageInterface;
@@ -25,7 +23,7 @@ abstract class BnfMapperImportReferenceTestBase extends UnitTestCase {
   /**
    * The subject under test.
    */
-  protected FieldGoLinkRequiredMapper|ParagraphNavSpotsManualMapper|ParagraphContentSliderMapper $mapper;
+  protected BnfMapperPluginBase $mapper;
 
   /**
    * Entity type manager prophecy.

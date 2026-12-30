@@ -1,6 +1,7 @@
 {{ attach_library('novel/nav-grid') }}
 
 {% set has_many = items|length > 6 %}
+{% set has_few = items|length <= 3 %}
 {% set foldable = (not show_all) and has_many %}
 
 {%
@@ -9,6 +10,8 @@
     show_subtitles ? 'nav-grid--expanded' : 'nav-grid--simple',
     has_many ? 'nav-grid--has-many' : '',
     foldable ? 'nav-grid--folded' : '',
+    show_images ? 'nav-grid--with-images' : '',
+    has_few ? 'nav-grid--has-few' : '',
   ]
 %}
 

@@ -50,7 +50,12 @@ class ThemeHooks {
       return;
     }
 
-    $variables['items'] = $this->helper->getRenderedReferencingNodes($breadcrumb_item);
+    $show_images = $paragraph->hasField('field_show_images') && $paragraph->get('field_show_images')->value;
+    $variables['show_images'] = $show_images;
+    $variables['items'] = $this->helper->getRenderedReferencingNodes(
+      $breadcrumb_item,
+      $show_images ? 'nav_teaser_image' : 'nav_teaser',
+    );
 
     if ($paragraph->hasField('field_show_subtitles')) {
       $variables['show_subtitles'] = (bool) $paragraph->get('field_show_subtitles')->value;
@@ -97,6 +102,9 @@ class ThemeHooks {
       $show_subtitles = $breadcrumb_item->hasField('field_show_children_subtitles') &&
         $breadcrumb_item->get('field_show_children_subtitles')->getString() == '1';
 
+      $show_images = $breadcrumb_item->hasField('field_show_children_images') &&
+        $breadcrumb_item->get('field_show_children_images')->getString() == '1';
+
       $custom_title = $breadcrumb_item->hasField('field_children_title') ?
         $breadcrumb_item->get('field_children_title')->getString() : NULL;
 
@@ -107,9 +115,13 @@ class ThemeHooks {
       );
 
       $variables['related_children'] = [
-        'items' => $this->helper->getRenderedReferencingNodes($breadcrumb_item),
+        'items' => $this->helper->getRenderedReferencingNodes(
+          $breadcrumb_item,
+          $show_images ? 'nav_teaser_image' : 'nav_teaser',
+        ),
         'title' => !empty($custom_title) ? $custom_title : $default_title,
         'show_subtitles' => $show_subtitles,
+        'show_images' => $show_images,
       ];
 
       // Drupal will cache the whole page, as it does not know that it is

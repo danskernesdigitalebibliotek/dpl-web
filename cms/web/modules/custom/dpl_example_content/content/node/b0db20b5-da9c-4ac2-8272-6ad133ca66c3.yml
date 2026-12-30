@@ -90,6 +90,9 @@ default:
   field_publication_date:
     -
       value: '2024-06-27'
+  field_subtitle:
+    -
+      value: 'Læseklubber hvor I laver noget med hænderne.'
   field_teaser_image:
     -
       entity: 35166ac7-4b0e-4644-8a60-3f29f3c8ecbe

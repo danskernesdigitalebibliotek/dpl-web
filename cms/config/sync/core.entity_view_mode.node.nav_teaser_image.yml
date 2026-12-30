@@ -1,0 +1,11 @@
+uuid: 5e7013b1-93bc-4a2d-90d2-df2559b6dd4f
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.nav_teaser_image
+label: 'Navigation teaser with image'
+description: ''
+targetEntityType: node
+cache: true

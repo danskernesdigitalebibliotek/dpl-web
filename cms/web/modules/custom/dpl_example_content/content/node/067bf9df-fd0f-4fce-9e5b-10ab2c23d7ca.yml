@@ -1,0 +1,50 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 067bf9df-fd0f-4fce-9e5b-10ab2c23d7ca
+  bundle: page
+  default_langcode: da
+  depends:
+    f48c7989-9b9d-4832-b251-3325673047f0: taxonomy_term
+default:
+  revision_uid:
+    -
+      target_id: 1
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  title:
+    -
+      value: Lektiehjælp
+  created:
+    -
+      value: 1796303131
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  bnf_state:
+    -
+      value: 0
+  entity_clone_template_active:
+    -
+      value: false
+  path:
+    -
+      alias: /lektiehjaelp
+      langcode: und
+      pathauto: 1
+  field_breadcrumb_parent:
+    -
+      entity: f48c7989-9b9d-4832-b251-3325673047f0
+  field_publication_date:
+    -
+      value: '2026-12-03'
+  field_subtitle:
+    -
+      value: 'Frivillige hjælper med lektierne hver onsdag.'

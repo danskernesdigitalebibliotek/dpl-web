@@ -1,0 +1,27 @@
+_meta:
+  version: '1.0'
+  entity_type: taxonomy_term
+  uuid: 530a56a6-63fe-42c1-9240-21c2429a1fca
+  bundle: breadcrumb_structure
+  default_langcode: da
+default:
+  status:
+    -
+      value: true
+  name:
+    -
+      value: 'Eksempel: fire sidebørn'
+  weight:
+    -
+      value: 0
+  parent:
+    -
+      target_id: 0
+  path:
+    -
+      alias: ''
+      langcode: da
+      pathauto: 1
+  field_show_children:
+    -
+      value: true

@@ -888,6 +888,7 @@ type ParagraphNavGridManual implements ParagraphInterface {
   created: DateTime!
   id: ID!
   langcode: Language!
+  showImages: Boolean
   showSubtitles: Boolean
   status: Boolean!
   title: String
