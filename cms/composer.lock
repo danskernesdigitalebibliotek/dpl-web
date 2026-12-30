@@ -4342,29 +4342,32 @@
         },
         {
             "name": "drupal/enum_field",
-            "version": "1.3.0",
+            "version": "1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/enum_field.git",
-                "reference": "1.3.0"
+                "reference": "1.4.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/enum_field-1.3.0.zip",
-                "reference": "1.3.0",
-                "shasum": "7bf2a6c4aba97a0ba6291d05d5e659b712ee4701"
+                "url": "https://ftp.drupal.org/files/projects/enum_field-1.4.0.zip",
+                "reference": "1.4.0",
+                "shasum": "67bd3fb95c7216cc206edd4ae35fe0542a35ba2d"
             },
             "require": {
-                "drupal/core": "^9.3 || ^10 || ^11"
+                "drupal/core": "^9.3 || ^10 || ^11 || ^12"
             },
             "conflict": {
                 "drush/drush": "<12.0"
             },
+            "require-dev": {
+                "drush/drush": "^13 || ^14"
+            },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.3.0",
-                    "datestamp": "1777021808",
+                    "version": "1.4.0",
+                    "datestamp": "1798296238",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4382,7 +4385,11 @@
                 }
             ],
             "description": "Create list fields based on PHP enums",
-            "homepage": "https://www.drupal.org/project/enum_field",
+            "homepage": "https://classic.drupal.org/project/enum_field",
+            "keywords": [
+                "Actively maintained",
+                "Developer tools"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/enum_field"
             }
